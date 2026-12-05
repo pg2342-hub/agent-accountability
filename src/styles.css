@@ -456,7 +456,7 @@ select.plain:hover { color: var(--fg); }
 .brandmark.swing .t1, .brand:hover .brandmark .t1 { animation-delay: 0.04s; }
 .brandmark.swing .t2, .brand:hover .brandmark .t2 { animation-delay: 0.08s; }
 @keyframes bm-swing { from { transform: rotate(-62deg); } to { transform: rotate(-6deg); } }
-@keyframes bm-trail { 0%, 30% { fill-opacity: 0; } 100% { fill-opacity: 1; } }
+@keyframes bm-trail { 0%, 30% { stroke-opacity: 0; } 100% { stroke-opacity: 1; } }
 @media (prefers-reduced-motion: reduce) {
   .brandmark.swing .bm-rod, .brand:hover .brandmark .bm-rod, .brandmark.swing .bm-trail, .brand:hover .brandmark .bm-trail { animation: none; }
 }
