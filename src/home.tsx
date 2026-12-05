@@ -64,7 +64,7 @@ export function Home() {
         <button className="suggest__card" onClick={() => go("build")}>
           <Ico d="M3 4.5h10v8H3zM3 7.5h10M6 3v3M10 3v3" />
           <b>Bring your own bills</b>
-          <span>Type or upload them; a rules agent plans</span>
+          <span>A preview of your week with simulated teammates</span>
         </button>
       </div>
 
@@ -136,7 +136,8 @@ export function Home() {
       </div>
       {error && <p className="error">{error}</p>}
       <p className="home__foot faint small">
-        Runs replay recorded or pasted steps, so nothing calls a model and nothing leaves this tab. JSON logs work too;{" "}
+        A preview: runs replay recorded or pasted steps in this tab with simulated teammates, so nothing calls a model and nothing is uploaded. JSON logs work
+        too;{" "}
         <button className="link small" onClick={() => setText(LOG_TEMPLATE)}>
           see the format
         </button>

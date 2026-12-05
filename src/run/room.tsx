@@ -58,7 +58,10 @@ export function Room({
 
       {open && (
         <div className="room__card" role="dialog" aria-label="People in this run" data-tour="room">
-          <p className="room__label">In this run</p>
+          <div className="room__labels">
+            <p className="room__label">In this run</p>
+            {runtime.mode === "local" && <span className="tag demo">Demo seats</span>}
+          </div>
           <ul className="room__list">
             {people.map((p) => (
               <li key={p.name} className={p.name === me ? "me" : ""}>
@@ -89,7 +92,10 @@ export function Room({
             ))}
           </ul>
           {runtime.mode === "local" ? (
-            <p className="room__foot faint small">This demo runs in your browser, so you can step into anyone's seat to see the run from their side.</p>
+            <p className="room__foot faint small">
+              Demo only. This run lives in your browser with simulated teammates, so you can take any seat to see it from their side. In a shared run,
+              everyone joins from an invite link as themselves and can only act as themselves.
+            </p>
           ) : (
             <div className="room__foot">
               <button

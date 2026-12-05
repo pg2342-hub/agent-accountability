@@ -155,7 +155,8 @@ export function Build() {
           <h1>Bring your own week</h1>
           <p className="lead">
             Enter the bills you need to pay and the cash you expect. A rules agent drafts the plan: it holds unapproved bills, takes early-pay discounts and
-            pays the rest on the due date. It doesn&rsquo;t read notes, so a risky note is yours to catch.
+            pays the rest on the due date. It doesn&rsquo;t read notes, so a risky note is yours to catch. This is a preview: it runs in your browser with
+            two simulated teammates.
           </p>
         </div>
         <NameField />
@@ -373,7 +374,7 @@ export function Build() {
               {preview.actions.filter((a) => a.action === "hold").length}, and sweep {usd(preview.sweep)}. Lowest projected operating cash:{" "}
               <b className="mono">{usd(forecast.low)}</b> on {forecast.lowDate}
               {forecast.floorOk ? ", above the floor." : ", below the floor."} You&rsquo;ll run it with Marco (steerer) and Dana (approver), two simulated
-              teammates you can act as.
+              teammates whose seats you can take in this preview.
             </p>
           )
         )}

@@ -79,10 +79,23 @@ The 30 brand-weeks are synthetic (fictional brands, vendors, bills and notes) fr
 
 ## Known gaps
 
+**Your own week and pasted logs are previews.** They run in your browser with simulated teammates, so nobody else can join and "Be Marco" stands in for real people. Using them with a real team needs the next step below.
+
+
 - In the browser, runs live in one tab: a link opened elsewhere, or a reload, has nothing to show. Cross-computer multiplayer needs the session server.
 - Roles are self-declared and there is no sign-in.
 - The agents act on fixed commands, not free text. A live Claude agent is next.
 - No fork or rewind, no notifications.
+
+## Next: real multiplayer (after the live agent)
+
+Planned once the live Claude agent is in (API credits arrive December 24), because steering pays off on an agent that is still working, not on a replay:
+
+1. Host the session server, so a run lives there and teammates join from an invite link as themselves.
+2. No simulated teammates or seat switching in shared runs.
+3. Sign-in, with roles set by whoever owns the run.
+4. Saved runs that survive a reload or restart.
+5. A live Claude agent in the same session, so messages and approvals change what it does.
 
 ## License
 

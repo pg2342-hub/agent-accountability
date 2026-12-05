@@ -145,6 +145,11 @@ export function SessionView({ id, me, onSwitch, tour }: { id: string; me: Identi
           <Badge tone={st.tone} dot live={meta.status === "running"}>
             {st.label}
           </Badge>
+          {runtime.mode === "local" && (meta.context?.kind === "log" || (meta.context?.kind === "cashrun" && meta.context.agent === "rules")) && (
+            <span className="tag demo" title="Runs in your browser with simulated teammates. Sharing with real teammates comes with the hosted version.">
+              Preview with simulated teammates
+            </span>
+          )}
           {pending > 0 && (
             <button className="attnlink" onClick={() => document.querySelector('[data-tour="approvals"]')?.scrollIntoView({ block: "center", behavior: "smooth" })}>
               Go to {pending === 1 ? "the request" : `${pending} requests`}

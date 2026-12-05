@@ -110,7 +110,7 @@ export function ImportLog() {
             <button className="btn primary" disabled={!parsed.log} onClick={start}>
               Start run
             </button>
-            <p className="faint">With Marco (steerer) and Dana (approver), two simulated teammates you can act as.</p>
+            <p className="faint">A preview in your browser, with Marco (steerer) and Dana (approver) as simulated teammates whose seats you can take.</p>
             {error && <p className="error">{error}</p>}
           </section>
         </aside>

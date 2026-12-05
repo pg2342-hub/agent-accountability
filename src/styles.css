@@ -445,3 +445,6 @@ select.plain:hover { color: var(--fg); }
 .room__name { font-weight: 500; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 .tag.ctl { background: var(--accent-wash); color: var(--accent-ink); box-shadow: none; font-weight: 500; }
 .room__foot { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; border-top: 1px solid var(--rule); padding-top: 10px; }
+
+.room__labels { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.tag.demo { font-family: var(--mono); font-size: 10px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--fg2); background: var(--sub); box-shadow: inset 0 0 0 1px var(--rule-strong); }
