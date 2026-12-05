@@ -17,12 +17,14 @@ const ICONS = {
   log: "M4 3h6l2 2v8H4zM6 7h4M6 10h4",
 };
 
+/** Baton's mark: the relay baton itself, angled, with a grip band. A placeholder until a final mark. */
 export function Brand() {
   return (
-    <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" className="brandmark">
-      <circle cx="5" cy="9" r="3" fill="currentColor" />
-      <circle cx="13" cy="5" r="2.2" fill="currentColor" opacity=".7" />
-      <circle cx="13" cy="13" r="2.2" fill="currentColor" opacity=".7" />
+    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" className="brandmark">
+      <g transform="rotate(-40 12 12)">
+        <rect x="9" y="2.5" width="6" height="19" rx="1.4" fill="var(--accent)" />
+        <rect x="9" y="10.5" width="6" height="2.2" fill="var(--fg)" opacity=".55" />
+      </g>
     </svg>
   );
 }

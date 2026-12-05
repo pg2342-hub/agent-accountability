@@ -54,7 +54,7 @@ export function Home() {
         <button className="suggest__card" onClick={() => go("tour")}>
           <Ico d="M3 3.5h10v7H7l-3 2.5v-2.5H3z" />
           <b>Take the tour</b>
-          <span>Two minutes, one week of bill payments</span>
+          <span>About three minutes, one week of bill payments</span>
         </button>
         <button className="suggest__card" onClick={recorded}>
           <Ico d="M5 3.5v9l7-4.5z" />
