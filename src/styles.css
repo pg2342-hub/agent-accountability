@@ -1,5 +1,5 @@
 /* Shared agent runs. Tokens and controls carried over from golive-console: light by default, dark by
-   system setting or the theme switch, IBM Plex Sans and Plex Mono. Evergreen is the brand (links,
+   system setting or the theme switch, Geist and Geist Mono. Evergreen is the brand (links,
    focus); amber (--warn) is the one colour for things that need someone; done states stay in ink. */
 :root {
   --bg: #ffffff;
@@ -16,8 +16,8 @@
   --badwash: #f6e3e0;
   --warn: #8a5a00;
   --warnwash: #f7ecd6;
-  --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --sans: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {

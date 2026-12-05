@@ -64,7 +64,7 @@ Composer: quick actions (Hold a bill, Change a date, Adjust sweep), then
 | Skiper UI (free items) | Ideas only, rewritten in plain CSS: Animated number, Smooth caret input, Progressive blur or Scroll with fade, Tooltip | Confirm the license before copying any code; no Tailwind or animation library in this project |
 | bencho.dev | Optional: Toast stack or Huddle, only if affectUI's free pieces fall short | Free account; commercial use allowed, no redistribution as a kit |
 
-Every component is restyled to this project's tokens: IBM Plex Sans and Mono, the evergreen accent, light by default with dark by system setting or the theme switch. No affectUI Pro designs (Approval Card, Permission Request, Agent Handoff, Agent Steering, Collaboration Stream, Chat Composer) are copied; those pieces are built here.
+Every component is restyled to this project's tokens: Geist and Geist Mono, the evergreen accent, light by default with dark by system setting or the theme switch. No affectUI Pro designs (Approval Card, Permission Request, Agent Handoff, Agent Steering, Collaboration Stream, Chat Composer) are copied; those pieces are built here.
 
 ## Done means
 
