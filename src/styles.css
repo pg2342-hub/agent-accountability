@@ -424,8 +424,24 @@ select.plain:hover { color: var(--fg); }
   /* the components' own blue and amber both become the one accent */
   --aui-warning: var(--accent-ink); --aui-warning-soft: var(--accent-wash); --aui-amber: var(--accent);
   --aui-info: var(--accent-ink); --aui-info-soft: var(--accent-wash); --aui-blue: var(--accent);
+  --aui-green: var(--accent); --aui-success: var(--accent-ink); --aui-success-soft: var(--accent-wash);
 }
 .ui-tclc { --ui-tclc-shadow: 0 0 0 1px var(--rule); }
 .ui-tclc__icon, .ui-tclc__more { border-radius: var(--r) !important; }
 .ui-bdgc { border-radius: var(--r) !important; }
 .ui-tlc { border-radius: var(--r) !important; }
+
+/* room: who's in the run */
+.room { position: relative; }
+.room__btn { display: flex; align-items: center; gap: 8px; min-height: 32px; padding: 3px 8px 3px 4px; border: 1px solid var(--rule); border-radius: var(--r-lg); background: var(--bg); color: var(--fg); font: inherit; cursor: pointer; }
+.room__btn:hover, .room__btn[aria-expanded="true"] { border-color: var(--rule-strong); }
+.room__btn .chev { width: 14px; height: 14px; color: var(--fg3); }
+.room__card { position: absolute; top: calc(100% + 6px); left: 0; z-index: 25; width: min(360px, calc(100vw - 32px)); padding: 12px; border: 1px solid var(--rule-strong); border-radius: var(--r-lg); background: var(--bg); display: flex; flex-direction: column; gap: 10px; }
+.room__label { font: 10.5px var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--fg3); }
+.room__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.room__list li { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px solid var(--rule); }
+.room__list li:first-child { border-top: 0; }
+.room__who { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.room__name { font-weight: 500; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.tag.ctl { background: var(--accent-wash); color: var(--accent-ink); box-shadow: none; font-weight: 500; }
+.room__foot { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; border-top: 1px solid var(--rule); padding-top: 10px; }

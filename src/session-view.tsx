@@ -3,11 +3,12 @@ import { derivePanel } from "../shared/panel";
 import { ROLE_HELP, ROLE_RANK, ROLES, type ClientMsg, type Ev, type Meta, type Role, type ServerMsg } from "../shared/types";
 import { Composer, type ComposerCtl } from "./run/composer";
 import { Conversation } from "./run/conversation";
+import { Room } from "./run/room";
 import { Side, type SideTab } from "./run/side";
 import { runtime } from "./runtime";
 import { myName, setMyName } from "./store";
 import { Tour, type TourCtl } from "./tour";
-import { Avatar, AvatarGroup } from "./ui/avatar";
+import { Avatar } from "./ui/avatar";
 import { Badge } from "./ui/badge";
 
 export interface Identity {
@@ -98,7 +99,6 @@ export function SessionView({ id, me, onSwitch, tour }: { id: string; me: Identi
   const [handTo, setHandTo] = useState("");
   const [handNote, setHandNote] = useState("");
   const [replyTo, setReplyTo] = useState<number | null>(null);
-  const [copied, setCopied] = useState(false);
   const composer = useRef<ComposerCtl | null>(null);
   const panel = useMemo(() => derivePanel(events, meta?.pendingGates ?? []), [events, meta]);
 
@@ -152,14 +152,7 @@ export function SessionView({ id, me, onSwitch, tour }: { id: string; me: Identi
         </div>
 
         <div className="runhead__bar">
-          <div className="people" data-tour="presence" aria-label="People in this run">
-            <AvatarGroup max={5} size={24}>
-              {meta.participants.map((p) => (
-                <Avatar key={p.name} name={p.name} size={24} shape="square" status={p.online ? "online" : undefined} title={`${p.name}, ${p.role}${p.simulated ? ", simulated" : ""}`} />
-              ))}
-            </AvatarGroup>
-            <span className="faint small">{meta.participants.filter((p) => p.online).length} here</span>
-          </div>
+          <Room meta={meta} me={me.name} onSwitch={onSwitch} />
 
           <div className="control" data-tour={handOpen && isOwner ? undefined : "handoff"}>
             {owner && <Avatar name={owner.name} size={20} shape="square" />}
@@ -236,36 +229,6 @@ export function SessionView({ id, me, onSwitch, tour }: { id: string; me: Identi
             {meta.status === "paused" && (
               <button className="btn primary" data-tour="resume" onClick={() => send({ type: "resume" })}>
                 Resume
-              </button>
-            )}
-            {runtime.mode === "local" ? (
-              <label className="actas" title="In this demo you can act as anyone in the run">
-                <span className="faint small">You are</span>
-                <select
-                  value={me.name}
-                  onChange={(e) => {
-                    const p = meta.participants.find((x) => x.name === e.target.value);
-                    if (p) onSwitch({ name: p.name, role: p.role });
-                  }}
-                >
-                  {meta.participants.map((p) => (
-                    <option key={p.name} value={p.name}>
-                      {p.name} ({p.role})
-                    </option>
-                  ))}
-                </select>
-              </label>
-            ) : (
-              <button
-                className="btn"
-                onClick={() =>
-                  navigator.clipboard?.writeText(location.href).then(() => {
-                    setCopied(true);
-                    setTimeout(() => setCopied(false), 1500);
-                  })
-                }
-              >
-                {copied ? "Copied" : "Copy link"}
               </button>
             )}
             <button className="btn" onClick={() => setSideOpen(!sideOpen)} aria-expanded={sideOpen}>
