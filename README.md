@@ -2,7 +2,7 @@
 
 Shared, live agent runs: a team watches an AI agent work, steers it, approves what it wants to do with money, and hands it off between people. Every change is credited to the person who made it, and every agent action links to the instruction or approval that caused it.
 
-Working thesis: **the accountability layer for long-running agents.** Multiplayer is how it works; named ownership, approval gates and an audit trail are what it's for. The thinking behind it is in [`docs/process-log.md`](docs/process-log.md).
+Working thesis: **the accountability layer for long-running agents.** Multiplayer is how it works; named ownership, approval gates and an audit trail are what it's for.
 
 ## Three ways in
 
@@ -89,7 +89,7 @@ The 30 brand-weeks are synthetic (fictional brands, vendors, bills and notes) fr
 
 ## Next: real multiplayer (after the live agent)
 
-Planned once the live Claude agent is in (API credits arrive December 24), because steering pays off on an agent that is still working, not on a replay:
+Planned together with a live Claude agent, because steering pays off on an agent that is still working, not on a replay:
 
 1. Host the session server, so a run lives there and teammates join from an invite link as themselves.
 2. No simulated teammates or seat switching in shared runs.
