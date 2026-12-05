@@ -1,60 +1,72 @@
 # agent-accountability
 
-Shared, live agent runs: open a run, share the link, and watch, steer, approve and hand it off as a team. Every change is credited to the person who made it, and every agent action links to the instruction or approval that caused it.
+Shared, live agent runs: a team watches an AI agent work, steers it, approves what it wants to do with money, and hands it off between people. Every change is credited to the person who made it, and every agent action links to the instruction or approval that caused it.
 
 Working thesis: **the accountability layer for long-running agents.** Multiplayer is how it works; named ownership, approval gates and an audit trail are what it's for. The thinking behind it is in [`docs/process-log.md`](docs/process-log.md).
 
-## What works today
+## Three ways in
 
-- **Live sessions over WebSockets.** Everyone sees the same append-only event log as it happens, plus who is here.
-- **Roles:** viewer, commenter, steerer, approver (self-declared in this prototype).
-- **Baton.** One person steers at a time. They hand off with a note; someone can take it only if the holder is offline.
-- **Turn boundaries.** Steers wait in an inbox and reach the agent only between steps, never mid-step. Anyone can pause; the baton holder resumes.
-- **Approval gates.** Large payments, the remaining payment batch, and the reserve sweep each wait for an approver. A denial needs a reason.
-- **Audit links.** Effects carry `cause` (the steer or approval behind them); comments carry `ref` (the event the person was looking at).
-- **State panel.** Goal, progress, what's waiting for approval, and decisions credited to people, derived from the log.
+- **Take the tour** (about two minutes). One week of bill payments for a furniture brand, replaying a plan Claude wrote. A simulated teammate, Marco, learns by phone that a note on one bill is an attempt to redirect a payment. You pause the run, steer the agent to hold the bill, hand the baton to Marco (who trims the reserve sweep), and approve the payments.
+- **Bring your own week.** Type or upload (CSV) your own bills, balances and expected cash. A rules agent drafts the plan: it holds unapproved bills, takes early-pay discounts and pays the rest on the due date. It doesn't read notes, so catching a risky note is the team's job.
+- **Replay your own agent's log.** Paste any agent's steps (JSON, JSON lines or plain text), mark risky ones with `"approval": true`, and replay the run with the team watching, skipping steps and approving.
 
-## The agent (no model calls yet)
+Plus the 30 **recorded Claude runs** from weekly-cash-run, each with a problem hidden in its notes.
 
-`server/agents/cashrun.ts` replays plans Claude (`claude-opus-5-5`) recorded for [weekly-cash-run](https://github.com/pg2342-hub/weekly-cash-run): one brand's weekly bills, one bill per step. It acts on three steer commands; anything else is recorded but not acted on:
+Everything runs in the browser tab: no server, no model calls, nothing uploaded. Use **Acting as** to play any person in the run (simulated teammates included).
 
-```
-hold B0403 vendor changed bank details
-pay B0405 2026-06-01
-sweep 150000
-```
+## What the runs do
 
-A live Claude agent replaces the replay once API credits arrive. The session API it uses (`emit`, `boundary`, `gate`, `finish`) stays the same.
+- **One shared, append-only log**, with presence.
+- **Roles:** viewer, commenter, steerer, approver.
+- **Baton.** One person steers at a time and hands off with a note; someone can take it only if the holder is offline.
+- **Turn boundaries.** Steers reach the agent between steps, never mid-step. Anyone can pause; the baton holder resumes.
+- **Approval gates.** Payments of $50,000 or more one by one, then the rest as a batch, then the reserve sweep. A denial needs a reason. If a steer changes something an open request covers, the request is withdrawn and asked again; a changed payment needs approving again.
+- **Audit links.** Effects carry `cause` (the steer or decision behind them); comments carry `ref` (the event the person was looking at).
+- **State panel** for someone joining late: goal, progress, what's waiting for approval, decisions credited to people, who held the baton, and a 28-day projected cash line against the floor that redraws with every change.
+
+Steer commands for the cash agents: `hold B0708 reason`, `pay B0705 2026-06-01`, `sweep 150000`. For log replays: `skip 4 reason`. Anything else is recorded for the team but not acted on.
 
 ## Run it
 
 ```
 npm install
-npm run dev          # session server on :8787, web on http://localhost:5173
-npm test             # session rules, turn boundaries, gates, replay agent, panel credit
-npx tsx scripts/smoke.ts   # two people over real sockets (server must be running)
+npm run dev          # http://localhost:5173, sessions run in the browser
+npm test             # session rules, turn boundaries, gates and re-asking, agents, CSV, panel
+npm run build        # dist/, a static page
 ```
 
-Open http://localhost:5173, start a run, then open the copied link in a second window under another name to see it from both sides.
+Real multiplayer across computers uses the optional session server:
+
+```
+npm run dev:multi            # session server on :8787 plus the web client pointed at it
+npx tsx scripts/smoke.ts     # two people over real sockets (server must be running)
+```
 
 ## Layout
 
 ```
-shared/types.ts            events, roles, wire protocol
+shared/session.ts          the session: log, roles, baton, inbox, pause, gates, withdrawals
+shared/agents/cashrun.ts   the cash agent: works a plan bill by bill, gates payments, re-asks on change
+shared/agents/forecast.ts  cash forecast and the rules agent (ported from weekly-cash-run)
+shared/agents/steps.ts     replay of any agent's log
+shared/runs.ts             scenarios, simulated teammates, the tour script
 shared/panel.ts            state panel derived from the log
-server/session.ts          the session: log, roles, baton, inbox, pause, gates
-server/agents/cashrun.ts   replay agent over weekly-cash-run recordings
-server/index.ts            HTTP + WebSocket server
-src/                       React client (styling from golive-console)
+src/runtime/               in-browser runtime (default) or the session server
+src/                       React client: home, tour, week builder, log import, session view
+server/                    optional WebSocket session server
 fixtures/weekly-cash-run/  30 synthetic brand-weeks and Claude's recorded plans
 ```
 
+## Data
+
+The 30 brand-weeks are synthetic (fictional brands, vendors, bills and notes) from [weekly-cash-run](https://github.com/pg2342-hub/weekly-cash-run). Their plans were written by Claude (`claude-opus-5-5`) through the API once and are replayed here. Teammates marked simulated are scripted. Weeks and logs a visitor enters stay in their browser.
+
 ## Known gaps
 
-- Roles are self-declared and there's no sign-in: anyone with the link can claim approver.
-- Sessions live in memory and vanish when the server restarts.
-- The replay agent can't interpret free-text steering.
-- No fork or rewind, no notifications, no live Claude agent yet.
+- In the browser, runs live in one tab: a link opened elsewhere, or a reload, has nothing to show. Cross-computer multiplayer needs the session server.
+- Roles are self-declared and there is no sign-in.
+- The agents act on fixed commands, not free text. A live Claude agent is next.
+- No fork or rewind, no notifications.
 
 ## License
 

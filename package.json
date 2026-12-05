@@ -4,9 +4,9 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "dev": "concurrently -k -n server,web -c green,blue \"npm:dev:server\" \"npm:dev:web\"",
+    "dev": "vite",
+    "dev:multi": "concurrently -k -n server,web -c green,blue \"npm:dev:server\" \"VITE_RUNTIME=server vite\"",
     "dev:server": "tsx watch server/index.ts",
-    "dev:web": "vite",
     "build": "tsc --noEmit && vite build",
     "typecheck": "tsc --noEmit",
     "test": "vitest run"

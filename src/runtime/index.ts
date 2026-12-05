@@ -1,0 +1,113 @@
+// Where sessions live. The demo page runs them in this tab (local); `npm run dev:multi` points the
+// client at the session server instead, for real multiplayer across computers.
+import type { RunSpec } from "../../shared/runs";
+import { apply, type Session } from "../../shared/session";
+import type { ClientMsg, Meta, Role, ServerMsg } from "../../shared/types";
+import { library } from "./library";
+import { buildRun } from "../../shared/runs";
+
+export interface Connection {
+  send(m: ClientMsg): void;
+  close(): void;
+}
+export interface Runtime {
+  mode: "local" | "server";
+  create(spec: RunSpec): Promise<string>;
+  start(id: string): Promise<void>;
+  list(): Promise<Meta[]>;
+  connect(id: string, me: { name: string; role: Role }, onMsg: (m: ServerMsg) => void): Connection;
+}
+
+class LocalRuntime implements Runtime {
+  mode = "local" as const;
+  private runs = new Map<string, { s: Session; start: () => void }>();
+
+  async create(spec: RunSpec) {
+    const id = Math.random().toString(36).slice(2, 9);
+    const built = buildRun(id, spec, library);
+    // In this tab the visitor plays everyone, so their own person stays present while they act as a teammate.
+    built.session.join(built.session.owner!, "approver");
+    let started = false;
+    const start = () => {
+      if (started) return;
+      started = true;
+      built.session.start();
+      built.run().catch((e) => console.error(`[${id}]`, e));
+    };
+    this.runs.set(id, { s: built.session, start });
+    if (built.autostart) start();
+    return id;
+  }
+
+  async start(id: string) {
+    this.runs.get(id)?.start();
+  }
+
+  async list() {
+    return [...this.runs.values()].reverse().map((x) => x.s.meta());
+  }
+
+  connect(id: string, me: { name: string; role: Role }, onMsg: (m: ServerMsg) => void): Connection {
+    const s = this.runs.get(id)?.s;
+    if (!s) {
+      queueMicrotask(() => onMsg({ type: "error", message: "gone" }));
+      return { send() {}, close() {} };
+    }
+    // Simulated teammates keep their own role; anyone else joins with the role they chose.
+    const known = s.meta().participants.find((p) => p.name === me.name);
+    const role = known?.simulated ? known.role : me.role;
+    if (!known?.simulated) s.join(me.name, role);
+    let open = true;
+    const unsubscribe = s.subscribe((sig) => {
+      if (!open) return;
+      // Deliver after the current call returns, as a socket would.
+      queueMicrotask(() => open && onMsg(sig.type === "event" ? { type: "event", ev: sig.ev } : { type: "meta", meta: s.meta() }));
+    });
+    queueMicrotask(() => open && onMsg({ type: "snapshot", meta: s.meta(), events: [...s.events], you: { name: me.name, role } }));
+    return {
+      send: (m) => {
+        const r = apply(s, me.name, m);
+        if (!r.ok) queueMicrotask(() => open && onMsg({ type: "error", message: r.error }));
+      },
+      close: () => {
+        if (!open) return;
+        open = false;
+        unsubscribe();
+        if (!known?.simulated) s.leave(me.name);
+      },
+    };
+  }
+}
+
+class ServerRuntime implements Runtime {
+  mode = "server" as const;
+  async create(spec: RunSpec) {
+    const r = await fetch("/api/sessions", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(spec) });
+    const body = await r.json();
+    if (!r.ok) throw new Error(body.error ?? "Couldn't start the run.");
+    return body.id as string;
+  }
+  async start(id: string) {
+    await fetch(`/api/sessions/${id}/start`, { method: "POST" });
+  }
+  async list() {
+    const r = await fetch("/api/sessions");
+    return r.ok ? ((await r.json()) as Meta[]) : [];
+  }
+  connect(id: string, me: { name: string; role: Role }, onMsg: (m: ServerMsg) => void): Connection {
+    const proto = location.protocol === "https:" ? "wss" : "ws";
+    const ws = new WebSocket(`${proto}://${location.host}/ws?session=${id}&name=${encodeURIComponent(me.name)}&role=${me.role}`);
+    let open = true;
+    ws.onmessage = (e) => onMsg(JSON.parse(e.data as string) as ServerMsg);
+    ws.onclose = (e) => open && onMsg({ type: "error", message: e.code === 4404 ? "gone" : e.reason || "Disconnected from the session server." });
+    return {
+      send: (m) => ws.readyState === ws.OPEN && ws.send(JSON.stringify(m)),
+      close: () => {
+        open = false;
+        ws.close();
+      },
+    };
+  }
+}
+
+export const runtime: Runtime = import.meta.env.VITE_RUNTIME === "server" ? new ServerRuntime() : new LocalRuntime();

@@ -6,7 +6,7 @@ import type { ClientMsg, Ev, ServerMsg } from "../shared/types";
 const base = process.env.BASE ?? "http://localhost:8787";
 const meta = await (await fetch(`${base}/api/sessions`, {
   method: "POST", headers: { "content-type": "application/json" },
-  body: JSON.stringify({ caseId: "W-04", creator: "alice", stepMs: 150 }),
+  body: JSON.stringify({ kind: "recorded", caseId: "W-04", you: "alice", stepMs: 150 }),
 })).json();
 
 function connect(name: string, role: string) {

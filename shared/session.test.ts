@@ -1,0 +1,271 @@
+import { describe, expect, it } from "vitest";
+import { loadLibrary } from "../server/fixtures";
+import { parseSteer, runCashRun } from "./agents/cashrun";
+import { play, rulesPlan } from "./agents/forecast";
+import { LOG_TEMPLATE, parseLog, runLog } from "./agents/steps";
+import { derivePanel } from "./panel";
+import { buildRun } from "./runs";
+import { Session } from "./session";
+import type { Ev } from "./types";
+
+const tick = () => new Promise((r) => setTimeout(r, 0));
+const make = () => {
+  const s = new Session("t", "Test", "Goal", "alice", () => 0);
+  s.join("alice", "approver");
+  s.join("bob", "steerer");
+  s.join("carol", "commenter");
+  s.join("vic", "viewer");
+  s.start();
+  return s;
+};
+/** Approves (or, when `deny` says so, denies) every gate as it appears. */
+const autoDecide = (s: Session, who: string, deny: (e: Ev) => string | null = () => null) =>
+  s.subscribe((sig) => {
+    if (sig.type !== "event" || sig.ev.kind !== "gate.requested") return;
+    const ev = sig.ev;
+    setTimeout(() => {
+      if (!s.isPending(ev.seq)) return;
+      const why = deny(ev);
+      s.decide(who, ev.seq, !why, why ?? "");
+    }, 0);
+  });
+const lib = loadLibrary();
+
+describe("roles and baton", () => {
+  it("lets only the baton holder steer", () => {
+    const s = make();
+    expect(s.steer("alice", "hold B0101").ok).toBe(true);
+    expect(s.steer("bob", "hold B0102")).toMatchObject({ ok: false });
+    expect(s.steer("carol", "hold B0102")).toMatchObject({ ok: false });
+  });
+
+  it("moves the baton on handoff, and the old owner can no longer steer", () => {
+    const s = make();
+    expect(s.handoff("alice", "carol", "")).toMatchObject({ ok: false }); // commenters can't hold it
+    expect(s.handoff("alice", "bob", "Taking lunch; watch the sweep").ok).toBe(true);
+    expect(s.owner).toBe("bob");
+    expect(s.steer("alice", "sweep 1")).toMatchObject({ ok: false });
+    expect(s.steer("bob", "sweep 1").ok).toBe(true);
+    expect(s.events.at(-2)!.text).toContain("watch the sweep");
+  });
+
+  it("only lets someone take the baton from an owner who is offline", () => {
+    const s = make();
+    expect(s.take("bob")).toMatchObject({ ok: false });
+    s.leave("alice");
+    expect(s.take("bob").ok).toBe(true);
+    expect(s.events.at(-1)!.text).toContain("offline");
+  });
+
+  it("keeps viewers read-only", () => {
+    const s = make();
+    expect(s.comment("vic", "hi")).toMatchObject({ ok: false });
+    expect(s.pause("vic")).toMatchObject({ ok: false });
+    expect(s.comment("carol", "hi", 1).ok).toBe(true);
+    expect(s.events.at(-1)).toMatchObject({ kind: "human.comment", ref: 1 });
+  });
+
+  it("keeps simulated teammates present", () => {
+    const s = make();
+    s.addSimulated("marco", "steerer");
+    s.leave("marco");
+    expect(s.meta().participants.find((p) => p.name === "marco")).toMatchObject({ online: true, simulated: true });
+  });
+});
+
+describe("turn boundaries", () => {
+  it("holds steers in the inbox until the agent reaches a boundary, in order", async () => {
+    const s = make();
+    s.steer("alice", "one");
+    s.steer("alice", "two");
+    expect((await s.boundary()).map((e) => e.text)).toEqual(["one", "two"]);
+    expect(await s.boundary()).toEqual([]);
+  });
+
+  it("holds the agent until the run starts", async () => {
+    const s = new Session("t", "T", "G", "alice");
+    let passed = false;
+    s.boundary().then(() => (passed = true));
+    await tick();
+    expect(s.status).toBe("ready");
+    expect(passed).toBe(false);
+    s.start();
+    await tick();
+    expect(passed).toBe(true);
+  });
+
+  it("blocks the agent while paused; only the owner resumes", async () => {
+    const s = make();
+    s.pause("carol");
+    let passed = false;
+    s.boundary().then(() => (passed = true));
+    await tick();
+    expect(passed).toBe(false);
+    expect(s.resume("carol")).toMatchObject({ ok: false });
+    expect(s.resume("alice").ok).toBe(true);
+    await tick();
+    expect(passed).toBe(true);
+  });
+});
+
+describe("gates", () => {
+  it("waits for an approver and records who decided", async () => {
+    const s = make();
+    const p = s.gate("Release $1?", { kind: "payment" });
+    const gate = s.meta().pendingGates[0];
+    expect(s.status).toBe("waiting");
+    expect(s.decide("bob", gate, true, "")).toMatchObject({ ok: false });
+    expect(s.decide("alice", gate, false, "")).toMatchObject({ ok: false }); // denial needs a reason
+    expect(s.decide("alice", gate, false, "Vendor changed bank details by email").ok).toBe(true);
+    expect(await p).toMatchObject({ approved: false, by: "alice" });
+    expect(s.events.at(-1)).toMatchObject({ kind: "gate.denied", cause: gate });
+  });
+});
+
+describe("cash-run agent", () => {
+  it("parses the three steer commands", () => {
+    expect(parseSteer("hold b0403 vendor bank change")).toEqual({ kind: "hold", bill: "B0403", reason: "vendor bank change" });
+    expect(parseSteer("pay B0405 on 2026-06-01")).toEqual({ kind: "pay", bill: "B0405", date: "2026-06-01" });
+    expect(parseSteer("sweep $150,000")).toEqual({ kind: "sweep", amount: 150000 });
+    expect(parseSteer("be careful with Brightwave")).toBeNull();
+  });
+
+  it("applies a steer at the next boundary and credits it to the person", async () => {
+    const s = make();
+    const run = runCashRun(s, lib.week("W-04")!, lib.plan("W-04")!);
+    s.steer("alice", "hold B0403 confirm the PO first");
+    s.steer("alice", "be careful with Brightwave");
+    autoDecide(s, "alice");
+    const plan = await run;
+    const b3 = plan.actions.find((a) => a.bill_id === "B0403")!;
+    expect(b3).toMatchObject({ action: "hold", by: "alice", reason: "confirm the PO first" });
+    const steerSeq = s.events.find((e) => e.kind === "human.steer" && e.text.startsWith("hold"))!.seq;
+    expect(b3.cause).toBe(steerSeq);
+    expect(s.events.some((e) => e.kind === "steer.noted" && e.cause === steerSeq + 1)).toBe(true);
+    expect(s.status).toBe("done");
+    const panel = derivePanel(s.events, []);
+    expect(panel.decisions[0]).toMatchObject({ who: "alice" });
+    expect(panel.progress).toEqual({ done: 9, total: 9, unit: "bills" });
+    expect(panel.plan!.actions.find((a) => a.bill_id === "B0403")!.action).toBe("hold");
+  });
+
+  it("holds a payment when its gate is denied, and credits the approver", async () => {
+    const s = make();
+    const run = runCashRun(s, lib.week("W-04")!, lib.plan("W-04")!);
+    autoDecide(s, "alice", (e) => (e.data?.kind === "sweep" ? "Keep cash until the payout lands" : null));
+    const plan = await run;
+    expect(plan.sweep).toBe(0);
+    expect(plan.sweepBy).toBe("alice");
+    const revised = s.events.find((e) => e.kind === "agent.revised")!;
+    expect(s.events[revised.cause! - 1].kind).toBe("gate.denied");
+    const decisions = derivePanel(s.events, []).decisions;
+    expect(decisions.every((d) => d.who === "alice")).toBe(true);
+    expect(decisions.at(-1)!.text).toMatch(/^denied: Sweep .* \(Keep cash until the payout lands\)$/);
+  });
+
+  it("withdraws an open request when a steer changes what it covers, then asks again", async () => {
+    const s = make();
+    const run = runCashRun(s, lib.week("W-07")!, lib.plan("W-07")!);
+    // Approve the large Keystone payment; when the batch is asked, hold one of its bills before anyone decides.
+    const batch = await new Promise<Ev>((r) =>
+      s.subscribe((sig) => {
+        if (sig.type !== "event" || sig.ev.kind !== "gate.requested") return;
+        const ev = sig.ev;
+        if (ev.data?.kind === "payment") setTimeout(() => s.decide("alice", ev.seq, true, ""), 0);
+        if (ev.data?.kind === "batch") r(ev);
+      }),
+    );
+    expect(batch.text).toContain("B0708");
+    s.steer("alice", "hold B0708 fraud suspected");
+    autoDecide(s, "alice");
+    const plan = await run;
+    const withdrawn = s.events.find((e) => e.kind === "gate.withdrawn")!;
+    expect(withdrawn.data?.gate).toBe(batch.seq);
+    expect(s.events[withdrawn.cause! - 1]).toMatchObject({ kind: "human.steer", author: "alice" });
+    const again = s.events.filter((e) => e.data?.kind === "batch");
+    expect(again.length).toBe(2);
+    expect(again[1].text).not.toContain("B0708");
+    expect(plan.actions.find((a) => a.bill_id === "B0708")).toMatchObject({ action: "hold", by: "alice" });
+  });
+
+  it("asks again when a steer changes a payment that was already approved", async () => {
+    const s = make();
+    const run = runCashRun(s, lib.week("W-04")!, lib.plan("W-04")!);
+    let steered = false;
+    s.subscribe((sig) => {
+      if (sig.type !== "event" || sig.ev.kind !== "gate.requested") return;
+      const ev = sig.ev;
+      setTimeout(() => {
+        if (!s.isPending(ev.seq)) return;
+        if (ev.data?.kind === "sweep" && !steered) {
+          steered = true;
+          s.steer("alice", "pay B0401 2026-05-28"); // change an approved payment while the sweep waits
+          setTimeout(() => s.decide("alice", ev.seq, true, ""), 5);
+          return;
+        }
+        s.decide("alice", ev.seq, true, "");
+      }, 0);
+    });
+    const plan = await run;
+    const b1 = plan.actions.find((a) => a.bill_id === "B0401")!;
+    expect(b1).toMatchObject({ pay_date: "2026-05-28", by: "alice", approved: true });
+    expect(s.events.filter((e) => e.data?.kind === "batch").length).toBe(2);
+  });
+});
+
+describe("rules agent and forecast", () => {
+  it("holds unapproved bills, takes discounts, and sweeps only what stays above the floor", () => {
+    const w = lib.week("W-07")!;
+    const r = rulesPlan(w);
+    expect(r.actions.find((a) => a.bill_id === "B0707")).toMatchObject({ action: "pay", pay_date: "2026-06-17" }); // 2% discount by 6/17
+    const after = play(w, { actions: r.actions, sweep: r.sweep });
+    expect(after.low).toBeGreaterThanOrEqual(w.policy.operating_floor);
+    expect(r.sweep % 1000).toBe(0);
+    const unapproved = { ...w, bills: w.bills.map((b, i) => (i === 0 ? { ...b, approval: "pending" } : b)) };
+    expect(rulesPlan(unapproved).actions[0]).toMatchObject({ action: "hold" });
+  });
+
+  it("runs a visitor's own week end to end", async () => {
+    const week = { ...lib.week("W-02")!, case_id: "MINE", brand: { label: "My brand" } };
+    const built = buildRun("x", { kind: "week", week, you: "Priya", stepMs: 0 }, lib);
+    built.session.start();
+    autoDecide(built.session, "Priya");
+    await built.run();
+    expect(built.session.title).toBe("Your week: My brand");
+    expect(built.session.meta().participants.map((p) => p.name)).toEqual(["Priya", "Marco", "Dana"]);
+    expect(built.session.status).toBe("done");
+  });
+});
+
+describe("agent log replay", () => {
+  it("reads the template, JSON lines and plain text", () => {
+    const t = parseLog(LOG_TEMPLATE);
+    expect(t.steps).toHaveLength(6);
+    expect(t.steps.filter((s) => s.approval)).toHaveLength(1);
+    expect(parseLog('{"text":"a"}\n{"action":"b","risky":true}').steps).toEqual([{ text: "a" }, { text: "b", approval: true }]);
+    expect(parseLog("first\nsecond").steps.map((s) => s.text)).toEqual(["first", "second"]);
+    expect(() => parseLog("{}")).toThrow(/steps/);
+  });
+
+  it("skips a step on a steer, withdrawing its open approval", async () => {
+    const s = make();
+    const log = parseLog(LOG_TEMPLATE);
+    const run = runLog(s, log);
+    const gate = await new Promise<Ev>((r) => s.subscribe((sig) => sig.type === "event" && sig.ev.kind === "gate.requested" && r(sig.ev)));
+    s.steer("alice", "skip 4 over the $200 limit, send to a team lead");
+    await run;
+    expect(s.events.find((e) => e.kind === "gate.withdrawn")?.data?.gate).toBe(gate.seq);
+    expect(s.events.find((e) => e.kind === "agent.revised")!.text).toMatch(/^Skipped step 4 \(alice: over the \$200 limit/);
+    expect(s.events.at(-1)!.text).toBe("Replay finished: 5 of 6 steps run, 1 skipped by people, 0 approved.");
+  });
+});
+
+describe("bills CSV", () => {
+  it("reads quoted fields and loose headers, and names what's missing", async () => {
+    const { billsFromCsv, parseCsv } = await import("./csv");
+    expect(parseCsv('a,"b, c","say ""hi"""\r\n1,2,3\n')).toEqual([["a", "b, c", 'say "hi"'], ["1", "2", "3"]]);
+    const rows = billsFromCsv('Vendor,Amount,Due Date,Notes\nAcme,"1,200.50",2026-07-01,"New bank details, call first"\n');
+    expect(rows[0]).toMatchObject({ vendor: "Acme", amount: "1,200.50", due_date: "2026-07-01", approval: "approved", note: "New bank details, call first" });
+    expect(() => billsFromCsv("vendor,amount\nAcme,5\n")).toThrow(/due_date/);
+  });
+});

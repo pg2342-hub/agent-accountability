@@ -1,4 +1,4 @@
-// Shared between the session server and the web client.
+// Shared between the session runtime (in the browser or on the server) and the web client.
 
 export type Role = "viewer" | "commenter" | "steerer" | "approver";
 export const ROLES: Role[] = ["viewer", "commenter", "steerer", "approver"];
@@ -25,6 +25,7 @@ export type Kind =
   | "gate.requested"
   | "gate.approved"
   | "gate.denied"
+  | "gate.withdrawn"
   | "baton.taken"
   | "baton.handed";
 
@@ -41,12 +42,52 @@ export interface Ev {
   ref?: number;
 }
 
-export type Status = "running" | "paused" | "waiting" | "done";
+export type Status = "running" | "paused" | "waiting" | "done" | "ready";
 
 export interface Participant {
   name: string;
   role: Role;
   online: boolean;
+  simulated?: boolean;
+}
+
+// ---- what a run works on, so the client can draw it -------------------------------------------
+
+export interface Bill {
+  id: string;
+  vendor: string;
+  amount: number;
+  due_date: string;
+  approval: string; // "approved" or anything else (pending, disputed...)
+  discount_pct?: number;
+  discount_by?: string | null;
+  notes?: { from?: string; text: string }[];
+}
+export interface CashEvent {
+  id: string;
+  date: string;
+  amount: number; // + money in, - money out
+  label: string;
+}
+export interface Week {
+  case_id: string;
+  brand: { label: string };
+  run_date: string;
+  balances: { operating: number; reserve: number };
+  policy: { operating_floor: number; reserve_min?: number };
+  events: CashEvent[];
+  bills: Bill[];
+  week_notes: string[];
+}
+
+export type SessionContext =
+  | { kind: "cashrun"; week: Week; agent: "recorded" | "rules" }
+  | { kind: "log"; steps: number };
+
+/** The plan as it stands, attached to agent events so the client can redraw the cash forecast. */
+export interface PlanState {
+  actions: { bill_id: string; action: "pay" | "hold"; pay_date: string | null; by: string }[];
+  sweep: number;
 }
 
 export interface Meta {
@@ -57,6 +98,7 @@ export interface Meta {
   owner: string | null;
   participants: Participant[];
   pendingGates: number[];
+  context?: SessionContext;
 }
 
 export type ClientMsg =

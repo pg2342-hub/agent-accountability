@@ -1,41 +1,29 @@
+// Optional session server, for real multiplayer across different computers. The demo page runs the
+// same sessions in the browser instead (src/runtime/local.ts).
 import http from "node:http";
 import { WebSocketServer, type WebSocket } from "ws";
+import { buildRun, type RunSpec } from "../shared/runs";
+import { apply, type Session } from "../shared/session";
 import { ROLES, type ClientMsg, type Role, type ServerMsg } from "../shared/types";
-import { runCashRun, usd } from "./agents/cashrun";
-import { loadPlans, loadWeeks } from "./fixtures";
-import { Session, type Result } from "./session";
+import { loadLibrary } from "./fixtures";
 
 const PORT = Number(process.env.PORT ?? 8787);
-const weeks = loadWeeks();
-const plans = loadPlans();
-const sessions = new Map<string, Session>(); // in memory: restarting the server clears them
+const lib = loadLibrary();
+const sessions = new Map<string, { s: Session; start: () => void }>(); // in memory
 
-function create(caseId: string, creator: string, stepMs: number): Session {
-  const week = weeks.get(caseId);
-  const plan = plans.get(caseId);
-  if (!week || !plan) throw new Error(`Unknown week ${caseId}`);
-  const id = `${caseId.toLowerCase()}-${Math.random().toString(36).slice(2, 7)}`;
-  const s = new Session(
-    id,
-    `Weekly cash run: ${week.brand.label} (${caseId})`,
-    `Draft this week's bill payments and reserve sweep for ${week.brand.label} without letting operating cash fall below ${usd(week.policy.operating_floor)}.`,
-    creator,
-  );
-  sessions.set(id, s);
-  runCashRun(s, week, plan, { stepMs }).catch((e) => console.error(`[${id}]`, e));
-  return s;
-}
-
-function handle(s: Session, name: string, m: ClientMsg): Result {
-  switch (m.type) {
-    case "comment": return s.comment(name, m.text, m.ref);
-    case "steer": return s.steer(name, m.text, m.ref);
-    case "pause": return s.pause(name);
-    case "resume": return s.resume(name);
-    case "take": return s.take(name);
-    case "handoff": return s.handoff(name, m.to, m.note);
-    case "decide": return s.decide(name, m.gate, m.approve, m.reason);
-  }
+function create(spec: RunSpec): Session {
+  const id = Math.random().toString(36).slice(2, 9);
+  const built = buildRun(id, spec, lib);
+  let started = false;
+  const start = () => {
+    if (started) return;
+    started = true;
+    built.session.start();
+    built.run().catch((e) => console.error(`[${id}]`, e));
+  };
+  sessions.set(id, { s: built.session, start });
+  if (built.autostart) start();
+  return built.session;
 }
 
 const json = (res: http.ServerResponse, code: number, body: unknown) => {
@@ -45,19 +33,21 @@ const json = (res: http.ServerResponse, code: number, body: unknown) => {
 
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url ?? "/", "http://x");
-  if (req.method === "GET" && url.pathname === "/api/weeks") {
-    return json(res, 200, [...weeks.values()].map((w) => ({ caseId: w.case_id, brand: w.brand.label, bills: w.bills.length })));
-  }
-  if (req.method === "GET" && url.pathname === "/api/sessions") {
-    return json(res, 200, [...sessions.values()].reverse().map((s) => s.meta()));
+  if (req.method === "GET" && url.pathname === "/api/sessions") return json(res, 200, [...sessions.values()].reverse().map((x) => x.s.meta()));
+  const started = /^\/api\/sessions\/([\w-]+)\/start$/.exec(url.pathname);
+  if (req.method === "POST" && started) {
+    const x = sessions.get(started[1]);
+    if (!x) return json(res, 404, { error: "No such run" });
+    x.start();
+    return json(res, 200, x.s.meta());
   }
   if (req.method === "POST" && url.pathname === "/api/sessions") {
     let body = "";
     for await (const chunk of req) body += chunk;
     try {
-      const { caseId, creator, stepMs } = JSON.parse(body) as { caseId: string; creator: string; stepMs?: number };
-      if (!creator?.trim()) return json(res, 400, { error: "Enter your name." });
-      return json(res, 201, create(caseId, creator.trim(), Math.max(0, Math.min(10_000, stepMs ?? 1500))).meta());
+      const spec = JSON.parse(body) as RunSpec;
+      if (!spec?.you?.trim()) return json(res, 400, { error: "Enter your name." });
+      return json(res, 201, create(spec).meta());
     } catch (e) {
       return json(res, 400, { error: (e as Error).message });
     }
@@ -70,7 +60,7 @@ const send = (ws: WebSocket, m: ServerMsg) => ws.readyState === ws.OPEN && ws.se
 
 wss.on("connection", (ws, req) => {
   const q = new URL(req.url ?? "/", "http://x").searchParams;
-  const s = sessions.get(q.get("session") ?? "");
+  const s = sessions.get(q.get("session") ?? "")?.s;
   const name = (q.get("name") ?? "").trim().slice(0, 40);
   const role = (ROLES as string[]).includes(q.get("role") ?? "") ? (q.get("role") as Role) : "viewer";
   if (!s) return ws.close(4404, "No such session");
@@ -87,7 +77,7 @@ wss.on("connection", (ws, req) => {
     } catch {
       return send(ws, { type: "error", message: "Unreadable message." });
     }
-    const r = handle(s, name, m);
+    const r = apply(s, name, m);
     if (!r.ok) send(ws, { type: "error", message: r.error });
   });
   ws.on("close", () => {

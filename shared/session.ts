@@ -1,4 +1,4 @@
-import { ROLE_RANK, type Ev, type Kind, type Meta, type Role, type Status } from "../shared/types";
+import { ROLE_RANK, type ClientMsg, type Ev, type Kind, type Meta, type Role, type SessionContext, type Status } from "./types";
 
 export type Result = { ok: true } | { ok: false; error: string };
 export interface Decision {
@@ -6,6 +6,10 @@ export interface Decision {
   by: string;
   reason: string;
   seq: number;
+}
+export interface GateRequest {
+  seq: number;
+  decision: Promise<Decision>;
 }
 type Signal = { type: "event"; ev: Ev } | { type: "meta" };
 
@@ -15,18 +19,22 @@ const no = (error: string): Result => ({ ok: false, error });
 /**
  * One shared agent run. The log is append-only and the session is its only writer.
  * Humans act through the methods below (each checks role and baton); the agent acts through
- * emit / boundary / gate / finish. Steers wait in an inbox until the agent reaches a turn
- * boundary, so input never lands in the middle of a step.
+ * emit / boundary / requestGate / withdraw / finish. Steers wait in an inbox until the agent
+ * reaches a turn boundary, so input never lands in the middle of a step.
+ * Runs the same in the browser and on the server.
  */
 export class Session {
   readonly events: Ev[] = [];
   owner: string | null;
+  context?: SessionContext;
+  private started = false;
   private paused = false;
   private done = false;
-  private people = new Map<string, { role: Role; conns: number }>();
+  private people = new Map<string, { role: Role; conns: number; simulated: boolean }>();
   private inbox: Ev[] = [];
   private gates = new Map<number, (d: Decision) => void>();
   private resumeWaiters: (() => void)[] = [];
+  private steerWaiters: (() => void)[] = [];
   private listeners = new Set<(s: Signal) => void>();
 
   constructor(
@@ -36,7 +44,7 @@ export class Session {
     creator: string,
     private now: () => number = Date.now,
   ) {
-    this.people.set(creator, { role: "approver", conns: 0 });
+    this.people.set(creator, { role: "approver", conns: 0, simulated: false });
     this.owner = creator;
     this.push("system", "session.started", goal, { owner: creator });
   }
@@ -45,6 +53,7 @@ export class Session {
 
   get status(): Status {
     if (this.done) return "done";
+    if (!this.started) return "ready";
     if (this.paused) return "paused";
     return this.gates.size ? "waiting" : "running";
   }
@@ -56,13 +65,18 @@ export class Session {
       goal: this.goal,
       status: this.status,
       owner: this.owner,
-      participants: [...this.people].map(([name, p]) => ({ name, role: p.role, online: p.conns > 0 })),
+      participants: [...this.people].map(([name, p]) => ({ name, role: p.role, online: p.conns > 0, ...(p.simulated ? { simulated: true } : {}) })),
       pendingGates: [...this.gates.keys()],
+      ...(this.context ? { context: this.context } : {}),
     };
   }
 
   roleOf(name: string): Role | null {
     return this.people.get(name)?.role ?? null;
+  }
+
+  isPending(gate: number): boolean {
+    return this.gates.has(gate);
   }
 
   subscribe(fn: (s: Signal) => void): () => void {
@@ -77,13 +91,19 @@ export class Session {
     if (p) {
       p.conns++;
       p.role = role;
-    } else this.people.set(name, { role, conns: 1 });
+    } else this.people.set(name, { role, conns: 1, simulated: false });
+    this.signalMeta();
+  }
+
+  /** A scripted teammate: always present, never disconnects. */
+  addSimulated(name: string, role: Role): void {
+    this.people.set(name, { role, conns: 1, simulated: true });
     this.signalMeta();
   }
 
   leave(name: string): void {
     const p = this.people.get(name);
-    if (p) p.conns = Math.max(0, p.conns - 1);
+    if (p && !p.simulated) p.conns = Math.max(0, p.conns - 1);
     this.signalMeta();
   }
 
@@ -103,6 +123,7 @@ export class Session {
     if (!text.trim()) return no("Write something first.");
     const ev = this.push(name, "human.steer", text.trim(), undefined, { ref });
     this.inbox.push(ev);
+    for (const w of this.steerWaiters.splice(0)) w();
     return ok;
   }
 
@@ -166,22 +187,47 @@ export class Session {
 
   // ---- agent side -----------------------------------------------------------------------------
 
+  /** Lets the agent begin. Until then the run shows as ready, so people can join first. */
+  start(): void {
+    if (this.started) return;
+    this.started = true;
+    for (const w of this.resumeWaiters.splice(0)) w();
+    this.signalMeta();
+  }
+
   emit(kind: Kind, text: string, data?: Record<string, unknown>, cause?: number): Ev {
     return this.push("agent", kind, text, data, { cause });
   }
 
-  /** Called by the agent between steps: waits out a pause, then hands over queued steers. */
+  /** Called by the agent between steps: waits until started and not paused, then hands over queued steers. */
   async boundary(): Promise<Ev[]> {
-    while (this.paused) await new Promise<void>((r) => this.resumeWaiters.push(r));
+    while (!this.started || this.paused) await new Promise<void>((r) => this.resumeWaiters.push(r));
     return this.inbox.splice(0);
+  }
+
+  /** Resolves as soon as a steer is waiting in the inbox. */
+  nextSteer(): Promise<void> {
+    if (this.inbox.length) return Promise.resolve();
+    return new Promise((r) => this.steerWaiters.push(r));
+  }
+
+  /** Asks an approver. The agent waits on `decision`, or withdraws the request if the plan changes. */
+  requestGate(text: string, data: Record<string, unknown>): GateRequest {
+    const ev = this.push("agent", "gate.requested", text, data);
+    const decision = new Promise<Decision>((resolve) => this.gates.set(ev.seq, resolve));
+    this.signalMeta();
+    return { seq: ev.seq, decision };
   }
 
   /** Blocks the agent until an approver decides. */
   gate(text: string, data: Record<string, unknown>): Promise<Decision> {
-    const ev = this.push("agent", "gate.requested", text, data);
-    const p = new Promise<Decision>((resolve) => this.gates.set(ev.seq, resolve));
+    return this.requestGate(text, data).decision;
+  }
+
+  withdraw(gate: number, text: string, cause?: number): void {
+    if (!this.gates.delete(gate)) return;
+    this.push("agent", "gate.withdrawn", text, { gate }, { cause });
     this.signalMeta();
-    return p;
   }
 
   finish(text: string, data?: Record<string, unknown>): void {
@@ -209,5 +255,18 @@ export class Session {
 
   private signalMeta(): void {
     for (const f of this.listeners) f({ type: "meta" });
+  }
+}
+
+/** Routes a person's message to the session. */
+export function apply(s: Session, name: string, m: ClientMsg): Result {
+  switch (m.type) {
+    case "comment": return s.comment(name, m.text, m.ref);
+    case "steer": return s.steer(name, m.text, m.ref);
+    case "pause": return s.pause(name);
+    case "resume": return s.resume(name);
+    case "take": return s.take(name);
+    case "handoff": return s.handoff(name, m.to, m.note);
+    case "decide": return s.decide(name, m.gate, m.approve, m.reason);
   }
 }

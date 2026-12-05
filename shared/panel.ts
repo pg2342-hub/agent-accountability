@@ -1,21 +1,24 @@
-import type { Ev } from "./types";
+import type { Ev, PlanState } from "./types";
 
 /** The state panel: what someone joining late reads instead of the whole log. Derived from events. */
 export interface Panel {
   goal: string;
-  progress: { done: number; total: number } | null;
+  progress: { done: number; total: number; unit: string } | null;
   pending: Ev[];
   decisions: { seq: number; who: string; text: string }[];
   ownership: { seq: number; text: string }[];
-  peopleChanges: number;
+  plan: PlanState | null;
+  done: Ev | null;
 }
 
 export function derivePanel(events: Ev[], pendingGates: number[]): Panel {
   const bySeq = new Map(events.map((e) => [e.seq, e]));
   let progress: Panel["progress"] = null;
+  let plan: PlanState | null = null;
   for (const e of events) {
-    const p = e.data?.progress as Panel["progress"] | undefined;
-    if (p) progress = p;
+    const p = e.data?.progress as { done: number; total: number; unit?: string } | undefined;
+    if (p) progress = { done: p.done, total: p.total, unit: p.unit ?? "bills" };
+    if (e.data?.plan) plan = e.data.plan as PlanState;
   }
   const decisions: Panel["decisions"] = [];
   for (const e of events) {
@@ -36,6 +39,7 @@ export function derivePanel(events: Ev[], pendingGates: number[]): Panel {
     pending: pendingGates.map((g) => bySeq.get(g)).filter((e): e is Ev => !!e),
     decisions,
     ownership: events.filter((e) => e.kind === "baton.taken" || e.kind === "baton.handed").map((e) => ({ seq: e.seq, text: e.text })),
-    peopleChanges: events.filter((e) => e.kind === "steer.applied" || e.kind === "gate.denied").length,
+    plan,
+    done: events.find((e) => e.kind === "session.done") ?? null,
   };
 }

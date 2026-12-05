@@ -1,0 +1,25 @@
+// Small per-browser conveniences. Every read and write tolerates blocked storage.
+export const store = {
+  get(key: string): string | null {
+    try {
+      return localStorage.getItem(key);
+    } catch {
+      return null;
+    }
+  },
+  set(key: string, value: string | null): void {
+    try {
+      if (value === null) localStorage.removeItem(key);
+      else localStorage.setItem(key, value);
+    } catch {
+      /* fine */
+    }
+  },
+};
+
+export const myName = () => store.get("aa.name") || "Priya";
+export const setMyName = (n: string) => store.set("aa.name", n.trim().slice(0, 40));
+
+export function go(path: string) {
+  location.hash = `#/${path}`;
+}
