@@ -1,0 +1,247 @@
+// Turns a run's event log into what a familiar agent conversation shows: the agent's narration,
+// one tool card per step, people's messages (to the agent, or notes to the team), inline approval
+// prompts, and quiet system lines. Decisions, acknowledgements and withdrawals fold into the item
+// they belong to instead of appearing as lines of their own. The full log stays in the Audit tab.
+import { usd } from "./agents/forecast";
+import type { Ev } from "./types";
+
+export type ToolState = "planned" | "approved" | "held" | "done" | "skipped" | "changed";
+
+export interface ToolItem {
+  type: "tool";
+  seq: number;
+  ts: number;
+  name: string;
+  summary: string;
+  state: ToolState;
+  stateText: string;
+  args: Record<string, unknown>;
+  result: Record<string, unknown>;
+  changedBy?: string; // a person who set or later changed this step
+  cause?: number; // the message or decision behind it
+  key?: string; // bill id or step number, to follow later changes
+}
+export interface MessageItem {
+  type: "message";
+  seq: number;
+  ts: number;
+  author: string;
+  text: string;
+  toAgent: boolean;
+  ref?: { seq: number; text: string; author: string };
+  ack?: { state: "queued" | "applied" | "noted"; text: string; seq?: number };
+}
+export interface ApprovalItem {
+  type: "approval";
+  seq: number;
+  ts: number;
+  ask: string;
+  kind: string; // payment, batch, sweep, step
+  state: "pending" | "approved" | "denied" | "withdrawn";
+  by?: string;
+  reason?: string;
+  decidedSeq?: number;
+  causeAuthor?: string; // for withdrawals: whose change replaced it
+}
+export interface SystemItem {
+  type: "system";
+  seq: number;
+  ts: number;
+  text: string;
+  tone: "start" | "control" | "pause" | "resume";
+}
+export interface NarrationItem {
+  type: "narration";
+  seq: number;
+  ts: number;
+  text: string;
+}
+export interface DoneItem {
+  type: "done";
+  seq: number;
+  ts: number;
+  text: string;
+}
+export type Item = ToolItem | MessageItem | ApprovalItem | SystemItem | NarrationItem | DoneItem;
+
+const md = (iso: unknown) =>
+  typeof iso === "string" ? new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" }) : "";
+const ask = (text: string) => text.replace(/\?\s*$/, "");
+
+export function buildThread(events: Ev[]): Item[] {
+  const bySeq = new Map(events.map((e) => [e.seq, e]));
+  const items: Item[] = [];
+  const messages = new Map<number, MessageItem>();
+  const approvals = new Map<number, ApprovalItem>();
+  const toolsByKey = new Map<string, ToolItem>(); // the latest card for a bill or step
+  const approvedBills = new Set<string>();
+
+  const tool = (e: Ev, revised: boolean): ToolItem => {
+    const d = e.data ?? {};
+    const cause = e.cause !== undefined ? bySeq.get(e.cause) : undefined;
+    const person = cause && cause.author !== "agent" && cause.author !== "system" ? cause.author : undefined;
+    if (d.step !== undefined) {
+      const n = Number(d.step);
+      const text = e.text.replace(/^Step \d+: /, "").replace(/^Skipped step \d+ \([^)]*\)\. /, "");
+      return {
+        type: "tool",
+        seq: e.seq,
+        ts: e.ts,
+        name: `step_${n}`,
+        summary: text,
+        state: revised ? "skipped" : "done",
+        stateText: revised ? `Skipped by ${person ?? "a person"}` : "Done",
+        args: { step: n },
+        result: revised ? { skipped: true, by: person } : { done: true },
+        changedBy: revised ? person : undefined,
+        cause: e.cause,
+        key: `step:${n}`,
+      };
+    }
+    const hold = d.action === "hold";
+    const amount = typeof d.amount === "number" ? d.amount : undefined;
+    const bill = String(d.bill_id ?? "");
+    const vendor = String(d.vendor ?? "");
+    const summary = [bill, vendor].filter(Boolean).join(" ") + (amount !== undefined ? ` · ${usd(amount)}` : "") + (!hold && d.pay_date ? ` · ${md(d.pay_date)}` : "");
+    const setBy = typeof d.by === "string" && d.by !== "agent" ? d.by : person;
+    return {
+      type: "tool",
+      seq: e.seq,
+      ts: e.ts,
+      name: hold ? "hold_bill" : "schedule_payment",
+      summary,
+      state: hold ? "held" : "planned",
+      stateText: hold ? (setBy ? `Held by ${setBy}` : "Held") : "Planned",
+      args: hold ? { bill, vendor, amount } : { bill, vendor, amount, pay_on: d.pay_date },
+      result: { plan: hold ? "hold" : `pay on ${d.pay_date}`, ...(d.reason ? { reason: d.reason } : {}) },
+      changedBy: setBy,
+      cause: e.cause,
+      key: bill ? `bill:${bill}` : undefined,
+    };
+  };
+
+  for (const e of events) {
+    switch (e.kind) {
+      case "session.started":
+        items.push({ type: "system", seq: e.seq, ts: e.ts, text: `${String(e.data?.owner ?? "Someone")} started the run`, tone: "start" });
+        break;
+      case "agent.note":
+        items.push({ type: "narration", seq: e.seq, ts: e.ts, text: e.text });
+        break;
+      case "agent.action":
+      case "agent.revised": {
+        if (e.kind === "agent.revised" && e.data?.sweep !== undefined) {
+          items.push({ type: "narration", seq: e.seq, ts: e.ts, text: e.text });
+          break;
+        }
+        const t = tool(e, e.kind === "agent.revised");
+        if (t.key) {
+          const before = toolsByKey.get(t.key);
+          if (before && before.state !== "held" && t.state === "held") {
+            before.state = "changed";
+            before.stateText = `Replaced below`;
+          }
+          toolsByKey.set(t.key, t);
+        }
+        items.push(t);
+        break;
+      }
+      case "human.comment":
+      case "human.steer": {
+        const r = e.ref !== undefined ? bySeq.get(e.ref) : undefined;
+        const m: MessageItem = {
+          type: "message",
+          seq: e.seq,
+          ts: e.ts,
+          author: e.author,
+          text: e.text,
+          toAgent: e.kind === "human.steer",
+          ...(r ? { ref: { seq: r.seq, text: r.text, author: r.kind.startsWith("human") ? r.author : "" } } : {}),
+          ...(e.kind === "human.steer" ? { ack: { state: "queued" as const, text: "Queued for the agent's next step" } } : {}),
+        };
+        messages.set(e.seq, m);
+        items.push(m);
+        break;
+      }
+      case "steer.applied":
+      case "steer.noted": {
+        const m = e.cause !== undefined ? messages.get(e.cause) : undefined;
+        if (m) m.ack = { state: e.kind === "steer.applied" ? "applied" : "noted", text: e.text.replace(/\s*\([^)]*\)\.?$/, "."), seq: e.seq };
+        // A steer that changes a step already shown updates that card.
+        const bill = e.data?.bill_id;
+        if (e.kind === "steer.applied" && typeof bill === "string" && /^Revised/.test(e.text)) {
+          const before = toolsByKey.get(`bill:${bill}`);
+          if (before) {
+            before.state = e.data?.action === "hold" ? "held" : "planned";
+            before.stateText = e.data?.action === "hold" ? `Held by ${m?.author ?? "a person"}` : `Moved to ${md(e.data?.pay_date)} by ${m?.author ?? "a person"}`;
+            before.changedBy = m?.author;
+            before.cause = e.cause;
+            approvedBills.delete(bill);
+          }
+        }
+        const step = e.data?.step;
+        if (e.kind === "steer.applied" && step !== undefined) {
+          const before = toolsByKey.get(`step:${step}`);
+          if (before) {
+            before.state = "skipped";
+            before.stateText = `Skipped by ${m?.author ?? "a person"}`;
+          }
+        }
+        break;
+      }
+      case "gate.requested": {
+        const a: ApprovalItem = { type: "approval", seq: e.seq, ts: e.ts, ask: ask(e.text), kind: String(e.data?.kind ?? ""), state: "pending" };
+        approvals.set(e.seq, a);
+        items.push(a);
+        break;
+      }
+      case "gate.approved":
+      case "gate.denied": {
+        const a = approvals.get(Number(e.data?.gate ?? e.cause));
+        if (a) Object.assign(a, { state: e.kind === "gate.approved" ? "approved" : "denied", by: e.author, reason: String(e.data?.reason ?? ""), decidedSeq: e.seq });
+        const req = a ? bySeq.get(a.seq) : undefined;
+        if (e.kind === "gate.approved" && req) {
+          const ids = [req.data?.bill_id, ...((req.data?.bill_ids as string[] | undefined) ?? [])].filter((x): x is string => typeof x === "string");
+          for (const id of ids) {
+            approvedBills.add(id);
+            const t = toolsByKey.get(`bill:${id}`);
+            if (t && t.state === "planned") {
+              t.state = "approved";
+              t.stateText = `Approved by ${e.author}`;
+            }
+          }
+          if (req.data?.kind === "step") {
+            const t = toolsByKey.get(`step:${req.data?.step}`);
+            if (t) t.stateText = `Approved by ${e.author}`;
+          }
+        }
+        break;
+      }
+      case "gate.withdrawn": {
+        const a = approvals.get(Number(e.data?.gate));
+        const c = e.cause !== undefined ? bySeq.get(e.cause) : undefined;
+        if (a) Object.assign(a, { state: "withdrawn", causeAuthor: c?.author, decidedSeq: e.seq });
+        break;
+      }
+      case "baton.taken":
+      case "baton.handed": {
+        const to = String(e.data?.to ?? "");
+        const from = e.data?.from ? String(e.data.from) : "";
+        const note = typeof e.data?.note === "string" && e.data.note ? `: ${e.data.note}` : "";
+        const text = e.kind === "baton.handed" ? `${from} handed control to ${to}${note}` : from ? `${to} took control from ${from}, who was offline` : `${to} took control`;
+        items.push({ type: "system", seq: e.seq, ts: e.ts, text, tone: "control" });
+        break;
+      }
+      case "session.paused":
+        items.push({ type: "system", seq: e.seq, ts: e.ts, text: `${e.author} paused the run`, tone: "pause" });
+        break;
+      case "session.resumed":
+        items.push({ type: "system", seq: e.seq, ts: e.ts, text: `${e.author} resumed the run`, tone: "resume" });
+        break;
+      case "session.done":
+        items.push({ type: "done", seq: e.seq, ts: e.ts, text: e.text });
+        break;
+    }
+  }
+  return items;
+}

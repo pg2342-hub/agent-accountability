@@ -12,7 +12,18 @@ Working thesis: **the accountability layer for long-running agents.** Multiplaye
 
 Plus the 30 **recorded Claude runs** from weekly-cash-run, each with a problem hidden in its notes.
 
-Everything runs in the browser tab: no server, no model calls, nothing uploaded. Use **Acting as** to play any person in the run (simulated teammates included).
+Everything runs in the browser tab: no server, no model calls, nothing uploaded. Use **You are** in the run's header to play any person in the run (simulated teammates included).
+
+## What a run looks like
+
+Like the agent products people already use, with the team and the accountability on top (direction in [`PRODUCT.md`](PRODUCT.md)):
+
+- **The conversation:** the agent narrates in short lines and each step is a one-line tool card (`schedule_payment`, `hold_bill`, `step_3`) that opens to its arguments, result and cause. A step someone changed says "changed by" them.
+- **People:** messages to the agent and notes to the team, each with a face; the agent confirms under a message when it acts on it.
+- **Approvals** appear inline, like a tool permission prompt, and resolve in place (approved, denied with a reason, or withdrawn after a change).
+- **Header:** who is here, who has control (hand it over with a note, or ask for it), Pause.
+- **Composer:** one box. With control you message the agent, and quick actions (hold a bill, change a pay date, adjust the sweep, skip a step) write the command for you; without it, you write to the team.
+- **Plan and audit** panel: the bills, the 4-week cash forecast, decisions credited to people, who had control when, and the full event log.
 
 ## What the runs do
 
@@ -35,6 +46,8 @@ npm test             # session rules, turn boundaries, gates and re-asking, agen
 npm run build        # dist/, a static page
 ```
 
+Page and tour checks: `scripts/aa-check.mjs` opens every page at 1440 and 390 wide and runs the full tour like a visitor. It needs Playwright, which this repo doesn't install; run it from a folder that has it (for example `~/tools/pw`): `node aa-check.mjs http://localhost:5173 /tmp/aa-shots`.
+
 Real multiplayer across computers uses the optional session server:
 
 ```
@@ -52,7 +65,10 @@ shared/agents/steps.ts     replay of any agent's log
 shared/runs.ts             scenarios, simulated teammates, the tour script
 shared/panel.ts            state panel derived from the log
 src/runtime/               in-browser runtime (default) or the session server
-src/                       React client: home, tour, week builder, log import, session view
+shared/thread.ts           turns the event log into the conversation (tool cards, messages, approvals)
+src/run/                   the run view: conversation, composer, plan and audit panel
+src/ui/                    affectUI components (MIT): Tool Call Card, Thinking Loader, Avatar, Badge
+src/                       React client: home, tour, week builder, log import, run view
 server/                    optional WebSocket session server
 fixtures/weekly-cash-run/  30 synthetic brand-weeks and Claude's recorded plans
 ```
@@ -70,4 +86,4 @@ The 30 brand-weeks are synthetic (fictional brands, vendors, bills and notes) fr
 
 ## License
 
-MIT
+MIT. The files in `src/ui/` come from [affectUI](https://github.com/flohoeller/affectui) under its MIT license; see `THIRD_PARTY_NOTICES.md`.

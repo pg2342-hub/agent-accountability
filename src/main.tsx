@@ -110,9 +110,13 @@ function App() {
 function ThemeSwitch() {
   const [theme, setTheme] = useState<string>(() => store.get("aa.theme") ?? "system");
   useEffect(() => {
-    if (theme === "system") document.documentElement.removeAttribute("data-theme");
-    else document.documentElement.setAttribute("data-theme", theme);
+    // Always write the resolved theme, so the affectUI components (which read data-theme) follow it too.
+    const mq = matchMedia("(prefers-color-scheme: dark)");
+    const apply = () => document.documentElement.setAttribute("data-theme", theme === "system" ? (mq.matches ? "dark" : "light") : theme);
+    apply();
     store.set("aa.theme", theme);
+    mq.addEventListener("change", apply);
+    return () => mq.removeEventListener("change", apply);
   }, [theme]);
   return (
     <div className="seg" role="radiogroup" aria-label="Theme">

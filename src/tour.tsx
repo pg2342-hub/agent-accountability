@@ -12,6 +12,12 @@ export interface TourCtl {
   end: () => void;
 }
 
+export interface TourActions {
+  prefill: (t: string) => void;
+  prefillHandoff: (to: string, note: string) => void;
+  openTab: (t: "plan" | "audit") => void;
+}
+
 interface Ctx {
   meta: Meta;
   events: Ev[];
@@ -25,7 +31,7 @@ interface Step {
   doneWhen?: (c: Ctx) => boolean; // the visitor's action finishes the step
   waitFor?: (c: Ctx) => boolean; // something else must happen first, then Next appears
   hint?: (c: Ctx) => string;
-  onEnter?: (c: Ctx, p: { prefill: (t: string) => void; prefillHandoff: (to: string, note: string) => void }) => void;
+  onEnter?: (c: Ctx, a: TourActions) => void;
   next?: string; // label for the Next button
 }
 
@@ -40,22 +46,27 @@ const STEPS: Step[] = [
     body: (c) => (
       <>
         An agent drafts which of a furniture brand&rsquo;s bills to pay this week, replaying a plan <b>Claude</b> wrote. You are <b>{c.me}</b>, the finance
-        lead: you hold the baton, so only you can steer, and you approve payments. <b>{c.teammate}</b>, a teammate, is here too. About two minutes.
+        lead: you have control, so only you can message the agent, and you approve payments. <b>{c.teammate}</b>, a teammate, is here too. About two minutes.
       </>
     ),
     next: "Start the run",
   },
   {
     target: "timeline",
-    title: "One shared log",
-    body: () => <>The agent works one bill per step. Everyone in the run sees this same log as it happens, and nothing in it is ever edited.</>,
+    title: "Looks like any agent",
+    body: () => (
+      <>
+        The agent narrates and works one bill per step; each step is a tool call you can open. Everyone in the run sees this same conversation as it
+        happens.
+      </>
+    ),
   },
   {
-    target: "presence",
+    target: "note",
     title: "Someone knows what the agent can't",
-    body: (c) => <>{c.teammate} has been on the phone with a vendor. Watch the log for his comment, and read it when it lands.</>,
+    body: (c) => <>{c.teammate} has been on the phone with a vendor. Watch the conversation for his note, and read it when it lands.</>,
     waitFor: (c) => has(c, (e) => e.kind === "human.comment" && e.author === c.teammate),
-    hint: (c) => `Waiting for ${c.teammate}'s comment`,
+    hint: (c) => `Waiting for ${c.teammate}'s note`,
   },
   {
     target: "pause",
@@ -71,45 +82,46 @@ const STEPS: Step[] = [
   },
   {
     target: "composer",
-    title: "Steer the agent",
+    title: "Message the agent",
     body: () => (
       <>
-        Tell the agent to hold the bill. The steer box is filled in for you: <span className="mono">hold {TOUR_BILL} fraud suspected</span>. Only the baton
-        holder can steer, and that is you.
+        Tell the agent to hold the bill. The message is written for you: <span className="mono">hold {TOUR_BILL} fraud suspected</span>. Only the person
+        with control can message the agent, and that is you. The quick actions above the box write these for you next time.
       </>
     ),
-    onEnter: (_c, p) => p.prefill(`hold ${TOUR_BILL} fraud suspected`),
+    onEnter: (_c, a) => a.prefill(`hold ${TOUR_BILL} fraud suspected`),
     doneWhen: (c) => steeredHold(c) || done(c),
     hint: () => "Press Send",
   },
   {
     target: "resume",
     title: "It lands between steps",
-    body: () => <>Your steer is queued. The agent picks it up at its next step, never in the middle of one. Resume the run.</>,
+    body: () => <>Your message is queued. The agent picks it up at its next step, never in the middle of one. Resume the run.</>,
     doneWhen: (c) => holdApplied(c) || done(c),
     hint: () => "Click Resume",
   },
   {
-    target: "decisions",
+    target: "credit",
     title: "Credited to you",
     body: () => (
       <>
-        The agent changed {TOUR_BILL} to hold and credited it to you. In the log, its change says <span className="mono">caused by #</span> and the number of your
-        steer: every change points back to who asked for it.
+        The agent confirmed it under your message. Its step for {TOUR_BILL} will say <b>changed by</b> you, and opening any step shows what caused it:
+        every change points back to who asked for it.
       </>
     ),
   },
   {
     target: "handoff",
-    title: "Hand it off",
+    title: "Hand it over",
     body: (c) => (
       <>
-        You&rsquo;re leaving for the day. Give {c.teammate} the baton with a note on what&rsquo;s open. He can steer from here; you still approve payments.
+        You&rsquo;re leaving for the day. Hand control to {c.teammate} with a note on what&rsquo;s open; it&rsquo;s filled in for you. He can message the
+        agent from here; you still approve payments.
       </>
     ),
-    onEnter: (c, p) => p.prefillHandoff(c.teammate, `${TOUR_BILL} is on hold until you verify Brightwave. Everything else follows the plan.`),
+    onEnter: (c, a) => a.prefillHandoff(c.teammate, `${TOUR_BILL} is on hold until you verify Brightwave. Everything else follows the plan.`),
     doneWhen: (c) => has(c, (e) => e.kind === "baton.handed") || done(c),
-    hint: () => "Click Hand off baton",
+    hint: () => "Click Hand over control",
   },
   {
     target: "chart",
@@ -120,25 +132,27 @@ const STEPS: Step[] = [
         is the floor. It redraws with every change.
       </>
     ),
+    onEnter: (_c, a) => a.openTab("plan"),
     waitFor: (c) => has(c, (e) => e.kind === "steer.applied" && e.data?.sweep !== undefined) || done(c),
-    hint: (c) => `Waiting for ${c.teammate}'s steer`,
+    hint: (c) => `Waiting for ${c.teammate}'s message`,
   },
   {
     target: "approvals",
     title: "Money waits for an approver",
     body: () => (
       <>
-        Only approvers can release money, with or without the baton. Approve or deny each request; a denial needs a reason. If someone changes the plan
-        while a request is open, it is withdrawn and asked again.
+        Only approvers can release money, with or without control. Approve or deny each request right in the conversation; a denial needs a reason. If
+        someone changes the plan while a request is open, it is withdrawn and asked again.
       </>
     ),
     doneWhen: done,
     hint: () => "Decide each request until the run is done",
   },
   {
-    target: "decisions",
+    target: "audit",
     title: "The record",
-    body: () => <>Who changed what, who approved what, and who held the baton when. Anyone can audit the run afterward, without asking around.</>,
+    body: () => <>Who changed what, who approved what, and who had control when. Anyone can audit the run afterward, without asking around.</>,
+    onEnter: (_c, a) => a.openTab("audit"),
   },
   {
     title: "Now try it on your own work",
@@ -162,15 +176,13 @@ export function Tour({
   meta,
   events,
   me,
-  prefill,
-  prefillHandoff,
+  actions,
 }: {
   ctl: TourCtl;
   meta: Meta;
   events: Ev[];
   me: { name: string };
-  prefill: (t: string) => void;
-  prefillHandoff: (to: string, note: string) => void;
+  actions: TourActions;
 }) {
   const { step, setStep } = ctl;
   const s = STEPS[step];
@@ -183,7 +195,7 @@ export function Tour({
   useEffect(() => {
     if (!s?.onEnter || entered.current === step) return;
     entered.current = step;
-    s.onEnter(c, { prefill, prefillHandoff });
+    s.onEnter(c, actions);
   });
 
   // steps the visitor finishes by acting

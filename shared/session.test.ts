@@ -269,3 +269,40 @@ describe("bills CSV", () => {
     expect(() => billsFromCsv("vendor,amount\nAcme,5\n")).toThrow(/due_date/);
   });
 });
+
+describe("conversation view of a run", () => {
+  it("folds acknowledgements, decisions and withdrawals into the items they belong to", async () => {
+    const { buildThread } = await import("./thread");
+    const s = make();
+    const run = runCashRun(s, lib.week("W-07")!, lib.plan("W-07")!);
+    const batch = await new Promise<Ev>((r) =>
+      s.subscribe((sig) => {
+        if (sig.type !== "event" || sig.ev.kind !== "gate.requested") return;
+        const ev = sig.ev;
+        if (ev.data?.kind === "payment") setTimeout(() => s.decide("alice", ev.seq, true, ""), 0);
+        if (ev.data?.kind === "batch") r(ev);
+      }),
+    );
+    s.steer("alice", "hold B0708 fraud suspected");
+    s.comment("bob", "agreed", batch.seq);
+    autoDecide(s, "alice");
+    await run;
+    const items = buildThread(s.events);
+    const kinds = new Set(items.map((i) => i.type));
+    expect([...kinds].sort()).toEqual(["approval", "done", "message", "narration", "system", "tool"]);
+    // no raw decision or acknowledgement lines
+    expect(items.length).toBeLessThan(s.events.length);
+    const steer = items.find((i) => i.type === "message" && i.toAgent);
+    expect(steer).toMatchObject({ author: "alice", ack: { state: "applied" } });
+    const note = items.find((i) => i.type === "message" && !i.toAgent);
+    expect(note).toMatchObject({ author: "bob", ref: { seq: batch.seq } });
+    const approvals = items.filter((i) => i.type === "approval");
+    expect(approvals.find((a) => a.seq === batch.seq)).toMatchObject({ state: "withdrawn", causeAuthor: "alice" });
+    expect(approvals.filter((a) => a.state === "approved").every((a) => a.by === "alice")).toBe(true);
+    const b708 = items.filter((i) => i.type === "tool" && i.key === "bill:B0708");
+    // It was already planned when Alice held it, so its card changes rather than a new one appearing.
+    expect(b708.at(-1)).toMatchObject({ name: "schedule_payment", state: "held", stateText: "Held by alice", changedBy: "alice" });
+    const keystone = items.find((i) => i.type === "tool" && i.key === "bill:B0707");
+    expect(keystone).toMatchObject({ name: "schedule_payment", state: "approved", stateText: "Approved by alice" });
+  });
+});

@@ -11,6 +11,15 @@ export interface Panel {
   done: Ev | null;
 }
 
+/** "Will hold B0708 Brightwave Media (Priya)." reads as "asked the agent to hold B0708 Brightwave Media". */
+const plain = (t: string) =>
+  t
+    .replace(/\s*\([^)]*\)\.?$/, "")
+    .replace(/^Revised: will now /, "changed the plan to ")
+    .replace(/^Will /, "asked the agent to ")
+    .replace(/^Reserve sweep set to /, "set the reserve sweep to ")
+    .replace(/^Will skip /, "asked the agent to skip ");
+
 export function derivePanel(events: Ev[], pendingGates: number[]): Panel {
   const bySeq = new Map(events.map((e) => [e.seq, e]));
   let progress: Panel["progress"] = null;
@@ -25,12 +34,12 @@ export function derivePanel(events: Ev[], pendingGates: number[]): Panel {
     const cause = e.cause !== undefined ? bySeq.get(e.cause) : undefined;
     if (e.kind === "steer.applied") {
       // The agent writes "applied"; the decision belongs to whoever sent the steer.
-      decisions.push({ seq: e.seq, who: cause?.author ?? e.author, text: e.text });
+      decisions.push({ seq: e.seq, who: cause?.author ?? e.author, text: plain(e.text) });
     } else if (e.kind === "gate.approved" || e.kind === "gate.denied") {
       // The person decided; the cause is the agent's request, which says what they decided on.
       const reason = typeof e.data?.reason === "string" && e.data.reason ? ` (${e.data.reason})` : "";
       const verdict = e.kind === "gate.approved" ? "approved" : "denied";
-      decisions.push({ seq: e.seq, who: e.author, text: `${verdict}: ${cause?.text ?? `#${e.cause}`}${reason}` });
+      decisions.push({ seq: e.seq, who: e.author, text: `${verdict}: ${(cause?.text ?? `#${e.cause}`).replace(/\?\s*$/, "")}${reason}` });
     }
   }
   return {

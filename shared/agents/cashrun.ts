@@ -135,7 +135,7 @@ export async function runCashRun(s: Session, week: Week, plan: Plan, opts: CashR
 
   const holdAfterDenial = (id: string, d: Decision) => {
     decided.set(id, { bill_id: id, action: "hold", pay_date: null, reason: `Denied by ${d.by}: ${d.reason}`, by: d.by, cause: d.seq });
-    say("agent.revised", `Holding ${id} ${bills.get(id)!.vendor} after ${d.by} denied it.`, { bill_id: id, action: "hold" }, d.seq);
+    say("agent.revised", `Holding ${id} ${bills.get(id)!.vendor} after ${d.by} denied it.`, { bill_id: id, vendor: bills.get(id)!.vendor, amount: amount(id), action: "hold", reason: d.reason }, d.seq);
   };
   const paying = () => [...decided.values()].filter((a) => a.action === "pay" && !approved.has(a.bill_id));
   const amount = (id: string) => bills.get(id)!.amount;
@@ -159,7 +159,7 @@ export async function runCashRun(s: Session, week: Week, plan: Plan, opts: CashR
     say(
       "agent.action",
       `${act.action === "pay" ? "Pay" : "Hold"} ${bill.id} ${bill.vendor} ${usd(bill.amount)}${act.pay_date ? ` on ${act.pay_date}` : ""}. ${act.reason}`,
-      { bill_id: bill.id, action: act.action, pay_date: act.pay_date, amount: bill.amount, by: act.by, progress: { done: i + 1, total } },
+      { bill_id: bill.id, vendor: bill.vendor, action: act.action, pay_date: act.pay_date, amount: bill.amount, reason: act.reason, by: act.by, progress: { done: i + 1, total } },
       act.cause,
     );
   }

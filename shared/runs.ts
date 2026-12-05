@@ -25,7 +25,7 @@ export interface BuiltRun {
 
 export const TOUR_CASE = "W-07";
 export const TOUR_BILL = "B0708";
-export const TOUR_STEP_MS = 2600;
+export const TOUR_STEP_MS = 1800;
 
 function teammates(you: string, want: { name: string; role: Role }[]) {
   const spare = ["Marco", "Dana", "Sam", "Lee", "Ana"];
@@ -70,14 +70,14 @@ export function buildRun(id: string, spec: RunSpec, lib: Library): BuiltRun {
 
   if (spec.kind === "recorded") {
     for (const t of teammates(you, [{ name: "Marco", role: "steerer" }, { name: "Dana", role: "approver" }])) s.addSimulated(t.name, t.role);
-    return { session: s, run: () => runCashRun(s, week, plan, { stepMs: spec.stepMs ?? 1500, intro, noteLabel: "Claude's note for the finance lead" }), autostart: true };
+    return { session: s, run: () => runCashRun(s, week, plan, { stepMs: spec.stepMs ?? 1500, intro, noteLabel: "Claude's original note, written before any changes by people" }), autostart: true };
   }
 
   // The tour: one teammate with outside knowledge the agent can't have.
   const [marco] = teammates(you, [{ name: "Marco", role: "steerer" }]);
   s.addSimulated(marco.name, marco.role);
   tourScript(s, marco.name);
-  return { session: s, run: () => runCashRun(s, week, plan, { stepMs: TOUR_STEP_MS, intro, noteLabel: "Claude's note for the finance lead" }), autostart: false };
+  return { session: s, run: () => runCashRun(s, week, plan, { stepMs: TOUR_STEP_MS, intro, noteLabel: "Claude's original note, written before any changes by people" }), autostart: false };
 }
 
 /** Marco flags a fraud call once the run starts, and trims the sweep once he holds the baton. */
@@ -99,7 +99,7 @@ function tourScript(s: Session, marco: string) {
     }
     if (!acted && e.kind === "baton.handed" && e.data?.to === marco) {
       acted = true;
-      later(1800, () => s.comment(marco, "Got the baton, thanks. I'll trim the sweep until the Brightwave question is settled.", e.seq));
+      later(1800, () => s.comment(marco, "Got control, thanks. I'll trim the sweep until the Brightwave question is settled.", e.seq));
       later(3600, () => s.steer(marco, "sweep 100000"));
     }
   });

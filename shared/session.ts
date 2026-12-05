@@ -119,7 +119,7 @@ export class Session {
   steer(name: string, text: string, ref?: number): Result {
     if (this.done) return no("This run has finished.");
     if (!this.can(name, "steerer")) return no("Only steerers and approvers can steer.");
-    if (this.owner !== name) return no(this.owner ? `${this.owner} holds the baton. Ask them to hand it to you.` : "Take the baton first.");
+    if (this.owner !== name) return no(this.owner ? `${this.owner} has control. Ask them to hand it to you.` : "Take control first.");
     if (!text.trim()) return no("Write something first.");
     const ev = this.push(name, "human.steer", text.trim(), undefined, { ref });
     this.inbox.push(ev);
@@ -149,23 +149,23 @@ export class Session {
   }
 
   take(name: string): Result {
-    if (!this.can(name, "steerer")) return no("Only steerers and approvers can hold the baton.");
-    if (this.owner === name) return no("You already hold the baton.");
+    if (!this.can(name, "steerer")) return no("Only steerers and approvers can have control.");
+    if (this.owner === name) return no("You already have control.");
     const from = this.owner;
-    if (from && this.people.get(from)!.conns > 0) return no(`${from} holds the baton and is here. Ask them to hand it off.`);
+    if (from && this.people.get(from)!.conns > 0) return no(`${from} has control and is here. Ask them to hand it to you.`);
     this.owner = name;
-    const text = from ? `${name} took the baton from ${from}, who was offline.` : `${name} took the baton.`;
+    const text = from ? `${name} took control from ${from}, who was offline.` : `${name} took control.`;
     this.push(name, "baton.taken", text, { from, to: name });
     this.signalMeta();
     return ok;
   }
 
   handoff(name: string, to: string, note: string): Result {
-    if (this.owner !== name) return no("Only the baton holder can hand off.");
+    if (this.owner !== name) return no("Only the person with control can hand it off.");
     if (to === name) return no("Pick someone else.");
-    if (!this.can(to, "steerer")) return no(`${to} needs the steerer or approver role to take the baton.`);
+    if (!this.can(to, "steerer")) return no(`${to} needs the steerer or approver role to take control.`);
     this.owner = to;
-    const text = note.trim() ? `${name} handed the baton to ${to}: ${note.trim()}` : `${name} handed the baton to ${to}.`;
+    const text = note.trim() ? `${name} handed control to ${to}: ${note.trim()}` : `${name} handed control to ${to}.`;
     this.push(name, "baton.handed", text, { from: name, to, note: note.trim() });
     this.signalMeta();
     return ok;
