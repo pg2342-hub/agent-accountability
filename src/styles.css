@@ -359,7 +359,7 @@ table.edit input.pct { width: 64px; text-align: right; }
 .main--home { max-width: 820px; min-height: calc(100vh - 20px); justify-content: center; }
 .home { display: flex; flex-direction: column; align-items: stretch; gap: 16px; padding: 24px 0 40px; }
 .home__mark { align-self: center; color: var(--fg3); }
-.home__mark svg { width: 56px; height: 56px; color: var(--accent); }
+
 .home__line { text-align: center; color: var(--fg2); font-size: 15px; margin-bottom: 10px; text-wrap: balance; }
 .suggest { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 .suggest__card { display: flex; flex-direction: column; gap: 2px; text-align: left; padding: 10px 12px; border: 1px solid var(--rule); border-radius: var(--r-lg); background: var(--bg); color: var(--fg); font: inherit; cursor: pointer; }
@@ -448,3 +448,15 @@ select.plain:hover { color: var(--fg); }
 
 .room__labels { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .tag.demo { font-family: var(--mono); font-size: 10px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--fg2); background: var(--sub); box-shadow: inset 0 0 0 1px var(--rule-strong); }
+
+/* Baton's mark: the baton pivots on its handle (4,16) and swings down from the top right */
+.bm-rod { transform-box: view-box; transform-origin: 4px 16px; transform: rotate(-6deg); }
+.brandmark.swing .bm-rod, .brand:hover .brandmark .bm-rod { animation: bm-swing 0.75s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.brandmark.swing .bm-trail, .brand:hover .brandmark .bm-trail { animation: bm-trail 0.75s ease-out both; }
+.brandmark.swing .t1, .brand:hover .brandmark .t1 { animation-delay: 0.04s; }
+.brandmark.swing .t2, .brand:hover .brandmark .t2 { animation-delay: 0.08s; }
+@keyframes bm-swing { from { transform: rotate(-62deg); } to { transform: rotate(-6deg); } }
+@keyframes bm-trail { 0%, 30% { fill-opacity: 0; } 100% { fill-opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .brandmark.swing .bm-rod, .brand:hover .brandmark .bm-rod, .brandmark.swing .bm-trail, .brand:hover .brandmark .bm-trail { animation: none; }
+}

@@ -46,7 +46,7 @@ export function Home() {
   return (
     <div className="home">
       <div className="home__mark" aria-hidden="true">
-        <Brand />
+        <Brand swing size={56} />
       </div>
       <p className="home__line">Watch an agent work with your team. Pause it, steer it, approve what it does, hand it off.</p>
 
