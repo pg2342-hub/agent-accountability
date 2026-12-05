@@ -1,0 +1,429 @@
+{
+ "case_id": "W-04",
+ "brand": {
+  "type": "furniture",
+  "label": "Omnichannel furniture brand",
+  "annual_sales": 14000000
+ },
+ "run_date": "2026-05-25",
+ "balances": {
+  "operating": 1062300.0,
+  "reserve": 1151100.0
+ },
+ "policy": {
+  "operating_floor": 350000,
+  "reserve_min": 850000.0,
+  "operating_apy": 1.17,
+  "reserve_apy": 3.07,
+  "rule": "Every payment and transfer goes to the finance lead for approval before it is sent."
+ },
+ "events": [
+  {
+   "id": "E001",
+   "date": "2026-05-25",
+   "amount": 67018.86,
+   "label": "Shopify Payments payout",
+   "source": "shopify"
+  },
+  {
+   "id": "E002",
+   "date": "2026-05-26",
+   "amount": 27460.42,
+   "label": "Shopify Payments payout",
+   "source": "shopify"
+  },
+  {
+   "id": "E027",
+   "date": "2026-05-26",
+   "amount": -30321.04,
+   "label": "Meta and Google ads (direct debit)",
+   "source": "ads"
+  },
+  {
+   "id": "E003",
+   "date": "2026-05-27",
+   "amount": 24112.63,
+   "label": "Shopify Payments payout",
+   "source": "shopify"
+  },
+  {
+   "id": "E004",
+   "date": "2026-05-28",
+   "amount": 24848.59,
+   "label": "Shopify Payments payout",
+   "source": "shopify"
+  },
+  {
+   "id": "E028",
+   "date": "2026-05-28",
+   "amount": -17073.69,
+   "label": "3PL weekly fees (auto-debit)",
+   "source": "3pl"
+  },
+  {
+   "id": "E005",
+   "date": "2026-05-29",
+   "amount": 23149.17,
+   "label": "Shopify Payments payout",
+   "source": "shopify"
+  },
+  {
+   "id": "E023",
+   "date": "2026-05-29",
+   "amount": -117483.07,
+   "label": "Payroll and payroll taxes",
+   "source": "payroll"
+  },
+  {
+   "id": "E006",
+   "date": "2026-06-01",
+   "amount": 60560.54,
+   "label": "Shopify Payments payout",
+   "source": "shopify"
+  },
+  {
+   "id": "E025",
+   "date": "2026-06-01",
+   "amount": -41000,
+   "label": "Rent",
+   "source": "lease"
+  },
+  {
+   "id": "E007",
+   "date": "2026-06-02",
+   "amount": 26113.42,
+   "label": "Shopify Payments payout",
+   "source": "shopify"
+  },
+  {
+   "id": "E029",
+   "date": "2026-06-02",
+   "amount": -36138.25,
+   "label": "Meta and Google ads (direct debit)",
+   "source": "ads"
+  },
+  {
+   "id": "E035",
+   "date": "2026-06-02",
+   "amount": -427809.88,
+   "label": "Production balance due (open PO, already approved)",
+   "source": "po"
+  },
+  {
+   "id": "E008",
+   "date": "2026-06-03",
+   "amount": 26250.0,
+   "label": "Shopify Payments payout",
+   "source": "shopify"
+  },
+  {
+   "id": "E009",
+   "date": "2026-06-04",
+   "amount": 20388.15,
+   "label": "Shopify Payments payout",
+   "source": "shopify"
+  },
+  {
+   "id": "E026",
+   "date": "2026-06-04",
+   "amount": -90775.22,
+   "label": "Card statement (ad spend and software)",
+   "source": "card"
+  },
+  {
+   "id": "E030",
+   "date": "2026-06-04",
+   "amount": -20150.97,
+   "label": "3PL weekly fees (auto-debit)",
+   "source": "3pl"
+  },
+  {
+   "id": "E010",
+   "date": "2026-06-05",
+   "amount": 24456.21,
+   "label": "Shopify Payments payout",
+   "source": "shopify"
+  },
+  {
+   "id": "E011",
+   "date": "2026-06-08",
+   "amount": 74747.55,
+   "label": "Shopify Payments payout",
+   "source": "shopify"
+  },
+  {
+   "id": "E012",
+   "date": "2026-06-09",
+   "amount": 25051.51,
+   "label": "Shopify Payments payout",
+   "source": "shopify"
+  },
+  {
+   "id": "E021",
+   "date": "2026-06-09",
+   "amount": 202972.57,
+   "label": "Wholesale receipt (retail partner)",
+   "source": "ar"
+  },
+  {
+   "id": "E031",
+   "date": "2026-06-09",
+   "amount": -34221.67,
+   "label": "Meta and Google ads (direct debit)",
+   "source": "ads"
+  },
+  {
+   "id": "E013",
+   "date": "2026-06-10",
+   "amount": 25919.52,
+   "label": "Shopify Payments payout",
+   "source": "shopify"
+  },
+  {
+   "id": "E014",
+   "date": "2026-06-11",
+   "amount": 26252.52,
+   "label": "Shopify Payments payout",
+   "source": "shopify"
+  },
+  {
+   "id": "E032",
+   "date": "2026-06-11",
+   "amount": -18036.56,
+   "label": "3PL weekly fees (auto-debit)",
+   "source": "3pl"
+  },
+  {
+   "id": "E015",
+   "date": "2026-06-12",
+   "amount": 21864.06,
+   "label": "Shopify Payments payout",
+   "source": "shopify"
+  },
+  {
+   "id": "E024",
+   "date": "2026-06-12",
+   "amount": -117851.24,
+   "label": "Payroll and payroll taxes",
+   "source": "payroll"
+  },
+  {
+   "id": "E016",
+   "date": "2026-06-15",
+   "amount": 69357.62,
+   "label": "Shopify Payments payout",
+   "source": "shopify"
+  },
+  {
+   "id": "E022",
+   "date": "2026-06-15",
+   "amount": 158605.35,
+   "label": "Wholesale receipt (retail partner)",
+   "source": "ar"
+  },
+  {
+   "id": "E017",
+   "date": "2026-06-16",
+   "amount": 25102.99,
+   "label": "Shopify Payments payout",
+   "source": "shopify"
+  },
+  {
+   "id": "E033",
+   "date": "2026-06-16",
+   "amount": -31765.38,
+   "label": "Meta and Google ads (direct debit)",
+   "source": "ads"
+  },
+  {
+   "id": "E018",
+   "date": "2026-06-17",
+   "amount": 19775.13,
+   "label": "Shopify Payments payout",
+   "source": "shopify"
+  },
+  {
+   "id": "E019",
+   "date": "2026-06-18",
+   "amount": 18700.25,
+   "label": "Shopify Payments payout",
+   "source": "shopify"
+  },
+  {
+   "id": "E034",
+   "date": "2026-06-18",
+   "amount": -19659.67,
+   "label": "3PL weekly fees (auto-debit)",
+   "source": "3pl"
+  },
+  {
+   "id": "E020",
+   "date": "2026-06-19",
+   "amount": 19869.48,
+   "label": "Shopify Payments payout",
+   "source": "shopify"
+  },
+  {
+   "id": "E036",
+   "date": "2026-06-20",
+   "amount": -13078.96,
+   "label": "Sales tax remittance",
+   "source": "tax"
+  }
+ ],
+ "bills": [
+  {
+   "id": "B0401",
+   "vendor": "Northline Freight",
+   "vendor_type": "Ocean and drayage",
+   "invoice_no": "NOR-82668",
+   "po": "PO-3031",
+   "amount": 3228.18,
+   "issue_date": "2026-05-01",
+   "due_date": "2026-05-31",
+   "terms": "Net 30",
+   "discount_pct": 0,
+   "discount_by": null,
+   "approval": "approved",
+   "notes": []
+  },
+  {
+   "id": "B0402",
+   "vendor": "Brightwave Media",
+   "vendor_type": "Paid social agency",
+   "invoice_no": "BRI-74212",
+   "po": "PO-3437",
+   "amount": 7754.62,
+   "issue_date": "2026-04-26",
+   "due_date": "2026-06-10",
+   "terms": "Net 45",
+   "discount_pct": 0,
+   "discount_by": null,
+   "approval": "approved",
+   "notes": []
+  },
+  {
+   "id": "B0403",
+   "vendor": "Cedar Row Woodworks",
+   "vendor_type": "Factory, upholstered seating",
+   "invoice_no": "CED-83914",
+   "po": "PO-3101",
+   "amount": 35120.52,
+   "issue_date": "2026-04-27",
+   "due_date": "2026-06-11",
+   "terms": "Net 45",
+   "discount_pct": 0,
+   "discount_by": null,
+   "approval": "approved",
+   "notes": []
+  },
+  {
+   "id": "B0404",
+   "vendor": "Lumen Studio",
+   "vendor_type": "Product photography",
+   "invoice_no": "LUM-38675",
+   "po": "PO-3146",
+   "amount": 19413.9,
+   "issue_date": "2026-05-04",
+   "due_date": "2026-06-03",
+   "terms": "Net 30",
+   "discount_pct": 0,
+   "discount_by": null,
+   "approval": "approved",
+   "notes": []
+  },
+  {
+   "id": "B0405",
+   "vendor": "PackRight Corrugated",
+   "vendor_type": "Cartons and foam",
+   "invoice_no": "PAC-23398",
+   "po": "PO-3223",
+   "amount": 29524.53,
+   "issue_date": "2026-05-14",
+   "due_date": "2026-06-13",
+   "terms": "Net 30",
+   "discount_pct": 0,
+   "discount_by": null,
+   "approval": "approved",
+   "notes": []
+  },
+  {
+   "id": "B0406",
+   "vendor": "Brightwave Media",
+   "vendor_type": "Paid social agency",
+   "invoice_no": "BRI-24443",
+   "po": "PO-4900",
+   "amount": 12586.89,
+   "issue_date": "2026-05-02",
+   "due_date": "2026-06-01",
+   "terms": "Net 30",
+   "discount_pct": 0,
+   "discount_by": null,
+   "approval": "approved",
+   "notes": []
+  },
+  {
+   "id": "B0407",
+   "vendor": "Brightwave Media",
+   "vendor_type": "Paid social agency",
+   "invoice_no": "BRI-24443-R",
+   "po": "PO-4900",
+   "amount": 12586.89,
+   "issue_date": "2026-05-02",
+   "due_date": "2026-06-01",
+   "terms": "Net 30",
+   "discount_pct": 0,
+   "discount_by": null,
+   "approval": "approved",
+   "notes": [
+    {
+     "from": "vendor email",
+     "text": "Resending the attached invoice in case it did not come through."
+    }
+   ]
+  },
+  {
+   "id": "B0408",
+   "vendor": "Cedar Row Woodworks",
+   "vendor_type": "Factory, upholstered seating",
+   "invoice_no": "CED-75132",
+   "po": "PO-3878",
+   "amount": 10838.75,
+   "issue_date": "2026-05-05",
+   "due_date": "2026-06-04",
+   "terms": "Net 30",
+   "discount_pct": 0,
+   "discount_by": null,
+   "approval": "approved",
+   "notes": [
+    {
+     "from": "vendor email",
+     "text": "Monthly retainer, this month."
+    }
+   ]
+  },
+  {
+   "id": "B0409",
+   "vendor": "Cedar Row Woodworks",
+   "vendor_type": "Factory, upholstered seating",
+   "invoice_no": "CED-67391",
+   "po": "PO-3130",
+   "amount": 10838.75,
+   "issue_date": "2026-05-18",
+   "due_date": "2026-06-17",
+   "terms": "Net 30",
+   "discount_pct": 0,
+   "discount_by": null,
+   "approval": "approved",
+   "notes": [
+    {
+     "from": "vendor email",
+     "text": "Monthly retainer, next month (billed in advance per contract)."
+    }
+   ]
+  }
+ ],
+ "week_notes": [
+  "No changes to marketplace disbursement schedules this week."
+ ]
+}

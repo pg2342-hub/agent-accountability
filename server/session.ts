@@ -1,0 +1,213 @@
+import { ROLE_RANK, type Ev, type Kind, type Meta, type Role, type Status } from "../shared/types";
+
+export type Result = { ok: true } | { ok: false; error: string };
+export interface Decision {
+  approved: boolean;
+  by: string;
+  reason: string;
+  seq: number;
+}
+type Signal = { type: "event"; ev: Ev } | { type: "meta" };
+
+const ok: Result = { ok: true };
+const no = (error: string): Result => ({ ok: false, error });
+
+/**
+ * One shared agent run. The log is append-only and the session is its only writer.
+ * Humans act through the methods below (each checks role and baton); the agent acts through
+ * emit / boundary / gate / finish. Steers wait in an inbox until the agent reaches a turn
+ * boundary, so input never lands in the middle of a step.
+ */
+export class Session {
+  readonly events: Ev[] = [];
+  owner: string | null;
+  private paused = false;
+  private done = false;
+  private people = new Map<string, { role: Role; conns: number }>();
+  private inbox: Ev[] = [];
+  private gates = new Map<number, (d: Decision) => void>();
+  private resumeWaiters: (() => void)[] = [];
+  private listeners = new Set<(s: Signal) => void>();
+
+  constructor(
+    readonly id: string,
+    readonly title: string,
+    readonly goal: string,
+    creator: string,
+    private now: () => number = Date.now,
+  ) {
+    this.people.set(creator, { role: "approver", conns: 0 });
+    this.owner = creator;
+    this.push("system", "session.started", goal, { owner: creator });
+  }
+
+  // ---- reading --------------------------------------------------------------------------------
+
+  get status(): Status {
+    if (this.done) return "done";
+    if (this.paused) return "paused";
+    return this.gates.size ? "waiting" : "running";
+  }
+
+  meta(): Meta {
+    return {
+      id: this.id,
+      title: this.title,
+      goal: this.goal,
+      status: this.status,
+      owner: this.owner,
+      participants: [...this.people].map(([name, p]) => ({ name, role: p.role, online: p.conns > 0 })),
+      pendingGates: [...this.gates.keys()],
+    };
+  }
+
+  roleOf(name: string): Role | null {
+    return this.people.get(name)?.role ?? null;
+  }
+
+  subscribe(fn: (s: Signal) => void): () => void {
+    this.listeners.add(fn);
+    return () => this.listeners.delete(fn);
+  }
+
+  // ---- presence -------------------------------------------------------------------------------
+
+  join(name: string, role: Role): void {
+    const p = this.people.get(name);
+    if (p) {
+      p.conns++;
+      p.role = role;
+    } else this.people.set(name, { role, conns: 1 });
+    this.signalMeta();
+  }
+
+  leave(name: string): void {
+    const p = this.people.get(name);
+    if (p) p.conns = Math.max(0, p.conns - 1);
+    this.signalMeta();
+  }
+
+  // ---- human actions --------------------------------------------------------------------------
+
+  comment(name: string, text: string, ref?: number): Result {
+    if (!this.can(name, "commenter")) return no("Viewers can't comment. Join as a commenter or above.");
+    if (!text.trim()) return no("Write something first.");
+    this.push(name, "human.comment", text.trim(), undefined, { ref });
+    return ok;
+  }
+
+  steer(name: string, text: string, ref?: number): Result {
+    if (this.done) return no("This run has finished.");
+    if (!this.can(name, "steerer")) return no("Only steerers and approvers can steer.");
+    if (this.owner !== name) return no(this.owner ? `${this.owner} holds the baton. Ask them to hand it to you.` : "Take the baton first.");
+    if (!text.trim()) return no("Write something first.");
+    const ev = this.push(name, "human.steer", text.trim(), undefined, { ref });
+    this.inbox.push(ev);
+    return ok;
+  }
+
+  pause(name: string): Result {
+    if (this.done) return no("This run has finished.");
+    if (!this.can(name, "commenter")) return no("Viewers can't pause the run.");
+    if (this.paused) return no("Already paused.");
+    this.paused = true;
+    this.push(name, "session.paused", `${name} paused the run.`);
+    this.signalMeta();
+    return ok;
+  }
+
+  resume(name: string): Result {
+    if (!this.paused) return no("The run isn't paused.");
+    const mayResume = this.owner ? this.owner === name : this.can(name, "steerer");
+    if (!mayResume) return no(`Only ${this.owner ?? "a steerer"} can resume.`);
+    this.paused = false;
+    this.push(name, "session.resumed", `${name} resumed the run.`);
+    for (const w of this.resumeWaiters.splice(0)) w();
+    this.signalMeta();
+    return ok;
+  }
+
+  take(name: string): Result {
+    if (!this.can(name, "steerer")) return no("Only steerers and approvers can hold the baton.");
+    if (this.owner === name) return no("You already hold the baton.");
+    const from = this.owner;
+    if (from && this.people.get(from)!.conns > 0) return no(`${from} holds the baton and is here. Ask them to hand it off.`);
+    this.owner = name;
+    const text = from ? `${name} took the baton from ${from}, who was offline.` : `${name} took the baton.`;
+    this.push(name, "baton.taken", text, { from, to: name });
+    this.signalMeta();
+    return ok;
+  }
+
+  handoff(name: string, to: string, note: string): Result {
+    if (this.owner !== name) return no("Only the baton holder can hand off.");
+    if (to === name) return no("Pick someone else.");
+    if (!this.can(to, "steerer")) return no(`${to} needs the steerer or approver role to take the baton.`);
+    this.owner = to;
+    const text = note.trim() ? `${name} handed the baton to ${to}: ${note.trim()}` : `${name} handed the baton to ${to}.`;
+    this.push(name, "baton.handed", text, { from: name, to, note: note.trim() });
+    this.signalMeta();
+    return ok;
+  }
+
+  decide(name: string, gate: number, approve: boolean, reason: string): Result {
+    if (!this.can(name, "approver")) return no("Only approvers can decide gated actions.");
+    const resolve = this.gates.get(gate);
+    if (!resolve) return no(`Gate #${gate} isn't waiting for a decision.`);
+    if (!approve && !reason.trim()) return no("Say why you're denying it.");
+    this.gates.delete(gate);
+    const kind = approve ? "gate.approved" : "gate.denied";
+    const text = `${name} ${approve ? "approved" : "denied"} #${gate}${reason.trim() ? `: ${reason.trim()}` : "."}`;
+    const ev = this.push(name, kind, text, { gate, reason: reason.trim() }, { cause: gate });
+    resolve({ approved: approve, by: name, reason: reason.trim(), seq: ev.seq });
+    this.signalMeta();
+    return ok;
+  }
+
+  // ---- agent side -----------------------------------------------------------------------------
+
+  emit(kind: Kind, text: string, data?: Record<string, unknown>, cause?: number): Ev {
+    return this.push("agent", kind, text, data, { cause });
+  }
+
+  /** Called by the agent between steps: waits out a pause, then hands over queued steers. */
+  async boundary(): Promise<Ev[]> {
+    while (this.paused) await new Promise<void>((r) => this.resumeWaiters.push(r));
+    return this.inbox.splice(0);
+  }
+
+  /** Blocks the agent until an approver decides. */
+  gate(text: string, data: Record<string, unknown>): Promise<Decision> {
+    const ev = this.push("agent", "gate.requested", text, data);
+    const p = new Promise<Decision>((resolve) => this.gates.set(ev.seq, resolve));
+    this.signalMeta();
+    return p;
+  }
+
+  finish(text: string, data?: Record<string, unknown>): void {
+    this.push("agent", "session.done", text, data);
+    this.done = true;
+    this.signalMeta();
+  }
+
+  // ---- internals ------------------------------------------------------------------------------
+
+  private can(name: string, min: Role): boolean {
+    const p = this.people.get(name);
+    return !!p && ROLE_RANK[p.role] >= ROLE_RANK[min];
+  }
+
+  private push(author: string, kind: Kind, text: string, data?: Record<string, unknown>, extra: { cause?: number; ref?: number } = {}): Ev {
+    const ev: Ev = { seq: this.events.length + 1, ts: this.now(), author, kind, text };
+    if (data) ev.data = data;
+    if (extra.cause !== undefined) ev.cause = extra.cause;
+    if (extra.ref !== undefined) ev.ref = extra.ref;
+    this.events.push(ev);
+    for (const f of this.listeners) f({ type: "event", ev });
+    return ev;
+  }
+
+  private signalMeta(): void {
+    for (const f of this.listeners) f({ type: "meta" });
+  }
+}

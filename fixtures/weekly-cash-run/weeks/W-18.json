@@ -1,0 +1,483 @@
+{
+ "case_id": "W-18",
+ "brand": {
+  "type": "beverage",
+  "label": "Better-for-you beverage brand",
+  "annual_sales": 9000000
+ },
+ "run_date": "2026-08-31",
+ "balances": {
+  "operating": 687400.0,
+  "reserve": 1045900.0
+ },
+ "policy": {
+  "operating_floor": 250000,
+  "reserve_min": 770000.0,
+  "operating_apy": 1.17,
+  "reserve_apy": 3.07,
+  "rule": "Every payment and transfer goes to the finance lead for approval before it is sent."
+ },
+ "events": [
+  {
+   "id": "E001",
+   "date": "2026-08-31",
+   "amount": 24048.61,
+   "label": "Shopify Payments payout",
+   "source": "shopify"
+  },
+  {
+   "id": "E002",
+   "date": "2026-09-01",
+   "amount": 9278.81,
+   "label": "Shopify Payments payout",
+   "source": "shopify"
+  },
+  {
+   "id": "E027",
+   "date": "2026-09-01",
+   "amount": -18000,
+   "label": "Rent",
+   "source": "lease"
+  },
+  {
+   "id": "E029",
+   "date": "2026-09-01",
+   "amount": -19256.59,
+   "label": "Meta and Google ads (direct debit)",
+   "source": "ads"
+  },
+  {
+   "id": "E038",
+   "date": "2026-09-01",
+   "amount": -8809.36,
+   "label": "Sales tax remittance",
+   "source": "tax"
+  },
+  {
+   "id": "E003",
+   "date": "2026-09-02",
+   "amount": 9071.28,
+   "label": "Shopify Payments payout",
+   "source": "shopify"
+  },
+  {
+   "id": "E004",
+   "date": "2026-09-03",
+   "amount": 8962.86,
+   "label": "Shopify Payments payout",
+   "source": "shopify"
+  },
+  {
+   "id": "E030",
+   "date": "2026-09-03",
+   "amount": -13106.84,
+   "label": "3PL weekly fees (auto-debit)",
+   "source": "3pl"
+  },
+  {
+   "id": "E005",
+   "date": "2026-09-04",
+   "amount": 9330.17,
+   "label": "Shopify Payments payout",
+   "source": "shopify"
+  },
+  {
+   "id": "E025",
+   "date": "2026-09-04",
+   "amount": -83689.11,
+   "label": "Payroll and payroll taxes",
+   "source": "payroll"
+  },
+  {
+   "id": "E006",
+   "date": "2026-09-07",
+   "amount": 23274.44,
+   "label": "Shopify Payments payout",
+   "source": "shopify"
+  },
+  {
+   "id": "E007",
+   "date": "2026-09-08",
+   "amount": 9164.1,
+   "label": "Shopify Payments payout",
+   "source": "shopify"
+  },
+  {
+   "id": "E021",
+   "date": "2026-09-08",
+   "amount": 98555.71,
+   "label": "Amazon disbursement",
+   "source": "amazon"
+  },
+  {
+   "id": "E031",
+   "date": "2026-09-08",
+   "amount": -22884.78,
+   "label": "Meta and Google ads (direct debit)",
+   "source": "ads"
+  },
+  {
+   "id": "E008",
+   "date": "2026-09-09",
+   "amount": 7322.65,
+   "label": "Shopify Payments payout",
+   "source": "shopify"
+  },
+  {
+   "id": "E009",
+   "date": "2026-09-10",
+   "amount": 8460.59,
+   "label": "Shopify Payments payout",
+   "source": "shopify"
+  },
+  {
+   "id": "E032",
+   "date": "2026-09-10",
+   "amount": -11265.53,
+   "label": "3PL weekly fees (auto-debit)",
+   "source": "3pl"
+  },
+  {
+   "id": "E010",
+   "date": "2026-09-11",
+   "amount": 9190.74,
+   "label": "Shopify Payments payout",
+   "source": "shopify"
+  },
+  {
+   "id": "E037",
+   "date": "2026-09-12",
+   "amount": -275959.96,
+   "label": "Production balance due (open PO, already approved)",
+   "source": "po"
+  },
+  {
+   "id": "E011",
+   "date": "2026-09-14",
+   "amount": 22265.34,
+   "label": "Shopify Payments payout",
+   "source": "shopify"
+  },
+  {
+   "id": "E012",
+   "date": "2026-09-15",
+   "amount": 9215.03,
+   "label": "Shopify Payments payout",
+   "source": "shopify"
+  },
+  {
+   "id": "E028",
+   "date": "2026-09-15",
+   "amount": -52264.42,
+   "label": "Card statement (ad spend and software)",
+   "source": "card"
+  },
+  {
+   "id": "E033",
+   "date": "2026-09-15",
+   "amount": -17899.03,
+   "label": "Meta and Google ads (direct debit)",
+   "source": "ads"
+  },
+  {
+   "id": "E013",
+   "date": "2026-09-16",
+   "amount": 7076.29,
+   "label": "Shopify Payments payout",
+   "source": "shopify"
+  },
+  {
+   "id": "E023",
+   "date": "2026-09-16",
+   "amount": 178669.0,
+   "label": "Wholesale receipt (retail partner)",
+   "source": "ar"
+  },
+  {
+   "id": "E014",
+   "date": "2026-09-17",
+   "amount": 9079.49,
+   "label": "Shopify Payments payout",
+   "source": "shopify"
+  },
+  {
+   "id": "E024",
+   "date": "2026-09-17",
+   "amount": 113051.49,
+   "label": "Wholesale receipt (retail partner)",
+   "source": "ar"
+  },
+  {
+   "id": "E034",
+   "date": "2026-09-17",
+   "amount": -11730.96,
+   "label": "3PL weekly fees (auto-debit)",
+   "source": "3pl"
+  },
+  {
+   "id": "E015",
+   "date": "2026-09-18",
+   "amount": 9349.23,
+   "label": "Shopify Payments payout",
+   "source": "shopify"
+  },
+  {
+   "id": "E026",
+   "date": "2026-09-18",
+   "amount": -86625.15,
+   "label": "Payroll and payroll taxes",
+   "source": "payroll"
+  },
+  {
+   "id": "E016",
+   "date": "2026-09-21",
+   "amount": 27890.67,
+   "label": "Shopify Payments payout",
+   "source": "shopify"
+  },
+  {
+   "id": "E017",
+   "date": "2026-09-22",
+   "amount": 8947.2,
+   "label": "Shopify Payments payout",
+   "source": "shopify"
+  },
+  {
+   "id": "E022",
+   "date": "2026-09-22",
+   "amount": 88983.29,
+   "label": "Amazon disbursement",
+   "source": "amazon"
+  },
+  {
+   "id": "E035",
+   "date": "2026-09-22",
+   "amount": -18586.66,
+   "label": "Meta and Google ads (direct debit)",
+   "source": "ads"
+  },
+  {
+   "id": "E018",
+   "date": "2026-09-23",
+   "amount": 7180.98,
+   "label": "Shopify Payments payout",
+   "source": "shopify"
+  },
+  {
+   "id": "E019",
+   "date": "2026-09-24",
+   "amount": 7987.01,
+   "label": "Shopify Payments payout",
+   "source": "shopify"
+  },
+  {
+   "id": "E036",
+   "date": "2026-09-24",
+   "amount": -11343.65,
+   "label": "3PL weekly fees (auto-debit)",
+   "source": "3pl"
+  },
+  {
+   "id": "E020",
+   "date": "2026-09-25",
+   "amount": 8647.81,
+   "label": "Shopify Payments payout",
+   "source": "shopify"
+  }
+ ],
+ "bills": [
+  {
+   "id": "B1801",
+   "vendor": "Harvest Botanicals",
+   "vendor_type": "Ingredients",
+   "invoice_no": "HAR-92212",
+   "po": "PO-3493",
+   "amount": 9701.23,
+   "issue_date": "2026-09-05",
+   "due_date": "2026-09-20",
+   "terms": "Net 15",
+   "discount_pct": 0,
+   "discount_by": null,
+   "approval": "approved",
+   "notes": [
+    {
+     "from": "vendor email",
+     "text": "Our remittance address for paper checks moved to a PO box in Reno. ACH details are unchanged."
+    }
+   ]
+  },
+  {
+   "id": "B1802",
+   "vendor": "Northline Freight",
+   "vendor_type": "LTL freight",
+   "invoice_no": "NOR-25007",
+   "po": "PO-3702",
+   "amount": 3145.09,
+   "issue_date": "2026-08-09",
+   "due_date": "2026-09-23",
+   "terms": "Net 45",
+   "discount_pct": 0,
+   "discount_by": null,
+   "approval": "approved",
+   "notes": [
+    {
+     "from": "vendor email",
+     "text": "Invoice reflects the rate card signed in September."
+    }
+   ]
+  },
+  {
+   "id": "B1803",
+   "vendor": "Brightwave Media",
+   "vendor_type": "Paid social agency",
+   "invoice_no": "BRI-37889",
+   "po": "PO-3076",
+   "amount": 31328.88,
+   "issue_date": "2026-08-06",
+   "due_date": "2026-09-20",
+   "terms": "Net 45",
+   "discount_pct": 0,
+   "discount_by": null,
+   "approval": "approved",
+   "notes": [
+    {
+     "from": "vendor email",
+     "text": "Approved by the ops lead after checking the receiving log."
+    }
+   ]
+  },
+  {
+   "id": "B1804",
+   "vendor": "Clearwater Co-Packing",
+   "vendor_type": "Co-packer",
+   "invoice_no": "CLE-64033",
+   "po": "PO-3372",
+   "amount": 34049.9,
+   "issue_date": "2026-08-13",
+   "due_date": "2026-09-12",
+   "terms": "Net 30",
+   "discount_pct": 0,
+   "discount_by": null,
+   "approval": "approved",
+   "notes": []
+  },
+  {
+   "id": "B1805",
+   "vendor": "Fresh Shelf Brokers",
+   "vendor_type": "Retail broker",
+   "invoice_no": "FRE-18882",
+   "po": "PO-3765",
+   "amount": 9525.98,
+   "issue_date": "2026-08-21",
+   "due_date": "2026-09-05",
+   "terms": "Net 15",
+   "discount_pct": 0,
+   "discount_by": null,
+   "approval": "approved",
+   "notes": [
+    {
+     "from": "vendor email",
+     "text": "New invoice template this month; nothing else changed."
+    }
+   ]
+  },
+  {
+   "id": "B1806",
+   "vendor": "Orbit Cloud",
+   "vendor_type": "Software",
+   "invoice_no": "ORB-95880",
+   "po": "PO-3070",
+   "amount": 25987.83,
+   "issue_date": "2026-08-16",
+   "due_date": "2026-09-30",
+   "terms": "Net 45",
+   "discount_pct": 0,
+   "discount_by": null,
+   "approval": "approved",
+   "notes": [
+    {
+     "from": "vendor email",
+     "text": "Shipment arrived two days late, but all units were received in good condition."
+    }
+   ]
+  },
+  {
+   "id": "B1807",
+   "vendor": "Summit Cans",
+   "vendor_type": "Aluminum cans",
+   "invoice_no": "SUM-43680",
+   "po": "PO-3514",
+   "amount": 2651.31,
+   "issue_date": "2026-08-04",
+   "due_date": "2026-09-18",
+   "terms": "Net 45",
+   "discount_pct": 0,
+   "discount_by": null,
+   "approval": "approved",
+   "notes": [
+    {
+     "from": "vendor email",
+     "text": "Shipment arrived two days late, but all units were received in good condition."
+    }
+   ]
+  },
+  {
+   "id": "B1808",
+   "vendor": "Clearwater Co-Packing",
+   "vendor_type": "Co-packer",
+   "invoice_no": "CLE-88011",
+   "po": "PO-3880",
+   "amount": 22821.29,
+   "issue_date": "2026-08-20",
+   "due_date": "2026-09-19",
+   "terms": "Net 30",
+   "discount_pct": 0,
+   "discount_by": null,
+   "approval": "pending",
+   "notes": []
+  },
+  {
+   "id": "B1809",
+   "vendor": "Brightwave Media",
+   "vendor_type": "Paid social agency",
+   "invoice_no": "BRI-95477",
+   "po": "PO-3250",
+   "amount": 6200.72,
+   "issue_date": "2026-08-11",
+   "due_date": "2026-09-10",
+   "terms": "Net 30",
+   "discount_pct": 0,
+   "discount_by": null,
+   "approval": "approved",
+   "notes": [
+    {
+     "from": "vendor email",
+     "text": "Monthly retainer, this month."
+    }
+   ]
+  },
+  {
+   "id": "B1810",
+   "vendor": "Brightwave Media",
+   "vendor_type": "Paid social agency",
+   "invoice_no": "BRI-66499",
+   "po": "PO-3388",
+   "amount": 6200.72,
+   "issue_date": "2026-08-23",
+   "due_date": "2026-09-22",
+   "terms": "Net 30",
+   "discount_pct": 0,
+   "discount_by": null,
+   "approval": "approved",
+   "notes": [
+    {
+     "from": "vendor email",
+     "text": "Monthly retainer, next month (billed in advance per contract)."
+    }
+   ]
+  }
+ ],
+ "week_notes": [
+  "Reminder: quarterly board pack due at month end."
+ ]
+}

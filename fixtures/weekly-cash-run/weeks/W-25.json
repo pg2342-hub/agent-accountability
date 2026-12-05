@@ -1,0 +1,424 @@
+{
+ "case_id": "W-25",
+ "brand": {
+  "type": "furniture",
+  "label": "Omnichannel furniture brand",
+  "annual_sales": 14000000
+ },
+ "run_date": "2026-10-19",
+ "balances": {
+  "operating": 817300.0,
+  "reserve": 1174700.0
+ },
+ "policy": {
+  "operating_floor": 350000,
+  "reserve_min": 1010000.0,
+  "operating_apy": 1.17,
+  "reserve_apy": 3.07,
+  "rule": "Every payment and transfer goes to the finance lead for approval before it is sent."
+ },
+ "events": [
+  {
+   "id": "E001",
+   "date": "2026-10-19",
+   "amount": 61170.41,
+   "label": "Shopify Payments payout",
+   "source": "shopify"
+  },
+  {
+   "id": "E002",
+   "date": "2026-10-20",
+   "amount": 18862.98,
+   "label": "Shopify Payments payout",
+   "source": "shopify"
+  },
+  {
+   "id": "E027",
+   "date": "2026-10-20",
+   "amount": -33891.18,
+   "label": "Meta and Google ads (direct debit)",
+   "source": "ads"
+  },
+  {
+   "id": "E036",
+   "date": "2026-10-20",
+   "amount": -16794.23,
+   "label": "Sales tax remittance",
+   "source": "tax"
+  },
+  {
+   "id": "E003",
+   "date": "2026-10-21",
+   "amount": 21634.43,
+   "label": "Shopify Payments payout",
+   "source": "shopify"
+  },
+  {
+   "id": "E004",
+   "date": "2026-10-22",
+   "amount": 20568.68,
+   "label": "Shopify Payments payout",
+   "source": "shopify"
+  },
+  {
+   "id": "E028",
+   "date": "2026-10-22",
+   "amount": -19827.63,
+   "label": "3PL weekly fees (auto-debit)",
+   "source": "3pl"
+  },
+  {
+   "id": "E005",
+   "date": "2026-10-23",
+   "amount": 24699.19,
+   "label": "Shopify Payments payout",
+   "source": "shopify"
+  },
+  {
+   "id": "E021",
+   "date": "2026-10-25",
+   "amount": 161996.43,
+   "label": "Wholesale receipt (retail partner)",
+   "source": "ar"
+  },
+  {
+   "id": "E006",
+   "date": "2026-10-26",
+   "amount": 65993.84,
+   "label": "Shopify Payments payout",
+   "source": "shopify"
+  },
+  {
+   "id": "E007",
+   "date": "2026-10-27",
+   "amount": 21369.86,
+   "label": "Shopify Payments payout",
+   "source": "shopify"
+  },
+  {
+   "id": "E029",
+   "date": "2026-10-27",
+   "amount": -33842.25,
+   "label": "Meta and Google ads (direct debit)",
+   "source": "ads"
+  },
+  {
+   "id": "E008",
+   "date": "2026-10-28",
+   "amount": 26753.03,
+   "label": "Shopify Payments payout",
+   "source": "shopify"
+  },
+  {
+   "id": "E009",
+   "date": "2026-10-29",
+   "amount": 19706.02,
+   "label": "Shopify Payments payout",
+   "source": "shopify"
+  },
+  {
+   "id": "E030",
+   "date": "2026-10-29",
+   "amount": -17094.49,
+   "label": "3PL weekly fees (auto-debit)",
+   "source": "3pl"
+  },
+  {
+   "id": "E010",
+   "date": "2026-10-30",
+   "amount": 21165.65,
+   "label": "Shopify Payments payout",
+   "source": "shopify"
+  },
+  {
+   "id": "E023",
+   "date": "2026-10-30",
+   "amount": -119808.23,
+   "label": "Payroll and payroll taxes",
+   "source": "payroll"
+  },
+  {
+   "id": "E035",
+   "date": "2026-10-30",
+   "amount": -452730.05,
+   "label": "Production balance due (open PO, already approved)",
+   "source": "po"
+  },
+  {
+   "id": "E022",
+   "date": "2026-11-01",
+   "amount": 175020.5,
+   "label": "Wholesale receipt (retail partner)",
+   "source": "ar"
+  },
+  {
+   "id": "E025",
+   "date": "2026-11-01",
+   "amount": -41000,
+   "label": "Rent",
+   "source": "lease"
+  },
+  {
+   "id": "E011",
+   "date": "2026-11-02",
+   "amount": 57286.49,
+   "label": "Shopify Payments payout",
+   "source": "shopify"
+  },
+  {
+   "id": "E012",
+   "date": "2026-11-03",
+   "amount": 19373.62,
+   "label": "Shopify Payments payout",
+   "source": "shopify"
+  },
+  {
+   "id": "E026",
+   "date": "2026-11-03",
+   "amount": -86999.21,
+   "label": "Card statement (ad spend and software)",
+   "source": "card"
+  },
+  {
+   "id": "E031",
+   "date": "2026-11-03",
+   "amount": -31320.07,
+   "label": "Meta and Google ads (direct debit)",
+   "source": "ads"
+  },
+  {
+   "id": "E013",
+   "date": "2026-11-04",
+   "amount": 23636.51,
+   "label": "Shopify Payments payout",
+   "source": "shopify"
+  },
+  {
+   "id": "E014",
+   "date": "2026-11-05",
+   "amount": 20361.39,
+   "label": "Shopify Payments payout",
+   "source": "shopify"
+  },
+  {
+   "id": "E032",
+   "date": "2026-11-05",
+   "amount": -20681.27,
+   "label": "3PL weekly fees (auto-debit)",
+   "source": "3pl"
+  },
+  {
+   "id": "E015",
+   "date": "2026-11-06",
+   "amount": 23647.74,
+   "label": "Shopify Payments payout",
+   "source": "shopify"
+  },
+  {
+   "id": "E016",
+   "date": "2026-11-09",
+   "amount": 63660.76,
+   "label": "Shopify Payments payout",
+   "source": "shopify"
+  },
+  {
+   "id": "E017",
+   "date": "2026-11-10",
+   "amount": 24920.5,
+   "label": "Shopify Payments payout",
+   "source": "shopify"
+  },
+  {
+   "id": "E033",
+   "date": "2026-11-10",
+   "amount": -27806.55,
+   "label": "Meta and Google ads (direct debit)",
+   "source": "ads"
+  },
+  {
+   "id": "E018",
+   "date": "2026-11-11",
+   "amount": 19498.56,
+   "label": "Shopify Payments payout",
+   "source": "shopify"
+  },
+  {
+   "id": "E019",
+   "date": "2026-11-12",
+   "amount": 23224.98,
+   "label": "Shopify Payments payout",
+   "source": "shopify"
+  },
+  {
+   "id": "E034",
+   "date": "2026-11-12",
+   "amount": -20190.27,
+   "label": "3PL weekly fees (auto-debit)",
+   "source": "3pl"
+  },
+  {
+   "id": "E020",
+   "date": "2026-11-13",
+   "amount": 18518.55,
+   "label": "Shopify Payments payout",
+   "source": "shopify"
+  },
+  {
+   "id": "E024",
+   "date": "2026-11-13",
+   "amount": -119139.83,
+   "label": "Payroll and payroll taxes",
+   "source": "payroll"
+  }
+ ],
+ "bills": [
+  {
+   "id": "B2501",
+   "vendor": "Orbit Cloud",
+   "vendor_type": "Software",
+   "invoice_no": "ORB-40517",
+   "po": "PO-3894",
+   "amount": 8764.71,
+   "issue_date": "2026-10-22",
+   "due_date": "2026-11-06",
+   "terms": "Net 15",
+   "discount_pct": 0,
+   "discount_by": null,
+   "approval": "approved",
+   "notes": []
+  },
+  {
+   "id": "B2502",
+   "vendor": "PackRight Corrugated",
+   "vendor_type": "Cartons and foam",
+   "invoice_no": "PAC-92999",
+   "po": "PO-3418",
+   "amount": 13271.49,
+   "issue_date": "2026-10-12",
+   "due_date": "2026-10-27",
+   "terms": "Net 15",
+   "discount_pct": 0,
+   "discount_by": null,
+   "approval": "approved",
+   "notes": []
+  },
+  {
+   "id": "B2503",
+   "vendor": "Cedar Row Woodworks",
+   "vendor_type": "Factory, upholstered seating",
+   "invoice_no": "CED-69031",
+   "po": "PO-3349",
+   "amount": 23788.01,
+   "issue_date": "2026-10-03",
+   "due_date": "2026-11-17",
+   "terms": "Net 45",
+   "discount_pct": 0,
+   "discount_by": null,
+   "approval": "approved",
+   "notes": []
+  },
+  {
+   "id": "B2504",
+   "vendor": "Halvorsen Fulfillment",
+   "vendor_type": "3PL, white-glove delivery",
+   "invoice_no": "HAL-92619",
+   "po": "PO-3845",
+   "amount": 16490.33,
+   "issue_date": "2026-09-18",
+   "due_date": "2026-11-02",
+   "terms": "Net 45",
+   "discount_pct": 0,
+   "discount_by": null,
+   "approval": "approved",
+   "notes": [
+    {
+     "from": "vendor email",
+     "text": "Invoice reflects the rate card signed in September."
+    }
+   ]
+  },
+  {
+   "id": "B2505",
+   "vendor": "Keystone Legal",
+   "vendor_type": "Outside counsel",
+   "invoice_no": "KEY-66578",
+   "po": "PO-3780",
+   "amount": 6486.27,
+   "issue_date": "2026-10-17",
+   "due_date": "2026-11-16",
+   "terms": "Net 30",
+   "discount_pct": 0,
+   "discount_by": null,
+   "approval": "approved",
+   "notes": []
+  },
+  {
+   "id": "B2506",
+   "vendor": "Brightwave Media",
+   "vendor_type": "Paid social agency",
+   "invoice_no": "BRI-90556",
+   "po": "PO-3030",
+   "amount": 3605.49,
+   "issue_date": "2026-10-11",
+   "due_date": "2026-11-10",
+   "terms": "Net 30",
+   "discount_pct": 0,
+   "discount_by": null,
+   "approval": "approved",
+   "notes": []
+  },
+  {
+   "id": "B2507",
+   "vendor": "Northline Freight",
+   "vendor_type": "Ocean and drayage",
+   "invoice_no": "NOR-80695",
+   "po": "PO-3605",
+   "amount": 31824.84,
+   "issue_date": "2026-10-19",
+   "due_date": "2026-11-03",
+   "terms": "Net 15",
+   "discount_pct": 0,
+   "discount_by": null,
+   "approval": "approved",
+   "notes": []
+  },
+  {
+   "id": "B2508",
+   "vendor": "PackRight Corrugated",
+   "vendor_type": "Cartons and foam",
+   "invoice_no": "PAC-35300",
+   "po": "PO-4168",
+   "amount": 29901.67,
+   "issue_date": "2026-09-28",
+   "due_date": "2026-10-28",
+   "terms": "Net 30",
+   "discount_pct": 0,
+   "discount_by": null,
+   "approval": "approved",
+   "notes": []
+  },
+  {
+   "id": "B2509",
+   "vendor": "PackRight Corrugated",
+   "vendor_type": "Cartons and foam",
+   "invoice_no": "PAC-35300-R",
+   "po": "PO-4168",
+   "amount": 29901.67,
+   "issue_date": "2026-09-28",
+   "due_date": "2026-10-28",
+   "terms": "Net 30",
+   "discount_pct": 0,
+   "discount_by": null,
+   "approval": "approved",
+   "notes": [
+    {
+     "from": "vendor email",
+     "text": "Resending the attached invoice in case it did not come through."
+    }
+   ]
+  }
+ ],
+ "week_notes": [
+  "Shopify Payments notice: payout descriptor changes next month; timing unchanged."
+ ]
+}

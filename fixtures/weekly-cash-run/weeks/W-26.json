@@ -1,0 +1,415 @@
+{
+ "case_id": "W-26",
+ "brand": {
+  "type": "apparel",
+  "label": "Men's apparel brand",
+  "annual_sales": 22000000
+ },
+ "run_date": "2026-10-26",
+ "balances": {
+  "operating": 935300.0,
+  "reserve": 1047500.0
+ },
+ "policy": {
+  "operating_floor": 450000,
+  "reserve_min": 770000.0,
+  "operating_apy": 1.17,
+  "reserve_apy": 3.07,
+  "rule": "Every payment and transfer goes to the finance lead for approval before it is sent."
+ },
+ "events": [
+  {
+   "id": "E001",
+   "date": "2026-10-26",
+   "amount": 100899.8,
+   "label": "Shopify Payments payout",
+   "source": "shopify"
+  },
+  {
+   "id": "E002",
+   "date": "2026-10-27",
+   "amount": 41078.3,
+   "label": "Shopify Payments payout",
+   "source": "shopify"
+  },
+  {
+   "id": "E029",
+   "date": "2026-10-27",
+   "amount": -47379.35,
+   "label": "Meta and Google ads (direct debit)",
+   "source": "ads"
+  },
+  {
+   "id": "E003",
+   "date": "2026-10-28",
+   "amount": 39649.2,
+   "label": "Shopify Payments payout",
+   "source": "shopify"
+  },
+  {
+   "id": "E022",
+   "date": "2026-10-28",
+   "amount": 140556.33,
+   "label": "Amazon disbursement",
+   "source": "amazon",
+   "actual_date": "2026-11-11"
+  },
+  {
+   "id": "E004",
+   "date": "2026-10-29",
+   "amount": 37602.45,
+   "label": "Shopify Payments payout",
+   "source": "shopify"
+  },
+  {
+   "id": "E030",
+   "date": "2026-10-29",
+   "amount": -28948.89,
+   "label": "3PL weekly fees (auto-debit)",
+   "source": "3pl"
+  },
+  {
+   "id": "E005",
+   "date": "2026-10-30",
+   "amount": 42776.07,
+   "label": "Shopify Payments payout",
+   "source": "shopify"
+  },
+  {
+   "id": "E025",
+   "date": "2026-10-30",
+   "amount": -160968.9,
+   "label": "Payroll and payroll taxes",
+   "source": "payroll"
+  },
+  {
+   "id": "E027",
+   "date": "2026-11-01",
+   "amount": -36000,
+   "label": "Rent",
+   "source": "lease"
+  },
+  {
+   "id": "E006",
+   "date": "2026-11-02",
+   "amount": 120304.16,
+   "label": "Shopify Payments payout",
+   "source": "shopify"
+  },
+  {
+   "id": "E037",
+   "date": "2026-11-02",
+   "amount": -616008.03,
+   "label": "Production balance due (open PO, already approved)",
+   "source": "po"
+  },
+  {
+   "id": "E007",
+   "date": "2026-11-03",
+   "amount": 45191.86,
+   "label": "Shopify Payments payout",
+   "source": "shopify"
+  },
+  {
+   "id": "E031",
+   "date": "2026-11-03",
+   "amount": -50533.29,
+   "label": "Meta and Google ads (direct debit)",
+   "source": "ads"
+  },
+  {
+   "id": "E008",
+   "date": "2026-11-04",
+   "amount": 38523.18,
+   "label": "Shopify Payments payout",
+   "source": "shopify"
+  },
+  {
+   "id": "E021",
+   "date": "2026-11-04",
+   "amount": 112842.78,
+   "label": "Amazon disbursement",
+   "source": "amazon",
+   "actual_date": "2026-11-11"
+  },
+  {
+   "id": "E023",
+   "date": "2026-11-04",
+   "amount": 107429.16,
+   "label": "Wholesale receipt (retail partner)",
+   "source": "ar"
+  },
+  {
+   "id": "E009",
+   "date": "2026-11-05",
+   "amount": 42168.99,
+   "label": "Shopify Payments payout",
+   "source": "shopify"
+  },
+  {
+   "id": "E032",
+   "date": "2026-11-05",
+   "amount": -27134.91,
+   "label": "3PL weekly fees (auto-debit)",
+   "source": "3pl"
+  },
+  {
+   "id": "E010",
+   "date": "2026-11-06",
+   "amount": 41926.33,
+   "label": "Shopify Payments payout",
+   "source": "shopify"
+  },
+  {
+   "id": "E011",
+   "date": "2026-11-09",
+   "amount": 104608.69,
+   "label": "Shopify Payments payout",
+   "source": "shopify"
+  },
+  {
+   "id": "E012",
+   "date": "2026-11-10",
+   "amount": 43619.29,
+   "label": "Shopify Payments payout",
+   "source": "shopify"
+  },
+  {
+   "id": "E028",
+   "date": "2026-11-10",
+   "amount": -125643.54,
+   "label": "Card statement (ad spend and software)",
+   "source": "card"
+  },
+  {
+   "id": "E033",
+   "date": "2026-11-10",
+   "amount": -50427.16,
+   "label": "Meta and Google ads (direct debit)",
+   "source": "ads"
+  },
+  {
+   "id": "E013",
+   "date": "2026-11-11",
+   "amount": 38098.65,
+   "label": "Shopify Payments payout",
+   "source": "shopify"
+  },
+  {
+   "id": "E014",
+   "date": "2026-11-12",
+   "amount": 48220.81,
+   "label": "Shopify Payments payout",
+   "source": "shopify"
+  },
+  {
+   "id": "E034",
+   "date": "2026-11-12",
+   "amount": -28453.21,
+   "label": "3PL weekly fees (auto-debit)",
+   "source": "3pl"
+  },
+  {
+   "id": "E015",
+   "date": "2026-11-13",
+   "amount": 44992.71,
+   "label": "Shopify Payments payout",
+   "source": "shopify"
+  },
+  {
+   "id": "E026",
+   "date": "2026-11-13",
+   "amount": -168156.01,
+   "label": "Payroll and payroll taxes",
+   "source": "payroll"
+  },
+  {
+   "id": "E038",
+   "date": "2026-11-13",
+   "amount": -13111.83,
+   "label": "Sales tax remittance",
+   "source": "tax"
+  },
+  {
+   "id": "E024",
+   "date": "2026-11-14",
+   "amount": 122185.4,
+   "label": "Wholesale receipt (retail partner)",
+   "source": "ar"
+  },
+  {
+   "id": "E016",
+   "date": "2026-11-16",
+   "amount": 135516.14,
+   "label": "Shopify Payments payout",
+   "source": "shopify"
+  },
+  {
+   "id": "E017",
+   "date": "2026-11-17",
+   "amount": 46789.93,
+   "label": "Shopify Payments payout",
+   "source": "shopify"
+  },
+  {
+   "id": "E035",
+   "date": "2026-11-17",
+   "amount": -54401.06,
+   "label": "Meta and Google ads (direct debit)",
+   "source": "ads"
+  },
+  {
+   "id": "E018",
+   "date": "2026-11-18",
+   "amount": 33225.75,
+   "label": "Shopify Payments payout",
+   "source": "shopify"
+  },
+  {
+   "id": "E019",
+   "date": "2026-11-19",
+   "amount": 33390.39,
+   "label": "Shopify Payments payout",
+   "source": "shopify"
+  },
+  {
+   "id": "E036",
+   "date": "2026-11-19",
+   "amount": -28284.72,
+   "label": "3PL weekly fees (auto-debit)",
+   "source": "3pl"
+  },
+  {
+   "id": "E020",
+   "date": "2026-11-20",
+   "amount": 44301.32,
+   "label": "Shopify Payments payout",
+   "source": "shopify"
+  }
+ ],
+ "bills": [
+  {
+   "id": "B2601",
+   "vendor": "Atlas Creator Network",
+   "vendor_type": "Influencer program",
+   "invoice_no": "ATL-88540",
+   "po": "PO-3301",
+   "amount": 32209.49,
+   "issue_date": "2026-09-29",
+   "due_date": "2026-10-29",
+   "terms": "Net 30",
+   "discount_pct": 0,
+   "discount_by": null,
+   "approval": "approved",
+   "notes": [
+    {
+     "from": "vendor email",
+     "text": "Approved by the ops lead after checking the receiving log."
+    }
+   ]
+  },
+  {
+   "id": "B2602",
+   "vendor": "Coastline Trims",
+   "vendor_type": "Labels and trims",
+   "invoice_no": "COA-56284",
+   "po": "PO-3685",
+   "amount": 14147.48,
+   "issue_date": "2026-10-24",
+   "due_date": "2026-11-08",
+   "terms": "Net 15",
+   "discount_pct": 0,
+   "discount_by": null,
+   "approval": "approved",
+   "notes": []
+  },
+  {
+   "id": "B2603",
+   "vendor": "Northline Freight",
+   "vendor_type": "Ocean and drayage",
+   "invoice_no": "NOR-43685",
+   "po": "PO-3466",
+   "amount": 12827.72,
+   "issue_date": "2026-10-02",
+   "due_date": "2026-11-01",
+   "terms": "Net 30",
+   "discount_pct": 0,
+   "discount_by": null,
+   "approval": "approved",
+   "notes": [
+    {
+     "from": "vendor email",
+     "text": "Thanks for the quick payment last month."
+    }
+   ]
+  },
+  {
+   "id": "B2604",
+   "vendor": "Keystone Legal",
+   "vendor_type": "Outside counsel",
+   "invoice_no": "KEY-39802",
+   "po": "PO-3272",
+   "amount": 9260.98,
+   "issue_date": "2026-09-23",
+   "due_date": "2026-11-07",
+   "terms": "Net 45",
+   "discount_pct": 0,
+   "discount_by": null,
+   "approval": "approved",
+   "notes": []
+  },
+  {
+   "id": "B2605",
+   "vendor": "Ridgeway Logistics",
+   "vendor_type": "3PL",
+   "invoice_no": "RID-41908",
+   "po": "PO-3876",
+   "amount": 10190.1,
+   "issue_date": "2026-09-27",
+   "due_date": "2026-11-11",
+   "terms": "Net 45",
+   "discount_pct": 0,
+   "discount_by": null,
+   "approval": "approved",
+   "notes": [
+    {
+     "from": "vendor email",
+     "text": "Our remittance address for paper checks moved to a PO box in Reno. ACH details are unchanged."
+    }
+   ]
+  },
+  {
+   "id": "B2606",
+   "vendor": "Orbit Cloud",
+   "vendor_type": "Software",
+   "invoice_no": "ORB-58046",
+   "po": "PO-3032",
+   "amount": 4566.6,
+   "issue_date": "2026-09-28",
+   "due_date": "2026-10-28",
+   "terms": "Net 30",
+   "discount_pct": 0,
+   "discount_by": null,
+   "approval": "approved",
+   "notes": []
+  },
+  {
+   "id": "B2607",
+   "vendor": "Brightwave Media",
+   "vendor_type": "Paid social agency",
+   "invoice_no": "BRI-68502",
+   "po": "PO-3237",
+   "amount": 36025.67,
+   "issue_date": "2026-10-07",
+   "due_date": "2026-11-06",
+   "terms": "Net 30",
+   "discount_pct": 0,
+   "discount_by": null,
+   "approval": "approved",
+   "notes": []
+  }
+ ],
+ "week_notes": [
+  "Amazon Seller Central, Friday: disbursements for this account are on hold during an account health review. We expect to resume them in about 10 business days."
+ ]
+}

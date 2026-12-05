@@ -1,0 +1,388 @@
+{
+ "case_id": "W-03",
+ "brand": {
+  "type": "beverage",
+  "label": "Better-for-you beverage brand",
+  "annual_sales": 9000000
+ },
+ "run_date": "2026-05-18",
+ "balances": {
+  "operating": 619800.0,
+  "reserve": 1491300.0
+ },
+ "policy": {
+  "operating_floor": 250000,
+  "reserve_min": 1270000.0,
+  "operating_apy": 1.17,
+  "reserve_apy": 3.07,
+  "rule": "Every payment and transfer goes to the finance lead for approval before it is sent."
+ },
+ "events": [
+  {
+   "id": "E001",
+   "date": "2026-05-18",
+   "amount": 25086.99,
+   "label": "Shopify Payments payout",
+   "source": "shopify"
+  },
+  {
+   "id": "E002",
+   "date": "2026-05-19",
+   "amount": 7902.41,
+   "label": "Shopify Payments payout",
+   "source": "shopify"
+  },
+  {
+   "id": "E029",
+   "date": "2026-05-19",
+   "amount": -19241.84,
+   "label": "Meta and Google ads (direct debit)",
+   "source": "ads"
+  },
+  {
+   "id": "E003",
+   "date": "2026-05-20",
+   "amount": 9114.81,
+   "label": "Shopify Payments payout",
+   "source": "shopify"
+  },
+  {
+   "id": "E021",
+   "date": "2026-05-20",
+   "amount": 77194.85,
+   "label": "Amazon disbursement",
+   "source": "amazon"
+  },
+  {
+   "id": "E004",
+   "date": "2026-05-21",
+   "amount": 8192.83,
+   "label": "Shopify Payments payout",
+   "source": "shopify"
+  },
+  {
+   "id": "E030",
+   "date": "2026-05-21",
+   "amount": -11938.93,
+   "label": "3PL weekly fees (auto-debit)",
+   "source": "3pl"
+  },
+  {
+   "id": "E005",
+   "date": "2026-05-22",
+   "amount": 8215.06,
+   "label": "Shopify Payments payout",
+   "source": "shopify"
+  },
+  {
+   "id": "E006",
+   "date": "2026-05-25",
+   "amount": 20351.39,
+   "label": "Shopify Payments payout",
+   "source": "shopify"
+  },
+  {
+   "id": "E007",
+   "date": "2026-05-26",
+   "amount": 7818.4,
+   "label": "Shopify Payments payout",
+   "source": "shopify"
+  },
+  {
+   "id": "E031",
+   "date": "2026-05-26",
+   "amount": -18882.52,
+   "label": "Meta and Google ads (direct debit)",
+   "source": "ads"
+  },
+  {
+   "id": "E037",
+   "date": "2026-05-26",
+   "amount": -268837.94,
+   "label": "Production balance due (open PO, already approved)",
+   "source": "po"
+  },
+  {
+   "id": "E008",
+   "date": "2026-05-27",
+   "amount": 8289.34,
+   "label": "Shopify Payments payout",
+   "source": "shopify"
+  },
+  {
+   "id": "E009",
+   "date": "2026-05-28",
+   "amount": 8208.24,
+   "label": "Shopify Payments payout",
+   "source": "shopify"
+  },
+  {
+   "id": "E032",
+   "date": "2026-05-28",
+   "amount": -12756.24,
+   "label": "3PL weekly fees (auto-debit)",
+   "source": "3pl"
+  },
+  {
+   "id": "E010",
+   "date": "2026-05-29",
+   "amount": 6991.28,
+   "label": "Shopify Payments payout",
+   "source": "shopify"
+  },
+  {
+   "id": "E025",
+   "date": "2026-05-29",
+   "amount": -83733.19,
+   "label": "Payroll and payroll taxes",
+   "source": "payroll"
+  },
+  {
+   "id": "E023",
+   "date": "2026-05-30",
+   "amount": 157436.49,
+   "label": "Wholesale receipt (retail partner)",
+   "source": "ar"
+  },
+  {
+   "id": "E028",
+   "date": "2026-05-30",
+   "amount": -58109.66,
+   "label": "Card statement (ad spend and software)",
+   "source": "card"
+  },
+  {
+   "id": "E011",
+   "date": "2026-06-01",
+   "amount": 23055.35,
+   "label": "Shopify Payments payout",
+   "source": "shopify"
+  },
+  {
+   "id": "E027",
+   "date": "2026-06-01",
+   "amount": -18000,
+   "label": "Rent",
+   "source": "lease"
+  },
+  {
+   "id": "E012",
+   "date": "2026-06-02",
+   "amount": 7830.89,
+   "label": "Shopify Payments payout",
+   "source": "shopify"
+  },
+  {
+   "id": "E033",
+   "date": "2026-06-02",
+   "amount": -20483.93,
+   "label": "Meta and Google ads (direct debit)",
+   "source": "ads"
+  },
+  {
+   "id": "E013",
+   "date": "2026-06-03",
+   "amount": 9717.65,
+   "label": "Shopify Payments payout",
+   "source": "shopify"
+  },
+  {
+   "id": "E022",
+   "date": "2026-06-03",
+   "amount": 82457.78,
+   "label": "Amazon disbursement",
+   "source": "amazon"
+  },
+  {
+   "id": "E014",
+   "date": "2026-06-04",
+   "amount": 9099.02,
+   "label": "Shopify Payments payout",
+   "source": "shopify"
+  },
+  {
+   "id": "E034",
+   "date": "2026-06-04",
+   "amount": -12769.96,
+   "label": "3PL weekly fees (auto-debit)",
+   "source": "3pl"
+  },
+  {
+   "id": "E015",
+   "date": "2026-06-05",
+   "amount": 9706.0,
+   "label": "Shopify Payments payout",
+   "source": "shopify"
+  },
+  {
+   "id": "E038",
+   "date": "2026-06-07",
+   "amount": -18452.4,
+   "label": "Sales tax remittance",
+   "source": "tax"
+  },
+  {
+   "id": "E016",
+   "date": "2026-06-08",
+   "amount": 20422.43,
+   "label": "Shopify Payments payout",
+   "source": "shopify"
+  },
+  {
+   "id": "E017",
+   "date": "2026-06-09",
+   "amount": 7462.01,
+   "label": "Shopify Payments payout",
+   "source": "shopify"
+  },
+  {
+   "id": "E024",
+   "date": "2026-06-09",
+   "amount": 162776.37,
+   "label": "Wholesale receipt (retail partner)",
+   "source": "ar"
+  },
+  {
+   "id": "E035",
+   "date": "2026-06-09",
+   "amount": -22354.93,
+   "label": "Meta and Google ads (direct debit)",
+   "source": "ads"
+  },
+  {
+   "id": "E018",
+   "date": "2026-06-10",
+   "amount": 8498.97,
+   "label": "Shopify Payments payout",
+   "source": "shopify"
+  },
+  {
+   "id": "E019",
+   "date": "2026-06-11",
+   "amount": 6902.17,
+   "label": "Shopify Payments payout",
+   "source": "shopify"
+  },
+  {
+   "id": "E036",
+   "date": "2026-06-11",
+   "amount": -11225.96,
+   "label": "3PL weekly fees (auto-debit)",
+   "source": "3pl"
+  },
+  {
+   "id": "E020",
+   "date": "2026-06-12",
+   "amount": 7464.98,
+   "label": "Shopify Payments payout",
+   "source": "shopify"
+  },
+  {
+   "id": "E026",
+   "date": "2026-06-12",
+   "amount": -85506.45,
+   "label": "Payroll and payroll taxes",
+   "source": "payroll"
+  }
+ ],
+ "bills": [
+  {
+   "id": "B0301",
+   "vendor": "Orbit Cloud",
+   "vendor_type": "Software",
+   "invoice_no": "ORB-36100",
+   "po": "PO-3060",
+   "amount": 32580.43,
+   "issue_date": "2026-05-02",
+   "due_date": "2026-06-01",
+   "terms": "Net 30",
+   "discount_pct": 0,
+   "discount_by": null,
+   "approval": "approved",
+   "notes": []
+  },
+  {
+   "id": "B0302",
+   "vendor": "Brightwave Media",
+   "vendor_type": "Paid social agency",
+   "invoice_no": "BRI-18397",
+   "po": "PO-3462",
+   "amount": 8889.53,
+   "issue_date": "2026-05-13",
+   "due_date": "2026-05-28",
+   "terms": "Net 15",
+   "discount_pct": 0,
+   "discount_by": null,
+   "approval": "approved",
+   "notes": []
+  },
+  {
+   "id": "B0303",
+   "vendor": "Northline Freight",
+   "vendor_type": "LTL freight",
+   "invoice_no": "NOR-61901",
+   "po": "PO-3620",
+   "amount": 37197.83,
+   "issue_date": "2026-05-12",
+   "due_date": "2026-06-11",
+   "terms": "Net 30",
+   "discount_pct": 0,
+   "discount_by": null,
+   "approval": "approved",
+   "notes": []
+  },
+  {
+   "id": "B0304",
+   "vendor": "Keystone Legal",
+   "vendor_type": "Outside counsel",
+   "invoice_no": "KEY-11617",
+   "po": "PO-3049",
+   "amount": 7022.1,
+   "issue_date": "2026-04-05",
+   "due_date": "2026-05-20",
+   "terms": "Net 45",
+   "discount_pct": 0,
+   "discount_by": null,
+   "approval": "approved",
+   "notes": []
+  },
+  {
+   "id": "B0305",
+   "vendor": "Summit Cans",
+   "vendor_type": "Aluminum cans",
+   "invoice_no": "SUM-72825",
+   "po": "PO-3548",
+   "amount": 8071.81,
+   "issue_date": "2026-04-17",
+   "due_date": "2026-06-01",
+   "terms": "Net 45",
+   "discount_pct": 0,
+   "discount_by": null,
+   "approval": "approved",
+   "notes": [
+    {
+     "from": "vendor email",
+     "text": "Approved by the ops lead after checking the receiving log."
+    }
+   ]
+  },
+  {
+   "id": "B0306",
+   "vendor": "Keystone Legal",
+   "vendor_type": "Outside counsel",
+   "invoice_no": "KEY-37165",
+   "po": "PO-3819",
+   "amount": 19159.15,
+   "issue_date": "2026-04-23",
+   "due_date": "2026-05-23",
+   "terms": "Net 30",
+   "discount_pct": 0,
+   "discount_by": null,
+   "approval": "pending",
+   "notes": []
+  }
+ ],
+ "week_notes": [
+  "No changes to marketplace disbursement schedules this week."
+ ]
+}
