@@ -16,6 +16,7 @@ export interface TourActions {
   prefill: (t: string) => void;
   prefillHandoff: (to: string, note: string) => void;
   openTab: (t: "plan" | "audit") => void;
+  openRoom: () => void;
 }
 
 interface Ctx {
@@ -23,9 +24,10 @@ interface Ctx {
   events: Ev[];
   me: string;
   teammate: string;
+  lead: string; // the visitor's own person (the run's creator)
 }
 interface Step {
-  target?: string; // data-tour value to point at; none = a centred card
+  target?: string | string[]; // data-tour value(s) to point at, first one found wins; none = a centred card
   title: string;
   body: (c: Ctx) => ReactNode;
   doneWhen?: (c: Ctx) => boolean; // the visitor's action finishes the step
@@ -38,6 +40,8 @@ interface Step {
 const has = (c: Ctx, f: (e: Ev) => boolean) => c.events.some(f);
 const done = (c: Ctx) => c.meta.status === "done";
 const steeredHold = (c: Ctx) => has(c, (e) => e.kind === "human.steer" && new RegExp(`^hold\\s+${TOUR_BILL}\\b`, "i").test(e.text));
+const sweptBy = (c: Ctx, who: string) =>
+  has(c, (e) => e.kind === "steer.applied" && e.data?.sweep !== undefined && c.events.find((x) => x.seq === e.cause)?.author === who);
 const holdApplied = (c: Ctx) => has(c, (e) => e.kind === "steer.applied" && e.data?.bill_id === TOUR_BILL && e.data?.action === "hold");
 
 const STEPS: Step[] = [
@@ -46,7 +50,7 @@ const STEPS: Step[] = [
     body: (c) => (
       <>
         An agent drafts which of a furniture brand&rsquo;s bills to pay this week, replaying a plan <b>Claude</b> wrote. You are <b>{c.me}</b>, the finance
-        lead: you have control, so only you can message the agent, and you approve payments. <b>{c.teammate}</b>, a teammate, is here too. About two minutes.
+        lead: you have control, so only you can message the agent, and you approve payments. <b>{c.teammate}</b>, a teammate, is here too. About three minutes.
       </>
     ),
     next: "Start the run",
@@ -124,25 +128,61 @@ const STEPS: Step[] = [
     hint: () => "Click Hand over control",
   },
   {
-    target: "chart",
-    title: "Watch the forecast move",
+    target: ["room", "presence"],
+    title: "See it from Marco's side",
     body: (c) => (
       <>
-        {c.teammate} is trimming the reserve sweep. This line is projected operating cash for the next four weeks under the plan as it stands; the dashed line
-        is the floor. It redraws with every change.
+        Everyone in the run is listed here, with their role and who has control. This demo runs in your browser, so you can take anyone&rsquo;s seat. Click{" "}
+        <b>Be {c.teammate}</b>.
+      </>
+    ),
+    onEnter: (_c, a) => a.openRoom(),
+    doneWhen: (c) => c.me === c.teammate || done(c),
+    hint: (c) => `Click Be ${c.teammate}`,
+  },
+  {
+    target: "composer",
+    title: "Now you're Marco",
+    body: () => (
+      <>
+        You have control, so you can message the agent. Marco wants to keep more cash on hand until Brightwave is sorted. Send{" "}
+        <span className="mono">sweep 100000</span>; it&rsquo;s filled in. The <b>Adjust the sweep</b> quick action writes the same thing.
+      </>
+    ),
+    onEnter: (_c, a) => a.prefill("sweep 100000"),
+    doneWhen: (c) => sweptBy(c, c.teammate) || done(c),
+    hint: () => "Press Send",
+  },
+  {
+    target: "chart",
+    title: "Watch the forecast move",
+    body: () => (
+      <>
+        This line is projected operating cash for the next four weeks under the plan as it stands; the dashed line is the floor. It moved with Marco&rsquo;s
+        change, and it redraws with every change anyone makes.
       </>
     ),
     onEnter: (_c, a) => a.openTab("plan"),
-    waitFor: (c) => has(c, (e) => e.kind === "steer.applied" && e.data?.sweep !== undefined) || done(c),
-    hint: (c) => `Waiting for ${c.teammate}'s message`,
+  },
+  {
+    target: ["room", "presence"],
+    title: "Marco can't release money",
+    body: (c) => (
+      <>
+        {c.teammate} is a steerer: he can message the agent, but only approvers can release payments. Switch back to <b>{c.lead}</b>, the approver.
+      </>
+    ),
+    onEnter: (_c, a) => a.openRoom(),
+    doneWhen: (c) => c.me === c.lead,
+    hint: (c) => `Click Be ${c.lead}`,
   },
   {
     target: "approvals",
     title: "Money waits for an approver",
     body: () => (
       <>
-        Only approvers can release money, with or without control. Approve or deny each request right in the conversation; a denial needs a reason. If
-        someone changes the plan while a request is open, it is withdrawn and asked again.
+        Approve or deny each request right in the conversation; a denial needs a reason. Approvers decide with or without control. If someone changes the
+        plan while a request is open, it is withdrawn and asked again.
       </>
     ),
     doneWhen: done,
@@ -165,10 +205,15 @@ const STEPS: Step[] = [
   },
 ];
 
-function rectOf(target?: string) {
-  if (!target) return null;
-  const el = document.querySelector(`[data-tour="${target}"]`);
-  return el ? el.getBoundingClientRect() : null;
+function elOf(target?: string | string[]) {
+  for (const t of [target ?? []].flat()) {
+    const el = document.querySelector(`[data-tour="${t}"]`);
+    if (el) return el;
+  }
+  return null;
+}
+function rectOf(target?: string | string[]) {
+  return elOf(target)?.getBoundingClientRect() ?? null;
 }
 
 export function Tour({
@@ -187,7 +232,8 @@ export function Tour({
   const { step, setStep } = ctl;
   const s = STEPS[step];
   const teammate = meta.participants.find((p) => p.simulated)?.name ?? "Marco";
-  const c: Ctx = { meta, events, me: me.name, teammate };
+  const lead = String(events.find((e) => e.kind === "session.started")?.data?.owner ?? me.name);
+  const c: Ctx = { meta, events, me: me.name, teammate, lead };
   const [rect, setRect] = useState<DOMRect | null>(null);
 
   // run a step's setup once when it opens
@@ -195,6 +241,7 @@ export function Tour({
   useEffect(() => {
     if (!s?.onEnter || entered.current === step) return;
     entered.current = step;
+    if (s.doneWhen?.(c)) return; // already done, e.g. right after switching seats
     s.onEnter(c, actions);
   });
 
@@ -212,7 +259,7 @@ export function Tour({
       const r = rectOf(s.target);
       if (r && !scrolled) {
         scrolled = true;
-        if (r.top < 60 || r.bottom > innerHeight - 40) document.querySelector(`[data-tour="${s.target}"]`)?.scrollIntoView({ block: "center", behavior: "smooth" });
+        if (r.top < 60 || r.bottom > innerHeight - 40) elOf(s.target)?.scrollIntoView({ block: "center", behavior: "smooth" });
       }
       setRect((old) => (old && r && old.x === r.x && old.y === r.y && old.width === r.width && old.height === r.height ? old : r));
       raf = requestAnimationFrame(tick);

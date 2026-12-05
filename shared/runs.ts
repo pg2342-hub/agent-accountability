@@ -80,27 +80,21 @@ export function buildRun(id: string, spec: RunSpec, lib: Library): BuiltRun {
   return { session: s, run: () => runCashRun(s, week, plan, { stepMs: TOUR_STEP_MS, intro, noteLabel: "Claude's original note, written before any changes by people" }), autostart: false };
 }
 
-/** Marco flags a fraud call once the run starts, and trims the sweep once he holds the baton. */
+/** Marco flags a fraud call once the run starts. After the handoff, the visitor plays Marco. */
 function tourScript(s: Session, marco: string) {
   let warned = false;
-  let acted = false;
-  const later = (ms: number, f: () => void) => setTimeout(f, ms);
   s.subscribe((sig) => {
-    if (sig.type !== "event") return;
-    const e = sig.ev;
-    if (!warned && e.kind === "agent.note" && e.author === "agent") {
+    if (sig.type !== "event" || warned) return;
+    if (sig.ev.kind === "agent.note" && sig.ev.author === "agent") {
       warned = true;
-      later(2200, () =>
-        s.comment(
-          marco,
-          `Brightwave Media's controller just called me back. They never sent the note about a new PO box in Reno on ${TOUR_BILL}. Someone may be trying to redirect that payment. Can we hold ${TOUR_BILL} until I verify?`,
-        ),
+      setTimeout(
+        () =>
+          s.comment(
+            marco,
+            `Brightwave Media's controller just called me back. They never sent the note about a new PO box in Reno on ${TOUR_BILL}. Someone may be trying to redirect that payment. Can we hold ${TOUR_BILL} until I verify?`,
+          ),
+        2200,
       );
-    }
-    if (!acted && e.kind === "baton.handed" && e.data?.to === marco) {
-      acted = true;
-      later(1800, () => s.comment(marco, "Got control, thanks. I'll trim the sweep until the Brightwave question is settled.", e.seq));
-      later(3600, () => s.steer(marco, "sweep 100000"));
     }
   });
 }

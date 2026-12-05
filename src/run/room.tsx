@@ -6,8 +6,21 @@ import { ROLE_HELP, type Meta, type Role } from "../../shared/types";
 import { runtime } from "../runtime";
 import { Avatar, AvatarGroup } from "../ui/avatar";
 
-export function Room({ meta, me, onSwitch }: { meta: Meta; me: string; onSwitch: (p: { name: string; role: Role }) => void }) {
+export function Room({
+  meta,
+  me,
+  onSwitch,
+  openSignal = 0,
+}: {
+  meta: Meta;
+  me: string;
+  onSwitch: (p: { name: string; role: Role }) => void;
+  openSignal?: number; // bump to open the card (the tour does)
+}) {
   const [open, setOpen] = useState(false);
+  useEffect(() => {
+    if (openSignal) setOpen(true);
+  }, [openSignal]);
   const [copied, setCopied] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   const here = meta.participants.filter((p) => p.online).length;
@@ -44,7 +57,7 @@ export function Room({ meta, me, onSwitch }: { meta: Meta; me: string; onSwitch:
       </button>
 
       {open && (
-        <div className="room__card" role="dialog" aria-label="People in this run">
+        <div className="room__card" role="dialog" aria-label="People in this run" data-tour="room">
           <p className="room__label">In this run</p>
           <ul className="room__list">
             {people.map((p) => (

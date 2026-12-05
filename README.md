@@ -6,13 +6,13 @@ Working thesis: **the accountability layer for long-running agents.** Multiplaye
 
 ## Three ways in
 
-- **Take the tour** (about two minutes). One week of bill payments for a furniture brand, replaying a plan Claude wrote. A simulated teammate, Marco, learns by phone that a note on one bill is an attempt to redirect a payment. You pause the run, steer the agent to hold the bill, hand the baton to Marco (who trims the reserve sweep), and approve the payments.
+- **Take the tour** (about three minutes). One week of bill payments for a furniture brand, replaying a plan Claude wrote. A simulated teammate, Marco, learns by phone that a note on one bill is an attempt to redirect a payment. You pause the run, tell the agent to hold the bill, and hand control to Marco. Then you take Marco's seat from the room card and trim the reserve sweep as him, find that he can't release money because he's a steerer, switch back to yourself, and approve the payments.
 - **Bring your own week.** Type or upload (CSV) your own bills, balances and expected cash. A rules agent drafts the plan: it holds unapproved bills, takes early-pay discounts and pays the rest on the due date. It doesn't read notes, so catching a risky note is the team's job.
 - **Replay your own agent's log.** Paste any agent's steps (JSON, JSON lines or plain text), mark risky ones with `"approval": true`, and replay the run with the team watching, skipping steps and approving.
 
 Plus the 30 **recorded Claude runs** from weekly-cash-run, each with a problem hidden in its notes.
 
-Everything runs in the browser tab: no server, no model calls, nothing uploaded. Use **You are** in the run's header to play any person in the run (simulated teammates included).
+Everything runs in the browser tab: no server, no model calls, nothing uploaded. Open the room card in the run's header ("3 here") to see who's in the run and take anyone's seat, simulated teammates included.
 
 ## What a run looks like
 

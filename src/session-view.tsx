@@ -99,6 +99,7 @@ export function SessionView({ id, me, onSwitch, tour }: { id: string; me: Identi
   const [handTo, setHandTo] = useState("");
   const [handNote, setHandNote] = useState("");
   const [replyTo, setReplyTo] = useState<number | null>(null);
+  const [roomSignal, setRoomSignal] = useState(0);
   const composer = useRef<ComposerCtl | null>(null);
   const panel = useMemo(() => derivePanel(events, meta?.pendingGates ?? []), [events, meta]);
 
@@ -152,7 +153,7 @@ export function SessionView({ id, me, onSwitch, tour }: { id: string; me: Identi
         </div>
 
         <div className="runhead__bar">
-          <Room meta={meta} me={me.name} onSwitch={onSwitch} />
+          <Room meta={meta} me={me.name} onSwitch={onSwitch} openSignal={roomSignal} />
 
           <div className="control" data-tour={handOpen && isOwner ? undefined : "handoff"}>
             {owner && <Avatar name={owner.name} size={20} shape="square" />}
@@ -289,6 +290,7 @@ export function SessionView({ id, me, onSwitch, tour }: { id: string; me: Identi
               setHandNote(note);
             },
             openTab,
+            openRoom: () => setRoomSignal((n) => n + 1),
           }}
         />
       )}

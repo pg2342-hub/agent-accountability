@@ -86,9 +86,18 @@ for (const size of sizes) {
         await next();
       });
       await step("Hand it over", () => press(page.locator(".popover").getByRole("button", { name: "Hand over control" }), "Hand over control"));
+      await step("See it from Marco's side", () => press(page.locator('[data-tour="room"]').getByRole("button", { name: "Be Marco" }), "Be Marco"));
+      await step("Now you're Marco", async () => {
+        const v = await page.locator(".inputrow input").inputValue();
+        if (!/^sweep 100000/.test(v)) failures.push(`${label}: sweep not prefilled (${v})`);
+        await press(page.locator(".inputrow").getByRole("button", { name: "Send" }), "Send as Marco");
+      });
       await step("Watch the forecast move", async () => {
+        await page.waitForTimeout(400);
+        await page.screenshot({ path: `${shots}/${size.name}-${theme}-tour-forecast.png` });
         await next();
       });
+      await step("Marco can't release money", () => press(page.locator('[data-tour="room"]').getByRole("button", { name: "Be Priya", exact: true }), "Be Priya"));
       await step("Money waits for an approver", async () => {
         for (let i = 0; i < 75; i++) {
           if (await card.filter({ hasText: "The record" }).count()) break;
