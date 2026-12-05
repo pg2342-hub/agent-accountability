@@ -55,7 +55,7 @@ function Tool({ t }: { t: ToolItem }) {
 function Message({ m, me, onReply, tourCredit, tourNote }: { m: MessageItem; me: string; onReply: (seq: number) => void; tourCredit: boolean; tourNote: boolean }) {
   return (
     <div className={`item msg ${m.toAgent ? "to-agent" : "to-team"} ${m.author === me ? "mine" : ""}`} id={`ev-${m.seq}`} data-tour={tourNote ? "note" : undefined}>
-      <Avatar name={m.author} size={24} />
+      <Avatar name={m.author} size={24} shape="square" />
       <div className="bubble">
         <div className="bubble__head">
           <b>{m.author}</b>
@@ -176,7 +176,7 @@ export function Conversation({
       case "narration":
         return (
           <div key={i.seq} id={`ev-${i.seq}`} className="item narr">
-            <Avatar kind="agent" name="Agent" size={24} seed="agent" />
+            <Avatar kind="agent" name="Agent" size={24} seed="agent" color="var(--accent)" shape="square" />
             <p>{i.text}</p>
             <Meta_ seq={i.seq} ts={i.ts} />
           </div>

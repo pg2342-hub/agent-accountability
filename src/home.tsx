@@ -13,6 +13,12 @@ Check the policy: refunds over $200 need a team lead
 ! Refund $289.00 to the original card
 Email the customer that the refund is on its way`;
 
+const Ico = ({ d }: { d: string }) => (
+  <svg viewBox="0 0 16 16" aria-hidden="true" className="ico">
+    <path d={d} />
+  </svg>
+);
+
 export function Home() {
   const [text, setText] = useState("");
   const [speed, setSpeed] = useState(1500);
@@ -46,14 +52,17 @@ export function Home() {
 
       <div className="suggest">
         <button className="suggest__card" onClick={() => go("tour")}>
+          <Ico d="M3 3.5h10v7H7l-3 2.5v-2.5H3z" />
           <b>Take the tour</b>
           <span>Two minutes, one week of bill payments</span>
         </button>
         <button className="suggest__card" onClick={recorded}>
+          <Ico d="M5 3.5v9l7-4.5z" />
           <b>Run a recorded week</b>
           <span>A plan Claude wrote, with your team</span>
         </button>
         <button className="suggest__card" onClick={() => go("build")}>
+          <Ico d="M3 4.5h10v8H3zM3 7.5h10M6 3v3M10 3v3" />
           <b>Bring your own bills</b>
           <span>Type or upload them; a rules agent plans</span>
         </button>

@@ -34,7 +34,9 @@ Pinned references (original work in this genre, not a copy of any of them):
 - **Control: ChatGPT agent mode's take over and hand back.** One person has control at a time, shown in the header ("Priya has control"); handing it over is a small, explicit act with a note.
 - **Audit: GitHub pull request review and Linear's activity log.** A quiet, attributed timeline of who changed what, who approved what and who had control when. One click away, never the first impression.
 
-One accent color, used only for things that need someone: waiting approvals, a run that's paused, a request withdrawn after a change. Done states stay in ink.
+One accent color, **#22D3EE** (cyan), used sparingly, as Factory uses its orange: the brand mark, focus, a running run, and things that need someone (waiting approvals, a paused run, a request withdrawn after a change). On light backgrounds, text in the accent uses a deeper cyan (#0E7490) so it stays readable. Done states stay in ink; red is only for denials and the cash floor.
+
+**Mechanical, like Factory:** square corners (3 to 4px), hairline borders instead of soft shadows, small monospace uppercase labels, square avatars and marks, boxes with a toolbar row separated by a rule. Geist and Geist Mono.
 
 ## Layout of the run view
 
@@ -64,7 +66,7 @@ Composer: quick actions (Hold a bill, Change a date, Adjust sweep), then
 | Skiper UI (free items) | Ideas only, rewritten in plain CSS: Animated number, Smooth caret input, Progressive blur or Scroll with fade, Tooltip | Confirm the license before copying any code; no Tailwind or animation library in this project |
 | bencho.dev | Optional: Toast stack or Huddle, only if affectUI's free pieces fall short | Free account; commercial use allowed, no redistribution as a kit |
 
-Every component is restyled to this project's tokens: Geist and Geist Mono, the evergreen accent, light by default with dark by system setting or the theme switch. No affectUI Pro designs (Approval Card, Permission Request, Agent Handoff, Agent Steering, Collaboration Stream, Chat Composer) are copied; those pieces are built here.
+Every component is restyled to this project's tokens: Geist and Geist Mono, the cyan accent, light by default with dark by system setting or the theme switch. No affectUI Pro designs (Approval Card, Permission Request, Agent Handoff, Agent Steering, Collaboration Stream, Chat Composer) are copied; those pieces are built here.
 
 ## Done means
 

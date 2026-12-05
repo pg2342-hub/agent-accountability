@@ -155,14 +155,14 @@ export function SessionView({ id, me, onSwitch, tour }: { id: string; me: Identi
           <div className="people" data-tour="presence" aria-label="People in this run">
             <AvatarGroup max={5} size={24}>
               {meta.participants.map((p) => (
-                <Avatar key={p.name} name={p.name} size={24} status={p.online ? "online" : undefined} title={`${p.name}, ${p.role}${p.simulated ? ", simulated" : ""}`} />
+                <Avatar key={p.name} name={p.name} size={24} shape="square" status={p.online ? "online" : undefined} title={`${p.name}, ${p.role}${p.simulated ? ", simulated" : ""}`} />
               ))}
             </AvatarGroup>
             <span className="faint small">{meta.participants.filter((p) => p.online).length} here</span>
           </div>
 
           <div className="control" data-tour={handOpen && isOwner ? undefined : "handoff"}>
-            {owner && <Avatar name={owner.name} size={20} />}
+            {owner && <Avatar name={owner.name} size={20} shape="square" />}
             <span>
               <b>{meta.owner === me.name ? "You have" : `${meta.owner ?? "Nobody"} has`}</b> control
             </span>
