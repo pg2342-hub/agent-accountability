@@ -161,14 +161,14 @@ export function SessionView({ id, me, onSwitch, tour }: { id: string; me: Identi
             <span className="faint small">{meta.participants.filter((p) => p.online).length} here</span>
           </div>
 
-          <div className="control" data-tour="handoff">
+          <div className="control" data-tour={handOpen && isOwner ? undefined : "handoff"}>
             {owner && <Avatar name={owner.name} size={20} />}
             <span>
               <b>{meta.owner === me.name ? "You have" : `${meta.owner ?? "Nobody"} has`}</b> control
             </span>
             {isOwner && meta.status !== "done" && (
               <button className="btn small" onClick={() => setHandOpen(!handOpen)} aria-expanded={handOpen}>
-                Hand over
+                {handOpen ? "Close" : "Hand over"}
               </button>
             )}
             {!isOwner && rank >= ROLE_RANK.steerer && meta.status !== "done" && (
@@ -183,7 +183,7 @@ export function SessionView({ id, me, onSwitch, tour }: { id: string; me: Identi
               )
             )}
             {handOpen && isOwner && (
-              <div className="popover" role="dialog" aria-label="Hand over control">
+              <div className="popover" role="dialog" aria-label="Hand over control" data-tour="handoff">
                 {handCandidates.length === 0 ? (
                   <p className="faint">Nobody else here can take control. They need the steerer or approver role.</p>
                 ) : (

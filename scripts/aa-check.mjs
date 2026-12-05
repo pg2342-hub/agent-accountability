@@ -10,6 +10,7 @@ const shots = process.argv[3] ?? "/tmp/aa-shots";
 mkdirSync(shots, { recursive: true });
 const sizes = [
   { name: "desktop", width: 1440, height: 900 },
+  { name: "laptop", width: 1280, height: 720 },
   { name: "phone", width: 390, height: 844 },
 ];
 const pages = ["#/", "#/build", "#/import"];
@@ -52,6 +53,16 @@ for (const size of sizes) {
       if (act) await act();
     };
     const next = () => page.locator(".tour__card").getByRole("button", { name: "Next" }).click({ timeout: 20000 });
+    // A visitor can only click what is on top. Fail if anything (the tour card included) covers the target.
+    const press = async (loc, what) => {
+      await loc.waitFor({ timeout: 20000 });
+      await page.waitForTimeout(450); // let the tour card settle into place
+      const box = await loc.boundingBox();
+      const onTop = box && (await page.evaluate(([x, y, sel]) => { const e = document.elementFromPoint(x, y); return !!e && !!e.closest(sel); }, [box.x + box.width / 2, box.y + box.height / 2, await loc.evaluate((el) => { el.setAttribute("data-press", "1"); return "[data-press]"; })]));
+      await loc.evaluate((el) => el.removeAttribute("data-press"));
+      if (!onTop) throw new Error(`${what} is covered or off screen`);
+      await loc.click();
+    };
     try {
       await page.goto(`${base}/#/tour`);
       await step("Run a week of bill payments", () => page.getByRole("button", { name: "Start the run" }).click());
@@ -62,19 +73,19 @@ for (const size of sizes) {
         await page.screenshot({ path: `${shots}/${size.name}-${theme}-tour-note.png` });
         await next();
       });
-      await step("Stop it first", () => page.locator('[data-tour="pause"]').click());
+      await step("Stop it first", () => press(page.locator('[data-tour="pause"]'), "Pause"));
       await step("Message the agent", async () => {
         const v = await page.locator(".inputrow input").inputValue();
         if (!/^hold B0708/.test(v)) failures.push(`${label}: composer not prefilled (${v})`);
-        await page.locator(".inputrow").getByRole("button", { name: "Send" }).click();
+        await press(page.locator(".inputrow").getByRole("button", { name: "Send" }), "Send");
       });
-      await step("It lands between steps", () => page.locator('[data-tour="resume"]').click());
+      await step("It lands between steps", () => press(page.locator('[data-tour="resume"]'), "Resume"));
       await step("Credited to you", async () => {
         await page.waitForTimeout(500);
         await page.screenshot({ path: `${shots}/${size.name}-${theme}-tour-credit.png` });
         await next();
       });
-      await step("Hand it over", () => page.locator(".popover").getByRole("button", { name: "Hand over control" }).click());
+      await step("Hand it over", () => press(page.locator(".popover").getByRole("button", { name: "Hand over control" }), "Hand over control"));
       await step("Watch the forecast move", async () => {
         await next();
       });
@@ -82,7 +93,7 @@ for (const size of sizes) {
         for (let i = 0; i < 75; i++) {
           if (await card.filter({ hasText: "The record" }).count()) break;
           const approve = page.locator(".ap-pending .btn.primary").first();
-          if (await approve.count()) await approve.click();
+          if (await approve.count()) await press(approve, "Approve");
           await page.waitForTimeout(800);
         }
       });
@@ -109,4 +120,4 @@ if (failures.length) {
   console.log("FAILED\n- " + failures.join("\n- "));
   process.exit(1);
 }
-console.log(`ok: ${pages.length * sizes.length} page checks and ${3} tour runs passed; screenshots in ${shots}`);
+console.log(`ok: ${pages.length * sizes.length} page checks and ${sizes.length + 1} tour runs passed; screenshots in ${shots}`);
