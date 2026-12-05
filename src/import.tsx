@@ -1,7 +1,7 @@
 // Replay your own agent's log as a shared run. Parsed in the browser; nothing is uploaded.
 import { useMemo, useState } from "react";
 import { LOG_TEMPLATE, parseLog } from "../shared/agents/steps";
-import { NameField, Pace } from "./home";
+import { NameField, Pace } from "./controls";
 import { runtime } from "./runtime";
 import { go, myName } from "./store";
 

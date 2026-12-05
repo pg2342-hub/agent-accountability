@@ -3,6 +3,8 @@ import { createRoot } from "react-dom/client";
 import { Build } from "./build";
 import { Home } from "./home";
 import { ImportLog } from "./import";
+import { Recorded } from "./recorded";
+import { Brand, Sidebar } from "./sidebar";
 import { runtime } from "./runtime";
 import { Join, SessionView, type Identity } from "./session-view";
 import { go, myName, store } from "./store";
@@ -57,6 +59,7 @@ function TourStart({ onReady }: { onReady: (id: string) => void }) {
 function App() {
   const hash = useHash();
   const [tour, setTour] = useState<TourState | null>(null);
+  const [menu, setMenu] = useState(false);
   const m = /^#\/s\/([\w-]+)/.exec(hash);
   const page = hash.replace(/^#\/?/, "").split("/")[0];
 
@@ -78,53 +81,29 @@ function App() {
   else if (page === "tour") body = <TourStart onReady={(id) => setTour({ runId: id, step: 0 })} />;
   else if (page === "build") body = <Build />;
   else if (page === "import") body = <ImportLog />;
+  else if (page === "recorded") body = <Recorded />;
   else body = <Home />;
 
   return (
-    <div className="app">
-      <header className="top">
-        <a className="brand" href="#/">
-          <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
-            <circle cx="5" cy="9" r="3" fill="currentColor" />
-            <circle cx="13" cy="5" r="2.2" fill="currentColor" opacity=".7" />
-            <circle cx="13" cy="13" r="2.2" fill="currentColor" opacity=".7" />
-          </svg>
-          Shared agent runs
-        </a>
-        <div className="row">
-          {page !== "tour" && !ctl && (
-            <button className="btn" onClick={() => go("tour")}>
-              Take the tour
-            </button>
-          )}
-          <ThemeSwitch />
-        </div>
-      </header>
-      <main className="main" id="main">
-        {body}
-      </main>
-    </div>
-  );
-}
-
-function ThemeSwitch() {
-  const [theme, setTheme] = useState<string>(() => store.get("aa.theme") ?? "system");
-  useEffect(() => {
-    // Always write the resolved theme, so the affectUI components (which read data-theme) follow it too.
-    const mq = matchMedia("(prefers-color-scheme: dark)");
-    const apply = () => document.documentElement.setAttribute("data-theme", theme === "system" ? (mq.matches ? "dark" : "light") : theme);
-    apply();
-    store.set("aa.theme", theme);
-    mq.addEventListener("change", apply);
-    return () => mq.removeEventListener("change", apply);
-  }, [theme]);
-  return (
-    <div className="seg" role="radiogroup" aria-label="Theme">
-      {["light", "system", "dark"].map((t) => (
-        <button key={t} role="radio" aria-checked={theme === t} aria-pressed={theme === t} onClick={() => setTheme(t)}>
-          {t[0].toUpperCase() + t.slice(1)}
-        </button>
-      ))}
+    <div className="shell">
+      <Sidebar page={m ? "run" : page} runId={m ? m[1] : null} open={menu} onClose={() => setMenu(false)} />
+      {menu && <div className="scrim" onClick={() => setMenu(false)} />}
+      <div className="content">
+        <header className="mobilebar">
+          <button className="iconbtn" onClick={() => setMenu(true)} aria-label="Open menu">
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11" />
+            </svg>
+          </button>
+          <a className="brand" href="#/">
+            <Brand />
+            Shared agent runs
+          </a>
+        </header>
+        <main className={`main ${page === "" && !m ? "main--home" : ""}`} id="main">
+          {body}
+        </main>
+      </div>
     </div>
   );
 }

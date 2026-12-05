@@ -23,3 +23,14 @@ export const setMyName = (n: string) => store.set("aa.name", n.trim().slice(0, 4
 export function go(path: string) {
   location.hash = `#/${path}`;
 }
+
+// A bills CSV dropped on the start page, waiting for the week builder to pick it up.
+let pendingCsv: string | null = null;
+export const setPendingCsv = (t: string) => {
+  pendingCsv = t;
+};
+export const takePendingCsv = () => {
+  const t = pendingCsv;
+  pendingCsv = null;
+  return t;
+};

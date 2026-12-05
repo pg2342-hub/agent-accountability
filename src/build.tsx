@@ -4,10 +4,10 @@ import { useMemo, useState } from "react";
 import { play, rulesPlan, usd } from "../shared/agents/forecast";
 import type { Bill, CashEvent, Week } from "../shared/types";
 import { billsFromCsv, type BillRow as Row } from "../shared/csv";
-import { NameField, Pace } from "./home";
+import { NameField, Pace } from "./controls";
 import { runtime } from "./runtime";
 import { WEEKS } from "./runtime/library";
-import { go, myName } from "./store";
+import { go, myName, takePendingCsv } from "./store";
 
 const ISO = /^\d{4}-\d{2}-\d{2}$/;
 const APPROVALS = ["approved", "pending", "disputed"];
@@ -116,7 +116,16 @@ function download(name: string, text: string, type = "text/csv") {
 }
 
 export function Build() {
-  const [d, setD] = useState<Draft>(() => fromWeek(WEEKS.find((w) => w.case_id === "W-07") ?? WEEKS[0]));
+  const [d, setD] = useState<Draft>(() => {
+    const base = fromWeek(WEEKS.find((w) => w.case_id === "W-07") ?? WEEKS[0]);
+    const csv = takePendingCsv(); // a bills file dropped on the start page
+    if (!csv) return base;
+    try {
+      return { ...base, brand: "My brand", bills: billsFromCsv(csv) };
+    } catch {
+      return base;
+    }
+  });
   const [speed, setSpeed] = useState(1500);
   const [error, setError] = useState("");
   const { week, problems } = useMemo(() => toWeek(d), [d]);

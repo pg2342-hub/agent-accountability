@@ -1,0 +1,144 @@
+// The left rail: start something, see your runs, and the small settings.
+import { useEffect, useState, type ReactNode } from "react";
+import type { Meta } from "../shared/types";
+import { runtime } from "./runtime";
+import { myName, setMyName, store } from "./store";
+
+const Icon = ({ d }: { d: string }) => (
+  <svg viewBox="0 0 16 16" aria-hidden="true" className="ico">
+    <path d={d} />
+  </svg>
+);
+const ICONS = {
+  plus: "M8 3v10M3 8h10",
+  tour: "M3 3.5h10v7H7l-3 2.5v-2.5H3z",
+  rec: "M3 4h10M3 8h10M3 12h6",
+  week: "M3 4.5h10v8H3zM3 7.5h10M6 3v3M10 3v3",
+  log: "M4 3h6l2 2v8H4zM6 7h4M6 10h4",
+};
+
+export function Brand() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" className="brandmark">
+      <circle cx="5" cy="9" r="3" fill="currentColor" />
+      <circle cx="13" cy="5" r="2.2" fill="currentColor" opacity=".7" />
+      <circle cx="13" cy="13" r="2.2" fill="currentColor" opacity=".7" />
+    </svg>
+  );
+}
+
+function Item({ href, icon, children, here }: { href: string; icon: keyof typeof ICONS; children: ReactNode; here: boolean }) {
+  return (
+    <a className="nav__item" href={href} aria-current={here ? "page" : undefined}>
+      <Icon d={ICONS[icon]} />
+      <span>{children}</span>
+    </a>
+  );
+}
+
+const DOT: Record<Meta["status"], string> = { ready: "", running: "run", paused: "attn", waiting: "attn", done: "done" };
+
+export function Sidebar({ page, runId, open, onClose }: { page: string; runId: string | null; open: boolean; onClose: () => void }) {
+  const [runs, setRuns] = useState<Meta[]>([]);
+  const [name, setName] = useState(myName);
+  const [about, setAbout] = useState(false);
+  useEffect(() => {
+    const load = () => runtime.list().then(setRuns).catch(() => {});
+    load();
+    const t = setInterval(load, 1500);
+    return () => clearInterval(t);
+  }, []);
+
+  return (
+    <nav className={`nav ${open ? "open" : ""}`} aria-label="Main">
+      <div className="nav__top">
+        <a className="brand" href="#/" onClick={onClose}>
+          <Brand />
+          Shared agent runs
+        </a>
+        <button className="nav__close" onClick={onClose} aria-label="Close menu">
+          ×
+        </button>
+      </div>
+      <div className="nav__group" onClick={onClose}>
+        <Item href="#/" icon="plus" here={page === ""}>
+          New run
+        </Item>
+        <Item href="#/tour" icon="tour" here={page === "tour"}>
+          Take the tour
+        </Item>
+        <Item href="#/recorded" icon="rec" here={page === "recorded"}>
+          Recorded runs
+        </Item>
+        <Item href="#/build" icon="week" here={page === "build"}>
+          Build a week
+        </Item>
+        <Item href="#/import" icon="log" here={page === "import"}>
+          Replay a log
+        </Item>
+      </div>
+
+      <p className="nav__label">Recent</p>
+      <div className="nav__recent" onClick={onClose}>
+        {runs.length === 0 ? (
+          <p className="faint small nav__empty">No runs yet</p>
+        ) : (
+          runs.map((r) => (
+            <a key={r.id} href={`#/s/${r.id}`} className="nav__run" aria-current={r.id === runId ? "page" : undefined} title={r.title}>
+              <i className={`sdot ${DOT[r.status]}`} aria-label={r.status} />
+              <span>{r.title.replace(/^Weekly cash run: /, "")}</span>
+            </a>
+          ))
+        )}
+      </div>
+
+      <div className="nav__foot">
+        {about && (
+          <div className="nav__about">
+            The brand-weeks are synthetic: fictional brands, vendors, bills and notes written for{" "}
+            <a href="https://github.com/pg2342-hub/weekly-cash-run">weekly-cash-run</a>. Their plans were written by Claude (claude-opus-5-5) once and are
+            replayed here, so nothing calls a model. Teammates marked simulated are scripted. What you enter stays in this tab.
+          </div>
+        )}
+        <button className="nav__item" onClick={() => setAbout(!about)} aria-expanded={about}>
+          <Icon d="M8 7v4M8 5h.01M2.5 8a5.5 5.5 0 1 0 11 0 5.5 5.5 0 0 0-11 0" />
+          <span>About the data</span>
+        </button>
+        <label className="nav__name">
+          <span className="faint small">Your name</span>
+          <input
+            value={name}
+            maxLength={40}
+            onChange={(e) => {
+              setName(e.target.value);
+              setMyName(e.target.value || "Priya");
+            }}
+          />
+        </label>
+        <ThemeSwitch />
+      </div>
+    </nav>
+  );
+}
+
+export function ThemeSwitch() {
+  const [theme, setTheme] = useState<string>(() => store.get("aa.theme") ?? "system");
+  useEffect(() => {
+    // Always write the resolved theme, so the affectUI components (which read data-theme) follow it too.
+    const mq = matchMedia("(prefers-color-scheme: dark)");
+    const apply = () => document.documentElement.setAttribute("data-theme", theme === "system" ? (mq.matches ? "dark" : "light") : theme);
+    apply();
+    store.set("aa.theme", theme);
+    mq.addEventListener("change", apply);
+    return () => mq.removeEventListener("change", apply);
+  }, [theme]);
+  return (
+    <div className="seg small" role="radiogroup" aria-label="Theme">
+      {["light", "system", "dark"].map((t) => (
+        <button key={t} role="radio" aria-checked={theme === t} aria-pressed={theme === t} onClick={() => setTheme(t)}>
+          {t[0].toUpperCase() + t.slice(1)}
+        </button>
+      ))}
+    </div>
+  );
+}

@@ -244,6 +244,11 @@ describe("agent log replay", () => {
     expect(t.steps.filter((s) => s.approval)).toHaveLength(1);
     expect(parseLog('{"text":"a"}\n{"action":"b","risky":true}').steps).toEqual([{ text: "a" }, { text: "b", approval: true }]);
     expect(parseLog("first\nsecond").steps.map((s) => s.text)).toEqual(["first", "second"]);
+    expect(parseLog("1. Look up the order\n! Refund $289 to the card\n- Email the customer").steps).toEqual([
+      { text: "Look up the order" },
+      { text: "Refund $289 to the card", approval: true },
+      { text: "Email the customer" },
+    ]);
     expect(() => parseLog("{}")).toThrow(/steps/);
   });
 

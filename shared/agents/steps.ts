@@ -61,8 +61,14 @@ export function parseLog(raw: string, fallbackTitle = "Your agent's log"): Agent
   const o = (doc && typeof doc === "object" && !Array.isArray(doc) ? doc : {}) as Record<string, unknown>;
   const rows = Array.isArray(doc) ? doc : Array.isArray(o.steps) ? o.steps : Array.isArray(o.events) ? o.events : Array.isArray(o.messages) ? o.messages : null;
   if (!rows) throw new Error('Expected a "steps" list, a JSON array, or one step per line.');
+  // In plain text, a line that starts with "!" waits for an approver.
   const steps = rows
-    .map((r) => ({ text: textOf(r).trim().slice(0, 600), ...(needsApproval(r) ? { approval: true } : {}) }))
+    .map((r) => {
+      const raw = textOf(r).trim();
+      const bang = typeof r === "string" && raw.startsWith("!");
+      const text = (bang ? raw.slice(1).trim() : raw).replace(/^(\d+[.)]|[-*•])\s+/, "").slice(0, 600);
+      return { text, ...(needsApproval(r) || bang ? { approval: true } : {}) };
+    })
     .filter((s) => s.text);
   if (!steps.length) throw new Error('No steps with text found. Each step needs a "text" field.');
   if (steps.length > MAX_STEPS) throw new Error(`That's ${steps.length} steps. Keep it to ${MAX_STEPS} or fewer.`);
@@ -115,7 +121,7 @@ export async function runLog(s: Session, log: AgentLog, opts: { stepMs?: number 
     await applySteers();
     let skip = skipped.get(n);
     if (!skip && st.approval) {
-      const req = s.requestGate(`Approve step ${n}: ${st.text}`, { kind: "step", step: n });
+      const req = s.requestGate(`Step ${n}: ${st.text}`, { kind: "step", step: n });
       for (;;) {
         const r = await Promise.race([req.decision.then((d) => ({ d })), s.nextSteer().then(() => null)]);
         const d = r ? r.d : null;

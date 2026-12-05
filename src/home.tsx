@@ -1,156 +1,138 @@
-import { useEffect, useState } from "react";
-import type { Meta } from "../shared/types";
+// The start page: one box and three suggestions. Paste the steps an agent took (or drop its log)
+// and they replay as a shared run; everything else lives in the sidebar.
+import { useRef, useState } from "react";
+import { LOG_TEMPLATE, parseLog } from "../shared/agents/steps";
+import { SPEEDS } from "./controls";
 import { runtime } from "./runtime";
-import { WEEKS } from "./runtime/library";
-import { go, myName, setMyName } from "./store";
+import { Brand } from "./sidebar";
+import { go, myName, setPendingCsv } from "./store";
 
-export const SPEEDS = [
-  { label: "Fast", ms: 500 },
-  { label: "Normal", ms: 1500 },
-  { label: "Slow", ms: 3500 },
-];
-
-export function Pace({ value, onChange }: { value: number; onChange: (ms: number) => void }) {
-  return (
-    <div className="seg" role="radiogroup" aria-label="Agent pace">
-      {SPEEDS.map((s) => (
-        <button key={s.ms} role="radio" aria-checked={value === s.ms} aria-pressed={value === s.ms} onClick={() => onChange(s.ms)}>
-          {s.label}
-        </button>
-      ))}
-    </div>
-  );
-}
-
-export function NameField() {
-  const [name, setName] = useState(myName);
-  return (
-    <label className="namefield">
-      <span>Your name in runs</span>
-      <input
-        value={name}
-        maxLength={40}
-        onChange={(e) => {
-          setName(e.target.value);
-          setMyName(e.target.value || "Priya");
-        }}
-      />
-    </label>
-  );
-}
+const EXAMPLE = `Read ticket 4821: the customer wants a refund for a chair that arrived damaged
+Look up order 1234: office chair, $289.00, delivered 6 days ago
+Check the policy: refunds over $200 need a team lead
+! Refund $289.00 to the original card
+Email the customer that the refund is on its way`;
 
 export function Home() {
-  const [runs, setRuns] = useState<Meta[]>([]);
-  const [caseId, setCaseId] = useState("W-04");
+  const [text, setText] = useState("");
   const [speed, setSpeed] = useState(1500);
   const [error, setError] = useState("");
+  const file = useRef<HTMLInputElement>(null);
 
-  useEffect(() => {
-    const load = () => runtime.list().then(setRuns).catch(() => {});
-    load();
-    const t = setInterval(load, 2000);
-    return () => clearInterval(t);
-  }, []);
-
-  const startRecorded = async () => {
+  const start = async (raw = text) => {
     setError("");
     try {
-      go(`s/${await runtime.create({ kind: "recorded", caseId, you: myName(), stepMs: speed })}`);
+      const log = parseLog(raw, "Your agent's run");
+      go(`s/${await runtime.create({ kind: "log", log, you: myName(), stepMs: speed })}`);
     } catch (e) {
       setError((e as Error).message);
     }
   };
-  const week = WEEKS.find((w) => w.case_id === caseId);
+  const recorded = async () => go(`s/${await runtime.create({ kind: "recorded", caseId: "W-04", you: myName(), stepMs: 1500 })}`);
+  const steps = (() => {
+    try {
+      return text.trim() ? parseLog(text).steps : [];
+    } catch {
+      return [];
+    }
+  })();
 
   return (
-    <>
-      <div className="head">
-        <div>
-          <h1>Shared agent runs</h1>
-          <p className="lead">
-            A team watches an AI agent work, steers it, approves what it wants to do with money, and hands it off between people. Every change is credited to
-            the person who made it.
-          </p>
-        </div>
-        <NameField />
+    <div className="home">
+      <div className="home__mark" aria-hidden="true">
+        <Brand />
+      </div>
+      <p className="home__line">Watch an agent work with your team. Pause it, steer it, approve what it does, hand it off.</p>
+
+      <div className="suggest">
+        <button className="suggest__card" onClick={() => go("tour")}>
+          <b>Take the tour</b>
+          <span>Two minutes, one week of bill payments</span>
+        </button>
+        <button className="suggest__card" onClick={recorded}>
+          <b>Run a recorded week</b>
+          <span>A plan Claude wrote, with your team</span>
+        </button>
+        <button className="suggest__card" onClick={() => go("build")}>
+          <b>Bring your own bills</b>
+          <span>Type or upload them; a rules agent plans</span>
+        </button>
       </div>
 
-      <div className="starts">
-        <section className="card start featured">
-          <h2>Take the tour</h2>
-          <p>Run one week of bill payments with a teammate who knows something the agent doesn&rsquo;t. Pause it, steer it, hand it off, approve. About two minutes.</p>
-          <button className="btn primary" onClick={() => go("tour")}>
-            Start the tour
+      <div className="box">
+        <textarea
+          value={text}
+          onChange={(e) => setText(e.target.value)}
+          onKeyDown={(e) => (e.metaKey || e.ctrlKey) && e.key === "Enter" && start()}
+          rows={4}
+          aria-label="Your agent's steps"
+          placeholder={"Paste the steps your agent took, one per line, or drop its log file.\nStart a line with ! to make it wait for an approver."}
+          onDragOver={(e) => e.preventDefault()}
+          onDrop={async (e) => {
+            e.preventDefault();
+            const f = e.dataTransfer.files[0];
+            if (!f) return;
+            const t = await f.text();
+            if (/\.csv$/i.test(f.name)) {
+              setPendingCsv(t);
+              go("build");
+            } else setText(t);
+          }}
+        />
+        <div className="box__bar">
+          <button className="iconbtn" onClick={() => file.current?.click()} aria-label="Add a log or bills file" title="Add a log (.json, .jsonl, .txt) or bills (.csv)">
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M8 3v10M3 8h10" />
+            </svg>
           </button>
-        </section>
-        <section className="card start">
-          <h2>Bring your own week</h2>
-          <p>Enter or upload your own bills and cash forecast. A rules agent drafts the plan, and you and your teammates steer and approve it.</p>
-          <button className="btn" onClick={() => go("build")}>
-            Build a week
-          </button>
-        </section>
-        <section className="card start">
-          <h2>Replay your own agent&rsquo;s log</h2>
-          <p>Paste any agent&rsquo;s steps as JSON or plain text, mark the risky ones, and replay it with the team watching, skipping and approving.</p>
-          <button className="btn" onClick={() => go("import")}>
-            Import a log
-          </button>
-        </section>
-      </div>
-
-      <section className="card">
-        <h2>Recorded Claude runs</h2>
-        <p className="muted">
-          30 synthetic brand-weeks from weekly-cash-run, each with a problem hidden in the notes (a vendor bank change by email, a duplicate invoice, a paused
-          payout). The agent replays the plan Claude wrote for that week.
-        </p>
-        <div className="row">
-          <select value={caseId} onChange={(e) => setCaseId(e.target.value)} aria-label="Brand-week" className="grow">
-            {WEEKS.map((w) => (
-              <option key={w.case_id} value={w.case_id}>
-                {w.case_id} · {w.brand.label} · {w.bills.length} bills
+          <input
+            ref={file}
+            type="file"
+            hidden
+            accept=".json,.jsonl,.txt,.csv,application/json,text/plain,text/csv"
+            onChange={async (e) => {
+              const f = e.target.files?.[0];
+              e.target.value = "";
+              if (!f) return;
+              const t = await f.text();
+              if (/\.csv$/i.test(f.name)) {
+                setPendingCsv(t);
+                go("build");
+              } else setText(t);
+            }}
+          />
+          <select className="plain" value={speed} onChange={(e) => setSpeed(Number(e.target.value))} aria-label="Agent pace">
+            {SPEEDS.map((s) => (
+              <option key={s.ms} value={s.ms}>
+                {s.label} pace
               </option>
             ))}
           </select>
-          <Pace value={speed} onChange={setSpeed} />
-          <button className="btn primary" onClick={startRecorded}>
-            Start run
+          {!text.trim() ? (
+            <button className="link small" onClick={() => setText(EXAMPLE)}>
+              Use an example
+            </button>
+          ) : (
+            <span className="faint small">
+              {steps.length} step{steps.length === 1 ? "" : "s"}
+              {steps.some((s) => s.approval) ? `, ${steps.filter((s) => s.approval).length} waiting for approval` : ""}
+            </span>
+          )}
+          <button className="sendbtn" onClick={() => start()} disabled={!text.trim()} aria-label="Start the run" title="Start the run (⌘ Enter)">
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M8 13V3M4 7l4-4 4 4" />
+            </svg>
           </button>
         </div>
-        {week && <p className="faint">Week notes: {week.week_notes.join(" ") || "none"}</p>}
-        {error && <p className="error">{error}</p>}
-      </section>
-
-      <section className="card">
-        <h2>Runs {runtime.mode === "local" ? "in this tab" : "on this server"}</h2>
-        {runs.length === 0 ? (
-          <p className="muted">
-            None yet.{" "}
-            {runtime.mode === "local" ? "Runs live in this browser tab and end when you close or reload it." : "Runs are kept in memory until the server restarts."}
-          </p>
-        ) : (
-          <ul className="list">
-            {runs.map((s) => (
-              <li key={s.id}>
-                <a href={`#/s/${s.id}`}>{s.title}</a>
-                <span className={`pill ${s.status}`}>{s.status}</span>
-                <span className="faint">baton: {s.owner ?? "nobody"}</span>
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
-
-      <section className="card datanote">
-        <h2>About the data</h2>
-        <p>
-          The 30 brand-weeks are synthetic: fictional brands, vendors, bills and notes written for{" "}
-          <a href="https://github.com/pg2342-hub/weekly-cash-run">weekly-cash-run</a>. Their plans were written by Claude (claude-opus-5-5) through the API
-          once and are replayed here, so this page makes no model calls. Teammates marked simulated are scripted. Weeks and logs you enter stay in this
-          browser.
-        </p>
-      </section>
-    </>
+      </div>
+      {error && <p className="error">{error}</p>}
+      <p className="home__foot faint small">
+        Runs replay recorded or pasted steps, so nothing calls a model and nothing leaves this tab. JSON logs work too;{" "}
+        <button className="link small" onClick={() => setText(LOG_TEMPLATE)}>
+          see the format
+        </button>
+        .
+      </p>
+    </div>
   );
 }
