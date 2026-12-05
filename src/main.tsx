@@ -97,7 +97,7 @@ function App() {
           </button>
           <a className="brand" href="#/">
             <Brand />
-            Shared agent runs
+            Baton
           </a>
         </header>
         <main className={`main ${page === "" && !m ? "main--home" : ""}`} id="main">

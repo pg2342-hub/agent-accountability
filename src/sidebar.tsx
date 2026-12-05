@@ -54,7 +54,7 @@ export function Sidebar({ page, runId, open, onClose }: { page: string; runId: s
       <div className="nav__top">
         <a className="brand" href="#/" onClick={onClose}>
           <Brand />
-          Shared agent runs
+          Baton
         </a>
         <button className="nav__close" onClick={onClose} aria-label="Close menu">
           ×

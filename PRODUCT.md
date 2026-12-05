@@ -2,7 +2,7 @@
 
 ## What it is
 
-Shared agent runs: a team watches an AI agent work, steers it, approves what it wants to do with money, and hands it off between people. Every change is credited to the person who made it, and every agent action links to the message or decision that caused it. Thesis: the accountability layer for long-running agents. Multiplayer is how it works; named control, approvals and an audit trail are what it's for.
+**Baton**: shared, live agent runs. A team watches an AI agent work, steers it, approves what it wants to do with money, and hands it off between people. Every change is credited to the person who made it, and every agent action links to the message or decision that caused it. Thesis: the accountability layer for long-running agents. Multiplayer is how it works; named control, approvals and an audit trail are what it's for.
 
 ## Surfaces
 

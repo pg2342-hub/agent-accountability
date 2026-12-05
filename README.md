@@ -1,6 +1,6 @@
-# agent-accountability
+# Baton
 
-Shared, live agent runs: a team watches an AI agent work, steers it, approves what it wants to do with money, and hands it off between people. Every change is credited to the person who made it, and every agent action links to the instruction or approval that caused it.
+**Baton** (this repo: agent-accountability) is for running agents as a team. People watch an AI agent work in a shared, live run, steer it, approve what it wants to do with money, and hand it off to each other. Every change is credited to the person who made it, and every agent action links to the instruction or approval that caused it.
 
 Working thesis: **the accountability layer for long-running agents.** Multiplayer is how it works; named ownership, approval gates and an audit trail are what it's for.
 
