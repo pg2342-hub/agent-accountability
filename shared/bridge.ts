@@ -7,6 +7,7 @@
 //   UserPromptSubmit  records the task the operator typed.
 //   Stop / SessionEnd  note that the agent stopped, or end the run.
 // Hook formats follow Claude Code's documented hook output (as used in coding-agent-guard).
+import { blockRuleFor, type Rule } from "./rules";
 import { Session } from "./session";
 import type { Ev } from "./types";
 
@@ -25,6 +26,7 @@ export interface BridgeOptions {
   owner: string; // the person running the agent; they start with control
   gateTools?: string[]; // tools that always need approval, e.g. ["Write", "Edit"]
   approvalWaitMs?: number; // give up waiting for an approver after this long, and block
+  rules?: () => Rule[]; // the team's saved rules, read fresh on every call
   now?: () => number;
 }
 
@@ -84,6 +86,7 @@ const resultLine = (r: unknown): string => {
 
 interface Run {
   session: Session;
+  briefed: boolean; // standing guidance given
   open: { seq: number; tool: string; key: string }[]; // calls waiting for their PostToolUse
 }
 
@@ -104,7 +107,7 @@ export class Bridge {
       s.context = { kind: "external", agent: "Claude Code", cwd: p.cwd ?? "" };
       s.start();
       s.emit("agent.note", `Claude Code is connected through its hooks. Messages from whoever has control reach it before its next step; risky commands wait for an approver.`);
-      r = { session: s, open: [] };
+      r = { session: s, open: [], briefed: false };
       this.runs.set(sid, r);
       this.onCreate(s, sid);
     }
@@ -121,7 +124,16 @@ export class Bridge {
 
     if (event === "UserPromptSubmit") {
       if (p.prompt?.trim()) s.record(this.opts.owner, p.prompt.trim());
-      return {};
+      const guidance = (this.opts.rules?.() ?? []).filter((x) => x.kind === "guidance");
+      if (r.briefed || !guidance.length) return {};
+      r.briefed = true;
+      s.emit("agent.note", `Gave Claude ${guidance.length} standing rule${guidance.length === 1 ? "" : "s"} from the team: ${guidance.map((g) => g.id).join(", ")}.`, { rules: guidance.map((g) => g.id) });
+      return {
+        hookSpecificOutput: {
+          hookEventName: "UserPromptSubmit",
+          additionalContext: `Standing guidance from your team in Baton:\n${guidance.map((g) => `- ${g.id} (${g.by}): ${g.text}`).join("\n")}`,
+        },
+      };
     }
 
     if (event === "PreToolUse") {
@@ -134,10 +146,15 @@ export class Bridge {
       }
       const card = s.emit("agent.action", `${tool}: ${summarize(tool, input)}`, { call: true, tool, summary: summarize(tool, input), input });
       r.open.push({ seq: card.seq, tool, key });
+      const blocked = tool === "Bash" ? blockRuleFor(this.opts.rules?.() ?? [], String(input.command ?? "")) : undefined;
+      if (blocked) {
+        this.close(r, card.seq, { denied: true, by: `rule ${blocked.id} · ${blocked.by}`, reason: blocked.reason, rule: blocked.id }, `Blocked by rule ${blocked.id}.`);
+        return deny(`Blocked by your team's Baton rule ${blocked.id} (from ${blocked.by}): ${blocked.text}${blocked.reason ? ` Why: ${blocked.reason}` : ""}`);
+      }
       if (!isRisky(tool, input, this.opts.gateTools)) return {};
 
       const ask = tool === "Bash" ? `Run \`${clip(String(input.command ?? ""), 160)}\`` : `${tool} ${summarize(tool, input)}`;
-      const req = s.requestGate(ask, { kind: "tool", tool, call: card.seq });
+      const req = s.requestGate(ask, { kind: "tool", tool, call: card.seq, ...(tool === "Bash" ? { command: String(input.command ?? "") } : {}) });
       const wait = this.opts.approvalWaitMs ?? 570_000;
       const d = await Promise.race([req.decision, new Promise<null>((res) => setTimeout(() => res(null), wait))]);
       if (!d) {

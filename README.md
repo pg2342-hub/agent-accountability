@@ -64,6 +64,7 @@ shared/agents/forecast.ts  cash forecast and the rules agent (ported from weekly
 shared/agents/steps.ts     replay of any agent's log
 shared/runs.ts             scenarios, simulated teammates, the tour script
 shared/bridge.ts           Claude Code hooks to a Baton run: live cards, steering, pause, approvals
+shared/rules.ts            corrections that become rules: conditions, matching, suggestions
 scripts/baton-hook.mjs     the hook Claude Code runs (fails open if Baton isn't running)
 shared/panel.ts            state panel derived from the log
 src/runtime/               in-browser runtime (default) or the session server
@@ -78,6 +79,10 @@ fixtures/weekly-cash-run/  30 synthetic brand-weeks and Claude's recorded plans
 ## Data
 
 The 30 brand-weeks are synthetic (fictional brands, vendors, bills and notes) from [weekly-cash-run](https://github.com/pg2342-hub/weekly-cash-run). Their plans were written by Claude (`claude-opus-5-5`) through the API once and are replayed here. Teammates marked simulated are scripted. Weeks and logs a visitor enters stay in their browser.
+
+## Corrections become rules
+
+When someone corrects the agent (holds a bill, denies a payment or a command, or tells Claude something), they can choose **Make it a rule**. Baton suggests conditions from what was corrected (a phrase in the bill's notes, the vendor, an amount, the start of a command), the person picks one and says why, and future runs follow it: the cash agent holds matching bills, Claude Code has matching commands blocked and gets standing guidance at the start. Every time a rule fires, the run credits the rule and the person it came from, and the **Rules** page counts it. People's own messages still override rules. Plain conditions, no model.
 
 ## Run a real agent through Baton
 

@@ -3,6 +3,7 @@
 import { runCashRun, usd, type Plan } from "./agents/cashrun";
 import { rulesPlan } from "./agents/forecast";
 import { runLog, type AgentLog } from "./agents/steps";
+import type { Rule } from "./rules";
 import { Session } from "./session";
 import type { Role, Week } from "./types";
 
@@ -37,7 +38,7 @@ function teammates(you: string, want: { name: string; role: Role }[]) {
   });
 }
 
-export function buildRun(id: string, spec: RunSpec, lib: Library): BuiltRun {
+export function buildRun(id: string, spec: RunSpec, lib: Library, rules: Rule[] = []): BuiltRun {
   const you = spec.you.trim().slice(0, 40) || "You";
 
   if (spec.kind === "log") {
@@ -59,7 +60,7 @@ export function buildRun(id: string, spec: RunSpec, lib: Library): BuiltRun {
     s.context = { kind: "cashrun", week, agent: "rules" };
     for (const t of teammates(you, [{ name: "Marco", role: "steerer" }, { name: "Dana", role: "approver" }])) s.addSimulated(t.name, t.role);
     const intro = "This is the rules agent: it holds unapproved bills, takes early-pay discounts and pays the rest on the due date. It does not read notes, so read them yourself.";
-    return { session: s, run: () => runCashRun(s, week, plan, { stepMs: spec.stepMs ?? 1500, intro, noteLabel: "The rules agent's note" }), autostart: true };
+    return { session: s, run: () => runCashRun(s, week, plan, { stepMs: spec.stepMs ?? 1500, intro, noteLabel: "The rules agent's note", rules }), autostart: true };
   }
 
   const plan = lib.plan(caseId);
@@ -70,7 +71,7 @@ export function buildRun(id: string, spec: RunSpec, lib: Library): BuiltRun {
 
   if (spec.kind === "recorded") {
     for (const t of teammates(you, [{ name: "Marco", role: "steerer" }, { name: "Dana", role: "approver" }])) s.addSimulated(t.name, t.role);
-    return { session: s, run: () => runCashRun(s, week, plan, { stepMs: spec.stepMs ?? 1500, intro, noteLabel: "Claude's original note, written before any changes by people" }), autostart: true };
+    return { session: s, run: () => runCashRun(s, week, plan, { stepMs: spec.stepMs ?? 1500, intro, noteLabel: "Claude's original note, written before any changes by people", rules }), autostart: true };
   }
 
   // The tour: one teammate with outside knowledge the agent can't have.

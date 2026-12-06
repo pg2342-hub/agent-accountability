@@ -1,7 +1,9 @@
 // The run as a familiar agent conversation: narration, tool cards, people's messages, inline
 // approvals. Event numbers, times and causes stay out of the way until you hover or open a card.
 import { useEffect, useMemo, useRef, useState } from "react";
+import { suggestForBill, suggestForCommand } from "../../shared/rules";
 import { buildThread, type ApprovalItem, type Item, type MessageItem, type ToolItem } from "../../shared/thread";
+import { RuleMaker, type RuleProposal } from "./rule-maker";
 import type { Ev, Meta } from "../../shared/types";
 import { Avatar } from "../ui/avatar";
 import { ThinkingLoader } from "../ui/thinking-loader";
@@ -34,7 +36,7 @@ function Tool({ t }: { t: ToolItem }) {
         statusText={t.stateText}
         args={t.args}
         result={t.result}
-        mark={t.changedBy ? <span className="bymark">changed by {t.changedBy}</span> : undefined}
+        mark={t.changedBy ? <span className="bymark">{t.changedBy.startsWith("rule ") ? t.changedBy : `changed by ${t.changedBy}`}</span> : undefined}
         footer={
           <p className="toolfoot">
             <span className="mono faint">
@@ -52,7 +54,21 @@ function Tool({ t }: { t: ToolItem }) {
   );
 }
 
-function Message({ m, me, onReply, tourCredit, tourNote }: { m: MessageItem; me: string; onReply: (seq: number) => void; tourCredit: boolean; tourNote: boolean }) {
+function Message({
+  m,
+  me,
+  onReply,
+  tourCredit,
+  tourNote,
+  proposal,
+}: {
+  m: MessageItem;
+  me: string;
+  onReply: (seq: number) => void;
+  tourCredit: boolean;
+  tourNote: boolean;
+  proposal?: RuleProposal;
+}) {
   return (
     <div className={`item msg ${m.toAgent ? "to-agent" : "to-team"} ${m.author === me ? "mine" : ""}`} id={`ev-${m.seq}`} data-tour={tourNote ? "note" : undefined}>
       <Avatar name={m.author} size={24} shape="square" />
@@ -77,6 +93,7 @@ function Message({ m, me, onReply, tourCredit, tourNote }: { m: MessageItem; me:
             {m.ack.state === "queued" ? "Queued for the agent's next step" : m.ack.state === "applied" ? `Agent: ${m.ack.text}` : `Not acted on. ${m.ack.text}`}
           </p>
         )}
+        {proposal && <RuleMaker p={proposal} />}
       </div>
     </div>
   );
@@ -88,12 +105,14 @@ function Approval({
   approvers,
   onDecide,
   tourTarget,
+  proposal,
 }: {
   a: ApprovalItem;
   canApprove: boolean;
   approvers: string[];
   onDecide: (gate: number, approve: boolean, reason: string) => void;
   tourTarget: boolean;
+  proposal?: RuleProposal;
 }) {
   const [reason, setReason] = useState("");
   return (
@@ -131,6 +150,7 @@ function Approval({
           {a.reason ? `: ${a.reason}` : ""}
         </p>
       )}
+      {proposal && <RuleMaker p={proposal} />}
     </div>
   );
 }
@@ -159,6 +179,23 @@ export function Conversation({
   }, [items.length, events.length]);
 
   const approvers = meta.participants.filter((p) => p.role === "approver").map((p) => p.name);
+  const week = meta.context?.kind === "cashrun" ? meta.context.week : null;
+  const external = meta.context?.kind === "external";
+  const billById = (id?: string) => week?.bills.find((b) => b.id === id);
+  const forMessage = (m: MessageItem): RuleProposal | undefined => {
+    const bill = billById(m.holdBill);
+    if (bill) return { kind: "hold-bill", suggestions: suggestForBill(bill), reason: m.text.replace(/^hold\s+\S+\s*/i, ""), by: m.author, from: meta.title };
+    if (external && m.toAgent && m.ack?.state === "applied" && m.ack.text.startsWith("Delivered"))
+      return { kind: "guidance", suggestions: [], guidance: m.text, reason: "", by: m.author, from: meta.title };
+    return undefined;
+  };
+  const forApproval = (a: ApprovalItem): RuleProposal | undefined => {
+    if (a.state !== "denied" || !a.by) return undefined;
+    const bill = billById(a.bill);
+    if (bill) return { kind: "hold-bill", suggestions: suggestForBill(bill), reason: a.reason ?? "", by: a.by, from: meta.title };
+    if (a.command) return { kind: "block-command", suggestions: [suggestForCommand(a.command)], reason: a.reason ?? "", by: a.by, from: meta.title };
+    return undefined;
+  };
   const firstPending = items.find((i): i is ApprovalItem => i.type === "approval" && i.state === "pending")?.seq;
   const lastApplied = [...items].reverse().find((i): i is MessageItem => i.type === "message" && i.ack?.state === "applied")?.seq;
   const firstTeamNote = items.find((i): i is MessageItem => i.type === "message" && !i.toAgent && i.author !== me)?.seq;
@@ -184,9 +221,9 @@ export function Conversation({
       case "tool":
         return <Tool key={i.seq} t={i} />;
       case "message":
-        return <Message key={i.seq} m={i} me={me} onReply={onReply} tourCredit={i.seq === lastApplied} tourNote={i.seq === firstTeamNote} />;
+        return <Message key={i.seq} m={i} me={me} onReply={onReply} tourCredit={i.seq === lastApplied} tourNote={i.seq === firstTeamNote} proposal={forMessage(i)} />;
       case "approval":
-        return <Approval key={i.seq} a={i} canApprove={canApprove} approvers={approvers} onDecide={onDecide} tourTarget={i.seq === firstPending} />;
+        return <Approval key={i.seq} a={i} canApprove={canApprove} approvers={approvers} onDecide={onDecide} tourTarget={i.seq === firstPending} proposal={forApproval(i)} />;
       case "done":
         return (
           <div key={i.seq} id={`ev-${i.seq}`} className="item done">

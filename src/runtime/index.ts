@@ -2,7 +2,10 @@
 // client at the session server instead, for real multiplayer across computers.
 import type { RunSpec } from "../../shared/runs";
 import { apply, type Session } from "../../shared/session";
+import { nextRuleId, type Rule } from "../../shared/rules";
 import type { ClientMsg, Meta, Role, ServerMsg } from "../../shared/types";
+import { store } from "../store";
+import { countRuleUse } from "./count";
 import { library } from "./library";
 import { buildRun } from "../../shared/runs";
 
@@ -10,21 +13,50 @@ export interface Connection {
   send(m: ClientMsg): void;
   close(): void;
 }
+export type NewRule = Omit<Rule, "id" | "created" | "applied">;
+export interface Rulebook {
+  list(): Promise<Rule[]>;
+  add(r: NewRule): Promise<Rule>;
+  remove(id: string): Promise<void>;
+}
 export interface Runtime {
   mode: "local" | "server";
+  rules: Rulebook;
   create(spec: RunSpec): Promise<string>;
   start(id: string): Promise<void>;
   list(): Promise<Meta[]>;
   connect(id: string, me: { name: string; role: Role }, onMsg: (m: ServerMsg) => void): Connection;
 }
 
+// In the browser demo the rulebook lives in this browser, so it carries across runs and reloads.
+const KEY = "aa.rules";
+const readRules = (): Rule[] => {
+  try {
+    return JSON.parse(store.get(KEY) ?? "[]") as Rule[];
+  } catch {
+    return [];
+  }
+};
+const writeRules = (r: Rule[]) => store.set(KEY, JSON.stringify(r));
+
 class LocalRuntime implements Runtime {
   mode = "local" as const;
   private runs = new Map<string, { s: Session; start: () => void }>();
+  rules: Rulebook = {
+    list: async () => readRules(),
+    add: async (r) => {
+      const all = readRules();
+      const rule: Rule = { ...r, id: nextRuleId(all), created: Date.now(), applied: 0 };
+      writeRules([...all, rule]);
+      return rule;
+    },
+    remove: async (id) => writeRules(readRules().filter((r) => r.id !== id)),
+  };
 
   async create(spec: RunSpec) {
     const id = Math.random().toString(36).slice(2, 9);
-    const built = buildRun(id, spec, library);
+    const built = buildRun(id, spec, library, readRules());
+    countRuleUse(built.session, (rid) => writeRules(readRules().map((r) => (r.id === rid ? { ...r, applied: r.applied + 1 } : r))));
     // In this tab the visitor plays everyone, so their own person stays present while they act as a teammate.
     built.session.join(built.session.owner!, "approver");
     let started = false;
@@ -81,6 +113,19 @@ class LocalRuntime implements Runtime {
 
 class ServerRuntime implements Runtime {
   mode = "server" as const;
+  rules: Rulebook = {
+    list: async () => {
+      const r = await fetch("/api/rules");
+      return r.ok ? ((await r.json()) as Rule[]) : [];
+    },
+    add: async (rule) => {
+      const r = await fetch("/api/rules", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(rule) });
+      return (await r.json()) as Rule;
+    },
+    remove: async (id) => {
+      await fetch(`/api/rules/${id}`, { method: "DELETE" });
+    },
+  };
   async create(spec: RunSpec) {
     const r = await fetch("/api/sessions", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(spec) });
     const body = await r.json();

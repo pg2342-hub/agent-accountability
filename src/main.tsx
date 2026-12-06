@@ -4,6 +4,7 @@ import { Build } from "./build";
 import { Home } from "./home";
 import { ImportLog } from "./import";
 import { Recorded } from "./recorded";
+import { Rules } from "./rules";
 import { Brand, Sidebar } from "./sidebar";
 import { runtime } from "./runtime";
 import { Join, SessionView, type Identity } from "./session-view";
@@ -82,6 +83,7 @@ function App() {
   else if (page === "build") body = <Build />;
   else if (page === "import") body = <ImportLog />;
   else if (page === "recorded") body = <Recorded />;
+  else if (page === "rules") body = <Rules />;
   else body = <Home />;
 
   return (

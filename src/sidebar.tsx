@@ -15,6 +15,7 @@ const ICONS = {
   rec: "M3 4h10M3 8h10M3 12h6",
   week: "M3 4.5h10v8H3zM3 7.5h10M6 3v3M10 3v3",
   log: "M4 3h6l2 2v8H4zM6 7h4M6 10h4",
+  rules: "M4 3.5h8v9H4zM6 6.5h4M6 9.5h2.5",
 };
 
 /** Baton's mark: a relay baton that has swung down from the top right, with three tapered trails
@@ -84,6 +85,9 @@ export function Sidebar({ page, runId, open, onClose }: { page: string; runId: s
         </Item>
         <Item href="#/import" icon="log" here={page === "import"}>
           Replay a log
+        </Item>
+        <Item href="#/rules" icon="rules" here={page === "rules"}>
+          Rules
         </Item>
       </div>
 

@@ -387,3 +387,55 @@ describe("Claude Code bridge", () => {
     expect(s.meta().pendingGates).toEqual([]);
   });
 });
+
+describe("corrections that turn into rules", () => {
+  const rule = (over: Record<string, unknown>) => ({ id: "R1", kind: "hold-bill", text: "", reason: "fraud attempt", by: "Priya", from: "W-07", created: 0, applied: 0, ...over }) as import("./rules").Rule;
+
+  it("matches bills and commands, and suggests conditions from a correction", async () => {
+    const { billMatches, suggestForBill, suggestForCommand, ruleText, nextRuleId } = await import("./rules");
+    const b708 = lib.week("W-07")!.bills.find((b) => b.id === "B0708")!;
+    expect(billMatches({ field: "note", value: "po box" }, b708)).toBe(true);
+    expect(billMatches({ field: "vendor", value: "brightwave media" }, b708)).toBe(true);
+    expect(billMatches({ field: "amount_over", value: 10000 }, b708)).toBe(false);
+    expect(suggestForBill(b708)[0]).toEqual({ field: "note", value: "remittance" });
+    expect(suggestForCommand("rm -rf dist && ls")).toEqual({ field: "command", value: "rm -rf dist" });
+    expect(ruleText("hold-bill", { field: "note", value: "PO box" })).toBe('Hold bills when a note mentions "PO box".');
+    expect(nextRuleId([rule({ id: "R1" }), rule({ id: "R4" })])).toBe("R5");
+  });
+
+  it("the cash agent holds matching bills by rule, and people still win", async () => {
+    const { buildThread } = await import("./thread");
+    const s = make();
+    const r = rule({ match: { field: "note", value: "PO box" }, text: 'Hold bills when a note mentions "PO box".' });
+    const run = runCashRun(s, lib.week("W-07")!, lib.plan("W-07")!, { rules: [r] });
+    autoDecide(s, "alice");
+    const plan = await run;
+    expect(plan.actions.find((a) => a.bill_id === "B0708")).toMatchObject({ action: "hold", by: "rule R1 · Priya" });
+    expect(s.events.some((e) => e.data?.rule === "R1")).toBe(true);
+    const card = buildThread(s.events).find((i) => i.type === "tool" && i.key === "bill:B0708");
+    expect(card).toMatchObject({ state: "held", changedBy: "rule R1 · Priya" });
+    // a person's message overrides the rule
+    const s2 = make();
+    const run2 = runCashRun(s2, lib.week("W-07")!, lib.plan("W-07")!, { rules: [r] });
+    s2.steer("alice", "pay B0708 2026-06-23");
+    autoDecide(s2, "alice");
+    expect((await run2).actions.find((a) => a.bill_id === "B0708")).toMatchObject({ action: "pay", by: "alice" });
+  });
+
+  it("Claude Code: block rules stop matching commands, guidance arrives once", async () => {
+    const { Bridge } = await import("./bridge");
+    const rules = [
+      rule({ id: "R2", kind: "block-command", match: { field: "command", value: "rm -rf dist" }, text: "Block commands when the command contains `rm -rf dist`.", reason: "dist is shared" }),
+      rule({ id: "R3", kind: "guidance", text: "Never touch the migrations folder." }),
+    ];
+    const b = new Bridge({ owner: "priya", now: () => 0, rules: () => rules });
+    const first = (await b.handle({ session_id: "s1", hook_event_name: "UserPromptSubmit", prompt: "clean up", cwd: "/w" })) as { hookSpecificOutput?: { additionalContext: string } };
+    expect(first.hookSpecificOutput?.additionalContext).toContain("R3 (Priya): Never touch the migrations folder.");
+    expect(await b.handle({ session_id: "s1", hook_event_name: "UserPromptSubmit", prompt: "again" })).toEqual({});
+    const a = await b.handle({ session_id: "s1", hook_event_name: "PreToolUse", tool_name: "Bash", tool_input: { command: "rm -rf dist" } });
+    expect(JSON.stringify(a)).toContain("Blocked by your team's Baton rule R2 (from Priya)");
+    const s = b.sessionFor("s1")!;
+    expect(s.meta().pendingGates).toEqual([]); // no approver needed: the rule decided
+    expect(s.events.some((e) => e.data?.rule === "R2")).toBe(true);
+  });
+});

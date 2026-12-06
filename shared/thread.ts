@@ -30,6 +30,7 @@ export interface MessageItem {
   toAgent: boolean;
   ref?: { seq: number; text: string; author: string };
   ack?: { state: "queued" | "applied" | "noted"; text: string; seq?: number };
+  holdBill?: string; // the message held this bill: a candidate for a rule
 }
 export interface ApprovalItem {
   type: "approval";
@@ -42,6 +43,8 @@ export interface ApprovalItem {
   reason?: string;
   decidedSeq?: number;
   causeAuthor?: string; // for withdrawals: whose change replaced it
+  bill?: string; // what the request was about, for turning a denial into a rule
+  command?: string;
 }
 export interface SystemItem {
   type: "system";
@@ -203,6 +206,7 @@ export function buildThread(events: Ev[]): Item[] {
       case "steer.noted": {
         const m = e.cause !== undefined ? messages.get(e.cause) : undefined;
         if (m) m.ack = { state: e.kind === "steer.applied" ? "applied" : "noted", text: e.text.replace(/\s*\([^)]*\)\.?$/, "."), seq: e.seq };
+        if (m && e.kind === "steer.applied" && e.data?.action === "hold" && typeof e.data?.bill_id === "string") m.holdBill = e.data.bill_id;
         // A steer that changes a step already shown updates that card.
         const bill = e.data?.bill_id;
         if (e.kind === "steer.applied" && typeof bill === "string" && /^Revised/.test(e.text)) {
@@ -226,7 +230,16 @@ export function buildThread(events: Ev[]): Item[] {
         break;
       }
       case "gate.requested": {
-        const a: ApprovalItem = { type: "approval", seq: e.seq, ts: e.ts, ask: ask(e.text), kind: String(e.data?.kind ?? ""), state: "pending" };
+        const a: ApprovalItem = {
+          type: "approval",
+          seq: e.seq,
+          ts: e.ts,
+          ask: ask(e.text),
+          kind: String(e.data?.kind ?? ""),
+          state: "pending",
+          ...(typeof e.data?.bill_id === "string" ? { bill: e.data.bill_id } : {}),
+          ...(typeof e.data?.command === "string" ? { command: e.data.command } : {}),
+        };
         approvals.set(e.seq, a);
         items.push(a);
         break;

@@ -1,9 +1,13 @@
 // Optional session server, for real multiplayer across different computers. The demo page runs the
 // same sessions in the browser instead (src/runtime/local.ts).
+import { readFileSync, writeFileSync } from "node:fs";
 import http from "node:http";
+import { fileURLToPath } from "node:url";
 import { WebSocketServer, type WebSocket } from "ws";
 import { Bridge, type HookPayload } from "../shared/bridge";
+import { nextRuleId, type Rule } from "../shared/rules";
 import { buildRun, type RunSpec } from "../shared/runs";
+import { countRuleUse } from "../src/runtime/count";
 import { apply, type Session } from "../shared/session";
 import { ROLES, type ClientMsg, type Role, type ServerMsg } from "../shared/types";
 import { loadLibrary } from "./fixtures";
@@ -12,18 +16,38 @@ const PORT = Number(process.env.PORT ?? 8787);
 const lib = loadLibrary();
 const sessions = new Map<string, { s: Session; start: () => void }>(); // in memory
 
+// The team's rulebook, saved next to the server so it survives restarts (git-ignored).
+const RULES_FILE = fileURLToPath(new URL("../.baton-rules.json", import.meta.url));
+let rules: Rule[] = (() => {
+  try {
+    return JSON.parse(readFileSync(RULES_FILE, "utf8")) as Rule[];
+  } catch {
+    return [];
+  }
+})();
+const saveRules = () => writeFileSync(RULES_FILE, JSON.stringify(rules, null, 2));
+const bump = (id: string) => {
+  rules = rules.map((r) => (r.id === id ? { ...r, applied: r.applied + 1 } : r));
+  saveRules();
+};
+
 // Real agents (Claude Code through its hooks) open runs here; see dogfood/README.md.
 const bridge = new Bridge(
   {
     owner: process.env.BATON_USER || "Priya",
     gateTools: (process.env.BATON_GATE_TOOLS ?? "").split(",").map((t) => t.trim()).filter(Boolean),
+    rules: () => rules,
   },
-  (s) => sessions.set(s.id, { s, start: () => {} }),
+  (s) => {
+    sessions.set(s.id, { s, start: () => {} });
+    countRuleUse(s, bump);
+  },
 );
 
 function create(spec: RunSpec): Session {
   const id = Math.random().toString(36).slice(2, 9);
-  const built = buildRun(id, spec, lib);
+  const built = buildRun(id, spec, lib, rules);
+  countRuleUse(built.session, bump);
   let started = false;
   const start = () => {
     if (started) return;
@@ -52,6 +76,22 @@ const server = http.createServer(async (req, res) => {
       console.error("[bridge]", e);
       return json(res, 200, {}); // never break the agent because of Baton
     }
+  }
+  if (url.pathname === "/api/rules" && req.method === "GET") return json(res, 200, rules);
+  if (url.pathname === "/api/rules" && req.method === "POST") {
+    let body = "";
+    for await (const chunk of req) body += chunk;
+    const r = JSON.parse(body) as Omit<Rule, "id" | "created" | "applied">;
+    const rule: Rule = { ...r, id: nextRuleId(rules), created: Date.now(), applied: 0 };
+    rules = [...rules, rule];
+    saveRules();
+    return json(res, 201, rule);
+  }
+  const del = /^\/api\/rules\/(R\d+)$/.exec(url.pathname);
+  if (del && req.method === "DELETE") {
+    rules = rules.filter((r) => r.id !== del[1]);
+    saveRules();
+    return json(res, 200, {});
   }
   if (req.method === "GET" && url.pathname === "/api/sessions") return json(res, 200, [...sessions.values()].reverse().map((x) => x.s.meta()));
   const started = /^\/api\/sessions\/([\w-]+)\/start$/.exec(url.pathname);

@@ -1,5 +1,6 @@
 import type { Decision, Session } from "../session";
 import type { Ev, PlanState, Week } from "../types";
+import { holdRuleFor, type Rule } from "../rules";
 import { usd } from "./forecast";
 
 export { usd };
@@ -50,6 +51,7 @@ export interface CashRunOptions {
   bigPayment?: number; // payments at or above this get their own approval
   intro?: string; // what kind of agent this is, said once at the start
   noteLabel?: string; // whose note the plan's note is
+  rules?: Rule[]; // the team's saved rules; people's own messages still win
 }
 
 /**
@@ -154,12 +156,20 @@ export async function runCashRun(s: Session, week: Week, plan: Plan, opts: CashR
     await sleep(step);
     await applySteers();
     const bill = bills.get(a.bill_id)!;
-    const act = overrides.get(a.bill_id) ?? { ...a, by: "agent" };
+    const rule = a.action === "pay" ? holdRuleFor(opts.rules ?? [], bill) : undefined;
+    const ruled: FinalAction | undefined = rule && {
+      bill_id: a.bill_id,
+      action: "hold",
+      pay_date: null,
+      reason: `Rule ${rule.id}: ${rule.text} (from ${rule.by}'s correction${rule.reason ? `: ${rule.reason}` : ""})`,
+      by: `rule ${rule.id} · ${rule.by}`,
+    };
+    const act = overrides.get(a.bill_id) ?? ruled ?? { ...a, by: "agent" };
     decided.set(a.bill_id, act);
     say(
       "agent.action",
       `${act.action === "pay" ? "Pay" : "Hold"} ${bill.id} ${bill.vendor} ${usd(bill.amount)}${act.pay_date ? ` on ${act.pay_date}` : ""}. ${act.reason}`,
-      { bill_id: bill.id, vendor: bill.vendor, action: act.action, pay_date: act.pay_date, amount: bill.amount, reason: act.reason, by: act.by, progress: { done: i + 1, total } },
+      { bill_id: bill.id, vendor: bill.vendor, action: act.action, pay_date: act.pay_date, amount: bill.amount, reason: act.reason, by: act.by, progress: { done: i + 1, total }, ...(act === ruled && rule ? { rule: rule.id } : {}) },
       act.cause,
     );
   }
