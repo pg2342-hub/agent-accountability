@@ -55,6 +55,18 @@ npm run dev:multi            # session server on :8787 plus the web client point
 npx tsx scripts/smoke.ts     # two people over real sockets (server must be running)
 ```
 
+### Hosting the shared version
+
+The session server also serves the interface, so the shared version deploys as one service. `railway.json` sets it up for Railway: it builds with `npm run build:hosted` and starts with `npm start`, checking `/api/health`. Keep it to one instance, since live runs are held in memory and end when the service restarts.
+
+| Variable | What it does |
+|---|---|
+| `BATON_DATA_DIR` | Folder for saved rules. Point it at a mounted volume (for example `/data`). |
+| `BATON_TOKEN` | Agents must send this to connect. Set the same value where Claude Code runs, with `BATON_URL` set to the hosted address. |
+| `BATON_USER` | Who connected agents run as, until sign-in lands. |
+
+Anyone with the address can still join a run under any name. Sign-in is next.
+
 ## Layout
 
 ```

@@ -1,7 +1,8 @@
 // Optional session server, for real multiplayer across different computers. The demo page runs the
 // same sessions in the browser instead (src/runtime/local.ts).
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import http from "node:http";
+import { extname, join, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
 import { WebSocketServer, type WebSocket } from "ws";
 import { Bridge, type HookPayload } from "../shared/bridge";
@@ -16,8 +17,37 @@ const PORT = Number(process.env.PORT ?? 8787);
 const lib = loadLibrary();
 const sessions = new Map<string, { s: Session; start: () => void }>(); // in memory
 
-// The team's rulebook, saved next to the server so it survives restarts (git-ignored).
-const RULES_FILE = fileURLToPath(new URL("../.baton-rules.json", import.meta.url));
+// The team's rulebook survives restarts. Locally it sits next to the server (git-ignored); when
+// hosted, BATON_DATA_DIR points at a mounted volume.
+const DATA_DIR = process.env.BATON_DATA_DIR;
+if (DATA_DIR) mkdirSync(DATA_DIR, { recursive: true });
+const RULES_FILE = DATA_DIR ? join(DATA_DIR, "rules.json") : fileURLToPath(new URL("../.baton-rules.json", import.meta.url));
+
+// When hosted, agents must send this token (BATON_URL + BATON_TOKEN in scripts/baton-hook.mjs).
+const AGENT_TOKEN = process.env.BATON_TOKEN;
+
+// The hosted build of the interface (npm run build:hosted), served from the same address.
+const WEB_DIR = fileURLToPath(new URL("../dist-hosted/", import.meta.url));
+const TYPES: Record<string, string> = {
+  ".html": "text/html; charset=utf-8",
+  ".js": "text/javascript",
+  ".css": "text/css",
+  ".svg": "image/svg+xml",
+  ".png": "image/png",
+  ".ico": "image/x-icon",
+  ".json": "application/json",
+  ".woff2": "font/woff2",
+};
+function serveWeb(pathname: string, res: http.ServerResponse): boolean {
+  if (!existsSync(WEB_DIR)) return false;
+  const rel = normalize(decodeURIComponent(pathname)).replace(/^(\.\.[/\\])+/, "").replace(/^[/\\]+/, "");
+  let file = join(WEB_DIR, rel);
+  if (!file.startsWith(WEB_DIR) || !existsSync(file) || statSync(file).isDirectory()) file = join(WEB_DIR, "index.html");
+  const cache = file.includes("/assets/") ? "public, max-age=31536000, immutable" : "no-cache";
+  res.writeHead(200, { "content-type": TYPES[extname(file)] ?? "application/octet-stream", "cache-control": cache });
+  res.end(readFileSync(file));
+  return true;
+}
 let rules: Rule[] = (() => {
   try {
     return JSON.parse(readFileSync(RULES_FILE, "utf8")) as Rule[];
@@ -67,7 +97,9 @@ const json = (res: http.ServerResponse, code: number, body: unknown) => {
 
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url ?? "/", "http://x");
+  if (url.pathname === "/api/health") return json(res, 200, { ok: true, runs: sessions.size });
   if (req.method === "POST" && url.pathname === "/api/bridge/claude") {
+    if (AGENT_TOKEN && req.headers.authorization !== `Bearer ${AGENT_TOKEN}`) return json(res, 401, { error: "Wrong or missing BATON_TOKEN" });
     let body = "";
     for await (const chunk of req) body += chunk;
     try {
@@ -112,6 +144,7 @@ const server = http.createServer(async (req, res) => {
       return json(res, 400, { error: (e as Error).message });
     }
   }
+  if (req.method === "GET" && !url.pathname.startsWith("/api/") && serveWeb(url.pathname, res)) return;
   json(res, 404, { error: "Not found" });
 });
 

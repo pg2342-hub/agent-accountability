@@ -28,6 +28,7 @@ If Baton isn't running, the hook says nothing and Claude Code works as usual.
    under another name to see it as a teammate.
 
 Optional: `BATON_GATE_TOOLS=Write,Edit` makes those tools wait for approval too.
+To use a hosted Baton instead, start Claude Code with `BATON_URL=https://<your address> BATON_TOKEN=<the server's token> claude`.
 `npx tsx scripts/team-sim.ts` plays the team from a script (it messages once and approves everything).
 
 The hooks only apply to Claude Code sessions started in this folder.

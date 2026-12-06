@@ -3,3 +3,5 @@ dist
 .DS_Store
 docs/
 .baton-rules.json
+dist-hosted
+.baton-data/
