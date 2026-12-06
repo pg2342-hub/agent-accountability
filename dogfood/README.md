@@ -28,7 +28,7 @@ If Baton isn't running, the hook says nothing and Claude Code works as usual.
    under another name to see it as a teammate.
 
 Optional: `BATON_GATE_TOOLS=Write,Edit` makes those tools wait for approval too.
-To use a hosted Baton instead, make an agent key on its Team page and start Claude Code with `BATON_URL=https://<its address> BATON_TOKEN=<your key> claude`. Runs open in your team, as you.
+To use the live Baton instead, sign in at [batonpass.replit.app](https://batonpass.replit.app), make an agent key on the Team page, and start Claude Code here with `BATON_URL=https://batonpass.replit.app BATON_TOKEN=<your key> claude`. Runs open in your team, as you.
 `npx tsx scripts/team-sim.ts` plays the team from a script (it messages once and approves everything).
 
 The hooks only apply to Claude Code sessions started in this folder.

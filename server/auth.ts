@@ -17,7 +17,7 @@ export interface Who {
 const SECRET = process.env.CLERK_SECRET_KEY;
 export const authOn = !!SECRET;
 const clerk = SECRET ? createClerkClient({ secretKey: SECRET }) : null;
-// Optional: the addresses allowed to use this server's tokens, e.g. https://baton.up.railway.app
+// Optional: the addresses allowed to use this server's tokens, e.g. https://batonpass.replit.app
 const PARTIES = (process.env.BATON_ORIGINS ?? "")
   .split(",")
   .map((s) => s.trim().replace(/^["']|["']$/g, "").replace(/\/+$/, ""))

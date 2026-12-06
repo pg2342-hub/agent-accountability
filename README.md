@@ -4,6 +4,8 @@
 
 Working thesis: **the accountability layer for long-running agents.** Multiplayer is how it works; named ownership, approval gates and an audit trail are what it's for.
 
+**Live: [batonpass.replit.app](https://batonpass.replit.app).** Sign in with Google, GitHub or email, create a team and invite people, start a recorded run together, and connect your own Claude Code with an agent key from the Team page. Sign-in runs on Clerk's development mode for now, so it shows a "Development mode" label.
+
 ## Three ways in
 
 - **Take the tour** (about three minutes). One week of bill payments for a furniture brand, replaying a plan Claude wrote. A simulated teammate, Marco, learns by phone that a note on one bill is an attempt to redirect a payment. You pause the run, tell the agent to hold the bill, and hand control to Marco. Then you take Marco's seat from the room card and trim the reserve sweep as him, find that he can't release money because he's a steerer, switch back to yourself, and approve the payments.
@@ -57,7 +59,9 @@ npx tsx scripts/smoke.ts     # two people over real sockets (server must be runn
 
 ### Hosting the shared version
 
-The session server also serves the interface, so the shared version deploys as one service. `railway.json` sets it up for Railway: it builds with `npm run build:hosted` and starts with `npm start`, checking `/api/health`. Keep it to one instance, since live runs are held in memory and end when the service restarts.
+The session server also serves the interface, so the shared version deploys as one service: it builds with `npm run build:hosted` and starts with `npm start` (`npm run start:prod` in production), and `/api/health` reports whether it's up and whether sign-in is on. Keep it to one instance, since live runs are held in memory and end when the service restarts.
+
+The live version, [batonpass.replit.app](https://batonpass.replit.app), runs on Replit: `.replit` deploys it as a Reserved VM (one always-on machine; Autoscale would split runs across instances or put them to sleep). The Clerk keys are Replit Secrets from Baton's own Clerk app rather than Replit's managed Auth, because teams need Clerk organizations.
 
 With Clerk keys set, people sign in first. Teams are Clerk organizations: runs, rules and agent keys belong to the team that is open, admins can approve, and members can watch, comment and steer. The Team page invites people and makes agent keys; an agent that sends a key runs as the person who made it, in their team. Without Clerk keys, everyone shares one local team and roles are self-declared, as in development.
 
@@ -66,12 +70,13 @@ With Clerk keys set, people sign in first. Teams are Clerk organizations: runs, 
 | `CLERK_SECRET_KEY` | Turns sign-in on (server). |
 | `VITE_CLERK_PUBLISHABLE_KEY` | The same Clerk app's publishable key, read when the interface is built. |
 | `BATON_DATA_DIR` | Folder for saved rules and agent keys. Point it at a mounted volume (for example `/data`). |
-| `BATON_ORIGINS` | Optional: the addresses allowed to use sign-in tokens, for example `https://baton.up.railway.app`. |
+| `CLERK_PUBLISHABLE_KEY` | Optional, the same publishable key; Replit's Clerk setup asks for it. |
+| `BATON_ORIGINS` | Optional: the addresses allowed to use sign-in tokens, for example `https://batonpass.replit.app`. |
 | `BATON_TOKEN` | Without sign-in only: the one key agents must send. |
 
 Locally, put the two Clerk keys in `.env.local` (git-ignored); both Vite and the server read it.
 
-On Replit, `.replit` deploys the same service as a Reserved VM (one always-on machine; Autoscale would split runs across instances). Turn on Clerk in the Auth pane: Replit sets the keys, and in production sign-in goes through Baton's own `/api/__clerk` proxy (`server/clerk-proxy.ts`), so it works on the `.replit.app` address or a custom domain. Replit's deployment disk is not kept between deploys, so saved rules and agent keys reset on redeploy until they move to Replit's Postgres.
+Replit's managed Auth also works for sign-in without teams: it sets the keys itself, and in production sign-in goes through Baton's own `/api/__clerk` proxy (`server/clerk-proxy.ts`). The same proxy is the way to use Clerk production keys later. Replit's deployment disk is not kept between deploys, so saved rules and agent keys reset on redeploy until they move to Replit's Postgres.
 
 ## Layout
 
@@ -111,8 +116,8 @@ When someone corrects the agent (holds a bill, denies a payment or a command, or
 **Your own week and pasted logs are previews.** They run in your browser with simulated teammates, so nobody else can join and "Be Marco" stands in for real people. Using them with a real team needs the next step below.
 
 
-- In the browser, runs live in one tab: a link opened elsewhere, or a reload, has nothing to show. Cross-computer multiplayer needs the session server.
-- Roles are self-declared and there is no sign-in.
+- In the browser demo, runs live in one tab: a link opened elsewhere, or a reload, has nothing to show. Cross-computer multiplayer is the live version.
+- On the live version, runs are kept in memory and end when it redeploys, and saved rules and agent keys reset on redeploy until they move to a database.
 - The agents act on fixed commands, not free text. A live Claude agent is next.
 - No fork or rewind, no notifications.
 
@@ -120,11 +125,12 @@ When someone corrects the agent (holds a bill, denies a payment or a command, or
 
 Planned together with a live Claude agent, because steering pays off on an agent that is still working, not on a replay:
 
-1. Host the session server, so a run lives there and teammates join from an invite link as themselves.
+1. Done: the session server is hosted, and teammates join a run from its link as themselves.
 2. No simulated teammates or seat switching in shared runs.
-3. Sign-in, with roles set by whoever owns the run.
-4. Saved runs that survive a reload or restart.
+3. Done: sign-in and teams, with roles set by the team (admins approve, members steer).
+4. Saved runs, rules and agent keys that survive a restart (Replit's Postgres).
 5. A live Claude agent in the same session, so messages and approvals change what it does.
+6. A remote MCP connector, so Claude, ChatGPT and Gemini can join a run without a terminal.
 
 ## License
 
