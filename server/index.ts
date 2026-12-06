@@ -13,7 +13,7 @@ import { buildRun, type RunSpec } from "../shared/runs";
 import { countRuleUse } from "../src/runtime/count";
 import { apply, type Session } from "../shared/session";
 import { ROLE_RANK, ROLES, type ClientMsg, type Role, type ServerMsg } from "../shared/types";
-import { authOn, bearer, KeyStore, LOCAL, whoFromToken, type Who } from "./auth";
+import { authOn, bearer, KeyStore, LOCAL, lastRejection, whoFromToken, type Who } from "./auth";
 import { loadLibrary } from "./fixtures";
 
 const PORT = Number(process.env.PORT ?? 8787);
@@ -166,7 +166,7 @@ const server = http.createServer(async (req, res) => {
 
   if (path.startsWith("/api/")) {
     const me = await who(bearer(req.headers.authorization));
-    if (!me) return json(res, 401, SIGN_IN);
+    if (!me) return json(res, 401, { ...SIGN_IN, reason: lastRejection });
     const team = teamOf(me.team);
 
     if (path === "/api/me") return json(res, 200, { ...me, auth: authOn });

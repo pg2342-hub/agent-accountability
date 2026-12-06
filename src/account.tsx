@@ -64,6 +64,8 @@ function Gate({ children }: { children: ReactNode }) {
   const { isLoaded, isSignedIn, getToken, orgId, userId } = useAuth();
   const [me, setMe] = useState<Me | null>(null);
   const [failed, setFailed] = useState("");
+  const [attempt, setAttempt] = useState(0);
+  const { signOut } = useClerk();
 
   useEffect(() => {
     setTokenSource(isSignedIn ? () => getToken() : null);
@@ -75,20 +77,36 @@ function Gate({ children }: { children: ReactNode }) {
       return;
     }
     setFailed("");
-    authed("/api/me")
-      .then(async (r) =>
-        r.ok ? ((await r.json()) as Me) : Promise.reject(new Error(((await r.json()) as { error?: string }).error ?? "Couldn't reach Baton.")),
-      )
+    // A fresh token, so a just-switched team is in it.
+    getToken({ skipCache: true })
+      .then((t) => fetch("/api/me", { headers: t ? { authorization: `Bearer ${t}` } : {} }))
+      .then(async (r) => {
+        if (r.ok) return (await r.json()) as Me;
+        const b = (await r.json().catch(() => ({}))) as { error?: string; reason?: string };
+        throw new Error(`${b.error ?? "Couldn't reach Baton."}${b.reason ? ` (${b.reason})` : ""}`);
+      })
       .then((m) => {
         setAccountName(m.name);
         setMe(m);
       })
       .catch((e: Error) => setFailed(e.message));
-  }, [isSignedIn, orgId, userId]);
+  }, [isSignedIn, orgId, userId, attempt]);
 
   if (!isLoaded) return <Splash />;
   if (!isSignedIn) return <SignInPage />;
-  if (failed) return <Splash note={failed} />;
+  if (failed)
+    return (
+      <Splash note={failed}>
+        <div className="row">
+          <button className="btn" onClick={() => setAttempt((n) => n + 1)}>
+            Try again
+          </button>
+          <button className="btn" onClick={() => signOut()}>
+            Sign out
+          </button>
+        </div>
+      </Splash>
+    );
   if (!me || me.team !== (orgId ?? userId)) return <Splash />;
   const account: Account = { ...me, personal: !orgId, UserMenu, TeamPage };
   return (
@@ -99,11 +117,12 @@ function Gate({ children }: { children: ReactNode }) {
   );
 }
 
-function Splash({ note }: { note?: string }) {
+function Splash({ note, children }: { note?: string; children?: ReactNode }) {
   return (
     <div className="signin">
       <Brand size={28} />
-      {note ? <p className="muted">{note}</p> : <p className="faint small">Loading…</p>}
+      {note ? <p className="muted signin__note">{note}</p> : <p className="faint small">Loading…</p>}
+      {children}
     </div>
   );
 }

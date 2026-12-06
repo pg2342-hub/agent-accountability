@@ -20,7 +20,7 @@ const clerk = SECRET ? createClerkClient({ secretKey: SECRET }) : null;
 // Optional: the addresses allowed to use this server's tokens, e.g. https://baton.up.railway.app
 const PARTIES = (process.env.BATON_ORIGINS ?? "")
   .split(",")
-  .map((s) => s.trim())
+  .map((s) => s.trim().replace(/^["']|["']$/g, "").replace(/\/+$/, ""))
   .filter(Boolean);
 
 export const LOCAL: Who = { userId: "local", name: "", team: "local", maxRole: "approver" };
@@ -29,18 +29,36 @@ const names = new Map<string, { name: string; at: number }>();
 async function nameOf(userId: string): Promise<string> {
   const hit = names.get(userId);
   if (hit && Date.now() - hit.at < 10 * 60_000) return hit.name;
-  const u = await clerk!.users.getUser(userId);
-  const name = (u.fullName || u.firstName || u.username || u.primaryEmailAddress?.emailAddress.split("@")[0] || "Someone").slice(0, 40);
+  let name = "Someone";
+  try {
+    const u = await clerk!.users.getUser(userId);
+    name = (u.fullName || u.firstName || u.username || u.primaryEmailAddress?.emailAddress.split("@")[0] || name).slice(0, 40);
+  } catch (e) {
+    console.error("[auth] couldn't read the user's name:", (e as Error).message);
+    return name; // not cached, so the next request tries again
+  }
   names.set(userId, { name, at: Date.now() });
   return name;
 }
 
+/** Why the last sign-in token was turned away, for the 401 and the server log. */
+export let lastRejection = "";
+
 export async function whoFromToken(token: string | null | undefined): Promise<Who | null> {
-  if (!clerk || !token) return null;
-  const { data: raw, errors } = await verifyToken(token, { secretKey: SECRET, ...(PARTIES.length ? { authorizedParties: PARTIES } : {}) });
+  if (!clerk || !token) return (lastRejection = "no sign-in token was sent"), null;
+  let raw: unknown, errors: unknown;
+  try {
+    ({ data: raw, errors } = await verifyToken(token, { secretKey: SECRET, ...(PARTIES.length ? { authorizedParties: PARTIES } : {}) }));
+  } catch (e) {
+    errors = [e];
+  }
   // The claims Baton reads; session tokens v1 and v2 name the active organization differently.
   const data = raw as { sub?: string; v?: number; o?: { id?: string; rol?: string }; org_id?: string; org_role?: string } | undefined;
-  if (errors || !data?.sub) return null;
+  if (errors || !data?.sub) {
+    lastRejection = ([] as { message?: string }[]).concat((errors as never) ?? []).map((e) => e.message ?? String(e)).join("; ") || "the token has no user";
+    console.error(`[auth] token rejected: ${lastRejection}${PARTIES.length ? ` (BATON_ORIGINS: ${PARTIES.join(", ")})` : ""}`);
+    return null;
+  }
   const org = data.v === 2 ? data.o?.id : data.org_id;
   const role = String((data.v === 2 ? data.o?.rol : data.org_role) ?? "");
   const admin = !org || role === "admin" || role === "org:admin";

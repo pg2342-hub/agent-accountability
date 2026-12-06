@@ -482,3 +482,4 @@ select.plain:hover { color: var(--fg); }
 .codeblock { margin: 10px 0; padding: 10px 12px; border: 1px solid var(--rule); background: var(--sub); font-size: 12px; white-space: pre-wrap; word-break: break-all; }
 .keylist { list-style: none; margin: 14px 0 0; padding: 0; border-top: 1px solid var(--rule); }
 .keylist li { padding: 10px 0; border-bottom: 1px solid var(--rule); gap: 12px; }
+.signin__note { max-width: 420px; text-align: center; }
