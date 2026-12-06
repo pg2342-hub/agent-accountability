@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { derivePanel } from "../shared/panel";
 import { ROLE_HELP, ROLE_RANK, ROLES, type ClientMsg, type Ev, type Meta, type Role, type ServerMsg } from "../shared/types";
+import { useAccount } from "./account-ctx";
 import { Composer, type ComposerCtl } from "./run/composer";
 import { Conversation } from "./run/conversation";
 import { Room } from "./run/room";
@@ -18,22 +19,35 @@ export interface Identity {
 
 /** Server mode only: choose a name and role before joining a shared run. */
 export function Join({ id, onJoin }: { id: string; onJoin: (me: Identity) => void }) {
+  const account = useAccount();
   const [name, setName] = useState(myName);
-  const [role, setRole] = useState<Role>("commenter");
+  const [role, setRole] = useState<Role>(account ? account.maxRole : "commenter");
+  const roles = account ? ROLES.filter((r) => ROLE_RANK[r] <= ROLE_RANK[account.maxRole]) : ROLES;
   return (
     <section className="card narrow">
       <h1>Join this run</h1>
       <p className="muted">
-        Run <span className="mono">{id}</span>. Roles are self-declared in this prototype.
+        Run <span className="mono">{id}</span>.{" "}
+        {account
+          ? account.maxRole === "approver"
+            ? "As a team admin you can join with any role."
+            : "Team members can join up to steerer; admins approve."
+          : "Roles are self-declared in this prototype."}
       </p>
       <div className="form">
-        <label>
-          Your name
-          <input value={name} onChange={(e) => setName(e.target.value)} maxLength={40} autoFocus />
-        </label>
+        {account ? (
+          <p>
+            Joining as <b>{account.name}</b>
+          </p>
+        ) : (
+          <label>
+            Your name
+            <input value={name} onChange={(e) => setName(e.target.value)} maxLength={40} autoFocus />
+          </label>
+        )}
         <fieldset className="roles">
           <legend>Role</legend>
-          {ROLES.map((r) => (
+          {roles.map((r) => (
             <label key={r} className="role">
               <input type="radio" name="role" checked={role === r} onChange={() => setRole(r)} />
               <span>
@@ -46,6 +60,7 @@ export function Join({ id, onJoin }: { id: string; onJoin: (me: Identity) => voi
           className="btn primary"
           disabled={!name.trim()}
           onClick={() => {
+            if (account) return onJoin({ name: account.name, role });
             setMyName(name);
             onJoin({ name: name.trim(), role });
           }}

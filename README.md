@@ -59,13 +59,17 @@ npx tsx scripts/smoke.ts     # two people over real sockets (server must be runn
 
 The session server also serves the interface, so the shared version deploys as one service. `railway.json` sets it up for Railway: it builds with `npm run build:hosted` and starts with `npm start`, checking `/api/health`. Keep it to one instance, since live runs are held in memory and end when the service restarts.
 
+With Clerk keys set, people sign in first. Teams are Clerk organizations: runs, rules and agent keys belong to the team that is open, admins can approve, and members can watch, comment and steer. The Team page invites people and makes agent keys; an agent that sends a key runs as the person who made it, in their team. Without Clerk keys, everyone shares one local team and roles are self-declared, as in development.
+
 | Variable | What it does |
 |---|---|
-| `BATON_DATA_DIR` | Folder for saved rules. Point it at a mounted volume (for example `/data`). |
-| `BATON_TOKEN` | Agents must send this to connect. Set the same value where Claude Code runs, with `BATON_URL` set to the hosted address. |
-| `BATON_USER` | Who connected agents run as, until sign-in lands. |
+| `CLERK_SECRET_KEY` | Turns sign-in on (server). |
+| `VITE_CLERK_PUBLISHABLE_KEY` | The same Clerk app's publishable key, read when the interface is built. |
+| `BATON_DATA_DIR` | Folder for saved rules and agent keys. Point it at a mounted volume (for example `/data`). |
+| `BATON_ORIGINS` | Optional: the addresses allowed to use sign-in tokens, for example `https://baton.up.railway.app`. |
+| `BATON_TOKEN` | Without sign-in only: the one key agents must send. |
 
-Anyone with the address can still join a run under any name. Sign-in is next.
+Locally, put the two Clerk keys in `.env.local` (git-ignored); both Vite and the server read it.
 
 ## Layout
 
@@ -84,7 +88,7 @@ shared/thread.ts           turns the event log into the conversation (tool cards
 src/run/                   the run view: conversation, composer, plan and audit panel
 src/ui/                    affectUI components (MIT): Tool Call Card, Thinking Loader, Avatar, Badge
 src/                       React client: home, tour, week builder, log import, run view
-server/                    optional WebSocket session server
+server/                    session server: runs, rules, sign-in (Clerk) and agent keys per team; serves the hosted build
 fixtures/weekly-cash-run/  30 synthetic brand-weeks and Claude's recorded plans
 ```
 

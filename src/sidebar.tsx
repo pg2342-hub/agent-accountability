@@ -1,6 +1,7 @@
 // The left rail: start something, see your runs, and the small settings.
 import { useEffect, useState, type ReactNode } from "react";
 import type { Meta } from "../shared/types";
+import { useAccount } from "./account-ctx";
 import { runtime } from "./runtime";
 import { myName, setMyName, store } from "./store";
 
@@ -16,6 +17,7 @@ const ICONS = {
   week: "M3 4.5h10v8H3zM3 7.5h10M6 3v3M10 3v3",
   log: "M4 3h6l2 2v8H4zM6 7h4M6 10h4",
   rules: "M4 3.5h8v9H4zM6 6.5h4M6 9.5h2.5",
+  team: "M5.5 7a2 2 0 1 0 0-4 2 2 0 0 0 0 4M2.5 12.5c0-1.7 1.3-3 3-3s3 1.3 3 3M11 7a1.6 1.6 0 1 0 0-3.2M10.5 9.6c1.6.1 3 1.3 3 2.9",
 };
 
 /** Baton's mark: a relay baton that has swung down from the top right, with three tapered trails
@@ -49,6 +51,7 @@ function Item({ href, icon, children, here }: { href: string; icon: keyof typeof
 const DOT: Record<Meta["status"], string> = { ready: "", running: "run", paused: "attn", waiting: "attn", done: "done" };
 
 export function Sidebar({ page, runId, open, onClose }: { page: string; runId: string | null; open: boolean; onClose: () => void }) {
+  const account = useAccount();
   const [runs, setRuns] = useState<Meta[]>([]);
   const [name, setName] = useState(myName);
   const [about, setAbout] = useState(false);
@@ -89,6 +92,11 @@ export function Sidebar({ page, runId, open, onClose }: { page: string; runId: s
         <Item href="#/rules" icon="rules" here={page === "rules"}>
           Rules
         </Item>
+        {account && (
+          <Item href="#/team" icon="team" here={page === "team"}>
+            Team
+          </Item>
+        )}
       </div>
 
       <p className="nav__label">Recent</p>
@@ -110,24 +118,29 @@ export function Sidebar({ page, runId, open, onClose }: { page: string; runId: s
           <div className="nav__about">
             The brand-weeks are synthetic: fictional brands, vendors, bills and notes written for{" "}
             <a href="https://github.com/pg2342-hub/weekly-cash-run">weekly-cash-run</a>. Their plans were written by Claude (claude-opus-5-5) once and are
-            replayed here, so nothing calls a model. Teammates marked simulated are scripted. What you enter stays in this tab.
+            replayed here, so nothing calls a model. Teammates marked simulated are scripted.{" "}
+            {runtime.mode === "local" ? "What you enter stays in this tab." : "Live runs are kept on Baton's server until it restarts; rules and agent keys are saved for your team."}
           </div>
         )}
         <button className="nav__item" onClick={() => setAbout(!about)} aria-expanded={about}>
           <Icon d="M8 7v4M8 5h.01M2.5 8a5.5 5.5 0 1 0 11 0 5.5 5.5 0 0 0-11 0" />
           <span>About the data</span>
         </button>
-        <label className="nav__name">
-          <span className="faint small">Your name</span>
-          <input
-            value={name}
-            maxLength={40}
-            onChange={(e) => {
-              setName(e.target.value);
-              setMyName(e.target.value || "Priya");
-            }}
-          />
-        </label>
+        {account ? (
+          <account.UserMenu />
+        ) : (
+          <label className="nav__name">
+            <span className="faint small">Your name</span>
+            <input
+              value={name}
+              maxLength={40}
+              onChange={(e) => {
+                setName(e.target.value);
+                setMyName(e.target.value || "Priya");
+              }}
+            />
+          </label>
+        )}
         <ThemeSwitch />
       </div>
     </nav>

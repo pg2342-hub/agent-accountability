@@ -472,3 +472,13 @@ select.plain:hover { color: var(--fg); }
 .rulelist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
 .rid { font-weight: 500; color: var(--accent-ink); }
 .ruletext { font-size: 14px; font-weight: 500; }
+
+/* Sign-in and the account (hosted build only) */
+.signin { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; padding: 32px 16px; background: var(--bg); }
+.signin__head { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; max-width: 360px; }
+.signin__head .brand { font-size: 16px; }
+.acct { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 4px; min-width: 0; }
+.acct > :first-child { min-width: 0; overflow: hidden; }
+.codeblock { margin: 10px 0; padding: 10px 12px; border: 1px solid var(--rule); background: var(--sub); font-size: 12px; white-space: pre-wrap; word-break: break-all; }
+.keylist { list-style: none; margin: 14px 0 0; padding: 0; border-top: 1px solid var(--rule); }
+.keylist li { padding: 10px 0; border-bottom: 1px solid var(--rule); gap: 12px; }

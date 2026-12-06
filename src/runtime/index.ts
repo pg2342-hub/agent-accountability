@@ -5,6 +5,7 @@ import { apply, type Session } from "../../shared/session";
 import { nextRuleId, type Rule } from "../../shared/rules";
 import type { ClientMsg, Meta, Role, ServerMsg } from "../../shared/types";
 import { store } from "../store";
+import { authed, token } from "./auth";
 import { countRuleUse } from "./count";
 import { library } from "./library";
 import { buildRun } from "../../shared/runs";
@@ -115,41 +116,48 @@ class ServerRuntime implements Runtime {
   mode = "server" as const;
   rules: Rulebook = {
     list: async () => {
-      const r = await fetch("/api/rules");
+      const r = await authed("/api/rules");
       return r.ok ? ((await r.json()) as Rule[]) : [];
     },
     add: async (rule) => {
-      const r = await fetch("/api/rules", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(rule) });
+      const r = await authed("/api/rules", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(rule) });
       return (await r.json()) as Rule;
     },
     remove: async (id) => {
-      await fetch(`/api/rules/${id}`, { method: "DELETE" });
+      await authed(`/api/rules/${id}`, { method: "DELETE" });
     },
   };
   async create(spec: RunSpec) {
-    const r = await fetch("/api/sessions", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(spec) });
+    const r = await authed("/api/sessions", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(spec) });
     const body = await r.json();
     if (!r.ok) throw new Error(body.error ?? "Couldn't start the run.");
     return body.id as string;
   }
   async start(id: string) {
-    await fetch(`/api/sessions/${id}/start`, { method: "POST" });
+    await authed(`/api/sessions/${id}/start`, { method: "POST" });
   }
   async list() {
-    const r = await fetch("/api/sessions");
+    const r = await authed("/api/sessions");
     return r.ok ? ((await r.json()) as Meta[]) : [];
   }
   connect(id: string, me: { name: string; role: Role }, onMsg: (m: ServerMsg) => void): Connection {
     const proto = location.protocol === "https:" ? "wss" : "ws";
-    const ws = new WebSocket(`${proto}://${location.host}/ws?session=${id}&name=${encodeURIComponent(me.name)}&role=${me.role}`);
     let open = true;
-    ws.onmessage = (e) => onMsg(JSON.parse(e.data as string) as ServerMsg);
-    ws.onclose = (e) => open && onMsg({ type: "error", message: e.code === 4404 ? "gone" : e.reason || "Disconnected from the session server." });
+    let ws: WebSocket | null = null;
+    // The socket opens once the session token is in hand; until then, sends are dropped like a closed socket.
+    token().then((t) => {
+      if (!open) return;
+      ws = new WebSocket(
+        `${proto}://${location.host}/ws?session=${id}&name=${encodeURIComponent(me.name)}&role=${me.role}${t ? `&token=${encodeURIComponent(t)}` : ""}`,
+      );
+      ws.onmessage = (e) => onMsg(JSON.parse(e.data as string) as ServerMsg);
+      ws.onclose = (e) => open && onMsg({ type: "error", message: e.code === 4404 ? "gone" : e.reason || "Disconnected from the session server." });
+    });
     return {
-      send: (m) => ws.readyState === ws.OPEN && ws.send(JSON.stringify(m)),
+      send: (m) => ws?.readyState === WebSocket.OPEN && ws.send(JSON.stringify(m)),
       close: () => {
         open = false;
-        ws.close();
+        ws?.close();
       },
     };
   }

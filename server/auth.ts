@@ -1,0 +1,114 @@
+// Who is asking. With CLERK_SECRET_KEY set, every request carries a Clerk session token and Baton
+// trusts only what the token says: the person, their team (the active Clerk organization, or their own
+// personal space), and the highest role they may take. Without it (local development), everyone is
+// one local team and roles are self-declared, as before.
+import { createHash, randomBytes } from "node:crypto";
+import { readFileSync, writeFileSync } from "node:fs";
+import { createClerkClient, verifyToken } from "@clerk/backend";
+import type { Role } from "../shared/types";
+
+export interface Who {
+  userId: string;
+  name: string;
+  team: string; // Clerk organization id, or the user's id for their personal space
+  maxRole: Role; // team admins approve; members steer
+}
+
+const SECRET = process.env.CLERK_SECRET_KEY;
+export const authOn = !!SECRET;
+const clerk = SECRET ? createClerkClient({ secretKey: SECRET }) : null;
+// Optional: the addresses allowed to use this server's tokens, e.g. https://baton.up.railway.app
+const PARTIES = (process.env.BATON_ORIGINS ?? "")
+  .split(",")
+  .map((s) => s.trim())
+  .filter(Boolean);
+
+export const LOCAL: Who = { userId: "local", name: "", team: "local", maxRole: "approver" };
+
+const names = new Map<string, { name: string; at: number }>();
+async function nameOf(userId: string): Promise<string> {
+  const hit = names.get(userId);
+  if (hit && Date.now() - hit.at < 10 * 60_000) return hit.name;
+  const u = await clerk!.users.getUser(userId);
+  const name = (u.fullName || u.firstName || u.username || u.primaryEmailAddress?.emailAddress.split("@")[0] || "Someone").slice(0, 40);
+  names.set(userId, { name, at: Date.now() });
+  return name;
+}
+
+export async function whoFromToken(token: string | null | undefined): Promise<Who | null> {
+  if (!clerk || !token) return null;
+  const { data: raw, errors } = await verifyToken(token, { secretKey: SECRET, ...(PARTIES.length ? { authorizedParties: PARTIES } : {}) });
+  // The claims Baton reads; session tokens v1 and v2 name the active organization differently.
+  const data = raw as { sub?: string; v?: number; o?: { id?: string; rol?: string }; org_id?: string; org_role?: string } | undefined;
+  if (errors || !data?.sub) return null;
+  const org = data.v === 2 ? data.o?.id : data.org_id;
+  const role = String((data.v === 2 ? data.o?.rol : data.org_role) ?? "");
+  const admin = !org || role === "admin" || role === "org:admin";
+  return { userId: data.sub, name: await nameOf(data.sub), team: org ?? data.sub, maxRole: admin ? "approver" : "steerer" };
+}
+
+export const bearer = (h: string | undefined) => (h?.startsWith("Bearer ") ? h.slice(7).trim() : null);
+
+// Agent keys: a person creates one for their team, and an agent that sends it runs as that person in
+// that team. Only a hash is stored; the key itself is shown once.
+export interface AgentKey {
+  id: string;
+  hash: string;
+  team: string;
+  userId: string;
+  name: string; // the person the agent runs as
+  label: string;
+  created: number;
+  lastUsed?: number;
+}
+export type PublicKey = Omit<AgentKey, "hash">;
+
+const sha = (s: string) => createHash("sha256").update(s).digest("hex");
+
+export class KeyStore {
+  private keys: AgentKey[];
+  constructor(private file: string) {
+    try {
+      this.keys = JSON.parse(readFileSync(file, "utf8")) as AgentKey[];
+    } catch {
+      this.keys = [];
+    }
+  }
+  private save() {
+    writeFileSync(this.file, JSON.stringify(this.keys, null, 2));
+  }
+  list(team: string): PublicKey[] {
+    return this.keys.filter((k) => k.team === team).map(({ hash: _h, ...k }) => k);
+  }
+  create(who: Who, label: string): { key: PublicKey; secret: string } {
+    const secret = `bk_${randomBytes(24).toString("base64url")}`;
+    const k: AgentKey = {
+      id: randomBytes(4).toString("hex"),
+      hash: sha(secret),
+      team: who.team,
+      userId: who.userId,
+      name: who.name,
+      label: label.trim().slice(0, 60) || "Agent",
+      created: Date.now(),
+    };
+    this.keys.push(k);
+    this.save();
+    const { hash: _h, ...pub } = k;
+    return { key: pub, secret };
+  }
+  remove(team: string, id: string): boolean {
+    const n = this.keys.length;
+    this.keys = this.keys.filter((k) => !(k.team === team && k.id === id));
+    if (this.keys.length !== n) this.save();
+    return this.keys.length !== n;
+  }
+  find(secret: string): AgentKey | undefined {
+    const h = sha(secret);
+    const k = this.keys.find((x) => x.hash === h);
+    if (k && (!k.lastUsed || Date.now() - k.lastUsed > 60_000)) {
+      k.lastUsed = Date.now();
+      this.save();
+    }
+    return k;
+  }
+}

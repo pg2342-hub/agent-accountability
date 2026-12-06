@@ -17,7 +17,12 @@ export const store = {
   },
 };
 
-export const myName = () => store.get("aa.name") || "Priya";
+// Signed in, the name is the account's; otherwise each browser picks one.
+let accountName: string | null = null;
+export const setAccountName = (n: string | null) => {
+  accountName = n;
+};
+export const myName = () => accountName || store.get("aa.name") || "Priya";
 export const setMyName = (n: string) => store.set("aa.name", n.trim().slice(0, 40));
 
 export function go(path: string) {

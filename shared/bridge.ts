@@ -86,6 +86,7 @@ const resultLine = (r: unknown): string => {
 
 interface Run {
   session: Session;
+  owner: string;
   briefed: boolean; // standing guidance given
   open: { seq: number; tool: string; key: string }[]; // calls waiting for their PostToolUse
 }
@@ -98,24 +99,25 @@ export class Bridge {
     return this.runs.get(agentSession)?.session;
   }
 
-  private run(p: HookPayload): Run {
+  private run(p: HookPayload, owner: string): Run {
     const sid = p.session_id || "unknown";
     let r = this.runs.get(sid);
     if (!r) {
       const where = p.cwd ? short(p.cwd) : "a project";
-      const s = new Session(`cc-${sid.slice(0, 8)}`, `Claude Code in ${where}`, `Watch Claude Code work in ${where}, steer it between steps, and approve risky commands.`, this.opts.owner, this.opts.now);
+      const s = new Session(`cc-${sid.slice(0, 8)}`, `Claude Code in ${where}`, `Watch Claude Code work in ${where}, steer it between steps, and approve risky commands.`, owner, this.opts.now);
       s.context = { kind: "external", agent: "Claude Code", cwd: p.cwd ?? "" };
       s.start();
       s.emit("agent.note", `Claude Code is connected through its hooks. Messages from whoever has control reach it before its next step; risky commands wait for an approver.`);
-      r = { session: s, open: [], briefed: false };
+      r = { session: s, owner, open: [], briefed: false };
       this.runs.set(sid, r);
       this.onCreate(s, sid);
     }
     return r;
   }
 
-  async handle(p: HookPayload): Promise<HookAnswer> {
-    const r = this.run(p);
+  /** `as` is the person the agent runs as (from its key); it defaults to the bridge's owner. */
+  async handle(p: HookPayload, as?: string): Promise<HookAnswer> {
+    const r = this.run(p, as || this.opts.owner);
     const s = r.session;
     const event = p.hook_event_name ?? "";
     const tool = p.tool_name ?? "";
@@ -123,7 +125,7 @@ export class Bridge {
     const key = `${tool}:${JSON.stringify(input)}`;
 
     if (event === "UserPromptSubmit") {
-      if (p.prompt?.trim()) s.record(this.opts.owner, p.prompt.trim());
+      if (p.prompt?.trim()) s.record(r.owner, p.prompt.trim());
       const guidance = (this.opts.rules?.() ?? []).filter((x) => x.kind === "guidance");
       if (r.briefed || !guidance.length) return {};
       r.briefed = true;

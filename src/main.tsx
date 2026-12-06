@@ -1,5 +1,6 @@
 import { StrictMode, useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
+import { authOn, useAccount } from "./account-ctx";
 import { Build } from "./build";
 import { Home } from "./home";
 import { ImportLog } from "./import";
@@ -61,6 +62,7 @@ function App() {
   const hash = useHash();
   const [tour, setTour] = useState<TourState | null>(null);
   const [menu, setMenu] = useState(false);
+  const account = useAccount();
   const m = /^#\/s\/([\w-]+)/.exec(hash);
   const page = hash.replace(/^#\/?/, "").split("/")[0];
 
@@ -84,6 +86,7 @@ function App() {
   else if (page === "import") body = <ImportLog />;
   else if (page === "recorded") body = <Recorded />;
   else if (page === "rules") body = <Rules />;
+  else if (page === "team" && account) body = <account.TeamPage />;
   else body = <Home />;
 
   return (
@@ -110,8 +113,21 @@ function App() {
   );
 }
 
-createRoot(document.getElementById("root")!).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-);
+const root = createRoot(document.getElementById("root")!);
+// The hosted build with a Clerk key signs people in first; everything else renders straight away.
+if (authOn)
+  import("./account").then(({ Root }) =>
+    root.render(
+      <StrictMode>
+        <Root>
+          <App />
+        </Root>
+      </StrictMode>,
+    ),
+  );
+else
+  root.render(
+    <StrictMode>
+      <App />
+    </StrictMode>,
+  );
