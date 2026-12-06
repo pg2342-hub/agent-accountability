@@ -59,7 +59,7 @@ npx tsx scripts/smoke.ts     # two people over real sockets (server must be runn
 
 ### Hosting the shared version
 
-The session server also serves the interface, so the shared version deploys as one service: it builds with `npm run build:hosted` and starts with `npm start` (`npm run start:prod` in production), and `/api/health` reports whether it's up and whether sign-in is on. Keep it to one instance, since live runs are held in memory and end when the service restarts.
+The session server also serves the interface, so the shared version deploys as one service: it builds with `npm run build:hosted` and starts with `npm start` (`npm run start:prod` in production), and `/api/health` reports whether it's up, which commit it runs and whether sign-in is on. Keep it to one instance, since live runs are held in memory and end when the service restarts.
 
 The live version, [batonpass.replit.app](https://batonpass.replit.app), runs on Replit: `.replit` deploys it as a Reserved VM (one always-on machine; Autoscale would split runs across instances or put them to sleep). The Clerk keys are Replit Secrets from Baton's own Clerk app rather than Replit's managed Auth, because teams need Clerk organizations.
 
@@ -76,7 +76,7 @@ With Clerk keys set, people sign in first. Teams are Clerk organizations: runs, 
 
 Locally, put the two Clerk keys in `.env.local` (git-ignored); both Vite and the server read it.
 
-Replit's managed Auth also works for sign-in without teams: it sets the keys itself, and in production sign-in goes through Baton's own `/api/__clerk` proxy (`server/clerk-proxy.ts`). The same proxy is the way to use Clerk production keys later. Replit's deployment disk is not kept between deploys, so saved rules and agent keys reset on redeploy until they move to Replit's Postgres.
+Deploys ship GitHub's `main`: the deployment build in `.replit` fetches it, records the commit (`/api/health` shows it as `version`), runs `npm ci` and builds, so edits made only in the Replit workspace never ship. After a push, publishing the Replit app is the deploy; Claude Code does it through Replit's connector and waits until the new commit is live. Replit's deployment disk is not kept between deploys, so saved rules and agent keys reset on redeploy until they move to Replit's Postgres.
 
 ## Layout
 

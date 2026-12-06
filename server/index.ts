@@ -14,10 +14,17 @@ import { countRuleUse } from "../src/runtime/count";
 import { apply, type Session } from "../shared/session";
 import { ROLE_RANK, ROLES, type ClientMsg, type Role, type ServerMsg } from "../shared/types";
 import { authOn, bearer, KeyStore, LOCAL, lastRejection, whoFromToken, type Who } from "./auth";
-import { CLERK_PROXY_PATH, clerkProxyOn, proxyClerk } from "./clerk-proxy";
 import { loadLibrary } from "./fixtures";
 
 const PORT = Number(process.env.PORT ?? 8787);
+// The commit a deployment was built from (written by the build in .replit), shown at /api/health.
+const VERSION = (() => {
+  try {
+    return readFileSync(fileURLToPath(new URL("../.baton-version", import.meta.url)), "utf8").trim();
+  } catch {
+    return "dev";
+  }
+})();
 const lib = loadLibrary();
 
 // Saved state (rules, agent keys) survives restarts. Locally it sits next to the server (git-ignored);
@@ -144,8 +151,7 @@ const SIGN_IN = { error: "Sign in to Baton first." };
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url ?? "/", "http://x");
   const path = url.pathname;
-  if (path === "/api/health") return json(res, 200, { ok: true, runs: sessions.size, auth: authOn });
-  if (path.startsWith(CLERK_PROXY_PATH) && clerkProxyOn()) return proxyClerk(req, res);
+  if (path === "/api/health") return json(res, 200, { ok: true, version: VERSION, runs: sessions.size, auth: authOn });
 
   // Agents connect with a key. Never break the agent because of Baton: errors answer with "carry on".
   if (req.method === "POST" && path === "/api/bridge/claude") {

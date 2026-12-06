@@ -1,16 +1,43 @@
 # Baton on Replit. One always-on machine (Reserved VM): live runs are held in memory and use
-# WebSockets, so the app must not scale out or sleep. Sign-in is Replit's managed Clerk (Auth pane).
-modules = ["nodejs-24"]
+# WebSockets, so the app must not scale out or sleep. Sign-in uses Baton's own Clerk app (keys in
+# Secrets), not Replit's managed Clerk, because teams need Clerk organizations.
+modules = ["nodejs-20", "web", "bash"]
 run = "npm run build:hosted && npm start"
 
 [nix]
 channel = "stable-25_05"
 
+# Deployments ship GitHub's main branch, whatever state this workspace is in: the build fetches main,
+# installs the locked packages, records the commit (shown at /api/health) and builds. So a push to
+# GitHub plus a publish is a deploy; edits made only in this workspace don't ship.
 [deployment]
 deploymentTarget = "vm"
-build = ["npm", "run", "build:hosted"]
+build = ["bash", "-c", "git init -q && git fetch -q --depth=1 https://github.com/pg2342-hub/agent-accountability.git main && git reset -q --hard FETCH_HEAD && git rev-parse --short HEAD > .baton-version && npm ci && npm run build:hosted"]
 run = ["npm", "run", "start:prod"]
 
 [[ports]]
 localPort = 8787
 externalPort = 80
+
+[workflows]
+runButton = "Project"
+
+[[workflows.workflow]]
+name = "Project"
+mode = "parallel"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "Start application"
+
+[[workflows.workflow]]
+name = "Start application"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "npm run build:hosted && npm start"
+
+[workflows.workflow.metadata]
+outputType = "console"

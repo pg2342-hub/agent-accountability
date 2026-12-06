@@ -46,19 +46,23 @@ export let lastRejection = "";
 
 export async function whoFromToken(token: string | null | undefined): Promise<Who | null> {
   if (!clerk || !token) return (lastRejection = "no sign-in token was sent"), null;
-  let raw: unknown, errors: unknown;
+  let raw: unknown;
   try {
-    ({ data: raw, errors } = await verifyToken(token, { secretKey: SECRET, ...(PARTIES.length ? { authorizedParties: PARTIES } : {}) }));
+    // The public SDK returns the verified payload directly and throws on failure. (Reading it as
+    // { data, errors } rejected every real sign-in; Replit's Agent caught it.)
+    raw = await verifyToken(token, { secretKey: SECRET, ...(PARTIES.length ? { authorizedParties: PARTIES } : {}) });
   } catch (e) {
-    errors = [e];
+    lastRejection = e instanceof Error ? e.message : "the sign-in token could not be verified";
+    console.error(`[auth] token rejected: ${lastRejection}`);
+    return null;
   }
   // The claims Baton reads; session tokens v1 and v2 name the active organization differently.
   const data = raw as { sub?: string; v?: number; o?: { id?: string; rol?: string }; org_id?: string; org_role?: string } | undefined;
-  if (errors || !data?.sub) {
-    lastRejection = ([] as { message?: string }[]).concat((errors as never) ?? []).map((e) => e.message ?? String(e)).join("; ") || "the token has no user";
-    console.error(`[auth] token rejected: ${lastRejection}${PARTIES.length ? ` (BATON_ORIGINS: ${PARTIES.join(", ")})` : ""}`);
+  if (!data?.sub) {
+    lastRejection = "the token has no user";
     return null;
   }
+  lastRejection = "";
   const org = data.v === 2 ? data.o?.id : data.org_id;
   const role = String((data.v === 2 ? data.o?.rol : data.org_role) ?? "");
   const admin = !org || role === "admin" || role === "org:admin";

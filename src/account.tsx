@@ -1,7 +1,6 @@
 // Sign-in for the hosted Baton (Clerk). Loaded only when the build has a Clerk key, so the demo page
 // never pulls it in. Teams are Clerk organizations: admins approve, members watch, comment and steer.
 import { ClerkProvider, OrganizationSwitcher, SignIn, useAuth, useClerk, UserButton } from "@clerk/react";
-import { publishableKeyFromHost } from "@clerk/react/internal";
 import { Fragment, useEffect, useState, type ReactNode } from "react";
 import type { Role } from "../shared/types";
 import { AccountCtx, type Account } from "./account-ctx";
@@ -9,11 +8,8 @@ import { authed, setTokenSource } from "./runtime/auth";
 import { Brand } from "./sidebar";
 import { setAccountName } from "./store";
 
-// On Replit, Clerk is managed for the app: in production the key follows the address, and Clerk is
-// reached through Baton's own /api/__clerk proxy (server/clerk-proxy.ts). Elsewhere these are just the
-// key you set, and no proxy.
-const KEY = publishableKeyFromHost(location.hostname, import.meta.env.VITE_CLERK_PUBLISHABLE_KEY as string);
-const PROXY = (import.meta.env.VITE_CLERK_PROXY_URL as string | undefined) || undefined;
+// Baton uses its own Clerk app directly (teams need its Organizations), not Replit's managed Clerk.
+const KEY = import.meta.env.VITE_CLERK_PUBLISHABLE_KEY as string;
 
 // Clerk's components in Baton's tokens, so they follow the theme switch.
 const appearance = {
@@ -53,8 +49,11 @@ export function Root({ children }: { children: ReactNode }) {
     // development app sends people to its own hosted account page instead.
     <ClerkProvider
       publishableKey={KEY}
-      proxyUrl={PROXY}
       appearance={appearance}
+      localization={{
+        signIn: { start: { title: "Sign in to Baton", titleCombined: "Continue to Baton" } },
+        signUp: { start: { title: "Create your Baton account", titleCombined: "Create your Baton account" } },
+      }}
       afterSignOutUrl="/"
       signInUrl="/"
       signUpUrl="/"

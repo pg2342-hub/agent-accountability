@@ -7,3 +7,4 @@ dist-hosted
 .baton-data/
 .env
 .env*.local
+.baton-version
