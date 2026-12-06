@@ -44,7 +44,17 @@ interface Me {
 
 export function Root({ children }: { children: ReactNode }) {
   return (
-    <ClerkProvider publishableKey={KEY} appearance={appearance} afterSignOutUrl="/">
+    // Every sign-in, sign-up and Google/GitHub round trip comes back to Baton. Left unset, a Clerk
+    // development app sends people to its own hosted account page instead.
+    <ClerkProvider
+      publishableKey={KEY}
+      appearance={appearance}
+      afterSignOutUrl="/"
+      signInUrl="/"
+      signUpUrl="/"
+      signInFallbackRedirectUrl="/"
+      signUpFallbackRedirectUrl="/"
+    >
       <Gate>{children}</Gate>
     </ClerkProvider>
   );
@@ -108,7 +118,7 @@ function SignInPage() {
         </span>
         <p className="muted">Watch, steer and approve your team&rsquo;s agent runs. Sign in or create an account to start.</p>
       </div>
-      <SignIn routing="hash" withSignUp />
+      <SignIn routing="hash" withSignUp fallbackRedirectUrl="/" signUpFallbackRedirectUrl="/" />
     </div>
   );
 }
