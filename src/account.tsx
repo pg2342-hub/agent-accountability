@@ -26,6 +26,14 @@ const appearance = {
     fontFamily: "var(--sans)",
     borderRadius: "3px",
   },
+  // Flat, with hairlines, like the rest of Baton.
+  elements: {
+    cardBox: { boxShadow: "none", border: "1px solid var(--rule-strong)" },
+    card: { boxShadow: "none" },
+    footer: { background: "var(--sub)" },
+    formButtonPrimary: { backgroundImage: "none", boxShadow: "none" },
+    socialButtonsBlockButton: { boxShadow: "none", border: "1px solid var(--rule-strong)" },
+  },
 };
 
 interface Me {
