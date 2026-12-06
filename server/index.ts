@@ -2,6 +2,7 @@
 // same sessions in the browser instead (src/runtime/local.ts).
 import http from "node:http";
 import { WebSocketServer, type WebSocket } from "ws";
+import { Bridge, type HookPayload } from "../shared/bridge";
 import { buildRun, type RunSpec } from "../shared/runs";
 import { apply, type Session } from "../shared/session";
 import { ROLES, type ClientMsg, type Role, type ServerMsg } from "../shared/types";
@@ -10,6 +11,15 @@ import { loadLibrary } from "./fixtures";
 const PORT = Number(process.env.PORT ?? 8787);
 const lib = loadLibrary();
 const sessions = new Map<string, { s: Session; start: () => void }>(); // in memory
+
+// Real agents (Claude Code through its hooks) open runs here; see dogfood/README.md.
+const bridge = new Bridge(
+  {
+    owner: process.env.BATON_USER || "Priya",
+    gateTools: (process.env.BATON_GATE_TOOLS ?? "").split(",").map((t) => t.trim()).filter(Boolean),
+  },
+  (s) => sessions.set(s.id, { s, start: () => {} }),
+);
 
 function create(spec: RunSpec): Session {
   const id = Math.random().toString(36).slice(2, 9);
@@ -33,6 +43,16 @@ const json = (res: http.ServerResponse, code: number, body: unknown) => {
 
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url ?? "/", "http://x");
+  if (req.method === "POST" && url.pathname === "/api/bridge/claude") {
+    let body = "";
+    for await (const chunk of req) body += chunk;
+    try {
+      return json(res, 200, await bridge.handle(JSON.parse(body) as HookPayload));
+    } catch (e) {
+      console.error("[bridge]", e);
+      return json(res, 200, {}); // never break the agent because of Baton
+    }
+  }
   if (req.method === "GET" && url.pathname === "/api/sessions") return json(res, 200, [...sessions.values()].reverse().map((x) => x.s.meta()));
   const started = /^\/api\/sessions\/([\w-]+)\/start$/.exec(url.pathname);
   if (req.method === "POST" && started) {

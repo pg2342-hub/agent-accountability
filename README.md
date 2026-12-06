@@ -63,6 +63,8 @@ shared/agents/cashrun.ts   the cash agent: works a plan bill by bill, gates paym
 shared/agents/forecast.ts  cash forecast and the rules agent (ported from weekly-cash-run)
 shared/agents/steps.ts     replay of any agent's log
 shared/runs.ts             scenarios, simulated teammates, the tour script
+shared/bridge.ts           Claude Code hooks to a Baton run: live cards, steering, pause, approvals
+scripts/baton-hook.mjs     the hook Claude Code runs (fails open if Baton isn't running)
 shared/panel.ts            state panel derived from the log
 src/runtime/               in-browser runtime (default) or the session server
 shared/thread.ts           turns the event log into the conversation (tool cards, messages, approvals)
@@ -76,6 +78,10 @@ fixtures/weekly-cash-run/  30 synthetic brand-weeks and Claude's recorded plans
 ## Data
 
 The 30 brand-weeks are synthetic (fictional brands, vendors, bills and notes) from [weekly-cash-run](https://github.com/pg2342-hub/weekly-cash-run). Their plans were written by Claude (`claude-opus-5-5`) through the API once and are replayed here. Teammates marked simulated are scripted. Weeks and logs a visitor enters stay in their browser.
+
+## Run a real agent through Baton
+
+`dogfood/` connects a real Claude Code session to a Baton run through Claude Code's hooks. Tool calls show up as live cards, the person with control can message the agent between steps, Pause holds it, and risky commands (`rm -rf`, `git push`, `npm publish` and the like) wait for an approver. Tested end to end: a mid-run message reached Claude and changed its output, and an `rm -rf` waited until Priya approved it. See [`dogfood/README.md`](dogfood/README.md).
 
 ## Known gaps
 

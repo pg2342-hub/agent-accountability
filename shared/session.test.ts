@@ -311,3 +311,79 @@ describe("conversation view of a run", () => {
     expect(keystone).toMatchObject({ name: "schedule_payment", state: "approved", stateText: "Approved by alice" });
   });
 });
+
+describe("Claude Code bridge", () => {
+  const pre = (tool: string, input: Record<string, unknown>) => ({ session_id: "abc12345", hook_event_name: "PreToolUse", tool_name: tool, tool_input: input, cwd: "/work/demo" });
+  const post = (tool: string, input: Record<string, unknown>, out: unknown) => ({ session_id: "abc12345", hook_event_name: "PostToolUse", tool_name: tool, tool_input: input, tool_response: out });
+
+  it("lets safe calls run and shows them as live tool cards", async () => {
+    const { Bridge } = await import("./bridge");
+    const { buildThread } = await import("./thread");
+    const b = new Bridge({ owner: "priya", now: () => 0 });
+    await b.handle({ session_id: "abc12345", hook_event_name: "UserPromptSubmit", prompt: "Add a hello file", cwd: "/work/demo" });
+    expect(await b.handle(pre("Write", { file_path: "/work/demo/hello.txt", content: "hi" }))).toEqual({});
+    const s = b.sessionFor("abc12345")!;
+    let t = buildThread(s.events).find((i) => i.type === "tool");
+    expect(t).toMatchObject({ name: "Write", summary: "demo/hello.txt", state: "running" });
+    await b.handle(post("Write", { file_path: "/work/demo/hello.txt", content: "hi" }, { success: true }));
+    t = buildThread(s.events).find((i) => i.type === "tool");
+    expect(t).toMatchObject({ state: "done" });
+    expect(buildThread(s.events).find((i) => i.type === "message")).toMatchObject({ author: "priya", toAgent: true, ack: { state: "applied" } });
+  });
+
+  it("delivers the team's message before the next step by skipping that call", async () => {
+    const { Bridge } = await import("./bridge");
+    const b = new Bridge({ owner: "priya", now: () => 0 });
+    await b.handle(pre("Read", { file_path: "/work/demo/a.ts" }));
+    const s = b.sessionFor("abc12345")!;
+    s.join("priya", "approver");
+    s.steer("priya", "Don't touch the tests folder");
+    const a = (await b.handle(pre("Edit", { file_path: "/work/demo/tests/x.ts" }))) as { hookSpecificOutput: { permissionDecision: string; permissionDecisionReason: string } };
+    expect(a.hookSpecificOutput.permissionDecision).toBe("deny");
+    expect(a.hookSpecificOutput.permissionDecisionReason).toContain("priya: Don't touch the tests folder");
+    expect(s.events.some((e) => e.kind === "steer.applied")).toBe(true);
+    expect(await b.handle(pre("Edit", { file_path: "/work/demo/src/x.ts" }))).toEqual({}); // next call runs
+  });
+
+  it("waits while paused", async () => {
+    const { Bridge } = await import("./bridge");
+    const b = new Bridge({ owner: "priya", now: () => 0 });
+    await b.handle(pre("Read", { file_path: "a" }));
+    const s = b.sessionFor("abc12345")!;
+    s.join("priya", "approver");
+    s.pause("priya");
+    let answered = false;
+    b.handle(pre("Read", { file_path: "b" })).then(() => (answered = true));
+    await tick();
+    expect(answered).toBe(false);
+    s.resume("priya");
+    await tick();
+    expect(answered).toBe(true);
+  });
+
+  it("asks an approver for risky commands and blocks them on denial or silence", async () => {
+    const { Bridge, isRisky } = await import("./bridge");
+    expect(isRisky("Bash", { command: "rm -rf build" })).toBe(true);
+    expect(isRisky("Bash", { command: "git push origin main" })).toBe(true);
+    expect(isRisky("Bash", { command: "ls -la" })).toBe(false);
+    expect(isRisky("Write", {}, ["Write"])).toBe(true);
+    const b = new Bridge({ owner: "priya", now: () => 0, approvalWaitMs: 30 });
+    await b.handle(pre("Read", { file_path: "a" }));
+    const s = b.sessionFor("abc12345")!;
+    s.join("priya", "approver");
+    // approved
+    const p1 = b.handle(pre("Bash", { command: "git push origin main" }));
+    await tick();
+    s.decide("priya", s.meta().pendingGates[0], true, "");
+    expect(await p1).toEqual({});
+    // denied, with the reason passed to the agent
+    const p2 = b.handle(pre("Bash", { command: "rm -rf dist" }));
+    await tick();
+    s.decide("priya", s.meta().pendingGates[0], false, "dist is shared");
+    expect(JSON.stringify(await p2)).toContain("Denied in Baton by priya: dist is shared");
+    // nobody answers: blocked
+    const p3 = await b.handle(pre("Bash", { command: "sudo reboot" }));
+    expect(JSON.stringify(p3)).toContain("No approver answered");
+    expect(s.meta().pendingGates).toEqual([]);
+  });
+});

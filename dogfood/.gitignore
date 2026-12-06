@@ -1,0 +1,8 @@
+# outputs from trying Baton with Claude Code
+*
+!.gitignore
+!README.md
+!.claude/
+!.claude/settings.json
+!sample/
+!sample/notes.md

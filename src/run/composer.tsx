@@ -180,7 +180,9 @@ export function Composer({
             steering
               ? meta.context?.kind === "log"
                 ? "Message the agent, e.g. skip 4 needs a team lead"
-                : "Message the agent, e.g. hold B0705 waiting on the PO"
+                : meta.context?.kind === "external"
+                  ? "Message the agent; it reads this before its next step"
+                  : "Message the agent, e.g. hold B0705 waiting on the PO"
               : canSteer
                 ? "Note to the team"
                 : `${owner ?? "Nobody"} has control. Write a note to the team`

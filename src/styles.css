@@ -271,7 +271,7 @@ table.edit input.pct { width: 64px; text-align: right; }
 .approval__out { font-size: 12.5px; color: var(--fg2); }
 .approval__out.denied { color: var(--bad); }
 .ap-withdrawn .approval__ask { text-decoration: line-through; color: var(--fg3); }
-.done { margin: 6px 0 0 34px; padding: 12px 14px; border-radius: var(--r-lg); background: var(--sub); box-shadow: inset 0 0 0 1px var(--rule); display: flex; flex-direction: column; gap: 4px; }
+.item.done { margin: 6px 0 0 34px; padding: 12px 14px; border-radius: var(--r-lg); background: var(--sub); box-shadow: inset 0 0 0 1px var(--rule); display: flex; flex-direction: column; gap: 4px; }
 .status { display: flex; padding: 4px 0 4px 34px; min-height: 30px; }
 .statuspill { font-size: 12px; color: var(--fg2); padding: 4px 10px; border-radius: var(--r); background: var(--sub); }
 .statuspill.attn { color: var(--warn); background: var(--warnwash); }
@@ -306,7 +306,7 @@ table.edit input.pct { width: 64px; text-align: right; }
 @media (max-width: 640px) {
   .convo { height: 62vh; }
   .convo__inner { padding: 12px 10px 8px; }
-  .tool, .approval, .done, .status { margin-left: 0; padding-left: 0; }
+  .tool, .approval, .item.done, .status { margin-left: 0; padding-left: 0; }
   .approval { padding: 10px 12px; }
   .narr { padding-right: 0; }
   .runhead__actions { margin-left: 0; }
@@ -398,7 +398,7 @@ select.plain:hover { color: var(--fg); }
   font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--fg3);
 }
 .sidebody h3 { font-weight: 500; }
-.card, .convocol, .sidebody, .suggest__card, .weekrow, .quick, .bubble, .approval, .done, .popover, .nav__about { border-radius: var(--r-lg); }
+.card, .convocol, .sidebody, .suggest__card, .weekrow, .quick, .bubble, .approval, .item.done, .popover, .nav__about { border-radius: var(--r-lg); }
 .bubble { border-radius: var(--r-lg); }
 .to-agent .bubble { box-shadow: inset 0 0 0 1px var(--rule-strong); }
 .ap-pending { box-shadow: inset 0 0 0 1px var(--accent); background: var(--accent-wash); }

@@ -82,7 +82,8 @@ export interface Week {
 
 export type SessionContext =
   | { kind: "cashrun"; week: Week; agent: "recorded" | "rules" }
-  | { kind: "log"; steps: number };
+  | { kind: "log"; steps: number }
+  | { kind: "external"; agent: string; cwd: string };
 
 /** The plan as it stands, attached to agent events so the client can redraw the cash forecast. */
 export interface PlanState {

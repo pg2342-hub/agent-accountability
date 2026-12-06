@@ -5,7 +5,7 @@
 import { usd } from "./agents/forecast";
 import type { Ev } from "./types";
 
-export type ToolState = "planned" | "approved" | "held" | "done" | "skipped" | "changed";
+export type ToolState = "planned" | "approved" | "held" | "done" | "skipped" | "changed" | "running" | "blocked";
 
 export interface ToolItem {
   type: "tool";
@@ -130,6 +130,40 @@ export function buildThread(events: Ev[]): Item[] {
         break;
       case "agent.action":
       case "agent.revised": {
+        // A live tool call from an external agent, and its result.
+        if (e.kind === "agent.action" && e.data?.call) {
+          const t: ToolItem = {
+            type: "tool",
+            seq: e.seq,
+            ts: e.ts,
+            name: String(e.data.tool ?? "tool"),
+            summary: String(e.data.summary ?? ""),
+            state: "running",
+            stateText: "Running",
+            args: (e.data.input as Record<string, unknown>) ?? {},
+            result: {},
+            key: `call:${e.seq}`,
+          };
+          toolsByKey.set(t.key!, t);
+          items.push(t);
+          break;
+        }
+        if (e.kind === "agent.revised" && e.data?.done_of !== undefined) {
+          const t = toolsByKey.get(`call:${e.data.done_of}`);
+          if (t) {
+            if (e.data.denied) {
+              t.state = "blocked";
+              t.stateText = e.data.by ? `Denied by ${e.data.by}` : "Blocked";
+              t.result = { blocked: true, ...(e.data.reason ? { reason: e.data.reason } : {}) };
+              if (e.data.by) t.changedBy = String(e.data.by);
+            } else {
+              t.state = "done";
+              t.stateText = t.stateText.startsWith("Approved") ? `${t.stateText}, done` : "Done";
+              t.result = e.data.result ? { output: e.data.result } : { done: true };
+            }
+          }
+          break;
+        }
         if (e.kind === "agent.revised" && e.data?.sweep !== undefined) {
           items.push({ type: "narration", seq: e.seq, ts: e.ts, text: e.text });
           break;
@@ -157,7 +191,9 @@ export function buildThread(events: Ev[]): Item[] {
           text: e.text,
           toAgent: e.kind === "human.steer",
           ...(r ? { ref: { seq: r.seq, text: r.text, author: r.kind.startsWith("human") ? r.author : "" } } : {}),
-          ...(e.kind === "human.steer" ? { ack: { state: "queued" as const, text: "Queued for the agent's next step" } } : {}),
+          ...(e.kind === "human.steer"
+            ? { ack: e.data?.direct ? { state: "applied" as const, text: "Typed into the agent directly." } : { state: "queued" as const, text: "Queued for the agent's next step" } }
+            : {}),
         };
         messages.set(e.seq, m);
         items.push(m);
@@ -209,6 +245,10 @@ export function buildThread(events: Ev[]): Item[] {
               t.state = "approved";
               t.stateText = `Approved by ${e.author}`;
             }
+          }
+          if (req.data?.kind === "tool") {
+            const t = toolsByKey.get(`call:${req.data?.call}`);
+            if (t) t.stateText = `Approved by ${e.author}`;
           }
           if (req.data?.kind === "step") {
             const t = toolsByKey.get(`step:${req.data?.step}`);

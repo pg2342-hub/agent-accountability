@@ -24,7 +24,7 @@ function Meta_({ seq, ts }: { seq: number; ts: number }) {
 }
 
 function Tool({ t }: { t: ToolItem }) {
-  const status = t.state === "approved" || t.state === "done" ? "success" : "neutral";
+  const status = t.state === "running" ? "running" : t.state === "approved" || t.state === "done" ? "success" : t.state === "blocked" ? "error" : "neutral";
   return (
     <div className={`item tool st-${t.state}`} id={`ev-${t.seq}`}>
       <ToolCallCard

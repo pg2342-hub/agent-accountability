@@ -127,6 +127,11 @@ export class Session {
     return ok;
   }
 
+  /** What the operator typed straight into the agent (e.g. a prompt in Claude Code). Already delivered, so it skips the inbox. */
+  record(name: string, text: string): Ev {
+    return this.push(name, "human.steer", text, { direct: true });
+  }
+
   pause(name: string): Result {
     if (this.done) return no("This run has finished.");
     if (!this.can(name, "commenter")) return no("Viewers can't pause the run.");
