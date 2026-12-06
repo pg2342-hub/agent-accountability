@@ -3,6 +3,8 @@
     "UserPromptSubmit": [{ "hooks": [{ "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR/../scripts/baton-hook.mjs\"", "timeout": 10 }] }],
     "PreToolUse": [{ "matcher": "*", "hooks": [{ "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR/../scripts/baton-hook.mjs\"", "timeout": 600 }] }],
     "PostToolUse": [{ "matcher": "*", "hooks": [{ "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR/../scripts/baton-hook.mjs\"", "timeout": 600 }] }],
+    "PostToolUseFailure": [{ "matcher": "*", "hooks": [{ "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR/../scripts/baton-hook.mjs\"", "timeout": 10 }] }],
+    "PermissionDenied": [{ "matcher": "*", "hooks": [{ "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR/../scripts/baton-hook.mjs\"", "timeout": 10 }] }],
     "Stop": [{ "hooks": [{ "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR/../scripts/baton-hook.mjs\"", "timeout": 10 }] }],
     "SessionEnd": [{ "hooks": [{ "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR/../scripts/baton-hook.mjs\"", "timeout": 10 }] }]
   }

@@ -159,6 +159,10 @@ export function buildThread(events: Ev[]): Item[] {
               t.stateText = e.data.by ? `Denied by ${e.data.by}` : "Blocked";
               t.result = { blocked: true, ...(e.data.reason ? { reason: e.data.reason } : {}) };
               if (e.data.by) t.changedBy = String(e.data.by);
+            } else if (e.data.failed) {
+              t.state = "blocked";
+              t.stateText = String(e.data.label ?? "Failed");
+              t.result = { failed: true, ...(e.data.reason ? { reason: e.data.reason } : {}) };
             } else {
               t.state = "done";
               t.stateText = t.stateText.startsWith("Approved") ? `${t.stateText}, done` : "Done";

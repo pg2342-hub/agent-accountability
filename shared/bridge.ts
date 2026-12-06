@@ -4,6 +4,7 @@
 //                (by skipping the call, with the messages as the reason); asks an approver for risky
 //                calls and blocks them if denied; otherwise lets the call run.
 //   PostToolUse  marks the call done and passes along any message that arrived while it ran.
+//   PostToolUseFailure / PermissionDenied  mark the call failed, or refused by Claude Code itself.
 //   UserPromptSubmit  records the task the operator typed.
 //   Stop / SessionEnd  note that the agent stopped, or end the run.
 // Hook formats follow Claude Code's documented hook output (as used in coding-agent-guard).
@@ -19,6 +20,8 @@ export interface HookPayload {
   tool_response?: unknown;
   prompt?: string;
   cwd?: string;
+  error?: string; // PostToolUseFailure
+  reason?: string; // PermissionDenied
 }
 export type HookAnswer = Record<string, unknown>;
 
@@ -182,7 +185,16 @@ export class Bridge {
       return { hookSpecificOutput: { hookEventName: "PostToolUse", additionalContext: `Message from your team in Baton:\n${steers.map((st) => `- ${st.author}: ${st.text}`).join("\n")}` } };
     }
 
+    if (event === "PostToolUseFailure" || event === "PermissionDenied") {
+      const open = r.open.find((o) => o.key === key);
+      const why = clip(String((event === "PostToolUseFailure" ? p.error : p.reason) ?? ""), 200);
+      if (open) this.close(r, open.seq, { failed: true, label: event === "PostToolUseFailure" ? "Failed" : "Not allowed in Claude Code", ...(why ? { reason: why } : {}) }, "");
+      return {};
+    }
+
     if (event === "Stop") {
+      // The turn is over, so nothing is still running: close any card that never heard back.
+      for (const o of [...r.open]) this.close(r, o.seq, { failed: true, label: "Didn't run" }, "");
       s.emit("agent.note", "Claude finished its turn and is waiting for the operator.");
       return {};
     }

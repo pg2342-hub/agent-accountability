@@ -331,6 +331,24 @@ describe("Claude Code bridge", () => {
     expect(buildThread(s.events).find((i) => i.type === "message")).toMatchObject({ author: "priya", toAgent: true, ack: { state: "applied" } });
   });
 
+  it("closes cards for calls that failed, that Claude Code refused, or that never reported back", async () => {
+    const { Bridge } = await import("./bridge");
+    const { buildThread } = await import("./thread");
+    const b = new Bridge({ owner: "priya", now: () => 0 });
+    const ev = (name: string, tool: string, input: Record<string, unknown>, extra: Record<string, unknown> = {}) => ({ session_id: "abc12345", hook_event_name: name, tool_name: tool, tool_input: input, ...extra });
+    await b.handle(pre("Bash", { command: "npm test" }));
+    await b.handle(pre("Bash", { command: "git log -5" }));
+    await b.handle(pre("Read", { file_path: "/work/demo/a.ts" }));
+    await b.handle(ev("PostToolUseFailure", "Bash", { command: "npm test" }, { error: "Exit code 1" }));
+    await b.handle(ev("PermissionDenied", "Bash", { command: "git log -5" }, { reason: "Not in the allowed tools" }));
+    let tools = buildThread(b.sessionFor("abc12345")!.events).filter((i) => i.type === "tool");
+    expect(tools.map((t) => t.type === "tool" && t.stateText)).toEqual(["Failed", "Not allowed in Claude Code", "Running"]);
+    await b.handle({ session_id: "abc12345", hook_event_name: "Stop" });
+    tools = buildThread(b.sessionFor("abc12345")!.events).filter((i) => i.type === "tool");
+    expect(tools.map((t) => t.type === "tool" && t.state)).toEqual(["blocked", "blocked", "blocked"]);
+    expect(tools.at(-1)).toMatchObject({ stateText: "Didn't run" });
+  });
+
   it("delivers the team's message before the next step by skipping that call", async () => {
     const { Bridge } = await import("./bridge");
     const b = new Bridge({ owner: "priya", now: () => 0 });
