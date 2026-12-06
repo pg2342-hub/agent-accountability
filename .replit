@@ -1,0 +1,16 @@
+# Baton on Replit. One always-on machine (Reserved VM): live runs are held in memory and use
+# WebSockets, so the app must not scale out or sleep. Sign-in is Replit's managed Clerk (Auth pane).
+modules = ["nodejs-24"]
+run = "npm run build:hosted && npm start"
+
+[nix]
+channel = "stable-25_05"
+
+[deployment]
+deploymentTarget = "vm"
+build = ["npm", "run", "build:hosted"]
+run = ["npm", "run", "start:prod"]
+
+[[ports]]
+localPort = 8787
+externalPort = 80

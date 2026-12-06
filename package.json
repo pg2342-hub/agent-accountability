@@ -11,7 +11,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "build:hosted": "tsc --noEmit && VITE_RUNTIME=server vite build --outDir dist-hosted",
-    "start": "tsx server/index.ts"
+    "start": "tsx server/index.ts",
+    "start:prod": "NODE_ENV=production tsx server/index.ts"
   },
   "dependencies": {
     "@clerk/backend": "^3.31.2",

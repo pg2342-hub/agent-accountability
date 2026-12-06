@@ -71,6 +71,8 @@ With Clerk keys set, people sign in first. Teams are Clerk organizations: runs, 
 
 Locally, put the two Clerk keys in `.env.local` (git-ignored); both Vite and the server read it.
 
+On Replit, `.replit` deploys the same service as a Reserved VM (one always-on machine; Autoscale would split runs across instances). Turn on Clerk in the Auth pane: Replit sets the keys, and in production sign-in goes through Baton's own `/api/__clerk` proxy (`server/clerk-proxy.ts`), so it works on the `.replit.app` address or a custom domain. Replit's deployment disk is not kept between deploys, so saved rules and agent keys reset on redeploy until they move to Replit's Postgres.
+
 ## Layout
 
 ```

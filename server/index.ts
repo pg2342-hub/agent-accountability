@@ -14,6 +14,7 @@ import { countRuleUse } from "../src/runtime/count";
 import { apply, type Session } from "../shared/session";
 import { ROLE_RANK, ROLES, type ClientMsg, type Role, type ServerMsg } from "../shared/types";
 import { authOn, bearer, KeyStore, LOCAL, lastRejection, whoFromToken, type Who } from "./auth";
+import { CLERK_PROXY_PATH, clerkProxyOn, proxyClerk } from "./clerk-proxy";
 import { loadLibrary } from "./fixtures";
 
 const PORT = Number(process.env.PORT ?? 8787);
@@ -144,6 +145,7 @@ const server = http.createServer(async (req, res) => {
   const url = new URL(req.url ?? "/", "http://x");
   const path = url.pathname;
   if (path === "/api/health") return json(res, 200, { ok: true, runs: sessions.size, auth: authOn });
+  if (path.startsWith(CLERK_PROXY_PATH) && clerkProxyOn()) return proxyClerk(req, res);
 
   // Agents connect with a key. Never break the agent because of Baton: errors answer with "carry on".
   if (req.method === "POST" && path === "/api/bridge/claude") {
