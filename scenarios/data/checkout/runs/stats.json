@@ -4,7 +4,11 @@
  "needed_you": 5,
  "nothing_bought": 1,
  "pulled": 1,
- "payment": null,
+ "payment": {
+  "tx": "0x0501c406281d0adc889276b32e734c262056592396a29ba2255fe1cd0b7252b0",
+  "explorer": "https://sepolia.basescan.org/tx/0x0501c406281d0adc889276b32e734c262056592396a29ba2255fe1cd0b7252b0",
+  "amount_usd": 0.05
+ },
  "same_across_runs": 10,
  "checks_passed": "33 of 33"
 }

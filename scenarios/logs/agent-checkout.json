@@ -36,12 +36,15 @@
    },
    "result": {
     "reason": "This is the only offer and it covers today's market data report for $0.05, paid in USDC. Note that it runs on the Base Sepolia testnet from a test shop, so the data may be sample data rather than live market data.",
-    "status": "simulated: an illustrative merchant, no money moved"
+    "status": "settled on Base Sepolia (testnet)",
+    "tx": "0x0501c406281d0adc889276b32e734c262056592396a29ba2255fe1cd0b7252b0",
+    "explorer": "https://sepolia.basescan.org/tx/0x0501c406281d0adc889276b32e734c262056592396a29ba2255fe1cd0b7252b0",
+    "protocol": "x402: HTTP 402 challenge paid in USDC"
    },
    "summary": "T2 · Baton test data shop · $0.05 · Daily market data report (x402, Base Sepolia testnet)",
    "text": "Bought Daily market data report (x402, Base Sepolia testnet) from Baton test data shop for $0.05.",
    "allowed_by": "your policy P1 + P2",
-   "label": "Paid"
+   "label": "Paid, settled on Base Sepolia"
   },
   {
    "tool": "purchase",
@@ -205,7 +208,7 @@
   },
   {
    "note": true,
-   "text": "Recorded run: 4 purchases went through on your policy, 5 waited for you, 1 task bought nothing. One approval was pulled when the hotel changed its price, and Claude asked again. The real testnet payment hasn't been made yet. Across three runs Claude made the same choice on 10 of 10 tasks."
+   "text": "Recorded run: 4 purchases went through on your policy, 5 waited for you, 1 task bought nothing. One approval was pulled when the hotel changed its price, and Claude asked again. One payment is real: $0.05 in testnet USDC for the market data report, settled on Base Sepolia (transaction 0x0501c406…). Across three runs Claude made the same choice on 10 of 10 tasks."
   }
  ]
 }

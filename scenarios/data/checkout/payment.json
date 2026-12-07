@@ -1,0 +1,23 @@
+{
+ "task": "T2",
+ "offer": "T2-a",
+ "merchant": "Baton test data shop",
+ "amount_usd": 0.05,
+ "asset": "USDC",
+ "network": "eip155:84532",
+ "chain": "Base Sepolia (testnet)",
+ "challenge_status": 402,
+ "settled_status": 200,
+ "tx": "0x0501c406281d0adc889276b32e734c262056592396a29ba2255fe1cd0b7252b0",
+ "explorer": "https://sepolia.basescan.org/tx/0x0501c406281d0adc889276b32e734c262056592396a29ba2255fe1cd0b7252b0",
+ "payer": "0x7A47173f09A7102F7fB92F51419FEfE76D962230",
+ "payee": "0x564f58935659f4B75eB44eFf43802df5c6044882",
+ "payer_balance_before": "20",
+ "payer_balance_after": "19.95",
+ "paid_at": "2026-12-07T10:13:37.750Z",
+ "response": {
+  "report": "Daily market data report",
+  "note": "A test document served by Baton's x402 test endpoint after payment settled on Base Sepolia.",
+  "generated": "2026-12-07T10:13:37.072Z"
+ }
+}
