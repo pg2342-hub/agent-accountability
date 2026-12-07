@@ -7,6 +7,7 @@ import { ImportLog } from "./import";
 import { Recorded } from "./recorded";
 import { AllRuns, ProjectPage } from "./projects";
 import { Rules } from "./rules";
+import { CollectionPage, finishFor, guideSteps, ScenarioStart, ScenariosPage, scenarioById } from "./scenarios";
 import { Brand, Sidebar } from "./sidebar";
 import { runtime } from "./runtime";
 import { Join, SessionView, type Identity } from "./session-view";
@@ -30,6 +31,7 @@ function useHash(): string {
 interface TourState {
   runId: string;
   step: number;
+  scenario?: string; // a scenario's guide; the built-in tour otherwise
 }
 
 function SessionRoute({ id, tour }: { id: string; tour?: TourCtl }) {
@@ -67,16 +69,21 @@ function App() {
   const m = /^#\/s\/([\w-]+)/.exec(hash);
   const page = hash.replace(/^#\/?/, "").split("/")[0];
 
+  const sc = tour?.scenario ? scenarioById(tour.scenario) : undefined;
+  const end = () => {
+    if (!tour) return;
+    runtime.start(tour.runId); // a skipped tour still lets the run play
+    setTour(null);
+  };
   const ctl: TourCtl | undefined =
     tour && m && m[1] === tour.runId
       ? {
           step: tour.step,
           setStep: (n) => setTour((t) => (t ? { ...t, step: n } : t)),
           start: () => runtime.start(tour.runId),
-          end: () => {
-            runtime.start(tour.runId); // a skipped tour still lets the run play
-            setTour(null);
-          },
+          end,
+          ...(sc && Array.isArray(sc.guide) ? { steps: guideSteps(sc.guide) } : {}),
+          ...(sc ? { finish: finishFor(sc, end) } : {}),
         }
       : undefined;
 
@@ -88,6 +95,10 @@ function App() {
   else if (page === "recorded") body = <Recorded />;
   else if (page === "rules") body = <Rules />;
   else if (page === "runs") body = <AllRuns />;
+  else if (page === "scenarios") body = <ScenariosPage />;
+  else if (page === "c" && hash.split("/")[2]) body = <CollectionPage key={hash} id={hash.split("/")[2]} />;
+  else if (page === "x" && hash.split("/")[2])
+    body = <ScenarioStart key={hash} id={hash.split("/")[2]} own={hash.split("/")[3] === "own"} onGuided={(runId, sc2) => setTour({ runId, step: 0, scenario: sc2.id })} />;
   else if (page === "p" && hash.split("/")[2]) body = <ProjectPage key={hash.split("/")[2]} id={hash.split("/")[2]} />;
   else if (page === "team" && account) body = <account.TeamPage />;
   else body = <Home />;

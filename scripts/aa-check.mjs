@@ -13,7 +13,7 @@ const sizes = [
   { name: "laptop", width: 1280, height: 720 },
   { name: "phone", width: 390, height: 844 },
 ];
-const pages = ["#/", "#/recorded", "#/build", "#/import", "#/rules"];
+const pages = ["#/", "#/scenarios", "#/c/showcase", "#/recorded", "#/build", "#/import", "#/rules", "#/runs"];
 const failures = [];
 const browser = await chromium.launch();
 

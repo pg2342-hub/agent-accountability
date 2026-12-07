@@ -4,15 +4,24 @@ import { runCashRun, usd, type Plan } from "./agents/cashrun";
 import { rulesPlan } from "./agents/forecast";
 import { runLog, type AgentLog } from "./agents/steps";
 import type { Rule } from "./rules";
+import { matches, type ScriptLine } from "./scenarios";
 import { Session } from "./session";
 import type { Role, Week } from "./types";
 
 export type RunSpec = (
   | { kind: "tour"; you: string }
-  | { kind: "recorded"; caseId: string; you: string; stepMs?: number }
+  | { kind: "recorded"; caseId: string; you: string; stepMs?: number; scenario?: ScenarioRun }
   | { kind: "week"; week: Week; you: string; stepMs?: number }
   | { kind: "log"; log: AgentLog; you: string; stepMs?: number }
 ) & { project?: string }; // file the new run under this project
+
+/** What a scenario adds to a recorded run: its own simulated teammates, lines they say when
+ *  something happens, and (for a guided intro) waiting until the guide starts the agent. */
+export interface ScenarioRun {
+  teammates?: { name: string; role: Role }[];
+  script?: ScriptLine[];
+  hold?: boolean;
+}
 
 export interface Library {
   week(caseId: string): Week | undefined;
@@ -71,8 +80,22 @@ export function buildRun(id: string, spec: RunSpec, lib: Library, rules: Rule[] 
   s.context = { kind: "cashrun", week, agent: "recorded" };
 
   if (spec.kind === "recorded") {
-    for (const t of teammates(you, [{ name: "Marco", role: "steerer" }, { name: "Dana", role: "approver" }])) s.addSimulated(t.name, t.role);
-    return { session: s, run: () => runCashRun(s, week, plan, { stepMs: spec.stepMs ?? 1500, intro, noteLabel: "Claude's original note, written before any changes by people", rules }), autostart: true };
+    const want = spec.scenario?.teammates ?? [
+      { name: "Marco", role: "steerer" },
+      { name: "Dana", role: "approver" },
+    ];
+    const team = teammates(you, want);
+    for (const t of team) s.addSimulated(t.name, t.role);
+    if (spec.scenario?.script?.length) {
+      // A line written for "Marco" goes to whoever plays Marco (renamed if the visitor is called Marco).
+      const as = new Map(want.map((w, i) => [w.name, team[i].name]));
+      runScript(s, spec.scenario.script.map((l) => ({ ...l, by: as.get(l.by) ?? l.by })), you, team[0]?.name ?? "");
+    }
+    return {
+      session: s,
+      run: () => runCashRun(s, week, plan, { stepMs: spec.stepMs ?? 1500, intro, noteLabel: "Claude's original note, written before any changes by people", rules }),
+      autostart: !spec.scenario?.hold,
+    };
   }
 
   // The tour: one teammate with outside knowledge the agent can't have.
@@ -99,4 +122,17 @@ function tourScript(s: Session, marco: string) {
       );
     }
   });
+}
+
+/** Simulated teammates say their lines once, when the run reaches the moment each is waiting for. */
+export function runScript(s: Session, lines: ScriptLine[], me: string, teammate: string) {
+  const said = new Set<number>();
+  const check = (ev: import("./types").Ev | null) => {
+    lines.forEach((l, i) => {
+      if (said.has(i) || !matches(l.when, ev, { me, teammate, meta: s.meta() })) return;
+      said.add(i);
+      setTimeout(() => s.comment(l.by, l.say), l.delayMs ?? 1500);
+    });
+  };
+  s.subscribe((sig) => check(sig.type === "event" ? sig.ev : null));
 }

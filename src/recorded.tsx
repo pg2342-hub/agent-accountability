@@ -20,9 +20,12 @@ export function Recorded() {
   };
   return (
     <div className="page">
+      <div className="crumb">
+        <a href="#/scenarios">Scenarios</a> / all recorded weeks
+      </div>
       <div className="head">
         <div>
-          <h1>Recorded runs</h1>
+          <h1>All recorded weeks</h1>
           <TargetLine />
           <p className="lead">
             30 synthetic brand-weeks from weekly-cash-run, each with a problem hidden in the notes: a vendor bank change by email, a duplicate invoice, a paused

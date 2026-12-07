@@ -28,3 +28,6 @@ Vite demo unless the user explicitly requests it.
 Runs, rules and agent keys are saved in Postgres when `DATABASE_URL` is set (attach Replit's
 PostgreSQL database); without it they go to `.baton-data/`, which a redeploy resets. `/api/health`
 reports which (`store`). A run that's going when the server restarts comes back stopped.
+
+Scenarios (ready-made runs grouped into collections) are plain data in `scenarios/scenarios.json`;
+`scenarios/README.md` explains the format. Change them in the GitHub repo; `npm test` checks them.

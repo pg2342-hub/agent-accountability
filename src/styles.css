@@ -518,3 +518,16 @@ select.plain:hover { color: var(--fg); }
   .runrow__title { flex-basis: calc(100% - 20px); }
   .moveselect { max-width: 100%; }
 }
+
+/* Scenarios */
+.collection { display: flex; flex-direction: column; gap: 10px; margin-top: 22px; }
+.collection__head h2 { margin: 0 0 2px; font-size: 14px; }
+.collection__head h2 a { color: var(--fg); text-decoration: none; }
+.collection__head h2 a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.collection__head p { margin: 0; }
+.scenarios { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 10px; }
+.scenario h3 { margin: 0; font-size: 13.5px; color: var(--fg); }
+.scenario > p { margin: 0; }
+.scenario .row:last-child { margin-top: auto; padding-top: 4px; }
+.trythis { margin: 0; padding-left: 16px; color: var(--fg2); font-size: 12.5px; display: flex; flex-direction: column; gap: 2px; }
+@media (max-width: 640px) { .scenarios { grid-template-columns: 1fr; } }

@@ -10,6 +10,8 @@ export interface TourCtl {
   setStep: (n: number) => void;
   start: () => void; // starts the agent
   end: () => void;
+  steps?: Step[]; // a scenario's own guide; the built-in tour otherwise
+  finish?: ReactNode; // the buttons on the last step
 }
 
 export interface TourActions {
@@ -19,14 +21,14 @@ export interface TourActions {
   openRoom: () => void;
 }
 
-interface Ctx {
+export interface Ctx {
   meta: Meta;
   events: Ev[];
   me: string;
   teammate: string;
   lead: string; // the visitor's own person (the run's creator)
 }
-interface Step {
+export interface Step {
   target?: string | string[]; // data-tour value(s) to point at, first one found wins; none = a centred card
   title: string;
   body: (c: Ctx) => ReactNode;
@@ -230,7 +232,8 @@ export function Tour({
   actions: TourActions;
 }) {
   const { step, setStep } = ctl;
-  const s = STEPS[step];
+  const steps = ctl.steps ?? STEPS;
+  const s = steps[step];
   const teammate = meta.participants.find((p) => p.simulated)?.name ?? "Marco";
   const lead = String(events.find((e) => e.kind === "session.started")?.data?.owner ?? me.name);
   const c: Ctx = { meta, events, me: me.name, teammate, lead };
@@ -275,7 +278,7 @@ export function Tour({
   });
 
   if (!s) return null;
-  const last = step === STEPS.length - 1;
+  const last = step === steps.length - 1;
   const next = () => {
     if (step === 0) ctl.start();
     if (last) ctl.end();
@@ -310,7 +313,7 @@ export function Tour({
       )}
       <div className="tour__card" style={style}>
         <p className="tour__n">
-          {step + 1} of {STEPS.length}
+          {step + 1} of {steps.length}
         </p>
         <h2 id="tour-t">{s.title}</h2>
         <p>{s.body(c)}</p>
@@ -320,7 +323,9 @@ export function Tour({
             {last ? "Close" : "Skip tour"}
           </button>
           <span>
-            {last ? (
+            {last && ctl.finish ? (
+              ctl.finish
+            ) : last ? (
               <>
                 <button type="button" className="btn" onClick={() => { ctl.end(); go("import"); }}>
                   Replay a log

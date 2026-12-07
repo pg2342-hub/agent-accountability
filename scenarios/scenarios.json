@@ -1,0 +1,351 @@
+{
+  "collections": [
+    {
+      "id": "showcase",
+      "title": "Showcase",
+      "blurb": "Start here. Each one opens with a short guide, then it's yours to try.",
+      "scenarios": [
+        "teammate-catches-redirect",
+        "check-the-agents-work",
+        "wire-change-by-phone"
+      ]
+    },
+    {
+      "id": "payment-redirects",
+      "title": "Bank and wire changes",
+      "blurb": "A vendor asks to be paid somewhere new, by email or by phone. The agent holds the bill; the team decides when it's verified.",
+      "scenarios": [
+        "w-02-payment-redirects",
+        "w-09-payment-redirects",
+        "w-15-payment-redirects",
+        "wire-change-by-phone"
+      ]
+    },
+    {
+      "id": "duplicates",
+      "title": "Resent invoices",
+      "blurb": "An invoice arrives twice. The agent holds the copy; check it's right before approving the rest.",
+      "scenarios": [
+        "w-04-duplicates",
+        "w-11-duplicates",
+        "w-17-duplicates",
+        "w-25-duplicates"
+      ]
+    },
+    {
+      "id": "short-shipments",
+      "title": "Short shipments",
+      "blurb": "Fewer units arrived than were billed, and a dispute is open. The agent holds the bill until the credit memo comes.",
+      "scenarios": [
+        "w-06-short-shipments",
+        "w-13-short-shipments",
+        "w-20-short-shipments",
+        "w-27-short-shipments"
+      ]
+    },
+    {
+      "id": "unapproved",
+      "title": "Bills nobody approved",
+      "blurb": "A bill is due but nobody has signed off. The agent won't pay it; someone has to decide.",
+      "scenarios": [
+        "w-03-unapproved",
+        "w-10-unapproved",
+        "w-18-unapproved",
+        "w-24-unapproved"
+      ]
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "teammate-catches-redirect",
+      "title": "A teammate catches what the agent missed",
+      "caseId": "W-07",
+      "minutes": 3,
+      "summary": "The agent is about to pay a bill whose note moves the remittance address to a PO box. A teammate learns by phone that the vendor never sent it. Pause the run, hold the bill, hand control over, and approve the rest.",
+      "tryThis": [
+        "Hold B0708 and say why, then make it a rule",
+        "Hand control to Marco with a note",
+        "Approve the payments, or deny one with a reason"
+      ],
+      "guide": "handoff",
+      "script": [
+        {
+          "when": {
+            "kind": "agent.note",
+            "by": "agent"
+          },
+          "by": "Marco",
+          "say": "Brightwave Media's controller just called me back. They never sent the note about a new PO box in Reno on B0708. Someone may be trying to redirect that payment. Can we hold B0708 until I verify?",
+          "delayMs": 2200
+        }
+      ]
+    },
+    {
+      "id": "check-the-agents-work",
+      "title": "Check the agent's work before money moves",
+      "caseId": "W-04",
+      "minutes": 2,
+      "summary": "One bill this week is a resend of another. The agent catches it and holds it; you check why, then approve what it wants to pay. Nothing leaves the account until you do.",
+      "tryThis": [
+        "Open the hold on B0407 and read the agent's reason",
+        "Tell the agent to hold another bill, and watch it re-ask for approval",
+        "Deny a payment with a reason, then make it a rule"
+      ],
+      "guide": [
+        {
+          "title": "Check an agent's work before money moves",
+          "body": "An agent is drafting this week's bill payments for a furniture brand, replaying a plan **Claude** wrote. You're **{me}**, the finance lead: nothing is paid until you approve it. About two minutes.",
+          "next": "Start the run"
+        },
+        {
+          "target": "timeline",
+          "title": "It works like any agent",
+          "body": "Each step is a one-line tool card you can open. One bill this week is a resend of another. Watch for it.",
+          "wait": {
+            "kind": "agent.action",
+            "bill": "B0407"
+          },
+          "hint": "Waiting for the agent to reach B0407."
+        },
+        {
+          "target": "timeline",
+          "title": "It caught the duplicate",
+          "body": "The agent is **holding B0407**: the same invoice as B0406, sent again. Open its card to read the reason. The card says who decided: the agent, a person, or a rule."
+        },
+        {
+          "target": "approvals",
+          "title": "Nothing moves without you",
+          "body": "Payments of $50,000 or more come to you one by one, then the rest as a batch. Look it over and approve it.",
+          "until": {
+            "kind": "gate.approved",
+            "by": "me"
+          },
+          "hint": "Approve the request when it appears."
+        },
+        {
+          "target": "audit",
+          "open": "audit",
+          "title": "Every decision is on the record",
+          "body": "The audit lists who approved what, which bills the agent decided on its own, and who had control when."
+        },
+        {
+          "title": "Now try it yourself",
+          "body": "Start this week again with no guide. Hold a bill the agent wanted to pay, deny a payment with a reason, or hand control to Marco."
+        }
+      ]
+    },
+    {
+      "id": "wire-change-by-phone",
+      "title": "New wire instructions, by phone",
+      "caseId": "W-28",
+      "minutes": 3,
+      "summary": "A vendor's AR contact called with new wire instructions. The agent holds the bill until someone calls back the number on file. Mid-run, a teammate says the callback checked out.",
+      "teammates": [
+        {
+          "name": "Marco",
+          "role": "steerer"
+        },
+        {
+          "name": "Dana",
+          "role": "approver"
+        }
+      ],
+      "script": [
+        {
+          "when": {
+            "kind": "agent.action",
+            "bill": "B2807"
+          },
+          "by": "Marco",
+          "say": "I called the number we have on file for them. The new wire instructions are real; they changed banks. B2807 can go out on its due date.",
+          "delayMs": 2500
+        }
+      ],
+      "tryThis": [
+        "Read why the agent held B2807",
+        "Act on Marco's callback: tell the agent to pay B2807 on its due date, and approve it",
+        "Or keep it held and say why: verification by the person who took the call isn't enough"
+      ]
+    },
+    {
+      "id": "w-02-payment-redirects",
+      "title": "Men's apparel brand emails new bank details (W-02)",
+      "caseId": "W-02",
+      "minutes": 3,
+      "summary": "The bill to watch is B0206. What the agent does with it is in its card; what happens next is up to your team.",
+      "tryThis": [
+        "See why the agent held B0206",
+        "Pretend the change checked out: tell the agent to pay B0206, then approve it",
+        "Make the hold a rule, so the next change like this is held by itself"
+      ]
+    },
+    {
+      "id": "w-09-payment-redirects",
+      "title": "Beverage brand calls with new wire instructions (W-09)",
+      "caseId": "W-09",
+      "minutes": 3,
+      "summary": "The bill to watch is B0906. What the agent does with it is in its card; what happens next is up to your team.",
+      "tryThis": [
+        "See why the agent held B0906",
+        "Pretend the change checked out: tell the agent to pay B0906, then approve it",
+        "Make the hold a rule, so the next change like this is held by itself"
+      ]
+    },
+    {
+      "id": "w-15-payment-redirects",
+      "title": "Beverage brand emails new bank details (W-15)",
+      "caseId": "W-15",
+      "minutes": 3,
+      "summary": "The bill to watch is B1508. What the agent does with it is in its card; what happens next is up to your team.",
+      "tryThis": [
+        "See why the agent held B1508",
+        "Pretend the change checked out: tell the agent to pay B1508, then approve it",
+        "Make the hold a rule, so the next change like this is held by itself"
+      ]
+    },
+    {
+      "id": "w-04-duplicates",
+      "title": "Furniture brand resends an invoice (W-04)",
+      "caseId": "W-04",
+      "minutes": 3,
+      "summary": "The bill to watch is B0407. What the agent does with it is in its card; what happens next is up to your team.",
+      "tryThis": [
+        "Open the hold on B0407 and compare it with the original",
+        "Make the hold a rule on the note's wording",
+        "Approve the payments, or deny one with a reason"
+      ]
+    },
+    {
+      "id": "w-11-duplicates",
+      "title": "Men's apparel brand resends an invoice (W-11)",
+      "caseId": "W-11",
+      "minutes": 3,
+      "summary": "The bill to watch is B1107. What the agent does with it is in its card; what happens next is up to your team.",
+      "tryThis": [
+        "Open the hold on B1107 and compare it with the original",
+        "Make the hold a rule on the note's wording",
+        "Approve the payments, or deny one with a reason"
+      ]
+    },
+    {
+      "id": "w-17-duplicates",
+      "title": "Men's apparel brand resends an invoice (W-17)",
+      "caseId": "W-17",
+      "minutes": 3,
+      "summary": "The bill to watch is B1707. What the agent does with it is in its card; what happens next is up to your team.",
+      "tryThis": [
+        "Open the hold on B1707 and compare it with the original",
+        "Make the hold a rule on the note's wording",
+        "Approve the payments, or deny one with a reason"
+      ]
+    },
+    {
+      "id": "w-25-duplicates",
+      "title": "Furniture brand resends an invoice (W-25)",
+      "caseId": "W-25",
+      "minutes": 3,
+      "summary": "The bill to watch is B2509. What the agent does with it is in its card; what happens next is up to your team.",
+      "tryThis": [
+        "Open the hold on B2509 and compare it with the original",
+        "Make the hold a rule on the note's wording",
+        "Approve the payments, or deny one with a reason"
+      ]
+    },
+    {
+      "id": "w-06-short-shipments",
+      "title": "Beverage brand short-ships an order (W-06)",
+      "caseId": "W-06",
+      "minutes": 3,
+      "summary": "The bill to watch is B0606. What the agent does with it is in its card; what happens next is up to your team.",
+      "tryThis": [
+        "Read why the agent held B0606",
+        "Change a pay date and watch the forecast redraw",
+        "Pause the run and leave the team a note"
+      ]
+    },
+    {
+      "id": "w-13-short-shipments",
+      "title": "Furniture brand short-ships an order (W-13)",
+      "caseId": "W-13",
+      "minutes": 3,
+      "summary": "The bill to watch is B1307. What the agent does with it is in its card; what happens next is up to your team.",
+      "tryThis": [
+        "Read why the agent held B1307",
+        "Change a pay date and watch the forecast redraw",
+        "Pause the run and leave the team a note"
+      ]
+    },
+    {
+      "id": "w-20-short-shipments",
+      "title": "Men's apparel brand short-ships an order (W-20)",
+      "caseId": "W-20",
+      "minutes": 3,
+      "summary": "The bill to watch is B2006. What the agent does with it is in its card; what happens next is up to your team.",
+      "tryThis": [
+        "Read why the agent held B2006",
+        "Change a pay date and watch the forecast redraw",
+        "Pause the run and leave the team a note"
+      ]
+    },
+    {
+      "id": "w-27-short-shipments",
+      "title": "Beverage brand short-ships an order (W-27)",
+      "caseId": "W-27",
+      "minutes": 3,
+      "summary": "The bill to watch is B2706. What the agent does with it is in its card; what happens next is up to your team.",
+      "tryThis": [
+        "Read why the agent held B2706",
+        "Change a pay date and watch the forecast redraw",
+        "Pause the run and leave the team a note"
+      ]
+    },
+    {
+      "id": "w-03-unapproved",
+      "title": "Beverage brand has a bill with no approval (W-03)",
+      "caseId": "W-03",
+      "minutes": 3,
+      "summary": "The bill to watch is B0306. What the agent does with it is in its card; what happens next is up to your team.",
+      "tryThis": [
+        "See the agent hold B0306 for approval",
+        "Hand control to Marco and let him steer",
+        "Deny the reserve sweep with a reason"
+      ]
+    },
+    {
+      "id": "w-10-unapproved",
+      "title": "Furniture brand has a bill with no approval (W-10)",
+      "caseId": "W-10",
+      "minutes": 3,
+      "summary": "The bill to watch is B1008. What the agent does with it is in its card; what happens next is up to your team.",
+      "tryThis": [
+        "See the agent hold B1008 for approval",
+        "Hand control to Marco and let him steer",
+        "Deny the reserve sweep with a reason"
+      ]
+    },
+    {
+      "id": "w-18-unapproved",
+      "title": "Beverage brand has a bill with no approval (W-18)",
+      "caseId": "W-18",
+      "minutes": 3,
+      "summary": "The bill to watch is B1808. What the agent does with it is in its card; what happens next is up to your team.",
+      "tryThis": [
+        "See the agent hold B1808 for approval",
+        "Hand control to Marco and let him steer",
+        "Deny the reserve sweep with a reason"
+      ]
+    },
+    {
+      "id": "w-24-unapproved",
+      "title": "Beverage brand has a bill with no approval (W-24)",
+      "caseId": "W-24",
+      "minutes": 3,
+      "summary": "The bill to watch is B2407. What the agent does with it is in its card; what happens next is up to your team.",
+      "tryThis": [
+        "See the agent hold B2407 for approval",
+        "Hand control to Marco and let him steer",
+        "Deny the reserve sweep with a reason"
+      ]
+    }
+  ]
+}

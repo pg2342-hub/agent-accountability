@@ -84,8 +84,8 @@ export function Sidebar({ page, runId, projectId = null, open, onClose }: { page
         <Item href="#/tour" icon="tour" here={page === "tour"}>
           Take the tour
         </Item>
-        <Item href="#/recorded" icon="rec" here={page === "recorded"}>
-          Recorded runs
+        <Item href="#/scenarios" icon="rec" here={["scenarios", "c", "x", "recorded"].includes(page)}>
+          Scenarios
         </Item>
         <Item href="#/build" icon="week" here={page === "build"}>
           Build a week

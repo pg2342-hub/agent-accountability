@@ -15,7 +15,7 @@ Two ways to use it:
 - **Bring your own week.** Type or upload (CSV) your own bills, balances and expected cash. A rules agent drafts the plan: it holds unapproved bills, takes early-pay discounts and pays the rest on the due date. It doesn't read notes, so catching a risky note is the team's job.
 - **Replay your own agent's log.** Paste any agent's steps (JSON, JSON lines or plain text), mark risky ones with `"approval": true`, and replay the run with the team watching, skipping steps and approving.
 
-Plus the 30 **recorded Claude runs** from weekly-cash-run, each with a problem hidden in its notes.
+Plus **Scenarios**: ready-made weeks grouped into collections (Showcase, bank and wire changes, resent invoices, short shipments, unapproved bills). Each opens with a short guide or on your own, and each collection has a link to send: [the Showcase](https://pranavgudise.dev/agent-accountability/#/c/showcase). Scenarios are plain data in [`scenarios/scenarios.json`](scenarios/scenarios.json); [`scenarios/README.md`](scenarios/README.md) explains how to write one. All 30 recorded Claude runs from weekly-cash-run stay available too, each with a problem hidden in its notes.
 
 In the demo, everything runs in the browser tab: no server, no model calls, nothing uploaded. Open the room card in the run's header ("3 here") to see who's in the run and take anyone's seat, simulated teammates included. On the live version, the same runs live on Baton's server, and the room card copies an invite link for your team instead.
 
@@ -105,6 +105,9 @@ shared/runs.ts             scenarios, simulated teammates, the tour script
 shared/bridge.ts           Claude Code hooks to a Baton run: live cards, steering, pause, approvals
 shared/rules.ts            corrections that become rules: conditions, matching, suggestions
 shared/projects.ts         projects: grouping runs, run labels
+shared/scenarios.ts        scenarios: the format, matching run events, checking the book
+scenarios/                 the scenario book (scenarios.json) and how to write it
+src/scenarios.tsx          the scenario pages, starting one, and turning a written guide into tour steps
 src/projects.tsx           the projects sidebar, project page, All runs and the run header's project picker
 shared/persist.ts          saving runs and bringing them back (closing out ones that never finished)
 server/store.ts            where the server saves: Postgres, or files
