@@ -4,9 +4,12 @@
 
 Working thesis: **the accountability layer for long-running agents.** Multiplayer is how it works; named ownership, approval gates and an audit trail are what it's for.
 
-**Live: [batonpass.replit.app](https://batonpass.replit.app).** Sign in with Google, GitHub or email, create a team and invite people, start a recorded run together, and connect your own Claude Code with an agent key from the Team page. Sign-in runs on Clerk's development mode for now, so it shows a "Development mode" label.
+Two ways to use it:
 
-## Three ways in
+- **Demo: [pranavgudise.dev/agent-accountability](https://pranavgudise.dev/agent-accountability/).** No sign-in. Everything runs in your browser tab, with simulated teammates, and starts with a guided tour.
+- **Live: [batonpass.replit.app](https://batonpass.replit.app).** The shared version. Sign in with Google, GitHub or email, create a team and invite people, run together from a link, save rules for the team, and connect your own Claude Code with an agent key. Sign-in runs on Clerk's development mode for now, so it shows a "Development mode" label.
+
+## Three ways in (both versions)
 
 - **Take the tour** (about three minutes). One week of bill payments for a furniture brand, replaying a plan Claude wrote. A simulated teammate, Marco, learns by phone that a note on one bill is an attempt to redirect a payment. You pause the run, tell the agent to hold the bill, and hand control to Marco. Then you take Marco's seat from the room card and trim the reserve sweep as him, find that he can't release money because he's a steerer, switch back to yourself, and approve the payments.
 - **Bring your own week.** Type or upload (CSV) your own bills, balances and expected cash. A rules agent drafts the plan: it holds unapproved bills, takes early-pay discounts and pays the rest on the due date. It doesn't read notes, so catching a risky note is the team's job.
@@ -14,7 +17,15 @@ Working thesis: **the accountability layer for long-running agents.** Multiplaye
 
 Plus the 30 **recorded Claude runs** from weekly-cash-run, each with a problem hidden in its notes.
 
-Everything runs in the browser tab: no server, no model calls, nothing uploaded. Open the room card in the run's header ("3 here") to see who's in the run and take anyone's seat, simulated teammates included.
+In the demo, everything runs in the browser tab: no server, no model calls, nothing uploaded. Open the room card in the run's header ("3 here") to see who's in the run and take anyone's seat, simulated teammates included. On the live version, the same runs live on Baton's server, and the room card copies an invite link for your team instead.
+
+## Teams and sign-in (live version)
+
+- **Sign-in** with Google, GitHub or email (Clerk). Names in runs come from the account.
+- **Teams** are Clerk organizations. Runs, rules and agent keys belong to the team you have open; switch teams from the account menu. A personal space works for one person.
+- **Invites and roles.** Team admins invite people by email from the **Team** page. Admins can approve; members can watch, comment and steer. The server caps the role a person can join with, so nobody can pick their way into approving.
+- **Agent keys.** The Team page makes a key for an agent. An agent that sends it opens runs in your team, as you. Keys are shown once, stored only as a hash, and can be revoked.
+- **No model calls** here either: runs replay recorded plans, run the rules agent, replay pasted logs, or follow a real Claude Code session on your own machine.
 
 ## What a run looks like
 
@@ -44,7 +55,7 @@ Steer commands for the cash agents: `hold B0708 reason`, `pay B0705 2026-06-01`,
 ```
 npm install
 npm run dev          # http://localhost:5173, sessions run in the browser
-npm test             # session rules, turn boundaries, gates and re-asking, agents, CSV, panel
+npm test             # session rules, turn boundaries, gates and re-asking, agents, CSV, panel, rules, bridge, sign-in, agent keys
 npm run build        # dist/, a static page
 ```
 
@@ -96,12 +107,14 @@ src/run/                   the run view: conversation, composer, plan and audit 
 src/ui/                    affectUI components (MIT): Tool Call Card, Thinking Loader, Avatar, Badge
 src/                       React client: home, tour, week builder, log import, run view
 server/                    session server: runs, rules, sign-in (Clerk) and agent keys per team; serves the hosted build
+src/account.tsx            sign-in, the account menu and the Team page (loaded only when sign-in is on)
+.replit, replit.md         the Replit deployment and the notes Replit's Agent follows
 fixtures/weekly-cash-run/  30 synthetic brand-weeks and Claude's recorded plans
 ```
 
 ## Data
 
-The 30 brand-weeks are synthetic (fictional brands, vendors, bills and notes) from [weekly-cash-run](https://github.com/pg2342-hub/weekly-cash-run). Their plans were written by Claude (`claude-opus-5-5`) through the API once and are replayed here. Teammates marked simulated are scripted. Weeks and logs a visitor enters stay in their browser.
+The 30 brand-weeks are synthetic (fictional brands, vendors, bills and notes) from [weekly-cash-run](https://github.com/pg2342-hub/weekly-cash-run). Their plans were written by Claude (`claude-opus-5-5`) through the API once and are replayed here. Teammates marked simulated are scripted. In the demo, weeks and logs a visitor enters stay in their browser; on the live version they're held on Baton's server for the length of the run, and only the team can see them.
 
 ## Corrections become rules
 
@@ -109,12 +122,11 @@ When someone corrects the agent (holds a bill, denies a payment or a command, or
 
 ## Run a real agent through Baton
 
-`dogfood/` connects a real Claude Code session to a Baton run through Claude Code's hooks. Tool calls show up as live cards, the person with control can message the agent between steps, Pause holds it, and risky commands (`rm -rf`, `git push`, `npm publish` and the like) wait for an approver. Tested end to end: a mid-run message reached Claude and changed its output, and an `rm -rf` waited until Priya approved it. See [`dogfood/README.md`](dogfood/README.md).
+`dogfood/` connects a real Claude Code session to a Baton run through Claude Code's hooks, locally or to the live version with an agent key. Tool calls show up as live cards (and close as failed, refused by Claude Code's own permissions, or didn't run when they never report back), the person with control can message the agent between steps, Pause holds it, and risky commands (`rm -rf`, `git push`, `npm publish` and the like) wait for an approver. Tested end to end: a mid-run message reached Claude and changed its output, and an `rm -rf` waited until Priya approved it. See [`dogfood/README.md`](dogfood/README.md).
 
 ## Known gaps
 
-**Your own week and pasted logs are previews.** They run in your browser with simulated teammates, so nobody else can join and "Be Marco" stands in for real people. Using them with a real team needs the next step below.
-
+**Simulated teammates are still in every run.** In the demo, "Be Marco" stands in for real people. On the live version real teammates can join from the link, but the scripted ones are still there too.
 
 - In the browser demo, runs live in one tab: a link opened elsewhere, or a reload, has nothing to show. Cross-computer multiplayer is the live version.
 - On the live version, runs are kept in memory and end when it redeploys, and saved rules and agent keys reset on redeploy until they move to a database.
