@@ -142,6 +142,17 @@ function Approval({
         ) : (
           <p className="faint">Waiting for an approver{approvers.length ? ` (${approvers.join(", ")})` : ""}.</p>
         )
+      ) : a.state === "withdrawn" && a.pulled ? (
+        <p className="approval__out">
+          {a.by ? (
+            <>
+              Approved by <b>{a.by}</b>, then pulled:{" "}
+            </>
+          ) : (
+            "Pulled: "
+          )}
+          {a.pulled} Asked again below.
+        </p>
       ) : a.state === "withdrawn" ? (
         <p className="approval__out">Withdrawn after {a.causeAuthor ? `${a.causeAuthor}'s` : "a"} change to the plan. Asked again below.</p>
       ) : (

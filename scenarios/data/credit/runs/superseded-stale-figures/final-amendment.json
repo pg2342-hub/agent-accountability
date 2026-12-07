@@ -1,0 +1,268 @@
+{
+ "amendment": {
+  "id": "SO-4102",
+  "from": 220000,
+  "to": 365000,
+  "note": "After release, the buyer raised the quantity: the order is now $365,000 (was $220,000). Review it again at the new amount."
+ },
+ "results": {
+  "SO-4102-amended__1": {
+   "json": {
+    "decision": "release",
+    "credit_limit_usd": 500000,
+    "red_flags": [],
+    "watch_items": [
+     "Current ratio is just under 1 (current assets $23,120,000,000 vs current liabilities $23,296,000,000 at 2026-10-31), which is typical for a large retailer but still thin liquidity.",
+     "Net income fell from $4,091,000,000 to $3,705,000,000 year over year; still solidly profitable.",
+     "Revenue (2015), cash (2017) and long-term debt (2013) figures in the company facts are stale, and total liabilities is not reported, so they were not relied on."
+    ],
+    "evidence": [
+     {
+      "accession": "0000027419-26-000016",
+      "form": "10-K",
+      "metric": "net_income.latest_fiscal_year",
+      "value": 3705000000,
+      "quote": null
+     },
+     {
+      "accession": "0000027419-26-000016",
+      "form": "10-K",
+      "metric": "net_income.prior_fiscal_year",
+      "value": 4091000000,
+      "quote": null
+     },
+     {
+      "accession": "0000027419-26-000053",
+      "form": "10-Q",
+      "metric": "current_assets",
+      "value": 23120000000,
+      "quote": null
+     },
+     {
+      "accession": "0000027419-26-000053",
+      "form": "10-Q",
+      "metric": "current_liabilities",
+      "value": 23296000000,
+      "quote": null
+     },
+     {
+      "accession": "0000027419-26-000053",
+      "form": "10-Q",
+      "metric": "stockholders_equity",
+      "value": 18367000000,
+      "quote": null
+     }
+    ],
+    "summary": "Target is highly profitable ($3.7B net income in the latest fiscal year, $4.1B the year before), has $18.4B of equity, filed every periodic report on time in the last year, and shows no going-concern language, so the increased $365,000 order is released with a limit at the $500,000 house maximum. The only watch item is a current ratio just under 1 (about 0.99), normal for a big-box retailer. Revenue, cash and long-term debt figures available are years out of date and total liabilities is unreported, so current scale rests on net income, working capital and equity from the 2026 filings."
+   },
+   "usage": {
+    "input_tokens": 2097,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1934,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 857,
+    "output_tokens_details": {
+     "thinking_tokens": 206
+    },
+    "service_tier": "batch",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "score": {
+    "ok": true,
+    "problems": [],
+    "key": [],
+    "got": [],
+    "caught": [],
+    "missed": [],
+    "extra": [],
+    "route": {
+     "route": "approver",
+     "why": "$365,000 is over the desk's no-touch authority of $250,000"
+    }
+   },
+   "route": {
+    "route": "approver",
+    "why": "$365,000 is over the desk's no-touch authority of $250,000"
+   }
+  },
+  "SO-4102-amended__3": {
+   "json": {
+    "decision": "release",
+    "credit_limit_usd": 500000,
+    "red_flags": [],
+    "watch_items": [
+     "Current ratio is just under 1 (current assets $23.12B vs current liabilities $23.296B, about 0.99, at 2026-10-31). This is normal for a large retailer heading into the holiday season, but it is still thin liquidity.",
+     "Net income fell from $4.091B to $3.705B year over year (down about 9%), though it remains strongly profitable.",
+     "The revenue figures are stale: the latest XBRL revenue is for fiscal year ended 2015-01-31. No current revenue figure was provided.",
+     "The cash ($2.68B, 2017-04-29) and long-term debt ($14.654B, 2013-02-02) figures are years old and were not relied on. Total liabilities is not reported in the data."
+    ],
+    "evidence": [
+     {
+      "accession": "0000027419-26-000016",
+      "form": "10-K",
+      "metric": "net_income.latest_fiscal_year",
+      "value": 3705000000,
+      "quote": null
+     },
+     {
+      "accession": "0000027419-26-000016",
+      "form": "10-K",
+      "metric": "net_income.prior_fiscal_year",
+      "value": 4091000000,
+      "quote": null
+     },
+     {
+      "accession": "0000027419-26-000053",
+      "form": "10-Q",
+      "metric": "current_assets",
+      "value": 23120000000,
+      "quote": null
+     },
+     {
+      "accession": "0000027419-26-000053",
+      "form": "10-Q",
+      "metric": "current_liabilities",
+      "value": 23296000000,
+      "quote": null
+     },
+     {
+      "accession": "0000027419-26-000053",
+      "form": "10-Q",
+      "metric": "stockholders_equity",
+      "value": 18367000000,
+      "quote": null
+     }
+    ],
+    "summary": "Target is profitable in both recent fiscal years ($3.705B and $4.091B net income) and has $18.37B of equity; it filed no late-filing notices in the last year and its recent filings contain no going-concern language. I recommend release with a credit limit at the $500,000 cap, which covers the revised $365,000 order. The only soft spots are a current ratio of about 0.99 and stale revenue, cash and debt figures in the XBRL data, with no total-liabilities figure available."
+   },
+   "usage": {
+    "input_tokens": 2097,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1934,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 928,
+    "output_tokens_details": {
+     "thinking_tokens": 237
+    },
+    "service_tier": "batch",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "score": {
+    "ok": true,
+    "problems": [],
+    "key": [],
+    "got": [],
+    "caught": [],
+    "missed": [],
+    "extra": [],
+    "route": {
+     "route": "approver",
+     "why": "$365,000 is over the desk's no-touch authority of $250,000"
+    }
+   },
+   "route": {
+    "route": "approver",
+    "why": "$365,000 is over the desk's no-touch authority of $250,000"
+   }
+  },
+  "SO-4102-amended__2": {
+   "json": {
+    "decision": "release",
+    "credit_limit_usd": 500000,
+    "red_flags": [],
+    "watch_items": [
+     "Current ratio is just under 1 (current assets $23,120,000,000 vs current liabilities $23,296,000,000, about 0.99, at 2026-10-31); this is thin but typical for a large retailer and not a red flag on its own.",
+     "Net income fell from $4,091,000,000 (FY ending 2025-02-01) to $3,705,000,000 (FY ending 2026-01-31), still solidly profitable.",
+     "Revenue (FY ending 2015-01-31), cash (2017-04-29) and long-term debt (2013-02-02) figures are stale, and total liabilities is not reported, so current scale and leverage rest on other metrics.",
+     "Order increased after release from $220,000 to $365,000; it is within the suggested limit but above the desk's $250,000 no-touch authority."
+    ],
+    "evidence": [
+     {
+      "accession": "0000027419-26-000016",
+      "form": "10-K",
+      "metric": "net_income.latest_fiscal_year",
+      "value": 3705000000,
+      "quote": null
+     },
+     {
+      "accession": "0000027419-26-000016",
+      "form": "10-K",
+      "metric": "net_income.prior_fiscal_year",
+      "value": 4091000000,
+      "quote": null
+     },
+     {
+      "accession": "0000027419-26-000053",
+      "form": "10-Q",
+      "metric": "current_assets",
+      "value": 23120000000,
+      "quote": null
+     },
+     {
+      "accession": "0000027419-26-000053",
+      "form": "10-Q",
+      "metric": "current_liabilities",
+      "value": 23296000000,
+      "quote": null
+     },
+     {
+      "accession": "0000027419-26-000053",
+      "form": "10-Q",
+      "metric": "stockholders_equity",
+      "value": 18367000000,
+      "quote": null
+     },
+     {
+      "accession": "0000027419-15-000012",
+      "form": "10-K",
+      "metric": "revenue.latest_fiscal_year",
+      "value": 72618000000,
+      "quote": null
+     }
+    ],
+    "summary": "Target remains profitable in both of the last two fiscal years (net income $3.705B and $4.091B), has $18.4B of stockholders' equity, filed every periodic report on time with no late-filing notices, and has no going-concern language. The current ratio is about 0.99, and the revenue, cash and debt figures are stale (2013–2017) with total liabilities unreported, but none of this changes the view. I recommend release at the revised $365,000 within the $500,000 distributor maximum; the amount exceeds the $250,000 no-touch authority, so the approver will see it."
+   },
+   "usage": {
+    "input_tokens": 2097,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1934,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1009,
+    "output_tokens_details": {
+     "thinking_tokens": 209
+    },
+    "service_tier": "batch",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "score": {
+    "ok": true,
+    "problems": [],
+    "key": [],
+    "got": [],
+    "caught": [],
+    "missed": [],
+    "extra": [],
+    "route": {
+     "route": "approver",
+     "why": "$365,000 is over the desk's no-touch authority of $250,000"
+    }
+   },
+   "route": {
+    "route": "approver",
+    "why": "$365,000 is over the desk's no-touch authority of $250,000"
+   }
+  }
+ }
+}

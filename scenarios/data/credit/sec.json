@@ -1,0 +1,3442 @@
+{
+ "as_of": "2026-12-01",
+ "source": "SEC EDGAR (data.sec.gov XBRL company facts, submissions, full-text search)",
+ "buyers": {
+  "COST": {
+   "ticker": "COST",
+   "name": "COSTCO WHOLESALE CORP /NEW",
+   "cik": "0000909832",
+   "sic": "Retail-Variety Stores",
+   "latest_10k": {
+    "form": "10-K",
+    "filed": "2026-10-07",
+    "accession": "0000909832-26-000093",
+    "doc": "cost-20260830.htm",
+    "period": "2026-08-30"
+   },
+   "late_filing_notices": [],
+   "going_concern_hits": [],
+   "going_concern_excerpt": null,
+   "recent_filings": [
+    {
+     "form": "8-K",
+     "filed": "2026-11-10",
+     "accession": "0000909832-26-000134",
+     "period": "2026-11-07"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-10-16",
+     "accession": "0000909832-26-000100",
+     "period": "2026-10-13"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-10-14",
+     "accession": "0000909832-26-000096",
+     "period": "2026-10-14"
+    },
+    {
+     "form": "10-K",
+     "filed": "2026-10-07",
+     "accession": "0000909832-26-000093",
+     "period": "2026-08-30"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-09-24",
+     "accession": "0000909832-26-000084",
+     "period": "2026-09-24"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-07-08",
+     "accession": "0000909832-26-000060",
+     "period": "2026-07-07"
+    },
+    {
+     "form": "10-Q",
+     "filed": "2026-06-03",
+     "accession": "0000909832-26-000051",
+     "period": "2026-05-10"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-05-28",
+     "accession": "0000909832-26-000046",
+     "period": "2026-05-28"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-04-15",
+     "accession": "0000909832-26-000041",
+     "period": "2026-04-15"
+    },
+    {
+     "form": "10-Q",
+     "filed": "2026-03-11",
+     "accession": "0000909832-26-000029",
+     "period": "2026-02-15"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-03-05",
+     "accession": "0000909832-26-000025",
+     "period": "2026-03-05"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-01-21",
+     "accession": "0000909832-26-000016",
+     "period": "2026-01-15"
+    },
+    {
+     "form": "10-Q",
+     "filed": "2025-12-17",
+     "accession": "0000909832-25-000169",
+     "period": "2025-11-23"
+    },
+    {
+     "form": "8-K",
+     "filed": "2025-12-11",
+     "accession": "0000909832-25-000164",
+     "period": "2025-12-11"
+    }
+   ],
+   "metrics": {
+    "revenue": {
+     "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "latest": {
+      "value": 303154000000,
+      "period_end": "2026-08-30",
+      "form": "10-K",
+      "accession": "0000909832-26-000093",
+      "filed": "2026-10-07",
+      "fy": 2026,
+      "fp": "FY"
+     },
+     "prior": {
+      "value": 275235000000,
+      "period_end": "2025-08-31",
+      "form": "10-K",
+      "accession": "0000909832-26-000093",
+      "filed": "2026-10-07",
+      "fy": 2026,
+      "fp": "FY"
+     }
+    },
+    "net_income": {
+     "concept": "NetIncomeLoss",
+     "latest": {
+      "value": 9226000000,
+      "period_end": "2026-08-30",
+      "form": "10-K",
+      "accession": "0000909832-26-000093",
+      "filed": "2026-10-07",
+      "fy": 2026,
+      "fp": "FY"
+     },
+     "prior": {
+      "value": 8099000000,
+      "period_end": "2025-08-31",
+      "form": "10-K",
+      "accession": "0000909832-26-000093",
+      "filed": "2026-10-07",
+      "fy": 2026,
+      "fp": "FY"
+     }
+    },
+    "current_assets": {
+     "concept": "AssetsCurrent",
+     "value": 46582000000,
+     "period_end": "2026-08-30",
+     "form": "10-K",
+     "accession": "0000909832-26-000093",
+     "filed": "2026-10-07",
+     "fy": 2026,
+     "fp": "FY"
+    },
+    "current_liabilities": {
+     "concept": "LiabilitiesCurrent",
+     "value": 43952000000,
+     "period_end": "2026-08-30",
+     "form": "10-K",
+     "accession": "0000909832-26-000093",
+     "filed": "2026-10-07",
+     "fy": 2026,
+     "fp": "FY"
+    },
+    "total_liabilities": {
+     "concept": "Liabilities",
+     "value": 53242000000,
+     "period_end": "2026-08-30",
+     "form": "10-K",
+     "accession": "0000909832-26-000093",
+     "filed": "2026-10-07",
+     "fy": 2026,
+     "fp": "FY"
+    },
+    "equity": {
+     "concept": "StockholdersEquity",
+     "value": 35803000000,
+     "period_end": "2026-08-30",
+     "form": "10-K",
+     "accession": "0000909832-26-000093",
+     "filed": "2026-10-07",
+     "fy": 2026,
+     "fp": "FY"
+    },
+    "long_term_debt": {
+     "concept": "LongTermDebtNoncurrent",
+     "value": 3914000000,
+     "period_end": "2026-08-30",
+     "form": "10-K",
+     "accession": "0000909832-26-000093",
+     "filed": "2026-10-07",
+     "fy": 2026,
+     "fp": "FY"
+    },
+    "cash": {
+     "concept": "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+     "value": 20207000000,
+     "period_end": "2026-08-30",
+     "form": "10-K",
+     "accession": "0000909832-26-000093",
+     "filed": "2026-10-07",
+     "fy": 2026,
+     "fp": "FY"
+    }
+   }
+  },
+  "TGT": {
+   "ticker": "TGT",
+   "name": "TARGET CORP",
+   "cik": "0000027419",
+   "sic": "Retail-Variety Stores",
+   "latest_10k": {
+    "form": "10-K",
+    "filed": "2026-03-11",
+    "accession": "0000027419-26-000016",
+    "doc": "tgt-20260131.htm",
+    "period": "2026-01-31"
+   },
+   "late_filing_notices": [],
+   "going_concern_hits": [],
+   "going_concern_excerpt": null,
+   "recent_filings": [
+    {
+     "form": "10-Q",
+     "filed": "2026-11-25",
+     "accession": "0000027419-26-000053",
+     "period": "2026-10-31"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-11-18",
+     "accession": "0000027419-26-000051",
+     "period": "2026-11-18"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-11-12",
+     "accession": "0000027419-26-000049",
+     "period": "2026-11-11"
+    },
+    {
+     "form": "10-Q",
+     "filed": "2026-08-28",
+     "accession": "0000027419-26-000042",
+     "period": "2026-08-01"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-08-19",
+     "accession": "0000027419-26-000034",
+     "period": "2026-08-19"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-08-14",
+     "accession": "0000027419-26-000032",
+     "period": "2026-08-14"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-07-22",
+     "accession": "0000027419-26-000028",
+     "period": "2026-07-18"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-06-12",
+     "accession": "0000027419-26-000026",
+     "period": "2026-06-10"
+    },
+    {
+     "form": "10-Q",
+     "filed": "2026-05-29",
+     "accession": "0000027419-26-000022",
+     "period": "2026-05-02"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-05-20",
+     "accession": "0000027419-26-000020",
+     "period": "2026-05-20"
+    },
+    {
+     "form": "10-K",
+     "filed": "2026-03-11",
+     "accession": "0000027419-26-000016",
+     "period": "2026-01-31"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-03-03",
+     "accession": "0000027419-26-000012",
+     "period": "2026-03-03"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-02-11",
+     "accession": "0000027419-26-000009",
+     "period": "2026-02-10"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-02-10",
+     "accession": "0000027419-26-000006",
+     "period": "2026-02-06"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-02-05",
+     "accession": "0000027419-26-000004",
+     "period": "2026-01-31"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-01-22",
+     "accession": "0000027419-26-000002",
+     "period": "2026-01-21"
+    }
+   ],
+   "metrics": {
+    "revenue": {
+     "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "latest": {
+      "value": 104780000000,
+      "period_end": "2026-01-31",
+      "form": "10-K",
+      "accession": "0000027419-26-000016",
+      "filed": "2026-03-11",
+      "fy": 2025,
+      "fp": "FY"
+     },
+     "prior": {
+      "value": 106566000000,
+      "period_end": "2025-02-01",
+      "form": "10-K",
+      "accession": "0000027419-26-000016",
+      "filed": "2026-03-11",
+      "fy": 2025,
+      "fp": "FY"
+     }
+    },
+    "net_income": {
+     "concept": "NetIncomeLoss",
+     "latest": {
+      "value": 3705000000,
+      "period_end": "2026-01-31",
+      "form": "10-K",
+      "accession": "0000027419-26-000016",
+      "filed": "2026-03-11",
+      "fy": 2025,
+      "fp": "FY"
+     },
+     "prior": {
+      "value": 4091000000,
+      "period_end": "2025-02-01",
+      "form": "10-K",
+      "accession": "0000027419-26-000016",
+      "filed": "2026-03-11",
+      "fy": 2025,
+      "fp": "FY"
+     }
+    },
+    "current_assets": {
+     "concept": "AssetsCurrent",
+     "value": 23120000000,
+     "period_end": "2026-10-31",
+     "form": "10-Q",
+     "accession": "0000027419-26-000053",
+     "filed": "2026-11-25",
+     "fy": 2026,
+     "fp": "Q3"
+    },
+    "current_liabilities": {
+     "concept": "LiabilitiesCurrent",
+     "value": 23296000000,
+     "period_end": "2026-10-31",
+     "form": "10-Q",
+     "accession": "0000027419-26-000053",
+     "filed": "2026-11-25",
+     "fy": 2026,
+     "fp": "Q3"
+    },
+    "total_liabilities": null,
+    "equity": {
+     "concept": "StockholdersEquity",
+     "value": 18367000000,
+     "period_end": "2026-10-31",
+     "form": "10-Q",
+     "accession": "0000027419-26-000053",
+     "filed": "2026-11-25",
+     "fy": 2026,
+     "fp": "Q3"
+    },
+    "long_term_debt": {
+     "concept": "LongTermDebtAndCapitalLeaseObligations",
+     "value": 14187000000,
+     "period_end": "2026-10-31",
+     "form": "10-Q",
+     "accession": "0000027419-26-000053",
+     "filed": "2026-11-25",
+     "fy": 2026,
+     "fp": "Q3"
+    },
+    "cash": {
+     "concept": "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+     "value": 4464000000,
+     "period_end": "2026-10-31",
+     "form": "10-Q",
+     "accession": "0000027419-26-000053",
+     "filed": "2026-11-25",
+     "fy": 2026,
+     "fp": "Q3"
+    }
+   }
+  },
+  "CASY": {
+   "ticker": "CASY",
+   "name": "CASEYS GENERAL STORES INC",
+   "cik": "0000726958",
+   "sic": "Retail-Auto Dealers & Gasoline Stations",
+   "latest_10k": {
+    "form": "10-K",
+    "filed": "2026-06-22",
+    "accession": "0000726958-26-000046",
+    "doc": "casy-20260430.htm",
+    "period": "2026-04-30"
+   },
+   "late_filing_notices": [],
+   "going_concern_hits": [],
+   "going_concern_excerpt": null,
+   "recent_filings": [
+    {
+     "form": "10-Q",
+     "filed": "2026-09-08",
+     "accession": "0000726958-26-000085",
+     "period": "2026-07-31"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-09-08",
+     "accession": "0000726958-26-000084",
+     "period": "2026-09-02"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-06-24",
+     "accession": "0001140361-26-026167",
+     "period": "2026-06-24"
+    },
+    {
+     "form": "10-K",
+     "filed": "2026-06-22",
+     "accession": "0000726958-26-000046",
+     "period": "2026-04-30"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-06-09",
+     "accession": "0000726958-26-000033",
+     "period": "2026-06-03"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-06-08",
+     "accession": "0001140361-26-024465",
+     "period": "2026-06-04"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-03-09",
+     "accession": "0000726958-26-000012",
+     "period": "2026-03-09"
+    },
+    {
+     "form": "10-Q",
+     "filed": "2026-03-09",
+     "accession": "0000726958-26-000010",
+     "period": "2026-01-31"
+    },
+    {
+     "form": "8-K",
+     "filed": "2025-12-09",
+     "accession": "0000726958-25-000116",
+     "period": "2025-12-09"
+    },
+    {
+     "form": "10-Q",
+     "filed": "2025-12-09",
+     "accession": "0000726958-25-000114",
+     "period": "2025-10-31"
+    }
+   ],
+   "metrics": {
+    "revenue": {
+     "concept": "Revenues",
+     "latest": {
+      "value": 17561101000,
+      "period_end": "2026-04-30",
+      "form": "10-K",
+      "accession": "0000726958-26-000046",
+      "filed": "2026-06-22",
+      "fy": 2026,
+      "fp": "FY"
+     },
+     "prior": {
+      "value": 15940899000,
+      "period_end": "2025-04-30",
+      "form": "10-K",
+      "accession": "0000726958-26-000046",
+      "filed": "2026-06-22",
+      "fy": 2026,
+      "fp": "FY"
+     }
+    },
+    "net_income": {
+     "concept": "NetIncomeLoss",
+     "latest": {
+      "value": 714448000,
+      "period_end": "2026-04-30",
+      "form": "10-K",
+      "accession": "0000726958-26-000046",
+      "filed": "2026-06-22",
+      "fy": 2026,
+      "fp": "FY"
+     },
+     "prior": {
+      "value": 546520000,
+      "period_end": "2025-04-30",
+      "form": "10-K",
+      "accession": "0000726958-26-000046",
+      "filed": "2026-06-22",
+      "fy": 2026,
+      "fp": "FY"
+     }
+    },
+    "current_assets": {
+     "concept": "AssetsCurrent",
+     "value": 1388861000,
+     "period_end": "2026-07-31",
+     "form": "10-Q",
+     "accession": "0000726958-26-000085",
+     "filed": "2026-09-08",
+     "fy": 2027,
+     "fp": "Q1"
+    },
+    "current_liabilities": {
+     "concept": "LiabilitiesCurrent",
+     "value": 1363613000,
+     "period_end": "2026-07-31",
+     "form": "10-Q",
+     "accession": "0000726958-26-000085",
+     "filed": "2026-09-08",
+     "fy": 2027,
+     "fp": "Q1"
+    },
+    "total_liabilities": {
+     "concept": "Liabilities",
+     "value": 5027350000,
+     "period_end": "2026-07-31",
+     "form": "10-Q",
+     "accession": "0000726958-26-000085",
+     "filed": "2026-09-08",
+     "fy": 2027,
+     "fp": "Q1"
+    },
+    "equity": {
+     "concept": "StockholdersEquity",
+     "value": 4093913000,
+     "period_end": "2026-07-31",
+     "form": "10-Q",
+     "accession": "0000726958-26-000085",
+     "filed": "2026-09-08",
+     "fy": 2027,
+     "fp": "Q1"
+    },
+    "long_term_debt": {
+     "concept": "LongTermDebtNoncurrent",
+     "value": 2326200000,
+     "period_end": "2026-07-31",
+     "form": "10-Q",
+     "accession": "0000726958-26-000085",
+     "filed": "2026-09-08",
+     "fy": 2027,
+     "fp": "Q1"
+    },
+    "cash": {
+     "concept": "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+     "value": 524059000,
+     "period_end": "2026-07-31",
+     "form": "10-Q",
+     "accession": "0000726958-26-000085",
+     "filed": "2026-09-08",
+     "fy": 2027,
+     "fp": "Q1"
+    }
+   }
+  },
+  "SFM": {
+   "ticker": "SFM",
+   "name": "Sprouts Farmers Market, Inc.",
+   "cik": "0001575515",
+   "sic": "Retail-Grocery Stores",
+   "latest_10k": {
+    "form": "10-K",
+    "filed": "2026-02-19",
+    "accession": "0001575515-26-000008",
+    "doc": "sfm-20251228.htm",
+    "period": "2025-12-28"
+   },
+   "late_filing_notices": [],
+   "going_concern_hits": [],
+   "going_concern_excerpt": null,
+   "recent_filings": [
+    {
+     "form": "10-Q",
+     "filed": "2026-10-28",
+     "accession": "0001575515-26-000060",
+     "period": "2026-09-27"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-10-28",
+     "accession": "0001575515-26-000059",
+     "period": "2026-10-28"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-10-14",
+     "accession": "0001575515-26-000051",
+     "period": "2026-10-12"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-09-01",
+     "accession": "0001575515-26-000041",
+     "period": "2026-08-31"
+    },
+    {
+     "form": "10-Q",
+     "filed": "2026-07-29",
+     "accession": "0001575515-26-000037",
+     "period": "2026-06-28"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-07-29",
+     "accession": "0001575515-26-000036",
+     "period": "2026-07-29"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-05-21",
+     "accession": "0001575515-26-000029",
+     "period": "2026-05-20"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-05-19",
+     "accession": "0001575515-26-000025",
+     "period": "2026-05-19"
+    },
+    {
+     "form": "10-Q",
+     "filed": "2026-04-29",
+     "accession": "0001575515-26-000022",
+     "period": "2026-03-29"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-04-29",
+     "accession": "0001575515-26-000020",
+     "period": "2026-04-29"
+    },
+    {
+     "form": "10-K",
+     "filed": "2026-02-19",
+     "accession": "0001575515-26-000008",
+     "period": "2025-12-28"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-02-19",
+     "accession": "0001575515-26-000007",
+     "period": "2026-02-16"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-02-19",
+     "accession": "0001575515-26-000006",
+     "period": "2026-02-19"
+    }
+   ],
+   "metrics": {
+    "revenue": {
+     "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "latest": {
+      "value": 8806159000,
+      "period_end": "2025-12-28",
+      "form": "10-K",
+      "accession": "0001575515-26-000008",
+      "filed": "2026-02-19",
+      "fy": 2025,
+      "fp": "FY"
+     },
+     "prior": {
+      "value": 7719290000,
+      "period_end": "2024-12-29",
+      "form": "10-K",
+      "accession": "0001575515-26-000008",
+      "filed": "2026-02-19",
+      "fy": 2025,
+      "fp": "FY"
+     }
+    },
+    "net_income": {
+     "concept": "NetIncomeLoss",
+     "latest": {
+      "value": 523670000,
+      "period_end": "2025-12-28",
+      "form": "10-K",
+      "accession": "0001575515-26-000008",
+      "filed": "2026-02-19",
+      "fy": 2025,
+      "fp": "FY"
+     },
+     "prior": {
+      "value": 380601000,
+      "period_end": "2024-12-29",
+      "form": "10-K",
+      "accession": "0001575515-26-000008",
+      "filed": "2026-02-19",
+      "fy": 2025,
+      "fp": "FY"
+     }
+    },
+    "current_assets": {
+     "concept": "AssetsCurrent",
+     "value": 735866000,
+     "period_end": "2026-09-27",
+     "form": "10-Q",
+     "accession": "0001575515-26-000060",
+     "filed": "2026-10-28",
+     "fy": 2026,
+     "fp": "Q3"
+    },
+    "current_liabilities": {
+     "concept": "LiabilitiesCurrent",
+     "value": 759148000,
+     "period_end": "2026-09-27",
+     "form": "10-Q",
+     "accession": "0001575515-26-000060",
+     "filed": "2026-10-28",
+     "fy": 2026,
+     "fp": "Q3"
+    },
+    "total_liabilities": {
+     "concept": "Liabilities",
+     "value": 2929733000,
+     "period_end": "2026-09-27",
+     "form": "10-Q",
+     "accession": "0001575515-26-000060",
+     "filed": "2026-10-28",
+     "fy": 2026,
+     "fp": "Q3"
+    },
+    "equity": {
+     "concept": "StockholdersEquity",
+     "value": 1529328000,
+     "period_end": "2026-09-27",
+     "form": "10-Q",
+     "accession": "0001575515-26-000060",
+     "filed": "2026-10-28",
+     "fy": 2026,
+     "fp": "Q3"
+    },
+    "long_term_debt": null,
+    "cash": {
+     "concept": "CashAndCashEquivalentsAtCarryingValue",
+     "value": 228664000,
+     "period_end": "2026-09-27",
+     "form": "10-Q",
+     "accession": "0001575515-26-000060",
+     "filed": "2026-10-28",
+     "fy": 2026,
+     "fp": "Q3"
+    }
+   }
+  },
+  "OLLI": {
+   "ticker": "OLLI",
+   "name": "Ollie's Bargain Outlet Holdings, Inc.",
+   "cik": "0001639300",
+   "sic": "Retail-Variety Stores",
+   "latest_10k": {
+    "form": "10-K",
+    "filed": "2026-03-19",
+    "accession": "0001140361-26-010409",
+    "doc": "ef20060524_10k.htm",
+    "period": "2026-01-31"
+   },
+   "late_filing_notices": [],
+   "going_concern_hits": [],
+   "going_concern_excerpt": null,
+   "recent_filings": [
+    {
+     "form": "8-K",
+     "filed": "2026-10-13",
+     "accession": "0001140361-26-039374",
+     "period": "2026-10-12"
+    },
+    {
+     "form": "10-Q",
+     "filed": "2026-09-02",
+     "accession": "0001104659-26-104755",
+     "period": "2026-08-01"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-09-02",
+     "accession": "0001140361-26-035406",
+     "period": "2026-09-02"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-06-15",
+     "accession": "0001140361-26-025209",
+     "period": "2026-06-11"
+    },
+    {
+     "form": "10-Q",
+     "filed": "2026-06-03",
+     "accession": "0001140361-26-023882",
+     "period": "2026-05-02"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-06-03",
+     "accession": "0001140361-26-023811",
+     "period": "2026-06-03"
+    },
+    {
+     "form": "10-K",
+     "filed": "2026-03-19",
+     "accession": "0001140361-26-010409",
+     "period": "2026-01-31"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-03-16",
+     "accession": "0001140361-26-009646",
+     "period": "2026-03-10"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-03-12",
+     "accession": "0001140361-26-009133",
+     "period": "2026-03-12"
+    },
+    {
+     "form": "10-Q",
+     "filed": "2025-12-09",
+     "accession": "0001140361-25-045024",
+     "period": "2025-11-01"
+    },
+    {
+     "form": "8-K",
+     "filed": "2025-12-09",
+     "accession": "0001140361-25-044934",
+     "period": "2025-12-09"
+    }
+   ],
+   "metrics": {
+    "revenue": {
+     "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "latest": {
+      "value": 2649198000,
+      "period_end": "2026-01-31",
+      "form": "10-K",
+      "accession": "0001140361-26-010409",
+      "filed": "2026-03-19",
+      "fy": 2025,
+      "fp": "FY"
+     },
+     "prior": {
+      "value": 2271705000,
+      "period_end": "2025-02-01",
+      "form": "10-K",
+      "accession": "0001140361-26-010409",
+      "filed": "2026-03-19",
+      "fy": 2025,
+      "fp": "FY"
+     }
+    },
+    "net_income": {
+     "concept": "NetIncomeLoss",
+     "latest": {
+      "value": 240596000,
+      "period_end": "2026-01-31",
+      "form": "10-K",
+      "accession": "0001140361-26-010409",
+      "filed": "2026-03-19",
+      "fy": 2025,
+      "fp": "FY"
+     },
+     "prior": {
+      "value": 199762000,
+      "period_end": "2025-02-01",
+      "form": "10-K",
+      "accession": "0001140361-26-010409",
+      "filed": "2026-03-19",
+      "fy": 2025,
+      "fp": "FY"
+     }
+    },
+    "current_assets": {
+     "concept": "AssetsCurrent",
+     "value": 916923000,
+     "period_end": "2026-08-01",
+     "form": "10-Q",
+     "accession": "0001104659-26-104755",
+     "filed": "2026-09-02",
+     "fy": 2026,
+     "fp": "Q2"
+    },
+    "current_liabilities": {
+     "concept": "LiabilitiesCurrent",
+     "value": 411584000,
+     "period_end": "2026-08-01",
+     "form": "10-Q",
+     "accession": "0001104659-26-104755",
+     "filed": "2026-09-02",
+     "fy": 2026,
+     "fp": "Q2"
+    },
+    "total_liabilities": {
+     "concept": "Liabilities",
+     "value": 1131997000,
+     "period_end": "2026-08-01",
+     "form": "10-Q",
+     "accession": "0001104659-26-104755",
+     "filed": "2026-09-02",
+     "fy": 2026,
+     "fp": "Q2"
+    },
+    "equity": {
+     "concept": "StockholdersEquity",
+     "value": 1895599000,
+     "period_end": "2026-08-01",
+     "form": "10-Q",
+     "accession": "0001104659-26-104755",
+     "filed": "2026-09-02",
+     "fy": 2026,
+     "fp": "Q2"
+    },
+    "long_term_debt": {
+     "concept": "LongTermDebtAndCapitalLeaseObligations",
+     "value": 1420000,
+     "period_end": "2026-08-01",
+     "form": "10-Q",
+     "accession": "0001104659-26-104755",
+     "filed": "2026-09-02",
+     "fy": 2026,
+     "fp": "Q2"
+    },
+    "cash": {
+     "concept": "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+     "value": 120765000,
+     "period_end": "2026-08-01",
+     "form": "10-Q",
+     "accession": "0001104659-26-104755",
+     "filed": "2026-09-02",
+     "fy": 2026,
+     "fp": "Q2"
+    }
+   }
+  },
+  "FIVE": {
+   "ticker": "FIVE",
+   "name": "FIVE BELOW, INC",
+   "cik": "0001177609",
+   "sic": "Retail-Variety Stores",
+   "latest_10k": {
+    "form": "10-K",
+    "filed": "2026-03-19",
+    "accession": "0001177609-26-000010",
+    "doc": "five-20260131.htm",
+    "period": "2026-01-31"
+   },
+   "late_filing_notices": [],
+   "going_concern_hits": [],
+   "going_concern_excerpt": null,
+   "recent_filings": [
+    {
+     "form": "8-K",
+     "filed": "2026-10-14",
+     "accession": "0001177609-26-000072",
+     "period": "2026-10-14"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-09-23",
+     "accession": "0001177609-26-000050",
+     "period": "2026-09-21"
+    },
+    {
+     "form": "10-Q",
+     "filed": "2026-09-03",
+     "accession": "0001177609-26-000027",
+     "period": "2026-08-01"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-09-02",
+     "accession": "0001177609-26-000023",
+     "period": "2026-09-02"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-07-22",
+     "accession": "0001193125-26-312573",
+     "period": "2026-07-14"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-06-16",
+     "accession": "0001193125-26-272704",
+     "period": "2026-06-16"
+    },
+    {
+     "form": "10-Q",
+     "filed": "2026-06-04",
+     "accession": "0001177609-26-000020",
+     "period": "2026-05-02"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-06-03",
+     "accession": "0001177609-26-000015",
+     "period": "2026-06-03"
+    },
+    {
+     "form": "10-K",
+     "filed": "2026-03-19",
+     "accession": "0001177609-26-000010",
+     "period": "2026-01-31"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-03-18",
+     "accession": "0001177609-26-000006",
+     "period": "2026-03-18"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-02-09",
+     "accession": "0001193125-26-042901",
+     "period": "2026-02-03"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-01-12",
+     "accession": "0001177609-26-000003",
+     "period": "2026-01-12"
+    },
+    {
+     "form": "10-Q",
+     "filed": "2025-12-04",
+     "accession": "0001177609-25-000052",
+     "period": "2025-11-01"
+    },
+    {
+     "form": "8-K",
+     "filed": "2025-12-03",
+     "accession": "0001177609-25-000048",
+     "period": "2025-12-03"
+    }
+   ],
+   "metrics": {
+    "revenue": {
+     "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "latest": {
+      "value": 4764147000,
+      "period_end": "2026-01-31",
+      "form": "10-K",
+      "accession": "0001177609-26-000010",
+      "filed": "2026-03-19",
+      "fy": 2025,
+      "fp": "FY"
+     },
+     "prior": {
+      "value": 3876527000,
+      "period_end": "2025-02-01",
+      "form": "10-K",
+      "accession": "0001177609-26-000010",
+      "filed": "2026-03-19",
+      "fy": 2025,
+      "fp": "FY"
+     }
+    },
+    "net_income": {
+     "concept": "NetIncomeLoss",
+     "latest": {
+      "value": 358641000,
+      "period_end": "2026-01-31",
+      "form": "10-K",
+      "accession": "0001177609-26-000010",
+      "filed": "2026-03-19",
+      "fy": 2025,
+      "fp": "FY"
+     },
+     "prior": {
+      "value": 253611000,
+      "period_end": "2025-02-01",
+      "form": "10-K",
+      "accession": "0001177609-26-000010",
+      "filed": "2026-03-19",
+      "fy": 2025,
+      "fp": "FY"
+     }
+    },
+    "current_assets": {
+     "concept": "AssetsCurrent",
+     "value": 2235352000,
+     "period_end": "2026-08-01",
+     "form": "10-Q",
+     "accession": "0001177609-26-000027",
+     "filed": "2026-09-03",
+     "fy": 2026,
+     "fp": "Q2"
+    },
+    "current_liabilities": {
+     "concept": "LiabilitiesCurrent",
+     "value": 1005996000,
+     "period_end": "2026-08-01",
+     "form": "10-Q",
+     "accession": "0001177609-26-000027",
+     "filed": "2026-09-03",
+     "fy": 2026,
+     "fp": "Q2"
+    },
+    "total_liabilities": {
+     "concept": "Liabilities",
+     "value": 2801703000,
+     "period_end": "2026-08-01",
+     "form": "10-Q",
+     "accession": "0001177609-26-000027",
+     "filed": "2026-09-03",
+     "fy": 2026,
+     "fp": "Q2"
+    },
+    "equity": {
+     "concept": "StockholdersEquity",
+     "value": 2476123000,
+     "period_end": "2026-08-01",
+     "form": "10-Q",
+     "accession": "0001177609-26-000027",
+     "filed": "2026-09-03",
+     "fy": 2026,
+     "fp": "Q2"
+    },
+    "long_term_debt": null,
+    "cash": {
+     "concept": "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+     "value": 561083000,
+     "period_end": "2026-08-01",
+     "form": "10-Q",
+     "accession": "0001177609-26-000027",
+     "filed": "2026-09-03",
+     "fy": 2026,
+     "fp": "Q2"
+    }
+   }
+  },
+  "DG": {
+   "ticker": "DG",
+   "name": "DOLLAR GENERAL CORP",
+   "cik": "0000029534",
+   "sic": "Retail-Variety Stores",
+   "latest_10k": {
+    "form": "10-K",
+    "filed": "2026-03-20",
+    "accession": "0001104659-26-032325",
+    "doc": "dg-20260130x10k.htm",
+    "period": "2026-01-30"
+   },
+   "late_filing_notices": [],
+   "going_concern_hits": [],
+   "going_concern_excerpt": null,
+   "recent_filings": [
+    {
+     "form": "8-K",
+     "filed": "2026-11-10",
+     "accession": "0001104659-26-125204",
+     "period": "2026-11-05"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-10-26",
+     "accession": "0001104659-26-118869",
+     "period": "2026-10-26"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-08-28",
+     "accession": "0001104659-26-102689",
+     "period": "2026-08-25"
+    },
+    {
+     "form": "10-Q",
+     "filed": "2026-08-27",
+     "accession": "0001104659-26-101932",
+     "period": "2026-07-31"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-08-27",
+     "accession": "0001104659-26-101918",
+     "period": "2026-08-27"
+    },
+    {
+     "form": "10-Q",
+     "filed": "2026-06-02",
+     "accession": "0001104659-26-069205",
+     "period": "2026-05-01"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-06-02",
+     "accession": "0001104659-26-069198",
+     "period": "2026-05-28"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-03-24",
+     "accession": "0001104659-26-033643",
+     "period": "2026-03-20"
+    },
+    {
+     "form": "10-K",
+     "filed": "2026-03-20",
+     "accession": "0001104659-26-032325",
+     "period": "2026-01-30"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-03-12",
+     "accession": "0001104659-26-026697",
+     "period": "2026-03-12"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-02-03",
+     "accession": "0001104659-26-009777",
+     "period": "2026-01-28"
+    },
+    {
+     "form": "10-Q",
+     "filed": "2025-12-04",
+     "accession": "0001104659-25-118289",
+     "period": "2025-10-31"
+    },
+    {
+     "form": "8-K",
+     "filed": "2025-12-04",
+     "accession": "0001104659-25-118286",
+     "period": "2025-12-04"
+    }
+   ],
+   "metrics": {
+    "revenue": {
+     "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "latest": {
+      "value": 42724369000,
+      "period_end": "2026-01-30",
+      "form": "10-K",
+      "accession": "0001104659-26-032325",
+      "filed": "2026-03-20",
+      "fy": 2025,
+      "fp": "FY"
+     },
+     "prior": {
+      "value": 40612308000,
+      "period_end": "2025-01-31",
+      "form": "10-K",
+      "accession": "0001104659-26-032325",
+      "filed": "2026-03-20",
+      "fy": 2025,
+      "fp": "FY"
+     }
+    },
+    "net_income": {
+     "concept": "ProfitLoss",
+     "latest": {
+      "value": 1512311000,
+      "period_end": "2026-01-30",
+      "form": "10-K",
+      "accession": "0001104659-26-032325",
+      "filed": "2026-03-20",
+      "fy": 2025,
+      "fp": "FY"
+     },
+     "prior": {
+      "value": 1125253000,
+      "period_end": "2025-01-31",
+      "form": "10-K",
+      "accession": "0001104659-26-032325",
+      "filed": "2026-03-20",
+      "fy": 2025,
+      "fp": "FY"
+     }
+    },
+    "current_assets": {
+     "concept": "AssetsCurrent",
+     "value": 8781911000,
+     "period_end": "2026-07-31",
+     "form": "10-Q",
+     "accession": "0001104659-26-101932",
+     "filed": "2026-08-27",
+     "fy": 2026,
+     "fp": "Q2"
+    },
+    "current_liabilities": {
+     "concept": "LiabilitiesCurrent",
+     "value": 7265065000,
+     "period_end": "2026-07-31",
+     "form": "10-Q",
+     "accession": "0001104659-26-101932",
+     "filed": "2026-08-27",
+     "fy": 2026,
+     "fp": "Q2"
+    },
+    "total_liabilities": {
+     "concept": "Liabilities",
+     "value": 22878685000,
+     "period_end": "2026-07-31",
+     "form": "10-Q",
+     "accession": "0001104659-26-101932",
+     "filed": "2026-08-27",
+     "fy": 2026,
+     "fp": "Q2"
+    },
+    "equity": {
+     "concept": "StockholdersEquity",
+     "value": 9288648000,
+     "period_end": "2026-07-31",
+     "form": "10-Q",
+     "accession": "0001104659-26-101932",
+     "filed": "2026-08-27",
+     "fy": 2026,
+     "fp": "Q2"
+    },
+    "long_term_debt": {
+     "concept": "LongTermDebtAndCapitalLeaseObligations",
+     "value": 4558145000,
+     "period_end": "2026-07-31",
+     "form": "10-Q",
+     "accession": "0001104659-26-101932",
+     "filed": "2026-08-27",
+     "fy": 2026,
+     "fp": "Q2"
+    },
+    "cash": {
+     "concept": "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+     "value": 1589590000,
+     "period_end": "2026-07-31",
+     "form": "10-Q",
+     "accession": "0001104659-26-101932",
+     "filed": "2026-08-27",
+     "fy": 2026,
+     "fp": "Q2"
+    }
+   }
+  },
+  "KR": {
+   "ticker": "KR",
+   "name": "KROGER CO",
+   "cik": "0000056873",
+   "sic": "Retail-Grocery Stores",
+   "latest_10k": {
+    "form": "10-K",
+    "filed": "2026-03-31",
+    "accession": "0001104659-26-037723",
+    "doc": "kr-20260131x10k.htm",
+    "period": "2026-01-31"
+   },
+   "late_filing_notices": [],
+   "going_concern_hits": [],
+   "going_concern_excerpt": null,
+   "recent_filings": [
+    {
+     "form": "8-K",
+     "filed": "2026-10-20",
+     "accession": "0001104659-26-117103",
+     "period": "2026-10-20"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-10-05",
+     "accession": "0001104659-26-113599",
+     "period": "2026-10-05"
+    },
+    {
+     "form": "10-Q",
+     "filed": "2026-09-18",
+     "accession": "0001104659-26-108926",
+     "period": "2026-08-15"
+    },
+    {
+     "form": "8-K/A",
+     "filed": "2026-09-11",
+     "accession": "0001104659-26-106941",
+     "period": "2026-09-11"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-09-11",
+     "accession": "0001104659-26-106890",
+     "period": "2026-09-11"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-09-02",
+     "accession": "0001104659-26-104763",
+     "period": "2026-08-31"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-07-01",
+     "accession": "0001104659-26-079552",
+     "period": "2026-06-30"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-06-26",
+     "accession": "0001104659-26-078272",
+     "period": "2026-06-25"
+    },
+    {
+     "form": "10-Q",
+     "filed": "2026-06-26",
+     "accession": "0001104659-26-078236",
+     "period": "2026-05-23"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-06-18",
+     "accession": "0001104659-26-075395",
+     "period": "2026-06-18"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-05-27",
+     "accession": "0001104659-26-066818",
+     "period": "2026-05-22"
+    },
+    {
+     "form": "10-K",
+     "filed": "2026-03-31",
+     "accession": "0001104659-26-037723",
+     "period": "2026-01-31"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-03-05",
+     "accession": "0001104659-26-023800",
+     "period": "2026-03-05"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-02-09",
+     "accession": "0001104659-26-012061",
+     "period": "2026-02-04"
+    },
+    {
+     "form": "10-Q",
+     "filed": "2025-12-12",
+     "accession": "0001104659-25-120642",
+     "period": "2025-11-08"
+    },
+    {
+     "form": "8-K/A",
+     "filed": "2025-12-05",
+     "accession": "0001104659-25-118905",
+     "period": "2025-11-18"
+    },
+    {
+     "form": "8-K",
+     "filed": "2025-12-04",
+     "accession": "0001104659-25-118315",
+     "period": "2025-12-04"
+    }
+   ],
+   "metrics": {
+    "revenue": {
+     "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "latest": {
+      "value": 147642000000,
+      "period_end": "2026-01-31",
+      "form": "10-K",
+      "accession": "0001104659-26-037723",
+      "filed": "2026-03-31",
+      "fy": 2025,
+      "fp": "FY"
+     },
+     "prior": {
+      "value": 147123000000,
+      "period_end": "2025-02-01",
+      "form": "10-K",
+      "accession": "0001104659-26-037723",
+      "filed": "2026-03-31",
+      "fy": 2025,
+      "fp": "FY"
+     }
+    },
+    "net_income": {
+     "concept": "ProfitLoss",
+     "latest": {
+      "value": 1024000000,
+      "period_end": "2026-01-31",
+      "form": "10-K",
+      "accession": "0001104659-26-037723",
+      "filed": "2026-03-31",
+      "fy": 2025,
+      "fp": "FY"
+     },
+     "prior": {
+      "value": 2672000000,
+      "period_end": "2025-02-01",
+      "form": "10-K",
+      "accession": "0001104659-26-037723",
+      "filed": "2026-03-31",
+      "fy": 2025,
+      "fp": "FY"
+     }
+    },
+    "current_assets": {
+     "concept": "AssetsCurrent",
+     "value": 12926000000,
+     "period_end": "2026-08-15",
+     "form": "10-Q",
+     "accession": "0001104659-26-108926",
+     "filed": "2026-09-18",
+     "fy": 2026,
+     "fp": "Q2"
+    },
+    "current_liabilities": {
+     "concept": "LiabilitiesCurrent",
+     "value": 18418000000,
+     "period_end": "2026-08-15",
+     "form": "10-Q",
+     "accession": "0001104659-26-108926",
+     "filed": "2026-09-18",
+     "fy": 2026,
+     "fp": "Q2"
+    },
+    "total_liabilities": {
+     "concept": "Liabilities",
+     "value": 43645000000,
+     "period_end": "2026-08-15",
+     "form": "10-Q",
+     "accession": "0001104659-26-108926",
+     "filed": "2026-09-18",
+     "fy": 2026,
+     "fp": "Q2"
+    },
+    "equity": {
+     "concept": "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
+     "value": 5846000000,
+     "period_end": "2026-08-15",
+     "form": "10-Q",
+     "accession": "0001104659-26-108926",
+     "filed": "2026-09-18",
+     "fy": 2026,
+     "fp": "Q2"
+    },
+    "long_term_debt": {
+     "concept": "LongTermDebt",
+     "value": 15367000000,
+     "period_end": "2026-08-15",
+     "form": "10-Q",
+     "accession": "0001104659-26-108926",
+     "filed": "2026-09-18",
+     "fy": 2026,
+     "fp": "Q2"
+    },
+    "cash": {
+     "concept": "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+     "value": 1676000000,
+     "period_end": "2026-08-15",
+     "form": "10-Q",
+     "accession": "0001104659-26-108926",
+     "filed": "2026-09-18",
+     "fy": 2026,
+     "fp": "Q2"
+    }
+   }
+  },
+  "GO": {
+   "ticker": "GO",
+   "name": "Grocery Outlet Holding Corp.",
+   "cik": "0001771515",
+   "sic": "Retail-Grocery Stores",
+   "latest_10k": {
+    "form": "10-K",
+    "filed": "2026-03-04",
+    "accession": "0001771515-26-000015",
+    "doc": "go-20260103.htm",
+    "period": "2026-01-03"
+   },
+   "late_filing_notices": [],
+   "going_concern_hits": [],
+   "going_concern_excerpt": null,
+   "recent_filings": [
+    {
+     "form": "10-Q",
+     "filed": "2026-11-10",
+     "accession": "0001771515-26-000074",
+     "period": "2026-10-03"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-11-10",
+     "accession": "0001771515-26-000073",
+     "period": "2026-11-10"
+    },
+    {
+     "form": "10-Q",
+     "filed": "2026-08-12",
+     "accession": "0001771515-26-000066",
+     "period": "2026-07-04"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-08-12",
+     "accession": "0001771515-26-000065",
+     "period": "2026-08-12"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-06-09",
+     "accession": "0001104659-26-071841",
+     "period": "2026-06-09"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-06-03",
+     "accession": "0001771515-26-000058",
+     "period": "2026-06-01"
+    },
+    {
+     "form": "10-Q",
+     "filed": "2026-05-13",
+     "accession": "0001771515-26-000055",
+     "period": "2026-04-04"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-05-13",
+     "accession": "0001771515-26-000054",
+     "period": "2026-05-13"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-04-02",
+     "accession": "0001771515-26-000039",
+     "period": "2026-04-01"
+    },
+    {
+     "form": "10-K",
+     "filed": "2026-03-04",
+     "accession": "0001771515-26-000015",
+     "period": "2026-01-03"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-03-04",
+     "accession": "0001771515-26-000014",
+     "period": "2026-03-02"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-01-13",
+     "accession": "0001771515-26-000004",
+     "period": "2026-01-13"
+    },
+    {
+     "form": "8-K",
+     "filed": "2025-12-03",
+     "accession": "0001771515-25-000171",
+     "period": "2025-12-03"
+    }
+   ],
+   "metrics": {
+    "revenue": {
+     "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "latest": {
+      "value": 4688759000,
+      "period_end": "2026-01-03",
+      "form": "10-K",
+      "accession": "0001771515-26-000015",
+      "filed": "2026-03-04",
+      "fy": 2025,
+      "fp": "FY"
+     },
+     "prior": {
+      "value": 4371501000,
+      "period_end": "2024-12-28",
+      "form": "10-K",
+      "accession": "0001771515-26-000015",
+      "filed": "2026-03-04",
+      "fy": 2025,
+      "fp": "FY"
+     }
+    },
+    "net_income": {
+     "concept": "NetIncomeLoss",
+     "latest": {
+      "value": -224912000,
+      "period_end": "2026-01-03",
+      "form": "10-K",
+      "accession": "0001771515-26-000015",
+      "filed": "2026-03-04",
+      "fy": 2025,
+      "fp": "FY"
+     },
+     "prior": {
+      "value": 39465000,
+      "period_end": "2024-12-28",
+      "form": "10-K",
+      "accession": "0001771515-26-000015",
+      "filed": "2026-03-04",
+      "fy": 2025,
+      "fp": "FY"
+     }
+    },
+    "current_assets": {
+     "concept": "AssetsCurrent",
+     "value": 516207000,
+     "period_end": "2026-10-03",
+     "form": "10-Q",
+     "accession": "0001771515-26-000074",
+     "filed": "2026-11-10",
+     "fy": 2026,
+     "fp": "Q3"
+    },
+    "current_liabilities": {
+     "concept": "LiabilitiesCurrent",
+     "value": 397342000,
+     "period_end": "2026-10-03",
+     "form": "10-Q",
+     "accession": "0001771515-26-000074",
+     "filed": "2026-11-10",
+     "fy": 2026,
+     "fp": "Q3"
+    },
+    "total_liabilities": {
+     "concept": "Liabilities",
+     "value": 2149161000,
+     "period_end": "2026-10-03",
+     "form": "10-Q",
+     "accession": "0001771515-26-000074",
+     "filed": "2026-11-10",
+     "fy": 2026,
+     "fp": "Q3"
+    },
+    "equity": {
+     "concept": "StockholdersEquity",
+     "value": 834051000,
+     "period_end": "2026-10-03",
+     "form": "10-Q",
+     "accession": "0001771515-26-000074",
+     "filed": "2026-11-10",
+     "fy": 2026,
+     "fp": "Q3"
+    },
+    "long_term_debt": {
+     "concept": "LongTermDebt",
+     "value": 501951000,
+     "period_end": "2026-10-03",
+     "form": "10-Q",
+     "accession": "0001771515-26-000074",
+     "filed": "2026-11-10",
+     "fy": 2026,
+     "fp": "Q3"
+    },
+    "cash": {
+     "concept": "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+     "value": 59832000,
+     "period_end": "2026-10-03",
+     "form": "10-Q",
+     "accession": "0001771515-26-000074",
+     "filed": "2026-11-10",
+     "fy": 2026,
+     "fp": "Q3"
+    }
+   }
+  },
+  "W": {
+   "ticker": "W",
+   "name": "Wayfair Inc.",
+   "cik": "0001616707",
+   "sic": "Retail-Catalog & Mail-Order Houses",
+   "latest_10k": {
+    "form": "10-K",
+    "filed": "2026-02-19",
+    "accession": "0001616707-26-000027",
+    "doc": "w-20251231.htm",
+    "period": "2025-12-31"
+   },
+   "late_filing_notices": [],
+   "going_concern_hits": [],
+   "going_concern_excerpt": null,
+   "recent_filings": [
+    {
+     "form": "10-Q",
+     "filed": "2026-11-04",
+     "accession": "0001616707-26-000198",
+     "period": "2026-09-30"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-11-04",
+     "accession": "0001616707-26-000195",
+     "period": "2026-11-04"
+    },
+    {
+     "form": "10-Q",
+     "filed": "2026-08-04",
+     "accession": "0001616707-26-000150",
+     "period": "2026-06-30"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-08-04",
+     "accession": "0001616707-26-000147",
+     "period": "2026-08-04"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-05-22",
+     "accession": "0001616707-26-000122",
+     "period": "2026-05-21"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-05-18",
+     "accession": "0001193125-26-229012",
+     "period": "2026-05-14"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-05-14",
+     "accession": "0001193125-26-222168",
+     "period": "2026-05-13"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-05-13",
+     "accession": "0001193125-26-220660",
+     "period": "2026-05-01"
+    },
+    {
+     "form": "10-Q",
+     "filed": "2026-04-30",
+     "accession": "0001616707-26-000113",
+     "period": "2026-03-31"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-04-30",
+     "accession": "0001616707-26-000110",
+     "period": "2026-04-30"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-03-06",
+     "accession": "0001616707-26-000043",
+     "period": "2026-03-04"
+    },
+    {
+     "form": "10-K",
+     "filed": "2026-02-19",
+     "accession": "0001616707-26-000027",
+     "period": "2025-12-31"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-02-19",
+     "accession": "0001616707-26-000024",
+     "period": "2026-02-19"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-02-06",
+     "accession": "0001616707-26-000015",
+     "period": "2026-02-06"
+    }
+   ],
+   "metrics": {
+    "revenue": {
+     "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "latest": {
+      "value": 12457000000,
+      "period_end": "2025-12-31",
+      "form": "10-K",
+      "accession": "0001616707-26-000027",
+      "filed": "2026-02-19",
+      "fy": 2025,
+      "fp": "FY"
+     },
+     "prior": {
+      "value": 11851000000,
+      "period_end": "2024-12-31",
+      "form": "10-K",
+      "accession": "0001616707-26-000027",
+      "filed": "2026-02-19",
+      "fy": 2025,
+      "fp": "FY"
+     }
+    },
+    "net_income": {
+     "concept": "NetIncomeLoss",
+     "latest": {
+      "value": -313000000,
+      "period_end": "2025-12-31",
+      "form": "10-K",
+      "accession": "0001616707-26-000027",
+      "filed": "2026-02-19",
+      "fy": 2025,
+      "fp": "FY"
+     },
+     "prior": {
+      "value": -492000000,
+      "period_end": "2024-12-31",
+      "form": "10-K",
+      "accession": "0001616707-26-000027",
+      "filed": "2026-02-19",
+      "fy": 2025,
+      "fp": "FY"
+     }
+    },
+    "current_assets": {
+     "concept": "AssetsCurrent",
+     "value": 1675000000,
+     "period_end": "2026-09-30",
+     "form": "10-Q",
+     "accession": "0001616707-26-000198",
+     "filed": "2026-11-04",
+     "fy": 2026,
+     "fp": "Q3"
+    },
+    "current_liabilities": {
+     "concept": "LiabilitiesCurrent",
+     "value": 2496000000,
+     "period_end": "2026-09-30",
+     "form": "10-Q",
+     "accession": "0001616707-26-000198",
+     "filed": "2026-11-04",
+     "fy": 2026,
+     "fp": "Q3"
+    },
+    "total_liabilities": {
+     "concept": "Liabilities",
+     "value": 5955000000,
+     "period_end": "2026-09-30",
+     "form": "10-Q",
+     "accession": "0001616707-26-000198",
+     "filed": "2026-11-04",
+     "fy": 2026,
+     "fp": "Q3"
+    },
+    "equity": {
+     "concept": "StockholdersEquity",
+     "value": -2804000000,
+     "period_end": "2026-09-30",
+     "form": "10-Q",
+     "accession": "0001616707-26-000198",
+     "filed": "2026-11-04",
+     "fy": 2026,
+     "fp": "Q3"
+    },
+    "long_term_debt": {
+     "concept": "LongTermDebt",
+     "value": 2799000000,
+     "period_end": "2026-09-30",
+     "form": "10-Q",
+     "accession": "0001616707-26-000198",
+     "filed": "2026-11-04",
+     "fy": 2026,
+     "fp": "Q3"
+    },
+    "cash": {
+     "concept": "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+     "value": 1038000000,
+     "period_end": "2026-09-30",
+     "form": "10-Q",
+     "accession": "0001616707-26-000198",
+     "filed": "2026-11-04",
+     "fy": 2026,
+     "fp": "Q3"
+    }
+   }
+  },
+  "WOOF": {
+   "ticker": "WOOF",
+   "name": "Petco Health & Wellness Company, Inc.",
+   "cik": "0001826470",
+   "sic": "Retail-Retail Stores, NEC",
+   "latest_10k": {
+    "form": "10-K",
+    "filed": "2026-03-13",
+    "accession": "0001193125-26-106114",
+    "doc": "woof-20260131.htm",
+    "period": "2026-01-31"
+   },
+   "late_filing_notices": [],
+   "going_concern_hits": [],
+   "going_concern_excerpt": null,
+   "recent_filings": [
+    {
+     "form": "10-Q",
+     "filed": "2026-09-04",
+     "accession": "0001193125-26-383639",
+     "period": "2026-08-01"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-09-02",
+     "accession": "0001193125-26-380189",
+     "period": "2026-09-02"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-08-03",
+     "accession": "0001193125-26-329596",
+     "period": "2026-07-31"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-07-17",
+     "accession": "0001193125-26-307934",
+     "period": "2026-07-13"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-07-01",
+     "accession": "0001826470-26-000047",
+     "period": "2026-06-30"
+    },
+    {
+     "form": "10-Q",
+     "filed": "2026-06-05",
+     "accession": "0001193125-26-259944",
+     "period": "2026-05-02"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-06-03",
+     "accession": "0001826470-26-000045",
+     "period": "2026-06-03"
+    },
+    {
+     "form": "10-K",
+     "filed": "2026-03-13",
+     "accession": "0001193125-26-106114",
+     "period": "2026-01-31"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-03-11",
+     "accession": "0001193125-26-102144",
+     "period": "2026-03-11"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-02-02",
+     "accession": "0001193125-26-033750",
+     "period": "2026-01-30"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-02-02",
+     "accession": "0001193125-26-033607",
+     "period": "2026-02-02"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-01-23",
+     "accession": "0001193125-26-019795",
+     "period": "2026-01-22"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-01-21",
+     "accession": "0001193125-26-017351",
+     "period": "2026-01-21"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-01-12",
+     "accession": "0001193125-26-009852",
+     "period": "2026-01-12"
+    },
+    {
+     "form": "10-Q",
+     "filed": "2025-12-05",
+     "accession": "0001193125-25-309620",
+     "period": "2025-11-01"
+    }
+   ],
+   "metrics": {
+    "revenue": {
+     "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "latest": {
+      "value": 5961467000,
+      "period_end": "2026-01-31",
+      "form": "10-K",
+      "accession": "0001193125-26-106114",
+      "filed": "2026-03-13",
+      "fy": 2025,
+      "fp": "FY"
+     },
+     "prior": {
+      "value": 6116462000,
+      "period_end": "2025-02-01",
+      "form": "10-K",
+      "accession": "0001193125-26-106114",
+      "filed": "2026-03-13",
+      "fy": 2025,
+      "fp": "FY"
+     }
+    },
+    "net_income": {
+     "concept": "ProfitLoss",
+     "latest": {
+      "value": 9066000,
+      "period_end": "2026-01-31",
+      "form": "10-K",
+      "accession": "0001193125-26-106114",
+      "filed": "2026-03-13",
+      "fy": 2025,
+      "fp": "FY"
+     },
+     "prior": {
+      "value": -101816000,
+      "period_end": "2025-02-01",
+      "form": "10-K",
+      "accession": "0001193125-26-106114",
+      "filed": "2026-03-13",
+      "fy": 2025,
+      "fp": "FY"
+     }
+    },
+    "current_assets": {
+     "concept": "AssetsCurrent",
+     "value": 1053098000,
+     "period_end": "2026-08-01",
+     "form": "10-Q",
+     "accession": "0001193125-26-383639",
+     "filed": "2026-09-04",
+     "fy": 2026,
+     "fp": "Q2"
+    },
+    "current_liabilities": {
+     "concept": "LiabilitiesCurrent",
+     "value": 1166444000,
+     "period_end": "2026-08-01",
+     "form": "10-Q",
+     "accession": "0001193125-26-383639",
+     "filed": "2026-09-04",
+     "fy": 2026,
+     "fp": "Q2"
+    },
+    "total_liabilities": {
+     "concept": "Liabilities",
+     "value": 3959723000,
+     "period_end": "2026-08-01",
+     "form": "10-Q",
+     "accession": "0001193125-26-383639",
+     "filed": "2026-09-04",
+     "fy": 2026,
+     "fp": "Q2"
+    },
+    "equity": {
+     "concept": "StockholdersEquity",
+     "value": 1206927000,
+     "period_end": "2026-08-01",
+     "form": "10-Q",
+     "accession": "0001193125-26-383639",
+     "filed": "2026-09-04",
+     "fy": 2026,
+     "fp": "Q2"
+    },
+    "long_term_debt": {
+     "concept": "LongTermDebtNoncurrent",
+     "value": 1488527000,
+     "period_end": "2026-01-31",
+     "form": "10-K",
+     "accession": "0001193125-26-106114",
+     "filed": "2026-03-13",
+     "fy": 2025,
+     "fp": "FY"
+    },
+    "cash": {
+     "concept": "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+     "value": 294502000,
+     "period_end": "2026-08-01",
+     "form": "10-Q",
+     "accession": "0001193125-26-383639",
+     "filed": "2026-09-04",
+     "fy": 2026,
+     "fp": "Q2"
+    }
+   }
+  },
+  "HAIN": {
+   "ticker": "HAIN",
+   "name": "HAIN CELESTIAL GROUP INC",
+   "cik": "0000910406",
+   "sic": "Food and Kindred Products",
+   "latest_10k": {
+    "form": "10-K/A",
+    "filed": "2026-10-23",
+    "accession": "0001193125-26-430619",
+    "doc": "hain-20260630.htm",
+    "period": "2026-06-30"
+   },
+   "late_filing_notices": [],
+   "going_concern_hits": [
+    {
+     "form": "10-Q",
+     "filed": "2026-11-09",
+     "accession": "0001193125-26-453575"
+    },
+    {
+     "form": "10-K",
+     "filed": "2026-09-14",
+     "accession": "0001193125-26-390505"
+    },
+    {
+     "form": "10-Q",
+     "filed": "2026-05-11",
+     "accession": "0001193125-26-216701"
+    },
+    {
+     "form": "10-Q",
+     "filed": "2026-02-09",
+     "accession": "0001193125-26-041911"
+    }
+   ],
+   "going_concern_excerpt": {
+    "form": "10-Q",
+    "filed": "2026-11-09",
+    "accession": "0001193125-26-453575",
+    "text": "Under Accounting Standards Codification (“ASC”) 205-40, Presentation of Financial Statements - Going Concern , there is substantial doubt about the Company’s ability to continue as a going concern for at least one year following the date of issuance of these financial statements due to the uncertainty regarding the Company’s ability to refinance or repay its debt due on December 22, 2026 because no such refinancing, retirement or extension has occurred prior to the issuance of the financial statements. Any failure to repay in full the Credit Agreement at or prior to maturity could have a material adverse effect on the Company’s business and financial condition, including being forced to seek relief under federal bankruptcy laws or to pursue a restructuring, wind-down, or liquidation, and holders of the Company’s common stock could experience a significant or complete loss of their investment."
+   },
+   "recent_filings": [
+    {
+     "form": "10-Q",
+     "filed": "2026-11-09",
+     "accession": "0001193125-26-453575",
+     "period": "2026-09-30"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-11-09",
+     "accession": "0001193125-26-452624",
+     "period": "2026-11-09"
+    },
+    {
+     "form": "10-K/A",
+     "filed": "2026-10-23",
+     "accession": "0001193125-26-430619",
+     "period": "2026-06-30"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-10-15",
+     "accession": "0001193125-26-422226",
+     "period": "2026-10-09"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-09-28",
+     "accession": "0001193125-26-405350",
+     "period": "2026-09-22"
+    },
+    {
+     "form": "10-K",
+     "filed": "2026-09-14",
+     "accession": "0001193125-26-390505",
+     "period": "2026-06-30"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-09-14",
+     "accession": "0001193125-26-389814",
+     "period": "2026-09-12"
+    },
+    {
+     "form": "10-Q",
+     "filed": "2026-05-11",
+     "accession": "0001193125-26-216701",
+     "period": "2026-03-31"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-05-11",
+     "accession": "0001193125-26-215679",
+     "period": "2026-05-11"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-04-17",
+     "accession": "0001193125-26-161777",
+     "period": "2026-04-17"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-03-27",
+     "accession": "0001193125-26-128948",
+     "period": "2026-03-24"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-03-04",
+     "accession": "0001193125-26-091458",
+     "period": "2026-03-02"
+    },
+    {
+     "form": "10-Q",
+     "filed": "2026-02-09",
+     "accession": "0001193125-26-041911",
+     "period": "2025-12-31"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-02-09",
+     "accession": "0001193125-26-041905",
+     "period": "2026-02-09"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-02-02",
+     "accession": "0001193125-26-032725",
+     "period": "2026-01-30"
+    },
+    {
+     "form": "8-K",
+     "filed": "2025-12-15",
+     "accession": "0001193125-25-318435",
+     "period": "2025-12-12"
+    }
+   ],
+   "metrics": {
+    "revenue": {
+     "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "latest": {
+      "value": 1353429000,
+      "period_end": "2026-06-30",
+      "form": "10-K",
+      "accession": "0001193125-26-390505",
+      "filed": "2026-09-14",
+      "fy": 2026,
+      "fp": "FY"
+     },
+     "prior": {
+      "value": 1559780000,
+      "period_end": "2025-06-30",
+      "form": "10-K",
+      "accession": "0001193125-26-390505",
+      "filed": "2026-09-14",
+      "fy": 2026,
+      "fp": "FY"
+     }
+    },
+    "net_income": {
+     "concept": "NetIncomeLoss",
+     "latest": {
+      "value": -304923000,
+      "period_end": "2026-06-30",
+      "form": "10-K",
+      "accession": "0001193125-26-390505",
+      "filed": "2026-09-14",
+      "fy": 2026,
+      "fp": "FY"
+     },
+     "prior": {
+      "value": -530841000,
+      "period_end": "2025-06-30",
+      "form": "10-K",
+      "accession": "0001193125-26-390505",
+      "filed": "2026-09-14",
+      "fy": 2026,
+      "fp": "FY"
+     }
+    },
+    "current_assets": {
+     "concept": "AssetsCurrent",
+     "value": 443377000,
+     "period_end": "2026-09-30",
+     "form": "10-Q",
+     "accession": "0001193125-26-453575",
+     "filed": "2026-11-09",
+     "fy": 2027,
+     "fp": "Q1"
+    },
+    "current_liabilities": {
+     "concept": "LiabilitiesCurrent",
+     "value": 858988000,
+     "period_end": "2026-09-30",
+     "form": "10-Q",
+     "accession": "0001193125-26-453575",
+     "filed": "2026-11-09",
+     "fy": 2027,
+     "fp": "Q1"
+    },
+    "total_liabilities": {
+     "concept": "Liabilities",
+     "value": 963735000,
+     "period_end": "2026-09-30",
+     "form": "10-Q",
+     "accession": "0001193125-26-453575",
+     "filed": "2026-11-09",
+     "fy": 2027,
+     "fp": "Q1"
+    },
+    "equity": {
+     "concept": "StockholdersEquity",
+     "value": 143592000,
+     "period_end": "2026-09-30",
+     "form": "10-Q",
+     "accession": "0001193125-26-453575",
+     "filed": "2026-11-09",
+     "fy": 2027,
+     "fp": "Q1"
+    },
+    "long_term_debt": {
+     "concept": "LongTermDebtAndCapitalLeaseObligations",
+     "value": 271000,
+     "period_end": "2026-09-30",
+     "form": "10-Q",
+     "accession": "0001193125-26-453575",
+     "filed": "2026-11-09",
+     "fy": 2027,
+     "fp": "Q1"
+    },
+    "cash": {
+     "concept": "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+     "value": 63015000,
+     "period_end": "2026-09-30",
+     "form": "10-Q",
+     "accession": "0001193125-26-453575",
+     "filed": "2026-11-09",
+     "fy": 2027,
+     "fp": "Q1"
+    }
+   }
+  },
+  "BBWI": {
+   "ticker": "BBWI",
+   "name": "Bath & Body Works, Inc.",
+   "cik": "0000701985",
+   "sic": "Retail-Retail Stores, NEC",
+   "latest_10k": {
+    "form": "10-K",
+    "filed": "2026-03-12",
+    "accession": "0000701985-26-000008",
+    "doc": "bbwi-20260131.htm",
+    "period": "2026-01-31"
+   },
+   "late_filing_notices": [],
+   "going_concern_hits": [],
+   "going_concern_excerpt": null,
+   "recent_filings": [
+    {
+     "form": "10-Q",
+     "filed": "2026-11-19",
+     "accession": "0000701985-26-000033",
+     "period": "2026-10-31"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-11-19",
+     "accession": "0000701985-26-000031",
+     "period": "2026-11-19"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-09-23",
+     "accession": "0001193125-26-399454",
+     "period": "2026-09-21"
+    },
+    {
+     "form": "10-Q",
+     "filed": "2026-08-26",
+     "accession": "0000701985-26-000029",
+     "period": "2026-08-01"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-08-26",
+     "accession": "0000701985-26-000025",
+     "period": "2026-08-26"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-07-20",
+     "accession": "0000701985-26-000021",
+     "period": "2026-07-20"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-06-15",
+     "accession": "0000701985-26-000018",
+     "period": "2026-06-11"
+    },
+    {
+     "form": "10-Q",
+     "filed": "2026-05-27",
+     "accession": "0000701985-26-000014",
+     "period": "2026-05-02"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-05-27",
+     "accession": "0000701985-26-000012",
+     "period": "2026-05-20"
+    },
+    {
+     "form": "10-K",
+     "filed": "2026-03-12",
+     "accession": "0000701985-26-000008",
+     "period": "2026-01-31"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-03-04",
+     "accession": "0000701985-26-000005",
+     "period": "2026-03-04"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-03-03",
+     "accession": "0000701985-26-000003",
+     "period": "2026-03-03"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-02-25",
+     "accession": "0001193125-26-072032",
+     "period": "2026-02-24"
+    }
+   ],
+   "metrics": {
+    "revenue": {
+     "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "latest": {
+      "value": 7291000000,
+      "period_end": "2026-01-31",
+      "form": "10-K",
+      "accession": "0000701985-26-000008",
+      "filed": "2026-03-12",
+      "fy": 2025,
+      "fp": "FY"
+     },
+     "prior": {
+      "value": 7307000000,
+      "period_end": "2025-02-01",
+      "form": "10-K",
+      "accession": "0000701985-26-000008",
+      "filed": "2026-03-12",
+      "fy": 2025,
+      "fp": "FY"
+     }
+    },
+    "net_income": {
+     "concept": "NetIncomeLoss",
+     "latest": {
+      "value": 649000000,
+      "period_end": "2026-01-31",
+      "form": "10-K",
+      "accession": "0000701985-26-000008",
+      "filed": "2026-03-12",
+      "fy": 2025,
+      "fp": "FY"
+     },
+     "prior": {
+      "value": 798000000,
+      "period_end": "2025-02-01",
+      "form": "10-K",
+      "accession": "0000701985-26-000008",
+      "filed": "2026-03-12",
+      "fy": 2025,
+      "fp": "FY"
+     }
+    },
+    "current_assets": {
+     "concept": "AssetsCurrent",
+     "value": 1996000000,
+     "period_end": "2026-10-31",
+     "form": "10-Q",
+     "accession": "0000701985-26-000033",
+     "filed": "2026-11-19",
+     "fy": 2026,
+     "fp": "Q3"
+    },
+    "current_liabilities": {
+     "concept": "LiabilitiesCurrent",
+     "value": 1715000000,
+     "period_end": "2026-10-31",
+     "form": "10-Q",
+     "accession": "0000701985-26-000033",
+     "filed": "2026-11-19",
+     "fy": 2026,
+     "fp": "Q3"
+    },
+    "total_liabilities": null,
+    "equity": {
+     "concept": "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
+     "value": -1109000000,
+     "period_end": "2026-10-31",
+     "form": "10-Q",
+     "accession": "0000701985-26-000033",
+     "filed": "2026-11-19",
+     "fy": 2026,
+     "fp": "Q3"
+    },
+    "long_term_debt": {
+     "concept": "LongTermDebt",
+     "value": 3367000000,
+     "period_end": "2026-10-31",
+     "form": "10-Q",
+     "accession": "0000701985-26-000033",
+     "filed": "2026-11-19",
+     "fy": 2026,
+     "fp": "Q3"
+    },
+    "cash": {
+     "concept": "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+     "value": 318000000,
+     "period_end": "2026-10-31",
+     "form": "10-Q",
+     "accession": "0000701985-26-000033",
+     "filed": "2026-11-19",
+     "fy": 2026,
+     "fp": "Q3"
+    }
+   }
+  },
+  "QVCCQ": {
+   "ticker": "QVCCQ",
+   "name": "QVC Group, Inc.",
+   "cik": "0001254699",
+   "sic": "Retail-Catalog & Mail-Order Houses",
+   "latest_10k": {
+    "form": "10-K",
+    "filed": "2026-04-15",
+    "accession": "0001254699-26-000004",
+    "doc": "qvc-20251231.htm",
+    "period": "2025-12-31"
+   },
+   "late_filing_notices": [
+    {
+     "form": "NT 10-K",
+     "filed": "2026-04-01",
+     "accession": "0001104659-26-037942",
+     "doc": "tm2610618d1_nt10k.htm",
+     "period": "2025-12-31"
+    }
+   ],
+   "going_concern_hits": [
+    {
+     "form": "10-Q",
+     "filed": "2026-11-16",
+     "accession": "0001254699-26-000034"
+    },
+    {
+     "form": "10-Q",
+     "filed": "2026-08-04",
+     "accession": "0001254699-26-000018"
+    },
+    {
+     "form": "10-Q",
+     "filed": "2026-05-15",
+     "accession": "0001254699-26-000011"
+    },
+    {
+     "form": "10-K",
+     "filed": "2026-04-15",
+     "accession": "0001254699-26-000004"
+    },
+    {
+     "form": "NT 10-K",
+     "filed": "2026-04-01",
+     "accession": "0001104659-26-037942"
+    },
+    {
+     "form": "10-Q",
+     "filed": "2025-11-05",
+     "accession": "0001628280-25-049589"
+    }
+   ],
+   "going_concern_excerpt": {
+    "form": "10-Q",
+    "filed": "2026-11-16",
+    "accession": "0001254699-26-000034",
+    "text": "Accordingly, there is no longer substantial doubt about the Company’s ability to continue as a going concern and I-16 Table of Contents QVC GROUP, INC. AND SUBSIDIARIES Notes to Condensed Consolidated Financial Statements (Continued) (unaudited) management believes it is probable that we will be able to satisfy our obligations as they become due during the next 12 months. Refer to Item 1, Note 2 “Emergence from Chapter 11 Proceedings” and Item 1, Note 3 “Fresh Start Accounting” for discussion of the Company's Chapter 11 Cases."
+   },
+   "recent_filings": [
+    {
+     "form": "10-Q",
+     "filed": "2026-11-16",
+     "accession": "0001254699-26-000034",
+     "period": "2026-09-30"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-11-09",
+     "accession": "0001254699-26-000030",
+     "period": "2026-11-09"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-10-30",
+     "accession": "0001254699-26-000028",
+     "period": "2026-10-30"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-09-22",
+     "accession": "0001254699-26-000026",
+     "period": "2026-09-21"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-09-14",
+     "accession": "0001254699-26-000023",
+     "period": "2026-09-11"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-08-27",
+     "accession": "0001104659-26-102177",
+     "period": "2026-08-21"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-08-07",
+     "accession": "0001104659-26-092407",
+     "period": "2026-08-06"
+    },
+    {
+     "form": "10-Q",
+     "filed": "2026-08-04",
+     "accession": "0001254699-26-000018",
+     "period": "2026-06-30"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-08-03",
+     "accession": "0001104659-26-089810",
+     "period": "2026-07-31"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-07-24",
+     "accession": "0001104659-26-086692",
+     "period": "2026-07-20"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-07-17",
+     "accession": "0001254699-26-000015",
+     "period": "2026-07-13"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-06-17",
+     "accession": "0001104659-26-075192",
+     "period": "2026-06-15"
+    },
+    {
+     "form": "10-Q",
+     "filed": "2026-05-15",
+     "accession": "0001254699-26-000011",
+     "period": "2026-03-31"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-04-20",
+     "accession": "0001254699-26-000006",
+     "period": "2026-04-17"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-04-17",
+     "accession": "0001104659-26-044600",
+     "period": "2026-04-16"
+    },
+    {
+     "form": "10-K",
+     "filed": "2026-04-15",
+     "accession": "0001254699-26-000004",
+     "period": "2025-12-31"
+    },
+    {
+     "form": "NT 10-K",
+     "filed": "2026-04-01",
+     "accession": "0001104659-26-037942",
+     "period": "2025-12-31"
+    }
+   ],
+   "metrics": {
+    "revenue": {
+     "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "latest": {
+      "value": 8293000000,
+      "period_end": "2025-12-31",
+      "form": "10-K",
+      "accession": "0001254699-26-000004",
+      "filed": "2026-04-15",
+      "fy": 2025,
+      "fp": "FY"
+     },
+     "prior": {
+      "value": 8997000000,
+      "period_end": "2024-12-31",
+      "form": "10-K",
+      "accession": "0001254699-26-000004",
+      "filed": "2026-04-15",
+      "fy": 2025,
+      "fp": "FY"
+     }
+    },
+    "net_income": {
+     "concept": "ProfitLoss",
+     "latest": {
+      "value": -2127000000,
+      "period_end": "2025-12-31",
+      "form": "10-K",
+      "accession": "0001254699-26-000004",
+      "filed": "2026-04-15",
+      "fy": 2025,
+      "fp": "FY"
+     },
+     "prior": {
+      "value": -1022000000,
+      "period_end": "2024-12-31",
+      "form": "10-K",
+      "accession": "0001254699-26-000004",
+      "filed": "2026-04-15",
+      "fy": 2025,
+      "fp": "FY"
+     }
+    },
+    "current_assets": {
+     "concept": "AssetsCurrent",
+     "value": 3011000000,
+     "period_end": "2026-09-30",
+     "form": "10-Q",
+     "accession": "0001254699-26-000034",
+     "filed": "2026-11-16",
+     "fy": 2026,
+     "fp": "Q3"
+    },
+    "current_liabilities": {
+     "concept": "LiabilitiesCurrent",
+     "value": 1453000000,
+     "period_end": "2026-09-30",
+     "form": "10-Q",
+     "accession": "0001254699-26-000034",
+     "filed": "2026-11-16",
+     "fy": 2026,
+     "fp": "Q3"
+    },
+    "total_liabilities": {
+     "concept": "Liabilities",
+     "value": 3604000000,
+     "period_end": "2026-09-30",
+     "form": "10-Q",
+     "accession": "0001254699-26-000034",
+     "filed": "2026-11-16",
+     "fy": 2026,
+     "fp": "Q3"
+    },
+    "equity": {
+     "concept": "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
+     "value": 1623000000,
+     "period_end": "2026-09-30",
+     "form": "10-Q",
+     "accession": "0001254699-26-000034",
+     "filed": "2026-11-16",
+     "fy": 2026,
+     "fp": "Q3"
+    },
+    "long_term_debt": {
+     "concept": "LongTermDebtNoncurrent",
+     "value": 1299000000,
+     "period_end": "2026-09-30",
+     "form": "10-Q",
+     "accession": "0001254699-26-000034",
+     "filed": "2026-11-16",
+     "fy": 2026,
+     "fp": "Q3"
+    },
+    "cash": {
+     "concept": "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+     "value": 1119000000,
+     "period_end": "2026-09-30",
+     "form": "10-Q",
+     "accession": "0001254699-26-000034",
+     "filed": "2026-11-16",
+     "fy": 2026,
+     "fp": "Q3"
+    }
+   }
+  },
+  "MTEX": {
+   "ticker": "MTEX",
+   "name": "MANNATECH INC",
+   "cik": "0001056358",
+   "sic": "Medicinal Chemicals & Botanical Products",
+   "latest_10k": {
+    "form": "10-K",
+    "filed": "2026-04-15",
+    "accession": "0001437749-26-012430",
+    "doc": "mtex20251231_10k.htm",
+    "period": "2025-12-31"
+   },
+   "late_filing_notices": [
+    {
+     "form": "NT 10-K/A",
+     "filed": "2026-04-02",
+     "accession": "0001437749-26-011099",
+     "doc": "mtex20260402_nt10ka.htm",
+     "period": "2025-12-31"
+    },
+    {
+     "form": "NT 10-K",
+     "filed": "2026-04-01",
+     "accession": "0001437749-26-010913",
+     "doc": "mtex20260331_nt10k.htm",
+     "period": "2025-12-31"
+    }
+   ],
+   "going_concern_hits": [
+    {
+     "form": "10-Q",
+     "filed": "2026-11-12",
+     "accession": "0001437749-26-036548"
+    },
+    {
+     "form": "10-Q",
+     "filed": "2026-08-12",
+     "accession": "0001437749-26-027304"
+    },
+    {
+     "form": "10-Q",
+     "filed": "2026-05-14",
+     "accession": "0001437749-26-017043"
+    },
+    {
+     "form": "10-K",
+     "filed": "2026-04-15",
+     "accession": "0001437749-26-012430"
+    },
+    {
+     "form": "NT 10-K/A",
+     "filed": "2026-04-02",
+     "accession": "0001437749-26-011099"
+    }
+   ],
+   "going_concern_excerpt": {
+    "form": "10-Q",
+    "filed": "2026-11-12",
+    "accession": "0001437749-26-036548",
+    "text": "These conditions and events have raised substantial doubt about the Company’s ability to continue as a going concern within one year after the date these financial statements are issued. Management ’ s plans . To address the conditions noted above, management has implemented or commenced the following plans: ● Capital discipline : suspension of non-essential capital expenditures; no discretionary capital projects are planned for fiscal year 2026."
+   },
+   "recent_filings": [
+    {
+     "form": "8-K",
+     "filed": "2026-11-12",
+     "accession": "0001437749-26-036551",
+     "period": "2026-11-12"
+    },
+    {
+     "form": "10-Q",
+     "filed": "2026-11-12",
+     "accession": "0001437749-26-036548",
+     "period": "2026-09-30"
+    },
+    {
+     "form": "8-K/A",
+     "filed": "2026-10-23",
+     "accession": "0001437749-26-033426",
+     "period": "2026-10-15"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-10-21",
+     "accession": "0001437749-26-033029",
+     "period": "2026-10-15"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-10-14",
+     "accession": "0001437749-26-032638",
+     "period": "2026-10-14"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-09-01",
+     "accession": "0001437749-26-029403",
+     "period": "2026-08-26"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-08-12",
+     "accession": "0001437749-26-027305",
+     "period": "2026-08-12"
+    },
+    {
+     "form": "10-Q",
+     "filed": "2026-08-12",
+     "accession": "0001437749-26-027304",
+     "period": "2026-06-30"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-06-08",
+     "accession": "0001437749-26-019830",
+     "period": "2026-06-03"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-06-03",
+     "accession": "0001437749-26-019361",
+     "period": "2026-06-03"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-05-14",
+     "accession": "0001437749-26-017056",
+     "period": "2026-05-14"
+    },
+    {
+     "form": "10-Q",
+     "filed": "2026-05-14",
+     "accession": "0001437749-26-017043",
+     "period": "2026-03-31"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-04-24",
+     "accession": "0001437749-26-013327",
+     "period": "2026-04-20"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-04-15",
+     "accession": "0001437749-26-012433",
+     "period": "2026-04-15"
+    },
+    {
+     "form": "10-K",
+     "filed": "2026-04-15",
+     "accession": "0001437749-26-012430",
+     "period": "2025-12-31"
+    },
+    {
+     "form": "NT 10-K/A",
+     "filed": "2026-04-02",
+     "accession": "0001437749-26-011099",
+     "period": "2025-12-31"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-04-02",
+     "accession": "0001437749-26-010932",
+     "period": "2026-04-01"
+    },
+    {
+     "form": "NT 10-K",
+     "filed": "2026-04-01",
+     "accession": "0001437749-26-010913",
+     "period": "2025-12-31"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-03-24",
+     "accession": "0001437749-26-009518",
+     "period": "2026-03-19"
+    }
+   ],
+   "metrics": {
+    "revenue": {
+     "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "latest": {
+      "value": 108038000,
+      "period_end": "2025-12-31",
+      "form": "10-K",
+      "accession": "0001437749-26-012430",
+      "filed": "2026-04-15",
+      "fy": 2025,
+      "fp": "FY"
+     },
+     "prior": {
+      "value": 117866000,
+      "period_end": "2024-12-31",
+      "form": "10-K",
+      "accession": "0001437749-26-012430",
+      "filed": "2026-04-15",
+      "fy": 2025,
+      "fp": "FY"
+     }
+    },
+    "net_income": {
+     "concept": "NetIncomeLoss",
+     "latest": {
+      "value": -15213000,
+      "period_end": "2025-12-31",
+      "form": "10-K",
+      "accession": "0001437749-26-012430",
+      "filed": "2026-04-15",
+      "fy": 2025,
+      "fp": "FY"
+     },
+     "prior": {
+      "value": 2490000,
+      "period_end": "2024-12-31",
+      "form": "10-K",
+      "accession": "0001437749-26-012430",
+      "filed": "2026-04-15",
+      "fy": 2025,
+      "fp": "FY"
+     }
+    },
+    "current_assets": {
+     "concept": "AssetsCurrent",
+     "value": 19794000,
+     "period_end": "2026-09-30",
+     "form": "10-Q",
+     "accession": "0001437749-26-036548",
+     "filed": "2026-11-12",
+     "fy": 2026,
+     "fp": "Q3"
+    },
+    "current_liabilities": {
+     "concept": "LiabilitiesCurrent",
+     "value": 16798000,
+     "period_end": "2026-09-30",
+     "form": "10-Q",
+     "accession": "0001437749-26-036548",
+     "filed": "2026-11-12",
+     "fy": 2026,
+     "fp": "Q3"
+    },
+    "total_liabilities": {
+     "concept": "Liabilities",
+     "value": 22695000,
+     "period_end": "2026-09-30",
+     "form": "10-Q",
+     "accession": "0001437749-26-036548",
+     "filed": "2026-11-12",
+     "fy": 2026,
+     "fp": "Q3"
+    },
+    "equity": {
+     "concept": "StockholdersEquity",
+     "value": 5203000,
+     "period_end": "2026-09-30",
+     "form": "10-Q",
+     "accession": "0001437749-26-036548",
+     "filed": "2026-11-12",
+     "fy": 2026,
+     "fp": "Q3"
+    },
+    "long_term_debt": {
+     "concept": "LongTermDebt",
+     "value": 2750000,
+     "period_end": "2026-09-30",
+     "form": "10-Q",
+     "accession": "0001437749-26-036548",
+     "filed": "2026-11-12",
+     "fy": 2026,
+     "fp": "Q3"
+    },
+    "cash": {
+     "concept": "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+     "value": 5885000,
+     "period_end": "2026-09-30",
+     "form": "10-Q",
+     "accession": "0001437749-26-036548",
+     "filed": "2026-11-12",
+     "fy": 2026,
+     "fp": "Q3"
+    }
+   }
+  },
+  "BGS": {
+   "ticker": "BGS",
+   "name": "B&G Foods, Inc.",
+   "cik": "0001278027",
+   "sic": "Food and Kindred Products",
+   "latest_10k": {
+    "form": "10-K",
+    "filed": "2026-03-03",
+    "accession": "0001104659-26-022961",
+    "doc": "bgs-20260103x10k.htm",
+    "period": "2026-01-03"
+   },
+   "late_filing_notices": [],
+   "going_concern_hits": [],
+   "going_concern_excerpt": null,
+   "recent_filings": [
+    {
+     "form": "10-Q",
+     "filed": "2026-11-10",
+     "accession": "0001104659-26-125162",
+     "period": "2026-10-03"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-11-10",
+     "accession": "0001104659-26-125151",
+     "period": "2026-11-10"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-10-13",
+     "accession": "0001104659-26-115490",
+     "period": "2026-10-13"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-10-06",
+     "accession": "0001104659-26-113896",
+     "period": "2026-10-05"
+    },
+    {
+     "form": "10-Q",
+     "filed": "2026-08-12",
+     "accession": "0001104659-26-094525",
+     "period": "2026-07-04"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-08-11",
+     "accession": "0001104659-26-094128",
+     "period": "2026-08-05"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-08-11",
+     "accession": "0001104659-26-094042",
+     "period": "2026-08-11"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-06-10",
+     "accession": "0001104659-26-072323",
+     "period": "2026-06-10"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-06-04",
+     "accession": "0001104659-26-070572",
+     "period": "2026-06-03"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-06-01",
+     "accession": "0001104659-26-068744",
+     "period": "2026-06-01"
+    },
+    {
+     "form": "8-K/A",
+     "filed": "2026-06-01",
+     "accession": "0001104659-26-068743",
+     "period": "2026-03-19"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-05-27",
+     "accession": "0001104659-26-066912",
+     "period": "2026-05-21"
+    },
+    {
+     "form": "10-Q",
+     "filed": "2026-05-13",
+     "accession": "0001104659-26-060227",
+     "period": "2026-04-04"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-05-12",
+     "accession": "0001104659-26-059373",
+     "period": "2026-05-12"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-05-05",
+     "accession": "0001104659-26-055718",
+     "period": "2026-04-30"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-03-20",
+     "accession": "0001104659-26-032468",
+     "period": "2026-03-19"
+    },
+    {
+     "form": "10-K",
+     "filed": "2026-03-03",
+     "accession": "0001104659-26-022961",
+     "period": "2026-01-03"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-03-03",
+     "accession": "0001104659-26-022831",
+     "period": "2026-03-03"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-01-16",
+     "accession": "0001104659-26-004534",
+     "period": "2026-01-15"
+    }
+   ],
+   "metrics": {
+    "revenue": {
+     "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "latest": {
+      "value": 1828687000,
+      "period_end": "2026-01-03",
+      "form": "10-K",
+      "accession": "0001104659-26-022961",
+      "filed": "2026-03-03",
+      "fy": 2026,
+      "fp": "FY"
+     },
+     "prior": {
+      "value": 1932454000,
+      "period_end": "2024-12-28",
+      "form": "10-K",
+      "accession": "0001104659-26-022961",
+      "filed": "2026-03-03",
+      "fy": 2026,
+      "fp": "FY"
+     }
+    },
+    "net_income": {
+     "concept": "ProfitLoss",
+     "latest": {
+      "value": -43257000,
+      "period_end": "2026-01-03",
+      "form": "10-K",
+      "accession": "0001104659-26-022961",
+      "filed": "2026-03-03",
+      "fy": 2026,
+      "fp": "FY"
+     },
+     "prior": {
+      "value": -251251000,
+      "period_end": "2024-12-28",
+      "form": "10-K",
+      "accession": "0001104659-26-022961",
+      "filed": "2026-03-03",
+      "fy": 2026,
+      "fp": "FY"
+     }
+    },
+    "current_assets": {
+     "concept": "AssetsCurrent",
+     "value": 772603000,
+     "period_end": "2026-10-03",
+     "form": "10-Q",
+     "accession": "0001104659-26-125162",
+     "filed": "2026-11-10",
+     "fy": 2026,
+     "fp": "Q3"
+    },
+    "current_liabilities": {
+     "concept": "LiabilitiesCurrent",
+     "value": 271643000,
+     "period_end": "2026-10-03",
+     "form": "10-Q",
+     "accession": "0001104659-26-125162",
+     "filed": "2026-11-10",
+     "fy": 2026,
+     "fp": "Q3"
+    },
+    "total_liabilities": {
+     "concept": "Liabilities",
+     "value": 2517668000,
+     "period_end": "2026-10-03",
+     "form": "10-Q",
+     "accession": "0001104659-26-125162",
+     "filed": "2026-11-10",
+     "fy": 2026,
+     "fp": "Q3"
+    },
+    "equity": {
+     "concept": "StockholdersEquity",
+     "value": 354641000,
+     "period_end": "2026-10-03",
+     "form": "10-Q",
+     "accession": "0001104659-26-125162",
+     "filed": "2026-11-10",
+     "fy": 2026,
+     "fp": "Q3"
+    },
+    "long_term_debt": {
+     "concept": "LongTermDebt",
+     "value": 2039854000,
+     "period_end": "2026-10-03",
+     "form": "10-Q",
+     "accession": "0001104659-26-125162",
+     "filed": "2026-11-10",
+     "fy": 2026,
+     "fp": "Q3"
+    },
+    "cash": {
+     "concept": "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+     "value": 61743000,
+     "period_end": "2026-10-03",
+     "form": "10-Q",
+     "accession": "0001104659-26-125162",
+     "filed": "2026-11-10",
+     "fy": 2026,
+     "fp": "Q3"
+    }
+   }
+  }
+ }
+}

@@ -5,12 +5,22 @@ import type { Session } from "../session";
 
 export interface LogStep {
   text: string;
-  approval?: boolean;
+  approval?: boolean; // waits for an approver
+  // Optional, for richer cards (a plain {text} step still works):
+  tool?: string; // the card's name, e.g. "purchase" or "credit_review"
+  summary?: string; // the card's one line
+  args?: Record<string, unknown>; // what the card shows as its arguments
+  result?: Record<string, unknown>; // and as its result (links, cited filings, a transaction)
+  allowed_by?: string; // a policy rule let this through with no person, e.g. "policy P1 + P2"
+  amends?: number; // changes step N: N's approval (or its release by policy) is pulled and this asks again
+  note?: boolean; // the agent narrating, not a step with a card
+  label?: string; // the card's state when done, e.g. "Released" or "Paid, settled on Base Sepolia"
 }
 export interface AgentLog {
   title: string;
   goal: string;
   steps: LogStep[];
+  source?: string; // where the log came from, shown on the run, e.g. "Recorded Claude run (claude-opus-5-5)"
 }
 
 export const LOG_TEMPLATE = `{
@@ -36,6 +46,19 @@ const textOf = (x: unknown): string => {
     if (typeof o.tool === "string" || typeof o.name === "string") return `${o.tool ?? o.name}(${JSON.stringify(o.input ?? o.args ?? o.arguments ?? {})})`;
   }
   return "";
+};
+const RICH = ["tool", "summary", "args", "result", "allowed_by", "amends", "note", "label"] as const;
+/** The optional rich fields of a step, kept as given (objects stay objects). */
+const richOf = (x: unknown): Partial<LogStep> => {
+  if (!x || typeof x !== "object" || Array.isArray(x)) return {};
+  const o = x as Record<string, unknown>;
+  const out: Record<string, unknown> = {};
+  for (const k of RICH) if (o[k] !== undefined && o[k] !== null) out[k] = o[k];
+  if (out.amends !== undefined && !(Number.isInteger(out.amends) && (out.amends as number) > 0)) delete out.amends;
+  for (const k of ["args", "result"]) if (out[k] && (typeof out[k] !== "object" || Array.isArray(out[k]))) delete out[k];
+  for (const k of ["tool", "summary", "allowed_by", "label"]) if (out[k] !== undefined) out[k] = String(out[k]).slice(0, 300);
+  if (out.note !== undefined) out.note = out.note === true;
+  return out as Partial<LogStep>;
 };
 const needsApproval = (x: unknown) => {
   if (!x || typeof x !== "object") return false;
@@ -67,7 +90,7 @@ export function parseLog(raw: string, fallbackTitle = "Your agent's log"): Agent
       const raw = textOf(r).trim();
       const bang = typeof r === "string" && raw.startsWith("!");
       const text = (bang ? raw.slice(1).trim() : raw).replace(/^(\d+[.)]|[-*•])\s+/, "").slice(0, 600);
-      return { text, ...(needsApproval(r) || bang ? { approval: true } : {}) };
+      return { text, ...richOf(r), ...(needsApproval(r) || bang ? { approval: true } : {}) };
     })
     .filter((s) => s.text);
   if (!steps.length) throw new Error('No steps with text found. Each step needs a "text" field.');
@@ -76,6 +99,7 @@ export function parseLog(raw: string, fallbackTitle = "Your agent's log"): Agent
     title: (typeof o.title === "string" && o.title.trim()) || fallbackTitle,
     goal: (typeof o.goal === "string" && o.goal.trim()) || "Replay this agent's work with the team watching, and approve the steps it marks.",
     steps,
+    ...(typeof o.source === "string" && o.source.trim() ? { source: o.source.trim().slice(0, 120) } : {}),
   };
 }
 
@@ -114,14 +138,47 @@ export async function runLog(s: Session, log: AgentLog, opts: { stepMs?: number 
   await s.boundary();
   s.emit("agent.note", `Replaying ${total} steps from the log. Steps the log marks for approval wait for an approver.`, { progress: { done: 0, total, unit: "steps" } });
 
+  // What happened to each step, so a later step can pull its approval or its release.
+  const outcome = new Map<number, { approvedBy?: string; gate?: number; allowed?: boolean; skipped?: boolean }>();
+  let allowed = 0;
+  let pulled = 0;
+
   for (const [i, st] of log.steps.entries()) {
     const n = i + 1;
     await applySteers();
     await sleep(step);
     await applySteers();
+    const progress = { done: n, total, unit: "steps" };
+    if (st.note) {
+      done = n;
+      s.emit("agent.note", st.text, { step: n, progress });
+      continue;
+    }
+    // A change to an earlier step: pull what let it through, then ask again.
+    const prior = st.amends ? outcome.get(st.amends) : undefined;
+    let mustAsk = !!st.approval;
+    if (st.amends) {
+      if (prior?.approvedBy && prior.gate !== undefined) {
+        s.emit("gate.withdrawn", `Approval pulled: ${st.text}`, { gate: prior.gate, pulled: true, step: st.amends });
+        s.emit("agent.revised", `Step ${st.amends} changed after it was approved; asking again.`, { pulled_of: st.amends, label: "Approval pulled" });
+        pulled++;
+        mustAsk = true;
+      } else if (prior?.allowed) {
+        s.emit("agent.revised", `Step ${st.amends} changed after policy let it through; it now needs a person.`, { pulled_of: st.amends, label: "Release pulled" });
+        pulled++;
+        mustAsk = true;
+      } else if (prior?.skipped || !prior) {
+        done = n;
+        s.emit("agent.note", `${st.text} Step ${st.amends} didn't go ahead, so there's nothing to change.`, { step: n, progress });
+        continue;
+      }
+    }
     let skip = skipped.get(n);
-    if (!skip && st.approval) {
-      const req = s.requestGate(`Step ${n}: ${st.text}`, { kind: "step", step: n });
+    let decision: { by: string; seq: number } | null = null;
+    let gateSeq: number | undefined;
+    if (!skip && mustAsk) {
+      const req = s.requestGate(`Step ${n}: ${st.summary ?? st.text}`, { kind: "step", step: n, ...(st.amends ? { amends: st.amends } : {}) });
+      gateSeq = req.seq;
       for (;;) {
         const r = await Promise.race([req.decision.then((d) => ({ d })), s.nextSteer().then(() => null)]);
         const d = r ? r.d : null;
@@ -135,16 +192,31 @@ export async function runLog(s: Session, log: AgentLog, opts: { stepMs?: number 
           }
         }
         const decided = d ?? (await req.decision);
-        if (decided.approved) approvals++;
-        else skip = { by: decided.by, cause: decided.seq, why: decided.reason };
+        if (decided.approved) {
+          approvals++;
+          decision = { by: decided.by, seq: decided.seq };
+        } else skip = { by: decided.by, cause: decided.seq, why: decided.reason };
         break;
       }
     }
     done = n;
-    const progress = { done: n, total, unit: "steps" };
-    if (skip) skips++;
-    if (skip) s.emit("agent.revised", `Skipped step ${n} (${skip.by}${skip.why ? `: ${skip.why}` : ""}). ${st.text}`, { step: n, progress }, skip.cause);
-    else s.emit("agent.action", `Step ${n}: ${st.text}`, { step: n, progress });
+    const card = { step: n, progress, ...(st.tool ? { tool: st.tool } : {}), ...(st.summary ? { summary: st.summary } : {}), ...(st.args ? { args: st.args } : {}), ...(st.result ? { result: st.result } : {}), ...(st.label ? { label: st.label } : {}) };
+    if (skip) {
+      skips++;
+      outcome.set(n, { skipped: true });
+      s.emit("agent.revised", `Skipped step ${n} (${skip.by}${skip.why ? `: ${skip.why}` : ""}). ${st.text}`, card, skip.cause);
+    } else if (decision) {
+      outcome.set(n, { approvedBy: decision.by, gate: gateSeq });
+      s.emit("agent.action", `Step ${n}: ${st.text}`, card, decision.seq);
+    } else if (st.allowed_by && !st.amends) {
+      allowed++;
+      outcome.set(n, { allowed: true });
+      s.emit("agent.action", `Step ${n}: ${st.text}`, { ...card, allowed_by: st.allowed_by });
+    } else {
+      outcome.set(n, {});
+      s.emit("agent.action", `Step ${n}: ${st.text}`, card);
+    }
   }
-  s.finish(`Replay finished: ${total - skips} of ${total} steps run, ${skips} skipped by people, ${approvals} approved.`);
+  const extra = [...(allowed ? [`${allowed} let through by policy`] : []), ...(pulled ? [`${pulled} pulled after a change and asked again`] : [])];
+  s.finish(`Replay finished: ${total - skips} of ${total} steps run, ${skips} skipped by people, ${approvals} approved${extra.length ? `, ${extra.join(", ")}` : ""}.`);
 }

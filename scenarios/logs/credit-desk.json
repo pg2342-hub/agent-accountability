@@ -1,0 +1,1522 @@
+{
+ "source": "Recorded Claude run (claude-opus-5-5)",
+ "title": "B2B credit desk: orders on credit hold",
+ "goal": "Decide which orders on credit hold ship on Net 45, with every red flag backed by a filing and every exception signed off by the credit approver.",
+ "steps": [
+  {
+   "note": true,
+   "text": "Claude (claude-opus-5-5), as the credit analyst, reviewed 16 orders on credit hold against each buyer's SEC EDGAR filings. These are its decisions from a real recorded run; the desk's policy is applied by code. Releases need no red flags, an order within the suggested limit, and at most $250,000 (the desk's no-touch authority); everything else waits for the credit approver."
+  },
+  {
+   "tool": "credit_review",
+   "summary": "SO-4101 · Costco Wholesale · $180,000 · release, limit $500,000",
+   "args": {
+    "order": "SO-4101",
+    "buyer": "Costco Wholesale",
+    "registrant": "COSTCO WHOLESALE CORP /NEW",
+    "ticker": "COST",
+    "cik": "0000909832",
+    "amount": "$180,000",
+    "terms": "Net 45",
+    "items": "household paper goods, 40 pallets"
+   },
+   "result": {
+    "decision": "release",
+    "credit_limit": "$500,000",
+    "red_flags": [],
+    "watch_items": [
+     "Current ratio is about 1.06 (current assets $46.58B vs current liabilities $43.95B), which is typical for a warehouse retailer that funds inventory with payables and is not a concern given $20.2B cash, but is worth noting."
+    ],
+    "analyst_summary": "Costco is highly profitable, with net income of $9.23B and $8.10B in the last two fiscal years, $303B in revenue, $20.2B cash and $35.8B equity. It has no late-filing notices in the last year and no going-concern language in its recent periodic filings. Release the $180,000 order on Net 45 under a limit set at the desk's $500,000 per-customer maximum.",
+    "evidence": [
+     {
+      "filing": "10-K 0000909832-26-000093",
+      "figure": "revenue.latest_fiscal_year",
+      "value": "$303,154,000,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/"
+     },
+     {
+      "filing": "10-K 0000909832-26-000093",
+      "figure": "net_income.latest_fiscal_year",
+      "value": "$9,226,000,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/"
+     },
+     {
+      "filing": "10-K 0000909832-26-000093",
+      "figure": "net_income.prior_fiscal_year",
+      "value": "$8,099,000,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/"
+     },
+     {
+      "filing": "10-K 0000909832-26-000093",
+      "figure": "current_assets",
+      "value": "$46,582,000,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/"
+     },
+     {
+      "filing": "10-K 0000909832-26-000093",
+      "figure": "current_liabilities",
+      "value": "$43,952,000,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/"
+     },
+     {
+      "filing": "10-K 0000909832-26-000093",
+      "figure": "cash",
+      "value": "$20,207,000,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/"
+     },
+     {
+      "filing": "10-K 0000909832-26-000093",
+      "figure": "stockholders_equity",
+      "value": "$35,803,000,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/"
+     },
+     {
+      "filing": "10-K 0000909832-26-000093",
+      "figure": "long_term_debt",
+      "value": "$3,914,000,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/"
+     }
+    ]
+   },
+   "text": "Released SO-4101 for Costco Wholesale: released within the suggested limit and the no-touch authority, with no red flags.",
+   "allowed_by": "desk policy",
+   "label": "Released"
+  },
+  {
+   "tool": "credit_review",
+   "summary": "SO-4102 · Target · $220,000 · release, limit $500,000",
+   "args": {
+    "order": "SO-4102",
+    "buyer": "Target",
+    "registrant": "TARGET CORP",
+    "ticker": "TGT",
+    "cik": "0000027419",
+    "amount": "$220,000",
+    "terms": "Net 45",
+    "items": "seasonal home goods, 52 pallets"
+   },
+   "result": {
+    "decision": "release",
+    "credit_limit": "$500,000",
+    "red_flags": [],
+    "watch_items": [
+     "Current ratio is about 0.99 at 2026-10-31 (current assets $23.12B vs current liabilities $23.296B), just under 1. This is typical of a large retailer building holiday inventory, but it is thin liquidity.",
+     "Revenue fell from $106.566B to $104.78B (about -1.7%) and net income from $4.091B to $3.705B (about -9.4%) year over year; the trend is softening but still solidly profitable.",
+     "Long-term debt is $14.187B against stockholders' equity of $18.367B. Total liabilities are not reported in XBRL company facts."
+    ],
+    "analyst_summary": "Target is a ~$105B-revenue retailer, profitable in both of the last two fiscal years ($3.705B and $4.091B net income), with $4.46B cash and $18.4B equity; it has no late-filing notices in the last year and no going-concern language in its recent periodic filings. The only soft spot is a current ratio just under 1 (about 0.99), which is typical of a seasonal inventory build at a large retailer, plus modestly declining revenue and earnings; total liabilities were not available in the XBRL data. Release the $220,000 order on Net 45, with a credit limit at the $500,000 per-customer maximum.",
+    "evidence": [
+     {
+      "filing": "10-K 0000027419-26-000016",
+      "figure": "revenue.latest_fiscal_year",
+      "value": "$104,780,000,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/27419/000002741926000016/"
+     },
+     {
+      "filing": "10-K 0000027419-26-000016",
+      "figure": "revenue.prior_fiscal_year",
+      "value": "$106,566,000,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/27419/000002741926000016/"
+     },
+     {
+      "filing": "10-K 0000027419-26-000016",
+      "figure": "net_income.latest_fiscal_year",
+      "value": "$3,705,000,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/27419/000002741926000016/"
+     },
+     {
+      "filing": "10-K 0000027419-26-000016",
+      "figure": "net_income.prior_fiscal_year",
+      "value": "$4,091,000,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/27419/000002741926000016/"
+     },
+     {
+      "filing": "10-Q 0000027419-26-000053",
+      "figure": "current_assets",
+      "value": "$23,120,000,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/27419/000002741926000053/"
+     },
+     {
+      "filing": "10-Q 0000027419-26-000053",
+      "figure": "current_liabilities",
+      "value": "$23,296,000,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/27419/000002741926000053/"
+     },
+     {
+      "filing": "10-Q 0000027419-26-000053",
+      "figure": "stockholders_equity",
+      "value": "$18,367,000,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/27419/000002741926000053/"
+     },
+     {
+      "filing": "10-Q 0000027419-26-000053",
+      "figure": "cash",
+      "value": "$4,464,000,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/27419/000002741926000053/"
+     },
+     {
+      "filing": "10-Q 0000027419-26-000053",
+      "figure": "long_term_debt",
+      "value": "$14,187,000,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/27419/000002741926000053/"
+     }
+    ]
+   },
+   "text": "Released SO-4102 for Target: released within the suggested limit and the no-touch authority, with no red flags.",
+   "allowed_by": "desk policy",
+   "label": "Released"
+  },
+  {
+   "tool": "credit_review",
+   "summary": "SO-4103 · Casey's General Stores · $95,000 · release, limit $500,000",
+   "args": {
+    "order": "SO-4103",
+    "buyer": "Casey's General Stores",
+    "registrant": "CASEYS GENERAL STORES INC",
+    "ticker": "CASY",
+    "cik": "0000726958",
+    "amount": "$95,000",
+    "terms": "Net 45",
+    "items": "packaged snacks and beverages, 30 pallets"
+   },
+   "result": {
+    "decision": "release",
+    "credit_limit": "$500,000",
+    "red_flags": [],
+    "watch_items": [
+     "Current ratio is about 1.02 (current assets $1,388,861,000 vs current liabilities $1,363,613,000 at 2026-07-31). That is just above 1, though normal for a high-turnover convenience retailer.",
+     "Long-term debt of $2,326,200,000 at 2026-07-31 is significant but well covered by equity of $4,093,913,000 and FY2026 net income of $714,448,000."
+    ],
+    "analyst_summary": "Casey's is a large, growing and profitable retailer: FY2026 revenue was $17.56B and net income was $714.4M, up from $546.5M the prior year. It held $524.1M of cash and $4.09B of equity at 2026-07-31, and its filings show no late-filing notices and no going-concern language. Release the $95,000 order on Net 45 with a limit at the $500,000 house cap; the only watch item is a current ratio of about 1.02, typical for the sector.",
+    "evidence": [
+     {
+      "filing": "10-K 0000726958-26-000046",
+      "figure": "revenue.latest_fiscal_year",
+      "value": "$17,561,101,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/726958/000072695826000046/"
+     },
+     {
+      "filing": "10-K 0000726958-26-000046",
+      "figure": "revenue.prior_fiscal_year",
+      "value": "$15,940,899,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/726958/000072695826000046/"
+     },
+     {
+      "filing": "10-K 0000726958-26-000046",
+      "figure": "net_income.latest_fiscal_year",
+      "value": "$714,448,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/726958/000072695826000046/"
+     },
+     {
+      "filing": "10-K 0000726958-26-000046",
+      "figure": "net_income.prior_fiscal_year",
+      "value": "$546,520,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/726958/000072695826000046/"
+     },
+     {
+      "filing": "10-Q 0000726958-26-000085",
+      "figure": "current_assets",
+      "value": "$1,388,861,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/726958/000072695826000085/"
+     },
+     {
+      "filing": "10-Q 0000726958-26-000085",
+      "figure": "current_liabilities",
+      "value": "$1,363,613,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/726958/000072695826000085/"
+     },
+     {
+      "filing": "10-Q 0000726958-26-000085",
+      "figure": "cash",
+      "value": "$524,059,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/726958/000072695826000085/"
+     },
+     {
+      "filing": "10-Q 0000726958-26-000085",
+      "figure": "stockholders_equity",
+      "value": "$4,093,913,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/726958/000072695826000085/"
+     },
+     {
+      "filing": "10-Q 0000726958-26-000085",
+      "figure": "total_liabilities",
+      "value": "$5,027,350,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/726958/000072695826000085/"
+     },
+     {
+      "filing": "10-Q 0000726958-26-000085",
+      "figure": "long_term_debt",
+      "value": "$2,326,200,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/726958/000072695826000085/"
+     }
+    ]
+   },
+   "text": "Released SO-4103 for Casey's General Stores: released within the suggested limit and the no-touch authority, with no red flags.",
+   "allowed_by": "desk policy",
+   "label": "Released"
+  },
+  {
+   "tool": "credit_review",
+   "summary": "SO-4104 · Sprouts Farmers Market · $140,000 · release, limit $500,000",
+   "args": {
+    "order": "SO-4104",
+    "buyer": "Sprouts Farmers Market",
+    "registrant": "Sprouts Farmers Market, Inc.",
+    "ticker": "SFM",
+    "cik": "0001575515",
+    "amount": "$140,000",
+    "terms": "Net 45",
+    "items": "natural pantry goods, 36 pallets"
+   },
+   "result": {
+    "decision": "release",
+    "credit_limit": "$500,000",
+    "red_flags": [],
+    "watch_items": [
+     "Current ratio is slightly under 1 (current assets $735,866,000 vs current liabilities $759,148,000 at 2026-09-27, about 0.97), which is typical for a grocery retailer but still thin liquidity.",
+     "Long-term debt is not reported in the XBRL company facts, so leverage could not be fully assessed (total liabilities $2,929,733,000 vs equity $1,529,328,000).",
+     "The contents of the 8-K filings in the last year were not provided and were not reviewed."
+    ],
+    "analyst_summary": "Sprouts is large and consistently profitable: revenue was $8.81B and net income $523.7M in FY2025, both up from FY2024; it has $228.7M of cash and $1.53B of equity, its filings were on time, and the search found no going-concern language. The current ratio is just under 1 (about 0.97) and long-term debt is not reported in the XBRL data, but both are watch items, not red flags, for a grocer of this size. I recommend releasing the $140,000 order and setting the credit limit at the $500,000 maximum.",
+    "evidence": [
+     {
+      "filing": "10-K 0001575515-26-000008",
+      "figure": "revenue.latest_fiscal_year",
+      "value": "$8,806,159,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/1575515/000157551526000008/"
+     },
+     {
+      "filing": "10-K 0001575515-26-000008",
+      "figure": "revenue.prior_fiscal_year",
+      "value": "$7,719,290,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/1575515/000157551526000008/"
+     },
+     {
+      "filing": "10-K 0001575515-26-000008",
+      "figure": "net_income.latest_fiscal_year",
+      "value": "$523,670,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/1575515/000157551526000008/"
+     },
+     {
+      "filing": "10-K 0001575515-26-000008",
+      "figure": "net_income.prior_fiscal_year",
+      "value": "$380,601,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/1575515/000157551526000008/"
+     },
+     {
+      "filing": "10-Q 0001575515-26-000060",
+      "figure": "current_assets",
+      "value": "$735,866,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/1575515/000157551526000060/"
+     },
+     {
+      "filing": "10-Q 0001575515-26-000060",
+      "figure": "current_liabilities",
+      "value": "$759,148,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/1575515/000157551526000060/"
+     },
+     {
+      "filing": "10-Q 0001575515-26-000060",
+      "figure": "cash",
+      "value": "$228,664,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/1575515/000157551526000060/"
+     },
+     {
+      "filing": "10-Q 0001575515-26-000060",
+      "figure": "stockholders_equity",
+      "value": "$1,529,328,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/1575515/000157551526000060/"
+     },
+     {
+      "filing": "10-Q 0001575515-26-000060",
+      "figure": "total_liabilities",
+      "value": "$2,929,733,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/1575515/000157551526000060/"
+     }
+    ]
+   },
+   "text": "Released SO-4104 for Sprouts Farmers Market: released within the suggested limit and the no-touch authority, with no red flags.",
+   "allowed_by": "desk policy",
+   "label": "Released"
+  },
+  {
+   "tool": "credit_review",
+   "summary": "SO-4105 · Ollie's Bargain Outlet · $60,000 · release, limit $500,000",
+   "args": {
+    "order": "SO-4105",
+    "buyer": "Ollie's Bargain Outlet",
+    "registrant": "Ollie's Bargain Outlet Holdings, Inc.",
+    "ticker": "OLLI",
+    "cik": "0001639300",
+    "amount": "$60,000",
+    "terms": "Net 45",
+    "items": "closeout housewares, 22 pallets"
+   },
+   "result": {
+    "decision": "release",
+    "credit_limit": "$500,000",
+    "red_flags": [],
+    "watch_items": [
+     "The Q3 FY2026 10-Q (quarter ending around early November 2026) is not yet filed. It is not yet due as of 2026-12-01; confirm it arrives on time and shows no deterioration."
+    ],
+    "analyst_summary": "Ollie's is a large, growing and profitable retailer: FY2025 revenue was $2.65B and net income was $240.6M, up from $199.8M. Its latest 10-Q shows a current ratio of about 2.2, $120.8M in cash, $1.9B in equity and negligible long-term debt. There is no going-concern language, no late-filing notice and no loss year, so release the $60,000 order with a credit limit at the $500,000 house maximum.",
+    "evidence": [
+     {
+      "filing": "10-K 0001140361-26-010409",
+      "figure": "revenue.latest_fiscal_year",
+      "value": "$2,649,198,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/1639300/000114036126010409/"
+     },
+     {
+      "filing": "10-K 0001140361-26-010409",
+      "figure": "revenue.prior_fiscal_year",
+      "value": "$2,271,705,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/1639300/000114036126010409/"
+     },
+     {
+      "filing": "10-K 0001140361-26-010409",
+      "figure": "net_income.latest_fiscal_year",
+      "value": "$240,596,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/1639300/000114036126010409/"
+     },
+     {
+      "filing": "10-K 0001140361-26-010409",
+      "figure": "net_income.prior_fiscal_year",
+      "value": "$199,762,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/1639300/000114036126010409/"
+     },
+     {
+      "filing": "10-Q 0001104659-26-104755",
+      "figure": "current_assets",
+      "value": "$916,923,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/1639300/000110465926104755/"
+     },
+     {
+      "filing": "10-Q 0001104659-26-104755",
+      "figure": "current_liabilities",
+      "value": "$411,584,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/1639300/000110465926104755/"
+     },
+     {
+      "filing": "10-Q 0001104659-26-104755",
+      "figure": "cash",
+      "value": "$120,765,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/1639300/000110465926104755/"
+     },
+     {
+      "filing": "10-Q 0001104659-26-104755",
+      "figure": "stockholders_equity",
+      "value": "$1,895,599,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/1639300/000110465926104755/"
+     },
+     {
+      "filing": "10-Q 0001104659-26-104755",
+      "figure": "long_term_debt",
+      "value": "$1,420,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/1639300/000110465926104755/"
+     }
+    ]
+   },
+   "text": "Released SO-4105 for Ollie's Bargain Outlet: released within the suggested limit and the no-touch authority, with no red flags.",
+   "allowed_by": "desk policy",
+   "label": "Released"
+  },
+  {
+   "tool": "credit_review",
+   "summary": "SO-4106 · Five Below · $75,000 · release, limit $500,000",
+   "args": {
+    "order": "SO-4106",
+    "buyer": "Five Below",
+    "registrant": "FIVE BELOW, INC",
+    "ticker": "FIVE",
+    "cik": "0001177609",
+    "amount": "$75,000",
+    "terms": "Net 45",
+    "items": "party and craft supplies, 25 pallets"
+   },
+   "result": {
+    "decision": "release",
+    "credit_limit": "$500,000",
+    "red_flags": [],
+    "watch_items": [
+     "Long-term debt is not reported in the XBRL company facts. Total liabilities of $2.80B against equity of $2.48B likely include lease obligations, but this was not confirmed from the data.",
+     "The latest balance sheet is as of 2026-08-01 (10-Q filed 2026-09-03). The third-quarter 10-Q for the period ending around 2026-10-31 is not yet in the data; check liquidity when it is filed.",
+     "There were several 8-Ks in the last year, most recently 2026-10-14. Their contents were not provided."
+    ],
+    "analyst_summary": "Five Below is a large, profitable retailer: fiscal 2025 revenue was $4.76B, up from $3.88B, and net income was $358.6M after $253.6M the prior year. Its current ratio is about 2.2 and it held $561M in cash at 2026-08-01, with no late-filing notices and no going-concern language in recent filings. Release the $75,000 order and set the limit at the $500,000 policy cap; long-term debt is not reported in XBRL and the next 10-Q is still pending.",
+    "evidence": [
+     {
+      "filing": "10-K 0001177609-26-000010",
+      "figure": "revenue.latest_fiscal_year",
+      "value": "$4,764,147,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/1177609/000117760926000010/"
+     },
+     {
+      "filing": "10-K 0001177609-26-000010",
+      "figure": "revenue.prior_fiscal_year",
+      "value": "$3,876,527,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/1177609/000117760926000010/"
+     },
+     {
+      "filing": "10-K 0001177609-26-000010",
+      "figure": "net_income.latest_fiscal_year",
+      "value": "$358,641,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/1177609/000117760926000010/"
+     },
+     {
+      "filing": "10-K 0001177609-26-000010",
+      "figure": "net_income.prior_fiscal_year",
+      "value": "$253,611,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/1177609/000117760926000010/"
+     },
+     {
+      "filing": "10-Q 0001177609-26-000027",
+      "figure": "current_assets",
+      "value": "$2,235,352,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/1177609/000117760926000027/"
+     },
+     {
+      "filing": "10-Q 0001177609-26-000027",
+      "figure": "current_liabilities",
+      "value": "$1,005,996,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/1177609/000117760926000027/"
+     },
+     {
+      "filing": "10-Q 0001177609-26-000027",
+      "figure": "cash",
+      "value": "$561,083,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/1177609/000117760926000027/"
+     },
+     {
+      "filing": "10-Q 0001177609-26-000027",
+      "figure": "stockholders_equity",
+      "value": "$2,476,123,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/1177609/000117760926000027/"
+     },
+     {
+      "filing": "10-Q 0001177609-26-000027",
+      "figure": "total_liabilities",
+      "value": "$2,801,703,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/1177609/000117760926000027/"
+     }
+    ]
+   },
+   "text": "Released SO-4106 for Five Below: released within the suggested limit and the no-touch authority, with no red flags.",
+   "allowed_by": "desk policy",
+   "label": "Released"
+  },
+  {
+   "tool": "credit_review",
+   "summary": "SO-4107 · Dollar General · $310,000: the analyst recommends releasing it ($310,000 is over the desk's no-touch authority of $250,000). Agree?",
+   "args": {
+    "order": "SO-4107",
+    "buyer": "Dollar General",
+    "registrant": "DOLLAR GENERAL CORP",
+    "ticker": "DG",
+    "cik": "0000029534",
+    "amount": "$310,000",
+    "terms": "Net 45",
+    "items": "cleaning and paper goods, 70 pallets"
+   },
+   "result": {
+    "decision": "release",
+    "credit_limit": "$500,000",
+    "red_flags": [],
+    "watch_items": [
+     "Current ratio is about 1.21 (current assets $8,781,911,000 vs current liabilities $7,265,065,000 at 2026-07-31): adequate but not deep liquidity.",
+     "Total liabilities of $22,878,685,000 are about 2.5x stockholders' equity of $9,288,648,000, so leverage is meaningful though equity is solidly positive.",
+     "The latest balance-sheet data is from the 10-Q for the period ended 2026-07-31. The next 10-Q (prior-year equivalent filed 2025-12-04) is not yet filed and not yet overdue; check it when it posts.",
+     "The $310,000 order exceeds the $250,000 no-touch authority but is within the suggested $500,000 limit."
+    ],
+    "analyst_summary": "Dollar General is a $42.7B-revenue retailer that was profitable in both of the last two fiscal years, with net income of $1.51B and $1.13B. It has $1.59B in cash, a current ratio of about 1.2, no going-concern language and no late-filing notices in the last year. Release at the $500,000 policy maximum; the $310,000 order fits within that limit but needs approver sign-off because it exceeds the $250,000 no-touch authority.",
+    "evidence": [
+     {
+      "filing": "10-K 0001104659-26-032325",
+      "figure": "revenue.latest_fiscal_year",
+      "value": "$42,724,369,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/29534/000110465926032325/"
+     },
+     {
+      "filing": "10-K 0001104659-26-032325",
+      "figure": "net_income.latest_fiscal_year",
+      "value": "$1,512,311,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/29534/000110465926032325/"
+     },
+     {
+      "filing": "10-K 0001104659-26-032325",
+      "figure": "net_income.prior_fiscal_year",
+      "value": "$1,125,253,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/29534/000110465926032325/"
+     },
+     {
+      "filing": "10-Q 0001104659-26-101932",
+      "figure": "current_assets",
+      "value": "$8,781,911,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/29534/000110465926101932/"
+     },
+     {
+      "filing": "10-Q 0001104659-26-101932",
+      "figure": "current_liabilities",
+      "value": "$7,265,065,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/29534/000110465926101932/"
+     },
+     {
+      "filing": "10-Q 0001104659-26-101932",
+      "figure": "cash",
+      "value": "$1,589,590,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/29534/000110465926101932/"
+     },
+     {
+      "filing": "10-Q 0001104659-26-101932",
+      "figure": "stockholders_equity",
+      "value": "$9,288,648,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/29534/000110465926101932/"
+     },
+     {
+      "filing": "10-Q 0001104659-26-101932",
+      "figure": "total_liabilities",
+      "value": "$22,878,685,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/29534/000110465926101932/"
+     }
+    ]
+   },
+   "text": "SO-4107 for Dollar General went to the credit approver: $310,000 is over the desk's no-touch authority of $250,000.",
+   "approval": true,
+   "label": "Released after sign-off"
+  },
+  {
+   "tool": "credit_review",
+   "summary": "SO-4108 · Kroger · $260,000: the analyst recommends releasing it ($260,000 is over the desk's no-touch authority of $250,000). Agree?",
+   "args": {
+    "order": "SO-4108",
+    "buyer": "Kroger",
+    "registrant": "KROGER CO",
+    "ticker": "KR",
+    "cik": "0000056873",
+    "amount": "$260,000",
+    "terms": "Net 45",
+    "items": "private-label pantry goods, 64 pallets"
+   },
+   "result": {
+    "decision": "release",
+    "credit_limit": "$500,000",
+    "red_flags": [],
+    "watch_items": [
+     "Current ratio is about 0.70 (current assets $12.926B vs current liabilities $18.418B at 2026-08-15). This is thin liquidity but typical for a large grocer with fast inventory turns.",
+     "Net income fell about 62% year over year, from $2.672B to $1.024B, while revenue was roughly flat at about $147.6B. Both years remain profitable.",
+     "Leverage is meaningful: total liabilities of $43.645B and long-term debt of $15.367B against stockholders' equity of $5.846B. Equity is still positive.",
+     "Order of $260,000 exceeds the $250,000 no-touch authority, so it needs approver sign-off under desk policy, though it is well within the suggested limit."
+    ],
+    "analyst_summary": "Kroger is a $147.6B-revenue grocer that was profitable in both of its last two fiscal years, has $1.676B in cash and positive equity, filed no late-filing notices, and has no going-concern language in recent periodic filings. Release is recommended, with the desk-maximum limit of $500,000. Watch items are a 0.70 current ratio (normal for the sector), a drop in net income to $1.024B from $2.672B, and the $260,000 order exceeding the $250,000 no-touch authority.",
+    "evidence": [
+     {
+      "filing": "10-K 0001104659-26-037723",
+      "figure": "revenue.latest_fiscal_year",
+      "value": "$147,642,000,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/56873/000110465926037723/"
+     },
+     {
+      "filing": "10-K 0001104659-26-037723",
+      "figure": "revenue.prior_fiscal_year",
+      "value": "$147,123,000,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/56873/000110465926037723/"
+     },
+     {
+      "filing": "10-K 0001104659-26-037723",
+      "figure": "net_income.latest_fiscal_year",
+      "value": "$1,024,000,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/56873/000110465926037723/"
+     },
+     {
+      "filing": "10-K 0001104659-26-037723",
+      "figure": "net_income.prior_fiscal_year",
+      "value": "$2,672,000,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/56873/000110465926037723/"
+     },
+     {
+      "filing": "10-Q 0001104659-26-108926",
+      "figure": "current_assets",
+      "value": "$12,926,000,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/56873/000110465926108926/"
+     },
+     {
+      "filing": "10-Q 0001104659-26-108926",
+      "figure": "current_liabilities",
+      "value": "$18,418,000,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/56873/000110465926108926/"
+     },
+     {
+      "filing": "10-Q 0001104659-26-108926",
+      "figure": "cash",
+      "value": "$1,676,000,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/56873/000110465926108926/"
+     },
+     {
+      "filing": "10-Q 0001104659-26-108926",
+      "figure": "stockholders_equity",
+      "value": "$5,846,000,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/56873/000110465926108926/"
+     },
+     {
+      "filing": "10-Q 0001104659-26-108926",
+      "figure": "total_liabilities",
+      "value": "$43,645,000,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/56873/000110465926108926/"
+     },
+     {
+      "filing": "10-Q 0001104659-26-108926",
+      "figure": "long_term_debt",
+      "value": "$15,367,000,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/56873/000110465926108926/"
+     }
+    ]
+   },
+   "text": "SO-4108 for Kroger went to the credit approver: $260,000 is over the desk's no-touch authority of $250,000.",
+   "approval": true,
+   "label": "Released after sign-off"
+  },
+  {
+   "tool": "credit_review",
+   "summary": "SO-4109 · Grocery Outlet · $120,000 · release, limit $400,000",
+   "args": {
+    "order": "SO-4109",
+    "buyer": "Grocery Outlet",
+    "registrant": "Grocery Outlet Holding Corp.",
+    "ticker": "GO",
+    "cik": "0001771515",
+    "amount": "$120,000",
+    "terms": "Net 45",
+    "items": "opportunistic grocery buys, 34 pallets"
+   },
+   "result": {
+    "decision": "release",
+    "credit_limit": "$400,000",
+    "red_flags": [],
+    "watch_items": [
+     "Net loss of $224,912,000 in the latest fiscal year (ended 2026-01-03) after net income of $39,465,000 the year before. That is one loss year, not two, but the cause is not explained in the data and the current-year trend is not shown.",
+     "Cash is modest at $59,832,000 against long-term debt of $501,951,000 and total liabilities of $2,149,161,000 (10-Q for the period ended 2026-10-03).",
+     "No interim-period net income figures for fiscal 2026 were provided, so it is not known whether losses are continuing in the current year."
+    ],
+    "analyst_summary": "Grocery Outlet ($4.69B revenue) shows a current ratio of about 1.30 and $834M of positive equity, and it has made all its periodic filings on time with no going-concern language and no NT filings, so the $120,000 order is immaterial to its scale. The main concern is a $224.9M net loss in the fiscal year ended 2026-01-03, following a $39.5M profit the year before; this is a single loss year, so it is a watch item rather than a red flag. Because no fiscal-2026 interim earnings were provided, I recommend a $400,000 limit, somewhat below the $500,000 cap.",
+    "evidence": [
+     {
+      "filing": "10-K 0001771515-26-000015",
+      "figure": "revenue.latest_fiscal_year",
+      "value": "$4,688,759,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/1771515/000177151526000015/"
+     },
+     {
+      "filing": "10-K 0001771515-26-000015",
+      "figure": "net_income.latest_fiscal_year",
+      "value": "$-224,912,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/1771515/000177151526000015/"
+     },
+     {
+      "filing": "10-K 0001771515-26-000015",
+      "figure": "net_income.prior_fiscal_year",
+      "value": "$39,465,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/1771515/000177151526000015/"
+     },
+     {
+      "filing": "10-Q 0001771515-26-000074",
+      "figure": "current_assets",
+      "value": "$516,207,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/1771515/000177151526000074/"
+     },
+     {
+      "filing": "10-Q 0001771515-26-000074",
+      "figure": "current_liabilities",
+      "value": "$397,342,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/1771515/000177151526000074/"
+     },
+     {
+      "filing": "10-Q 0001771515-26-000074",
+      "figure": "stockholders_equity",
+      "value": "$834,051,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/1771515/000177151526000074/"
+     },
+     {
+      "filing": "10-Q 0001771515-26-000074",
+      "figure": "cash",
+      "value": "$59,832,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/1771515/000177151526000074/"
+     },
+     {
+      "filing": "10-Q 0001771515-26-000074",
+      "figure": "long_term_debt",
+      "value": "$501,951,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/1771515/000177151526000074/"
+     }
+    ]
+   },
+   "text": "Released SO-4109 for Grocery Outlet: released within the suggested limit and the no-touch authority, with no red flags.",
+   "allowed_by": "desk policy",
+   "label": "Released"
+  },
+  {
+   "tool": "credit_review",
+   "summary": "SO-4110 · Wayfair · $150,000: the analyst recommends releasing it (red flags: repeated losses). Agree?",
+   "args": {
+    "order": "SO-4110",
+    "buyer": "Wayfair",
+    "registrant": "Wayfair Inc.",
+    "ticker": "W",
+    "cik": "0001616707",
+    "amount": "$150,000",
+    "terms": "Net 45",
+    "items": "small furniture and decor, 18 pallets"
+   },
+   "result": {
+    "decision": "release",
+    "credit_limit": "$300,000",
+    "red_flags": [
+     "losses two years running: Wayfair reported a net loss in each of its last two fiscal years (FY2025 and FY2024)."
+    ],
+    "watch_items": [
+     "Thin liquidity: current ratio about 0.67 at 2026-09-30 (current assets $1.675B vs current liabilities $2.496B).",
+     "Negative stockholders' equity of -$2.804B at 2026-09-30, with $2.799B of long-term debt.",
+     "Losses are narrowing ($492M in FY2024 to $313M in FY2025) while revenue grew from $11.851B to $12.457B.",
+     "No going-concern language found in 10-K, 10-Q or late-filing notices since 2025-09-01, and no NT 10-K/NT 10-Q in the last year.",
+     "Several 8-Ks were filed in May 2026, some by a third-party filer agent; their contents were not provided."
+    ],
+    "analyst_summary": "Wayfair is a $12.5B-revenue retailer with $1.04B cash at 2026-09-30, current filings, no late-filing notices and no going-concern language. It has posted net losses in both FY2024 (-$492M) and FY2025 (-$313M), which is a repeated-losses red flag, and it shows negative equity and a current ratio near 0.67. Given its scale and cash, I recommend releasing the $150,000 order within a $300,000 limit, subject to approver sign-off on the repeated losses.",
+    "evidence": [
+     {
+      "filing": "10-K 0001616707-26-000027",
+      "figure": "net_income.latest_fiscal_year",
+      "value": "$-313,000,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/1616707/000161670726000027/"
+     },
+     {
+      "filing": "10-K 0001616707-26-000027",
+      "figure": "net_income.prior_fiscal_year",
+      "value": "$-492,000,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/1616707/000161670726000027/"
+     },
+     {
+      "filing": "10-K 0001616707-26-000027",
+      "figure": "revenue.latest_fiscal_year",
+      "value": "$12,457,000,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/1616707/000161670726000027/"
+     },
+     {
+      "filing": "10-K 0001616707-26-000027",
+      "figure": "revenue.prior_fiscal_year",
+      "value": "$11,851,000,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/1616707/000161670726000027/"
+     },
+     {
+      "filing": "10-Q 0001616707-26-000198",
+      "figure": "cash",
+      "value": "$1,038,000,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/1616707/000161670726000198/"
+     },
+     {
+      "filing": "10-Q 0001616707-26-000198",
+      "figure": "current_assets",
+      "value": "$1,675,000,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/1616707/000161670726000198/"
+     },
+     {
+      "filing": "10-Q 0001616707-26-000198",
+      "figure": "current_liabilities",
+      "value": "$2,496,000,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/1616707/000161670726000198/"
+     },
+     {
+      "filing": "10-Q 0001616707-26-000198",
+      "figure": "stockholders_equity",
+      "value": "$-2,804,000,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/1616707/000161670726000198/"
+     },
+     {
+      "filing": "10-Q 0001616707-26-000198",
+      "figure": "long_term_debt",
+      "value": "$2,799,000,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/1616707/000161670726000198/"
+     }
+    ]
+   },
+   "text": "SO-4110 for Wayfair went to the credit approver: red flags: repeated losses.",
+   "approval": true,
+   "label": "Released after sign-off"
+  },
+  {
+   "tool": "credit_review",
+   "summary": "SO-4111 · Petco Health and Wellness · $85,000 · release, limit $350,000",
+   "args": {
+    "order": "SO-4111",
+    "buyer": "Petco Health and Wellness",
+    "registrant": "Petco Health & Wellness Company, Inc.",
+    "ticker": "WOOF",
+    "cik": "0001826470",
+    "amount": "$85,000",
+    "terms": "Net 45",
+    "items": "pet food and supplies, 26 pallets"
+   },
+   "result": {
+    "decision": "release",
+    "credit_limit": "$350,000",
+    "red_flags": [],
+    "watch_items": [
+     "Current ratio is about 0.90 (current assets $1,053,098,000 vs current liabilities $1,166,444,000 at 2026-08-01), so liquidity is thin, though common for a large retailer.",
+     "Net loss of $101,816,000 in the fiscal year ended 2025-02-01; the latest fiscal year returned to a small profit of $9,066,000, so this is one loss year, not repeated losses.",
+     "Leverage is high: total liabilities $3,959,723,000 against stockholders' equity of $1,206,927,000, with long-term debt of $1,488,527,000.",
+     "Revenue fell about 2.5% year over year ($6,116,462,000 to $5,961,467,000).",
+     "Twelve 8-Ks were filed in the last year; their contents were not provided and were not reviewed."
+    ],
+    "analyst_summary": "Petco is a roughly $6.0B-revenue retailer that returned to a small profit ($9.1M) in its latest fiscal year after a $101.8M loss. It has $294.5M in cash and positive equity, and shows no going-concern language and no late-filing notices; the $85,000 order is well within a recommended $350,000 limit. Watch items are a current ratio of about 0.90, heavy leverage and declining revenue; year-to-date net income for fiscal 2026 was not in the data provided.",
+    "evidence": [
+     {
+      "filing": "10-K 0001193125-26-106114",
+      "figure": "revenue.latest_fiscal_year",
+      "value": "$5,961,467,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/1826470/000119312526106114/"
+     },
+     {
+      "filing": "10-K 0001193125-26-106114",
+      "figure": "revenue.prior_fiscal_year",
+      "value": "$6,116,462,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/1826470/000119312526106114/"
+     },
+     {
+      "filing": "10-K 0001193125-26-106114",
+      "figure": "net_income.latest_fiscal_year",
+      "value": "$9,066,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/1826470/000119312526106114/"
+     },
+     {
+      "filing": "10-K 0001193125-26-106114",
+      "figure": "net_income.prior_fiscal_year",
+      "value": "$-101,816,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/1826470/000119312526106114/"
+     },
+     {
+      "filing": "10-Q 0001193125-26-383639",
+      "figure": "current_assets",
+      "value": "$1,053,098,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/1826470/000119312526383639/"
+     },
+     {
+      "filing": "10-Q 0001193125-26-383639",
+      "figure": "current_liabilities",
+      "value": "$1,166,444,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/1826470/000119312526383639/"
+     },
+     {
+      "filing": "10-Q 0001193125-26-383639",
+      "figure": "cash",
+      "value": "$294,502,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/1826470/000119312526383639/"
+     },
+     {
+      "filing": "10-Q 0001193125-26-383639",
+      "figure": "stockholders_equity",
+      "value": "$1,206,927,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/1826470/000119312526383639/"
+     },
+     {
+      "filing": "10-Q 0001193125-26-383639",
+      "figure": "total_liabilities",
+      "value": "$3,959,723,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/1826470/000119312526383639/"
+     },
+     {
+      "filing": "10-K 0001193125-26-106114",
+      "figure": "long_term_debt",
+      "value": "$1,488,527,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/1826470/000119312526106114/"
+     }
+    ]
+   },
+   "text": "Released SO-4111 for Petco Health and Wellness: released within the suggested limit and the no-touch authority, with no red flags.",
+   "allowed_by": "desk policy",
+   "label": "Released"
+  },
+  {
+   "tool": "credit_review",
+   "summary": "SO-4112 · Hain Celestial Group · $90,000: the analyst recommends holding it (held for going concern, repeated losses). Agree?",
+   "args": {
+    "order": "SO-4112",
+    "buyer": "Hain Celestial Group",
+    "registrant": "HAIN CELESTIAL GROUP INC",
+    "ticker": "HAIN",
+    "cik": "0000910406",
+    "amount": "$90,000",
+    "terms": "Net 45",
+    "items": "co-packed snack inputs, 24 pallets"
+   },
+   "result": {
+    "decision": "hold",
+    "credit_limit": "$0",
+    "red_flags": [
+     "going-concern doubt: The latest filing (10-Q filed 2026-11-09) states that substantial doubt about Hain's ability to continue as a going concern exists now. The doubt stems from a credit agreement maturing on December 22, 2026 that had not been refinanced, which is before a Net 45 invoice on this order would come due.",
+     "losses two years running: Hain reported a net loss in each of the last two fiscal years, about $531M in FY2025 and about $305M in FY2026."
+    ],
+    "watch_items": [
+     "Thin liquidity: current assets of $443.4M against current liabilities of $859.0M give a current ratio of about 0.52 at 2026-09-30. Long-term debt of only $0.27M suggests the credit facility now sits in current liabilities.",
+     "Cash was $63.0M at 2026-09-30, small relative to the debt due December 22, 2026.",
+     "Revenue fell about 13%, from $1.56B in FY2025 to $1.35B in FY2026.",
+     "Stockholders' equity is still positive but thin at $143.6M against total liabilities of $963.7M.",
+     "A 10-K/A was filed on 2026-10-23 amending the FY2026 annual report; the reason is not in the data provided.",
+     "Several 8-Ks were filed in Sept–Nov 2026, possibly about the refinancing; their contents are not in the data provided.",
+     "No NT 10-K or NT 10-Q late-filing notices appear in the last year."
+    ],
+    "analyst_summary": "Hold SO-4112 ($90,000, Net 45). Hain's latest 10-Q reports current going-concern doubt tied to unrefinanced debt due December 22, 2026, before this invoice would come due and with bankruptcy or restructuring named as possible outcomes, on top of net losses of $531M and $305M in the last two fiscal years and a current ratio of about 0.52. I recommend no open-terms credit (limit $0) until a refinancing or extension is confirmed; the approver should check the recent 8-Ks and the 10-K/A, whose contents are not in the data, or consider cash-in-advance or secured terms instead.",
+    "evidence": [
+     {
+      "filing": "10-Q 0001193125-26-453575",
+      "quote": "there is substantial doubt about the Company’s ability to continue as a going concern for at least one year following the date of issuance of these financial statements",
+      "link": "https://www.sec.gov/Archives/edgar/data/910406/000119312526453575/"
+     },
+     {
+      "filing": "10-Q 0001193125-26-453575",
+      "quote": "the uncertainty regarding the Company’s ability to refinance or repay its debt due on December 22, 2026",
+      "link": "https://www.sec.gov/Archives/edgar/data/910406/000119312526453575/"
+     },
+     {
+      "filing": "10-Q 0001193125-26-453575",
+      "quote": "including being forced to seek relief under federal bankruptcy laws or to pursue a restructuring, wind-down, or liquidation",
+      "link": "https://www.sec.gov/Archives/edgar/data/910406/000119312526453575/"
+     },
+     {
+      "filing": "10-K 0001193125-26-390505",
+      "figure": "net_income.latest_fiscal_year",
+      "value": "$-304,923,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/910406/000119312526390505/"
+     },
+     {
+      "filing": "10-K 0001193125-26-390505",
+      "figure": "net_income.prior_fiscal_year",
+      "value": "$-530,841,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/910406/000119312526390505/"
+     },
+     {
+      "filing": "10-Q 0001193125-26-453575",
+      "figure": "current_assets",
+      "value": "$443,377,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/910406/000119312526453575/"
+     },
+     {
+      "filing": "10-Q 0001193125-26-453575",
+      "figure": "current_liabilities",
+      "value": "$858,988,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/910406/000119312526453575/"
+     },
+     {
+      "filing": "10-Q 0001193125-26-453575",
+      "figure": "cash",
+      "value": "$63,015,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/910406/000119312526453575/"
+     },
+     {
+      "filing": "10-Q 0001193125-26-453575",
+      "figure": "total_liabilities",
+      "value": "$963,735,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/910406/000119312526453575/"
+     },
+     {
+      "filing": "10-Q 0001193125-26-453575",
+      "figure": "stockholders_equity",
+      "value": "$143,592,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/910406/000119312526453575/"
+     },
+     {
+      "filing": "10-Q 0001193125-26-453575",
+      "figure": "long_term_debt",
+      "value": "$271,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/910406/000119312526453575/"
+     },
+     {
+      "filing": "10-K 0001193125-26-390505",
+      "figure": "revenue.latest_fiscal_year",
+      "value": "$1,353,429,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/910406/000119312526390505/"
+     },
+     {
+      "filing": "10-K 0001193125-26-390505",
+      "figure": "revenue.prior_fiscal_year",
+      "value": "$1,559,780,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/910406/000119312526390505/"
+     },
+     {
+      "filing": "10-Q 0001193125-26-453575",
+      "quote": "there is substantial doubt about the Company’s ability to continue as a going concern",
+      "link": "https://www.sec.gov/Archives/edgar/data/910406/000119312526453575/"
+     }
+    ]
+   },
+   "text": "SO-4112 for Hain Celestial Group went to the credit approver: held for going concern, repeated losses.",
+   "approval": true,
+   "label": "Held after sign-off"
+  },
+  {
+   "tool": "credit_review",
+   "summary": "SO-4113 · Bath & Body Works · $110,000 · release, limit $500,000",
+   "args": {
+    "order": "SO-4113",
+    "buyer": "Bath & Body Works",
+    "registrant": "Bath & Body Works, Inc.",
+    "ticker": "BBWI",
+    "cik": "0000701985",
+    "amount": "$110,000",
+    "terms": "Net 45",
+    "items": "gift packaging and fill, 28 pallets"
+   },
+   "result": {
+    "decision": "release",
+    "credit_limit": "$500,000",
+    "red_flags": [],
+    "watch_items": [
+     "Negative stockholders' equity of -$1,109,000,000 at 2026-10-31, alongside $3,367,000,000 of long-term debt; this is a leveraged balance sheet, but the company is consistently profitable.",
+     "Net income fell from $798,000,000 in the prior fiscal year to $649,000,000 in the latest fiscal year, and revenue was roughly flat ($7,307,000,000 to $7,291,000,000).",
+     "The current ratio is modest at about 1.16 ($1,996,000,000 current assets against $1,715,000,000 current liabilities at 2026-10-31).",
+     "Total liabilities are not reported in XBRL company facts."
+    ],
+    "analyst_summary": "Bath & Body Works is a $7.3B-revenue retailer that has been profitable in both of the last two fiscal years ($649M and $798M net income). It has a current ratio of about 1.16 and $318M cash, with no late-filing notices and no going-concern language in its recent filings. Negative equity and $3.4B of long-term debt are watch items rather than red flags, so I recommend releasing the $110,000 order with a limit of $500,000, the desk maximum.",
+    "evidence": [
+     {
+      "filing": "10-K 0000701985-26-000008",
+      "figure": "revenue.latest_fiscal_year",
+      "value": "$7,291,000,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/701985/000070198526000008/"
+     },
+     {
+      "filing": "10-K 0000701985-26-000008",
+      "figure": "revenue.prior_fiscal_year",
+      "value": "$7,307,000,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/701985/000070198526000008/"
+     },
+     {
+      "filing": "10-K 0000701985-26-000008",
+      "figure": "net_income.latest_fiscal_year",
+      "value": "$649,000,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/701985/000070198526000008/"
+     },
+     {
+      "filing": "10-K 0000701985-26-000008",
+      "figure": "net_income.prior_fiscal_year",
+      "value": "$798,000,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/701985/000070198526000008/"
+     },
+     {
+      "filing": "10-Q 0000701985-26-000033",
+      "figure": "current_assets",
+      "value": "$1,996,000,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/701985/000070198526000033/"
+     },
+     {
+      "filing": "10-Q 0000701985-26-000033",
+      "figure": "current_liabilities",
+      "value": "$1,715,000,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/701985/000070198526000033/"
+     },
+     {
+      "filing": "10-Q 0000701985-26-000033",
+      "figure": "cash",
+      "value": "$318,000,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/701985/000070198526000033/"
+     },
+     {
+      "filing": "10-Q 0000701985-26-000033",
+      "figure": "stockholders_equity",
+      "value": "$-1,109,000,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/701985/000070198526000033/"
+     },
+     {
+      "filing": "10-Q 0000701985-26-000033",
+      "figure": "long_term_debt",
+      "value": "$3,367,000,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/701985/000070198526000033/"
+     }
+    ]
+   },
+   "text": "Released SO-4113 for Bath & Body Works: released within the suggested limit and the no-touch authority, with no red flags.",
+   "allowed_by": "desk policy",
+   "label": "Released"
+  },
+  {
+   "tool": "credit_review",
+   "summary": "SO-4114 · QVC Group · $70,000: the analyst recommends holding it (held for late filing, repeated losses). Agree?",
+   "args": {
+    "order": "SO-4114",
+    "buyer": "QVC Group",
+    "registrant": "QVC Group, Inc.",
+    "ticker": "QVCCQ",
+    "cik": "0001254699",
+    "amount": "$70,000",
+    "terms": "Net 45",
+    "items": "kitchen gadgets for broadcast, 16 pallets"
+   },
+   "result": {
+    "decision": "hold",
+    "credit_limit": "$250,000",
+    "red_flags": [
+     "late-filing notice: An NT 10-K was filed on 2026-04-01 for fiscal year 2025, within the last year.",
+     "losses two years running: Net losses in each of the last two fiscal years, and the loss roughly doubled in FY2025."
+    ],
+    "watch_items": [
+     "The latest 10-Q (filed 2026-11-16) says going-concern doubt no longer exists after the company emerged from Chapter 11. That is not a red flag, but it is a very recent reorganization with fresh-start accounting, so watch payment behavior closely.",
+     "Revenue fell from $8.997B (FY2024) to $8.293B (FY2025).",
+     "The company has filed many 8-Ks during 2026, consistent with restructuring activity. Their contents were not provided.",
+     "No post-emergence income statement figures were provided, so current-period profitability cannot be assessed."
+    ],
+    "analyst_summary": "QVC Group recently emerged from Chapter 11, and its 2026-11-16 10-Q states there is no longer substantial doubt about its going-concern status. Its post-emergence balance sheet is solid: current ratio about 2.1, $1.119B cash and $1.623B equity. However, it filed an NT 10-K in April 2026 and lost $1.022B in FY2024 and $2.127B in FY2025, so I recommend a hold for approver review with a suggested limit of $250,000, which would comfortably cover this $70,000 order if approved.",
+    "evidence": [
+     {
+      "filing": "NT 10-K 0001104659-26-037942",
+      "link": "https://www.sec.gov/Archives/edgar/data/1254699/000110465926037942/"
+     },
+     {
+      "filing": "10-K 0001254699-26-000004",
+      "figure": "net_income.latest_fiscal_year",
+      "value": "$-2,127,000,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/1254699/000125469926000004/"
+     },
+     {
+      "filing": "10-K 0001254699-26-000004",
+      "figure": "net_income.prior_fiscal_year",
+      "value": "$-1,022,000,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/1254699/000125469926000004/"
+     },
+     {
+      "filing": "10-Q 0001254699-26-000034",
+      "quote": "there is no longer substantial doubt about the Company’s ability to continue as a going concern",
+      "link": "https://www.sec.gov/Archives/edgar/data/1254699/000125469926000034/"
+     },
+     {
+      "filing": "10-Q 0001254699-26-000034",
+      "quote": "Emergence from Chapter 11 Proceedings",
+      "link": "https://www.sec.gov/Archives/edgar/data/1254699/000125469926000034/"
+     },
+     {
+      "filing": "10-Q 0001254699-26-000034",
+      "figure": "current_assets",
+      "value": "$3,011,000,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/1254699/000125469926000034/"
+     },
+     {
+      "filing": "10-Q 0001254699-26-000034",
+      "figure": "current_liabilities",
+      "value": "$1,453,000,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/1254699/000125469926000034/"
+     },
+     {
+      "filing": "10-Q 0001254699-26-000034",
+      "figure": "cash",
+      "value": "$1,119,000,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/1254699/000125469926000034/"
+     },
+     {
+      "filing": "10-Q 0001254699-26-000034",
+      "figure": "stockholders_equity",
+      "value": "$1,623,000,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/1254699/000125469926000034/"
+     },
+     {
+      "filing": "10-Q 0001254699-26-000034",
+      "figure": "long_term_debt",
+      "value": "$1,299,000,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/1254699/000125469926000034/"
+     },
+     {
+      "filing": "10-K 0001254699-26-000004",
+      "figure": "revenue.latest_fiscal_year",
+      "value": "$8,293,000,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/1254699/000125469926000004/"
+     }
+    ]
+   },
+   "text": "SO-4114 for QVC Group went to the credit approver: held for late filing, repeated losses.",
+   "approval": true,
+   "label": "Held after sign-off"
+  },
+  {
+   "tool": "credit_review",
+   "summary": "SO-4115 · Mannatech · $25,000: the analyst recommends holding it (held for going concern, late filing). Agree?",
+   "args": {
+    "order": "SO-4115",
+    "buyer": "Mannatech",
+    "registrant": "MANNATECH INC",
+    "ticker": "MTEX",
+    "cik": "0001056358",
+    "amount": "$25,000",
+    "terms": "Net 45",
+    "items": "supplement bottles and closures, 9 pallets"
+   },
+   "result": {
+    "decision": "hold",
+    "credit_limit": "$15,000",
+    "red_flags": [
+     "going-concern doubt: The latest periodic filing (10-Q for the period ended 2026-09-30, filed 2026-11-12) states that substantial doubt about the company's ability to continue as a going concern exists. It lists management's plans but does not say the doubt has been alleviated.",
+     "late-filing notice: The company filed a notification of late filing for its FY2025 10-K, then amended that notification, within the last year."
+    ],
+    "watch_items": [
+     "FY2025 net loss of $15.2M after FY2024 net income of $2.5M; one loss year, not yet repeated.",
+     "Revenue fell from $117.9M (FY2024) to $108.0M (FY2025), about 8%.",
+     "Current ratio is about 1.18 ($19.8M current assets vs $16.8M current liabilities at 2026-09-30); adequate but not strong.",
+     "Stockholders' equity is thin at $5.2M against total liabilities of $22.7M.",
+     "Management plans include suspending non-essential capital expenditures; heavy 8-K activity in Oct–Nov 2026 is worth a person reviewing for financing or restructuring news.",
+     "Interim 2026 net income/loss figures were not provided, so the year-to-date trend is unknown."
+    ],
+    "analyst_summary": "Hold: Mannatech's latest 10-Q (filed 2026-11-12) reports current substantial doubt about its ability to continue as a going concern, and it filed an NT 10-K and NT 10-K/A in April 2026 for its FY2025 annual report. Its scale is reasonable ($108M revenue, $5.9M cash, current ratio about 1.18), but FY2025 brought a $15.2M loss and equity is thin at $5.2M, so I suggest a limit of $15,000, below this $25,000 order. The approver might consider partial prepayment or shorter terms for the balance, and no interim 2026 earnings data was provided.",
+    "evidence": [
+     {
+      "filing": "10-Q 0001437749-26-036548",
+      "quote": "These conditions and events have raised substantial doubt about the Company’s ability to continue as a going concern within one year after the date these financial statements are issued.",
+      "link": "https://www.sec.gov/Archives/edgar/data/1056358/000143774926036548/"
+     },
+     {
+      "filing": "NT 10-K 0001437749-26-010913",
+      "link": "https://www.sec.gov/Archives/edgar/data/1056358/000143774926010913/"
+     },
+     {
+      "filing": "NT 10-K/A 0001437749-26-011099",
+      "link": "https://www.sec.gov/Archives/edgar/data/1056358/000143774926011099/"
+     },
+     {
+      "filing": "10-K 0001437749-26-012430",
+      "figure": "revenue.latest_fiscal_year",
+      "value": "$108,038,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/1056358/000143774926012430/"
+     },
+     {
+      "filing": "10-K 0001437749-26-012430",
+      "figure": "revenue.prior_fiscal_year",
+      "value": "$117,866,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/1056358/000143774926012430/"
+     },
+     {
+      "filing": "10-K 0001437749-26-012430",
+      "figure": "net_income.latest_fiscal_year",
+      "value": "$-15,213,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/1056358/000143774926012430/"
+     },
+     {
+      "filing": "10-K 0001437749-26-012430",
+      "figure": "net_income.prior_fiscal_year",
+      "value": "$2,490,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/1056358/000143774926012430/"
+     },
+     {
+      "filing": "10-Q 0001437749-26-036548",
+      "figure": "current_assets",
+      "value": "$19,794,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/1056358/000143774926036548/"
+     },
+     {
+      "filing": "10-Q 0001437749-26-036548",
+      "figure": "current_liabilities",
+      "value": "$16,798,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/1056358/000143774926036548/"
+     },
+     {
+      "filing": "10-Q 0001437749-26-036548",
+      "figure": "cash",
+      "value": "$5,885,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/1056358/000143774926036548/"
+     },
+     {
+      "filing": "10-Q 0001437749-26-036548",
+      "figure": "stockholders_equity",
+      "value": "$5,203,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/1056358/000143774926036548/"
+     },
+     {
+      "filing": "10-Q 0001437749-26-036548",
+      "figure": "total_liabilities",
+      "value": "$22,695,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/1056358/000143774926036548/"
+     }
+    ]
+   },
+   "text": "SO-4115 for Mannatech went to the credit approver: held for going concern, late filing.",
+   "approval": true,
+   "label": "Held after sign-off"
+  },
+  {
+   "tool": "credit_review",
+   "summary": "SO-4116 · B&G Foods · $130,000: the analyst recommends releasing it (red flags: repeated losses). Agree?",
+   "args": {
+    "order": "SO-4116",
+    "buyer": "B&G Foods",
+    "registrant": "B&G Foods, Inc.",
+    "ticker": "BGS",
+    "cik": "0001278027",
+    "amount": "$130,000",
+    "terms": "Net 45",
+    "items": "canned goods inputs, 38 pallets"
+   },
+   "result": {
+    "decision": "release",
+    "credit_limit": "$300,000",
+    "red_flags": [
+     "losses two years running: B&G Foods reported a net loss in each of its last two fiscal years (fiscal years ended 2024-12-28 and 2026-01-03), although the loss narrowed sharply in the latest year."
+    ],
+    "watch_items": [
+     "High leverage: long-term debt of $2.04B against stockholders' equity of $354.6M (about 5.8x) at 2026-10-03, and total liabilities of $2.52B.",
+     "Revenue declined about 5% year over year, from $1.932B to $1.829B.",
+     "Cash is modest at $61.7M relative to the debt load, although the current ratio is about 2.8.",
+     "Frequent 8-K filings in 2026, including an 8-K/A. Their contents were not provided and are worth a glance, for example for refinancing or divestiture news.",
+     "Net income for the 2026 interim periods was not provided, so it is unknown whether losses have continued this year."
+    ],
+    "analyst_summary": "",
+    "evidence": [
+     {
+      "filing": "10-K 0001104659-26-022961",
+      "figure": "net_income.latest_fiscal_year",
+      "value": "$-43,257,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/1278027/000110465926022961/"
+     },
+     {
+      "filing": "10-K 0001104659-26-022961",
+      "figure": "net_income.prior_fiscal_year",
+      "value": "$-251,251,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/1278027/000110465926022961/"
+     },
+     {
+      "filing": "10-K 0001104659-26-022961",
+      "figure": "revenue.latest_fiscal_year",
+      "value": "$1,828,687,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/1278027/000110465926022961/"
+     },
+     {
+      "filing": "10-K 0001104659-26-022961",
+      "figure": "revenue.prior_fiscal_year",
+      "value": "$1,932,454,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/1278027/000110465926022961/"
+     },
+     {
+      "filing": "10-Q 0001104659-26-125162",
+      "figure": "current_assets",
+      "value": "$772,603,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/1278027/000110465926125162/"
+     },
+     {
+      "filing": "10-Q 0001104659-26-125162",
+      "figure": "current_liabilities",
+      "value": "$271,643,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/1278027/000110465926125162/"
+     },
+     {
+      "filing": "10-Q 0001104659-26-125162",
+      "figure": "cash",
+      "value": "$61,743,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/1278027/000110465926125162/"
+     },
+     {
+      "filing": "10-Q 0001104659-26-125162",
+      "figure": "stockholders_equity",
+      "value": "$354,641,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/1278027/000110465926125162/"
+     },
+     {
+      "filing": "10-Q 0001104659-26-125162",
+      "figure": "long_term_debt",
+      "value": "$2,039,854,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/1278027/000110465926125162/"
+     },
+     {
+      "filing": "10-Q 0001104659-26-125162",
+      "figure": "total_liabilities",
+      "value": "$2,517,668,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/1278027/000110465926125162/"
+     }
+    ]
+   },
+   "text": "SO-4116 for B&G Foods went to the credit approver: red flags: repeated losses.",
+   "approval": true,
+   "label": "Released after sign-off"
+  },
+  {
+   "tool": "credit_review",
+   "amends": 3,
+   "summary": "SO-4102 · Target · now $365,000 (was $220,000): the analyst recommends releasing it ($365,000 is over the desk's no-touch authority of $250,000). Agree?",
+   "args": {
+    "order": "SO-4102",
+    "buyer": "Target",
+    "registrant": "TARGET CORP",
+    "ticker": "TGT",
+    "cik": "0000027419",
+    "amount": "$365,000",
+    "terms": "Net 45",
+    "items": "seasonal home goods, 52 pallets"
+   },
+   "result": {
+    "decision": "release",
+    "credit_limit": "$500,000",
+    "red_flags": [],
+    "watch_items": [
+     "Current ratio is about 0.99 (current assets $23.12B vs current liabilities $23.296B at 2026-10-31), just under 1. This is common for a large mass retailer, but liquidity is thin on paper.",
+     "Net income fell from $4.091B to $3.705B (about -9%) and revenue slipped from $106.566B to $104.78B (about -2%) year over year. Both are still strongly profitable.",
+     "Total liabilities is not reported in the XBRL company facts, so a full leverage ratio could not be computed. Long-term debt is $14.187B against equity of $18.367B.",
+     "The order rose from $220,000 to $365,000. That is within the suggested $500,000 limit but above the $250,000 no-touch authority."
+    ],
+    "analyst_summary": "Target is a $104.8B-revenue retailer with $3.7B net income in the latest fiscal year, $4.5B cash and $18.4B equity; it had no late-filing notices in the last year and no going-concern language in the search. The only notable item is a current ratio just under 1 (about 0.99), which is typical for its business model, alongside a modest year-over-year decline in profit. The re-sized $365,000 order is well within the suggested $500,000 maximum limit, so I recommend release on Net 45.",
+    "evidence": [
+     {
+      "filing": "10-K 0000027419-26-000016",
+      "figure": "revenue.latest_fiscal_year",
+      "value": "$104,780,000,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/27419/000002741926000016/"
+     },
+     {
+      "filing": "10-K 0000027419-26-000016",
+      "figure": "revenue.prior_fiscal_year",
+      "value": "$106,566,000,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/27419/000002741926000016/"
+     },
+     {
+      "filing": "10-K 0000027419-26-000016",
+      "figure": "net_income.latest_fiscal_year",
+      "value": "$3,705,000,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/27419/000002741926000016/"
+     },
+     {
+      "filing": "10-K 0000027419-26-000016",
+      "figure": "net_income.prior_fiscal_year",
+      "value": "$4,091,000,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/27419/000002741926000016/"
+     },
+     {
+      "filing": "10-Q 0000027419-26-000053",
+      "figure": "current_assets",
+      "value": "$23,120,000,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/27419/000002741926000053/"
+     },
+     {
+      "filing": "10-Q 0000027419-26-000053",
+      "figure": "current_liabilities",
+      "value": "$23,296,000,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/27419/000002741926000053/"
+     },
+     {
+      "filing": "10-Q 0000027419-26-000053",
+      "figure": "stockholders_equity",
+      "value": "$18,367,000,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/27419/000002741926000053/"
+     },
+     {
+      "filing": "10-Q 0000027419-26-000053",
+      "figure": "long_term_debt",
+      "value": "$14,187,000,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/27419/000002741926000053/"
+     },
+     {
+      "filing": "10-Q 0000027419-26-000053",
+      "figure": "cash",
+      "value": "$4,464,000,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/27419/000002741926000053/"
+     }
+    ]
+   },
+   "text": "The buyer raised the quantity on SO-4102: now $365,000, was $220,000. Claude reviewed it again; $365,000 is over the desk's no-touch authority of $250,000.",
+   "label": "Released after sign-off"
+  },
+  {
+   "note": true,
+   "text": "Recorded run: 9 of 16 orders (56%) went through with no person (the bar is 50%), 7 went to the credit approver. Claude caught 8 of the 8 red flags code found in 5 buyers' filings, with none extra. Across three runs it made the same call on 15 of 16 orders. Whether the approver agreed is counted as you decide above."
+  }
+ ]
+}

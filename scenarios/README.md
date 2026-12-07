@@ -80,6 +80,7 @@ Useful ones:
 - `until` (optional): the step moves on by itself when this happens. Use it for something the visitor has to do.
 - `hint` (optional): shown while waiting.
 - `prefill` (optional): put text in the message box, e.g. `"hold B0708 vendor never sent this"`.
+- `handoff` (optional): open the hand-over form filled in, e.g. `{ "to": "Jordan", "note": "Please take this account" }`. Pair it with `"until": { "kind": "baton.handed", "by": "me" }`.
 - `open` (optional): open `plan`, `audit` or `room` when the step starts.
 - `next` (optional): the label for Next. The first step's Next also starts the run, so `"Start the run"` reads well.
 

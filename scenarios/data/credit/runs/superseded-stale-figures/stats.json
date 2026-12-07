@@ -1,0 +1,13 @@
+{
+ "orders": 16,
+ "auto": 9,
+ "to_approver": 7,
+ "share": 56,
+ "bar": 50,
+ "flags_in_key": 8,
+ "flagged_buyers": 5,
+ "caught": 8,
+ "extra": 0,
+ "same_across_runs": 16,
+ "checks_passed": "48 of 48"
+}

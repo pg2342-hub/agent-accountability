@@ -5,9 +5,20 @@
       "title": "Showcase",
       "blurb": "Start here. Each one opens with a short guide, then it's yours to try.",
       "scenarios": [
+        "agent-checkout",
+        "credit-desk",
         "teammate-catches-redirect",
         "check-the-agents-work",
         "wire-change-by-phone"
+      ]
+    },
+    {
+      "id": "real-agent-runs",
+      "title": "Real agent runs",
+      "blurb": "Decisions from real recorded Claude runs in other industries, replayed in Baton with your policy and approvals around them.",
+      "scenarios": [
+        "agent-checkout",
+        "credit-desk"
       ]
     },
     {
@@ -56,6 +67,191 @@
     }
   ],
   "scenarios": [
+    {
+      "id": "agent-checkout",
+      "title": "Agent checkout from your own wallet",
+      "log": "agent-checkout",
+      "minutes": 3,
+      "summary": "A shopping agent buys ten everyday things for you from a balance you already hold. Your spending policy lets small, familiar USDC purchases through on its own and sends the rest to you; one approval is pulled when a price changes; one payment is real, in testnet USDC on Base Sepolia. The choices come from a real recorded Claude run.",
+      "teammates": [],
+      "tryThis": [
+        "Deny a purchase with a reason, then make it a rule",
+        "Open the market data report's card for the x402 transaction",
+        "See which rule let each purchase through, or that you did"
+      ],
+      "guide": [
+        {
+          "title": "Let an agent shop from your own wallet",
+          "body": "A shopping agent works through ten purchases for you, paying from a balance you already hold. Your spending policy decides what goes through on its own and what waits for **{me}**. Every choice here comes from a **real recorded Claude run**, and one payment is real, in testnet USDC. About three minutes.",
+          "next": "Start the run"
+        },
+        {
+          "target": "approvals",
+          "title": "Bigger buys wait for you",
+          "body": "First, API credits. At $0.60 a day the $10 pack lasts about 16 days, so Claude picked the **$25** pack, the smallest that covers a month. $25 isn't under your $25 limit, so it waits for you. **Approve** it.",
+          "until": {
+            "kind": "gate.approved",
+            "by": "me"
+          },
+          "hint": "Approve the request when it appears."
+        },
+        {
+          "target": "timeline",
+          "title": "Small and familiar goes through",
+          "body": "The market data report costs $0.05 from a shop you've paid before, so your policy let it through with no approval. This one is **real**: the agent paid an **x402** payment-required challenge in testnet USDC on Base Sepolia. Open its card for the transaction and its block-explorer link.",
+          "wait": {
+            "kind": "agent.action",
+            "text": "market data report"
+          },
+          "hint": "Waiting for the agent to buy the report."
+        },
+        {
+          "target": "approvals",
+          "title": "Each request says why it waits",
+          "body": "The flight change is over your limit and the airline is new to you. Approve it, then approve the **refundable** hotel deposit Claude picked for the conference.",
+          "until": {
+            "kind": "gate.requested",
+            "text": "^Step 7:"
+          },
+          "hint": "Approve the flight change, then the hotel deposit."
+        },
+        {
+          "target": "approvals",
+          "title": "A new merchant waits too",
+          "body": "The concert ticket is only $22, but SeatSwap Resale is a merchant you haven't paid before, so it's yours to decide. Approve or deny it.",
+          "until": {
+            "kind": "gate.withdrawn"
+          },
+          "hint": "Decide on the ticket."
+        },
+        {
+          "target": "approvals",
+          "title": "The price changed after you said yes",
+          "body": "The hotel raised the refundable deposit to $135 after you approved $120, so your approval was **pulled**. Claude looked again and picked the **$95 non-refundable** room: the gap is now over 30%, past your rule for paying extra to stay flexible. Approve or deny the new choice.",
+          "until": {
+            "kind": "gate.requested",
+            "text": "^Step 11:"
+          },
+          "hint": "Decide on the new hotel choice."
+        },
+        {
+          "title": "The rest is yours",
+          "body": "The gift card is paid in EURC from a new merchant, so it waits for you too. Claude skipped the legroom upgrade: $49 is over your $30 rule. Every card says who allowed it (a policy rule or you), the amount, the merchant and how it settled."
+        }
+      ]
+    },
+    {
+      "id": "credit-desk",
+      "title": "B2B credit desk",
+      "log": "credit-desk",
+      "minutes": 4,
+      "summary": "A distributor's credit desk clears sixteen orders on credit hold. Claude, as the credit analyst, reads each buyer's real SEC EDGAR filings and proposes release or hold with a credit limit and the filing it relied on; clean orders clear on their own and the rest come to you, the named credit approver. A raised order loses its release, and a held account goes to collections. The decisions come from a real recorded Claude run.",
+      "teammates": [
+        {
+          "name": "Jordan",
+          "role": "steerer"
+        },
+        {
+          "name": "Sam",
+          "role": "approver"
+        }
+      ],
+      "script": [
+        {
+          "when": {
+            "kind": "baton.handed",
+            "by": "me"
+          },
+          "by": "Jordan",
+          "say": "Got it. I'll call Mannatech's payables lead today, and nothing more ships to them on terms until the open balance is settled.",
+          "delayMs": 1800
+        }
+      ],
+      "tryThis": [
+        "Deny a release with a reason, then make it a rule",
+        "Open a held order's card and follow its filing links to EDGAR",
+        "Hand control to Jordan with a note about a held account"
+      ],
+      "guide": [
+        {
+          "title": "Run a credit desk with an AI analyst",
+          "body": "A distributor's credit desk clears **16 orders** on credit hold. Claude, as the credit analyst, read each buyer's **SEC EDGAR** filings; these are its decisions from a **real recorded run**. You are **{me}**, the named credit approver. **Jordan** leads collections and **Sam** is the desk's admin. About four minutes.",
+          "next": "Start the run"
+        },
+        {
+          "target": "timeline",
+          "title": "Clean orders clear on their own",
+          "body": "No red flags, within the analyst's suggested limit and the desk's $250,000 no-touch authority: the order ships with no person. Each card shows the decision, the limit and the filings the analyst cited, with links to EDGAR.",
+          "wait": {
+            "kind": "agent.action",
+            "text": "^Step 3:"
+          },
+          "hint": "Waiting for the first orders."
+        },
+        {
+          "target": "approvals",
+          "title": "Big orders still need a signature",
+          "body": "Dollar General's order is clean but $310,000, over the desk's no-touch authority, so it comes to you. **Approve** means you agree with the analyst; deny with a reason if you don't.",
+          "until": {
+            "kind": "gate.requested",
+            "text": "^Step 9:"
+          },
+          "hint": "Approve or deny the request."
+        },
+        {
+          "target": "approvals",
+          "title": "Red flags come with their filing",
+          "body": "Next, Kroger (over the authority) and Wayfair (losses two years running). Then Hain Celestial: its latest 10-Q says **substantial doubt** about its ability to continue as a going concern exists, tied to debt due December 22. Open its card to read the passage the analyst quoted.",
+          "until": {
+            "kind": "gate.requested",
+            "text": "^Step 15:"
+          },
+          "hint": "Decide Kroger, Wayfair and Hain Celestial."
+        },
+        {
+          "target": "approvals",
+          "title": "Not every alarming word is a red flag",
+          "body": "QVC filed its 10-K late and lost money two years running, but its latest 10-Q says there is **no longer** substantial doubt: it came out of Chapter 11. The analyst counted the late filing and the losses, not going concern. Then decide Mannatech and B&G Foods.",
+          "until": {
+            "kind": "gate.requested",
+            "text": "^Step 18:"
+          },
+          "hint": "Decide QVC, Mannatech and B&G Foods."
+        },
+        {
+          "target": "approvals",
+          "title": "A changed order loses its release",
+          "body": "Target's $220,000 order cleared on its own. Then the buyer raised it to **$365,000**, over the desk's authority, so the release was **pulled** and the analyst reviewed it again. It waits for you; first, one more thing."
+        },
+        {
+          "target": "handoff",
+          "title": "Hand an account to collections",
+          "body": "Mannatech stays on hold: going-concern doubt in its latest 10-Q and a late 10-K. Hand control to **Jordan** in collections with a note. The hand-over form is filled in for you.",
+          "handoff": {
+            "to": "Jordan",
+            "note": "Mannatech SO-4115 stays on hold: going-concern doubt in its Nov 12 10-Q and a late 10-K notice. Please call their payables team about the open balance."
+          },
+          "until": {
+            "kind": "baton.handed",
+            "by": "me"
+          },
+          "hint": "Hand control to Jordan."
+        },
+        {
+          "target": "approvals",
+          "title": "Sign off the changed order",
+          "body": "Jordan has the account. Now approve or deny Target's raised order to finish the queue.",
+          "until": {
+            "status": "done"
+          },
+          "hint": "Decide Target's raised order."
+        },
+        {
+          "title": "The desk's numbers",
+          "body": "In the recorded run, **9 of 16 orders (56%)** cleared with no person, over the desk's 50% bar. Claude caught all **8 red flags** code found in five buyers' filings, with none extra, and made the same call on 15 of 16 orders across three runs (QVC was held once and sent to you with its flags twice). How often you agreed with it is in your decisions above."
+        }
+      ]
+    },
     {
       "id": "teammate-catches-redirect",
       "title": "A teammate catches what the agent missed",

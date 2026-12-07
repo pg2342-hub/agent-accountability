@@ -19,6 +19,15 @@ Plus **Scenarios**: ready-made weeks grouped into collections (Showcase, bank an
 
 In the demo, everything runs in the browser tab: no server, no model calls, nothing uploaded. Open the room card in the run's header ("3 here") to see who's in the run and take anyone's seat, simulated teammates included. On the live version, the same runs live on Baton's server, and the room card copies an invite link for your team instead.
 
+## Real agent runs
+
+Two scenarios replay decisions from real recorded Claude runs (claude-opus-5-5), in industries beyond bill pay. Each opens with a short guide at its own link, with no sign-in:
+
+- **Agent checkout from your own wallet** ([#/x/agent-checkout](https://pranavgudise.dev/agent-accountability/#/x/agent-checkout)): a shopping agent buys ten everyday things from a balance the person already holds. A spending policy in code lets small, familiar USDC purchases through on its own and sends the rest to the person; one approval is pulled when a price changes. One payment is real: an x402 payment-required challenge paid in testnet USDC on Base Sepolia, against a test endpoint in this repo. The other merchants and prices are illustrative.
+- **B2B credit desk** ([#/x/credit-desk](https://pranavgudise.dev/agent-accountability/#/x/credit-desk)): Claude, as a distributor's credit analyst, reviews sixteen orders on credit hold against each buyer's real SEC EDGAR filings (XBRL company facts, the year's filings, going-concern language) and proposes release or hold with a credit limit and the filing it relied on. Code checks every citation against the pulled data and applies the desk's policy; clean orders clear on their own, the rest go to the named credit approver. A raised order loses its release; a held account goes to collections. Buyers and their figures are real and cited; the distributor and the order amounts are illustrative.
+
+The agents run outside Baton (`scripts/scenarios/`, with their own README) and save logs that Baton replays. Replay logs can now carry richer steps: a card's tool name, arguments and result; `allowed_by` for something a policy rule let through; and `amends` for a change that pulls an earlier approval and asks again.
+
 ## Teams and sign-in (live version)
 
 - **Sign-in** with Google, GitHub or email (Clerk). Names in runs come from the account.
@@ -106,7 +115,8 @@ shared/bridge.ts           Claude Code hooks to a Baton run: live cards, steerin
 shared/rules.ts            corrections that become rules: conditions, matching, suggestions
 shared/projects.ts         projects: grouping runs, run labels
 shared/scenarios.ts        scenarios: the format, matching run events, checking the book
-scenarios/                 the scenario book (scenarios.json) and how to write it
+scenarios/                 the scenario book (scenarios.json), how to write it, and the saved logs it replays (logs/)
+scripts/scenarios/         the agents behind the real-run scenarios, run outside Baton
 src/scenarios.tsx          the scenario pages, starting one, and turning a written guide into tour steps
 src/projects.tsx           the projects sidebar, project page, All runs and the run header's project picker
 shared/persist.ts          saving runs and bringing them back (closing out ones that never finished)

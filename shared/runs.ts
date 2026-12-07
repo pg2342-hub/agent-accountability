@@ -12,7 +12,7 @@ export type RunSpec = (
   | { kind: "tour"; you: string }
   | { kind: "recorded"; caseId: string; you: string; stepMs?: number; scenario?: ScenarioRun }
   | { kind: "week"; week: Week; you: string; stepMs?: number }
-  | { kind: "log"; log: AgentLog; you: string; stepMs?: number }
+  | { kind: "log"; log: AgentLog; you: string; stepMs?: number; scenario?: ScenarioRun }
 ) & { project?: string }; // file the new run under this project
 
 /** What a scenario adds to a recorded run: its own simulated teammates, lines they say when
@@ -53,9 +53,18 @@ export function buildRun(id: string, spec: RunSpec, lib: Library, rules: Rule[] 
 
   if (spec.kind === "log") {
     const s = new Session(id, spec.log.title, spec.log.goal, you);
-    s.context = { kind: "log", steps: spec.log.steps.length };
-    for (const t of teammates(you, [{ name: "Marco", role: "steerer" }, { name: "Dana", role: "approver" }])) s.addSimulated(t.name, t.role);
-    return { session: s, run: () => runLog(s, spec.log, { stepMs: spec.stepMs ?? 1500 }), autostart: true };
+    s.context = { kind: "log", steps: spec.log.steps.length, ...(spec.log.source ? { source: spec.log.source } : {}) };
+    const want = spec.scenario?.teammates ?? [
+      { name: "Marco", role: "steerer" },
+      { name: "Dana", role: "approver" },
+    ];
+    const team = teammates(you, want);
+    for (const t of team) s.addSimulated(t.name, t.role);
+    if (spec.scenario?.script?.length) {
+      const as = new Map(want.map((w, i) => [w.name, team[i].name]));
+      runScript(s, spec.scenario.script.map((l) => ({ ...l, by: as.get(l.by) ?? l.by })), you, team[0]?.name ?? "");
+    }
+    return { session: s, run: () => runLog(s, spec.log, { stepMs: spec.stepMs ?? 1500 }), autostart: !spec.scenario?.hold };
   }
 
   const caseId = spec.kind === "week" ? spec.week.case_id : spec.kind === "tour" ? TOUR_CASE : spec.caseId;

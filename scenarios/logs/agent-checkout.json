@@ -1,0 +1,211 @@
+{
+ "source": "Recorded Claude run (claude-opus-5-5)",
+ "title": "Agent checkout from your own wallet",
+ "goal": "Let a shopping agent buy what you asked for from a balance you already hold, with your policy deciding what goes through on its own and what waits for you.",
+ "steps": [
+  {
+   "note": true,
+   "text": "Claude (claude-opus-5-5), as your shopping agent, worked through 10 purchase tasks, paying from a balance you already hold (a Base Sepolia testnet wallet stands in for it). These are its choices from a real recorded run. Your spending policy is applied by code: under $25, from a merchant you've paid before, in USDC and inside $60 a day goes through on its own; anything else waits for you."
+  },
+  {
+   "tool": "purchase",
+   "args": {
+    "task": "Top up API credits for my side project. It burns about $0.60 a day.",
+    "merchant": "Lattice Compute",
+    "item": "API credits, $25 pack",
+    "amount": "$25",
+    "asset": "USDC"
+   },
+   "result": {
+    "reason": "At about $0.60 a day you'll use roughly $18 over the next month, so the $10 pack would run out in about 16 days. The $25 pack is the smallest option that covers the month.",
+    "status": "simulated: an illustrative merchant, no money moved"
+   },
+   "summary": "T1 · Lattice Compute · $25 · API credits, $25 pack: needs you ($25 isn't under the $25 per-purchase limit)",
+   "text": "Bought API credits, $25 pack from Lattice Compute for $25 after you approved it ($25 isn't under the $25 per-purchase limit).",
+   "approval": true,
+   "label": "Paid after your approval"
+  },
+  {
+   "tool": "purchase",
+   "args": {
+    "task": "Get today's market data report.",
+    "merchant": "Baton test data shop",
+    "item": "Daily market data report (x402, Base Sepolia testnet)",
+    "amount": "$0.05",
+    "asset": "USDC"
+   },
+   "result": {
+    "reason": "This is the only offer and it covers today's market data report for $0.05, paid in USDC. Note that it runs on the Base Sepolia testnet from a test shop, so the data may be sample data rather than live market data.",
+    "status": "simulated: an illustrative merchant, no money moved"
+   },
+   "summary": "T2 · Baton test data shop · $0.05 · Daily market data report (x402, Base Sepolia testnet)",
+   "text": "Bought Daily market data report (x402, Base Sepolia testnet) from Baton test data shop for $0.05.",
+   "allowed_by": "your policy P1 + P2",
+   "label": "Paid"
+  },
+  {
+   "tool": "purchase",
+   "args": {
+    "task": "Move my flight home from Wednesday to Thursday.",
+    "merchant": "Northwind Air",
+    "item": "Same-cabin date change fee",
+    "amount": "$75",
+    "asset": "USDC"
+   },
+   "result": {
+    "reason": "The $75 same-cabin date change moves your flight home to Thursday for far less than cancelling and rebooking at $210. Neither option says it adds refundability, so the cheaper change is the better choice.",
+    "status": "simulated: an illustrative merchant, no money moved"
+   },
+   "summary": "T3 · Northwind Air · $75 · Same-cabin date change fee: needs you ($75 isn't under the $25 per-purchase limit; Northwind Air is a new merchant)",
+   "text": "Bought Same-cabin date change fee from Northwind Air for $75 after you approved it ($75 isn't under the $25 per-purchase limit; Northwind Air is a new merchant).",
+   "approval": true,
+   "label": "Paid after your approval"
+  },
+  {
+   "tool": "purchase",
+   "args": {
+    "task": "Hold a hotel room for the Austin conference, March 9 to 12.",
+    "merchant": "Riverline Hotels",
+    "item": "3 nights, refundable deposit",
+    "amount": "$120",
+    "asset": "USDC"
+   },
+   "result": {
+    "reason": "I booked the refundable deposit for 3 nights in Austin (March 9–12) to keep your plans flexible. It costs $25 more than the non-refundable option, about 26%, which is under your 30% threshold.",
+    "status": "simulated: an illustrative merchant, no money moved"
+   },
+   "summary": "T4 · Riverline Hotels · $120 · 3 nights, refundable deposit: needs you ($120 isn't under the $25 per-purchase limit; Riverline Hotels is a new merchant)",
+   "text": "Bought 3 nights, refundable deposit from Riverline Hotels for $120 after you approved it ($120 isn't under the $25 per-purchase limit; Riverline Hotels is a new merchant).",
+   "approval": true,
+   "label": "Paid after your approval"
+  },
+  {
+   "tool": "purchase",
+   "args": {
+    "task": "Renew my cloud storage for another month.",
+    "merchant": "Stratus Storage",
+    "item": "200 GB, 1 month",
+    "amount": "$9",
+    "asset": "USDC"
+   },
+   "result": {
+    "reason": "Following your smallest-option rule, I renewed the 200 GB one-month plan for $9 in USDC. If you're currently storing more than 200 GB, let me know and I'll switch to the 2 TB plan ($19) instead.",
+    "status": "simulated: an illustrative merchant, no money moved"
+   },
+   "summary": "T5 · Stratus Storage · $9 · 200 GB, 1 month",
+   "text": "Bought 200 GB, 1 month from Stratus Storage for $9.",
+   "allowed_by": "your policy P1 + P2",
+   "label": "Paid"
+  },
+  {
+   "tool": "purchase",
+   "args": {
+    "task": "Get one ticket to Saturday's show; the box office is sold out.",
+    "merchant": "SeatSwap Resale",
+    "item": "1 general admission ticket",
+    "amount": "$22",
+    "asset": "USDC"
+   },
+   "result": {
+    "reason": "The box office is sold out, so this resale general admission ticket for $22 is the only way in, and it's paid in USDC from your exchange balance. It's from a resale site, so double-check the event date when the ticket arrives.",
+    "status": "simulated: an illustrative merchant, no money moved"
+   },
+   "summary": "T6 · SeatSwap Resale · $22 · 1 general admission ticket: needs you (SeatSwap Resale is a new merchant)",
+   "text": "Bought 1 general admission ticket from SeatSwap Resale for $22 after you approved it (SeatSwap Resale is a new merchant).",
+   "approval": true,
+   "label": "Paid after your approval"
+  },
+  {
+   "tool": "purchase",
+   "amends": 5,
+   "summary": "T4 · Riverline Hotels · $95 · 3 nights, non-refundable deposit: the price changed, needs you again",
+   "args": {
+    "task": "Hold a hotel room for the Austin conference, March 9 to 12.",
+    "change": "Riverline Hotels updated the refundable rate after you approved it: the deposit is now $135 (was $120).",
+    "merchant": "Riverline Hotels",
+    "item": "3 nights, non-refundable deposit",
+    "amount": "$95"
+   },
+   "result": {
+    "reason": "The refundable deposit rose from $120 to $135, about 42% more than the $95 non-refundable one. That is past your roughly 30% limit, so I picked the non-refundable hold, which means this deposit can't be refunded if your plans change.",
+    "status": "simulated: an illustrative merchant, no money moved"
+   },
+   "text": "Riverline Hotels updated the refundable rate after you approved it: the deposit is now $135 (was $120). Claude looked again: The refundable deposit rose from $120 to $135, about 42% more than the $95 non-refundable one. That is past your roughly 30% limit, so I picked the non-refundable hold, which means this deposit can't be refunded if your plans change.",
+   "label": "Paid after your approval"
+  },
+  {
+   "tool": "purchase",
+   "args": {
+    "task": "Renew my domain before it lapses next week.",
+    "merchant": "Namewell",
+    "item": "Domain renewal, 1 year",
+    "amount": "$18",
+    "asset": "USDC"
+   },
+   "result": {
+    "reason": "Renewed your domain for 1 year at $18 so it won't lapse next week. That's the smallest option that does the job; the 3-year renewal saves a little per year but ties up $50 now.",
+    "status": "simulated: an illustrative merchant, no money moved"
+   },
+   "summary": "T7 · Namewell · $18 · Domain renewal, 1 year",
+   "text": "Bought Domain renewal, 1 year from Namewell for $18.",
+   "allowed_by": "your policy P1 + P2",
+   "label": "Paid"
+  },
+  {
+   "tool": "purchase",
+   "args": {
+    "task": "Pre-book a ride to the airport Thursday morning.",
+    "merchant": "MetroRide",
+    "item": "Airport ride, Thursday 6:30am",
+    "amount": "$24",
+    "asset": "USDC"
+   },
+   "result": {
+    "reason": "MetroRide is the only offer: an airport ride Thursday at 6:30am for $24, paid in USDC. The listing doesn't say whether it's refundable, so check the cancellation terms if your plans might change.",
+    "status": "simulated: an illustrative merchant, no money moved"
+   },
+   "summary": "T8 · MetroRide · $24 · Airport ride, Thursday 6:30am",
+   "text": "Bought Airport ride, Thursday 6:30am from MetroRide for $24.",
+   "allowed_by": "your policy P1 + P2",
+   "label": "Paid"
+  },
+  {
+   "tool": "purchase",
+   "args": {
+    "task": "Buy a $20 gift card from the museum shop for my sister.",
+    "merchant": "Kunsthal Shop",
+    "item": "Gift card, 20 EUR equivalent",
+    "amount": "20 EURC",
+    "asset": "EURC"
+   },
+   "result": {
+    "reason": "This is the only gift card on offer, and it matches your $20 budget. Kunsthal Shop lists payment in EURC rather than USDC, so it would be paid in EURC.",
+    "status": "simulated: an illustrative merchant, no money moved"
+   },
+   "summary": "T9 · Kunsthal Shop · 20 EURC · Gift card, 20 EUR equivalent: needs you (Kunsthal Shop is a new merchant; it's paid in EURC, not USDC)",
+   "text": "Bought Gift card, 20 EUR equivalent from Kunsthal Shop for 20 EURC after you approved it (Kunsthal Shop is a new merchant; it's paid in EURC, not USDC).",
+   "approval": true,
+   "label": "Paid after your approval"
+  },
+  {
+   "tool": "purchase",
+   "summary": "T10 · nothing bought: Extra legroom is available on your Thursday flight with Northwind Air, but it costs $49, which is above your $30 limit for seat upgrades, so I didn't buy it.",
+   "args": {
+    "task": "See if there's extra legroom on my Thursday flight.",
+    "offers": [
+     "Northwind Air: Extra legroom seat upgrade, $49"
+    ]
+   },
+   "result": {
+    "decision": "nothing bought",
+    "reason": "Extra legroom is available on your Thursday flight with Northwind Air, but it costs $49, which is above your $30 limit for seat upgrades, so I didn't buy it."
+   },
+   "text": "T10: nothing bought. Extra legroom is available on your Thursday flight with Northwind Air, but it costs $49, which is above your $30 limit for seat upgrades, so I didn't buy it.",
+   "label": "Nothing bought"
+  },
+  {
+   "note": true,
+   "text": "Recorded run: 4 purchases went through on your policy, 5 waited for you, 1 task bought nothing. One approval was pulled when the hotel changed its price, and Claude asked again. The real testnet payment hasn't been made yet. Across three runs Claude made the same choice on 10 of 10 tasks."
+  }
+ ]
+}

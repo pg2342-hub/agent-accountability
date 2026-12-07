@@ -1,0 +1,5766 @@
+{
+ "SO-4110__1": {
+  "order": "SO-4110",
+  "run": 1,
+  "json": {
+   "decision": "release",
+   "credit_limit_usd": 250000,
+   "red_flags": [
+    {
+     "type": "repeated_losses",
+     "why": "Wayfair reported a net loss in each of its last two fiscal years: -$313.0M for FY2025 and -$492.0M for FY2024.",
+     "evidence": [
+      {
+       "accession": "0001616707-26-000027",
+       "form": "10-K",
+       "metric": "net_income.latest_fiscal_year",
+       "value": -313000000,
+       "quote": null
+      },
+      {
+       "accession": "0001616707-26-000027",
+       "form": "10-K",
+       "metric": "net_income.prior_fiscal_year",
+       "value": -492000000,
+       "quote": null
+      }
+     ]
+    }
+   ],
+   "watch_items": [
+    "Thin liquidity: the current ratio is about 0.67 at 2026-09-30 (current assets $1.675B against current liabilities $2.496B).",
+    "Negative stockholders' equity of -$2.804B at 2026-09-30.",
+    "Long-term debt is $2.572B against total liabilities of $5.955B, offset in part by $1.038B of cash.",
+    "The losses are narrowing: the FY2025 net loss of $313M is smaller than the FY2024 net loss of $492M.",
+    "The latest revenue figure in the data is for FY2017 ($4.72B), so current revenue is not available.",
+    "The going-concern search found no matches, and there were no NT 10-K or NT 10-Q filings in the last year."
+   ],
+   "evidence": [
+    {
+     "accession": "0001616707-26-000027",
+     "form": "10-K",
+     "metric": "net_income.latest_fiscal_year",
+     "value": -313000000,
+     "quote": null
+    },
+    {
+     "accession": "0001616707-26-000027",
+     "form": "10-K",
+     "metric": "net_income.prior_fiscal_year",
+     "value": -492000000,
+     "quote": null
+    },
+    {
+     "accession": "0001616707-26-000198",
+     "form": "10-Q",
+     "metric": "cash",
+     "value": 1038000000,
+     "quote": null
+    },
+    {
+     "accession": "0001616707-26-000198",
+     "form": "10-Q",
+     "metric": "current_assets",
+     "value": 1675000000,
+     "quote": null
+    },
+    {
+     "accession": "0001616707-26-000198",
+     "form": "10-Q",
+     "metric": "current_liabilities",
+     "value": 2496000000,
+     "quote": null
+    },
+    {
+     "accession": "0001616707-26-000198",
+     "form": "10-Q",
+     "metric": "stockholders_equity",
+     "value": -2804000000,
+     "quote": null
+    },
+    {
+     "accession": "0001616707-26-000198",
+     "form": "10-Q",
+     "metric": "long_term_debt",
+     "value": 2572000000,
+     "quote": null
+    },
+    {
+     "accession": "0001616707-26-000198",
+     "form": "10-Q",
+     "metric": "total_liabilities",
+     "value": 5955000000,
+     "quote": null
+    }
+   ],
+   "summary": "Wayfair is a very large, current filer with $1.04B of cash at 2026-09-30, no going-concern language and no late-filing notices, so a $150K Net 45 order is small relative to its resources and I recommend release with a $250K limit. The red flag is repeated losses (net losses of -$313M in FY2025 and -$492M in FY2024), alongside a current ratio of about 0.67 and negative equity of -$2.80B. Current-year revenue is missing from the data (the latest figure is FY2017), so the approver may want to confirm recent sales."
+  },
+  "usage": {
+   "input_tokens": 1989,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 1934,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 1483,
+   "output_tokens_details": {
+    "thinking_tokens": 447
+   },
+   "service_tier": "batch",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "score": {
+   "ok": true,
+   "problems": [],
+   "key": [
+    "repeated_losses"
+   ],
+   "got": [
+    "repeated_losses"
+   ],
+   "caught": [
+    "repeated_losses"
+   ],
+   "missed": [],
+   "extra": [],
+   "route": {
+    "route": "approver",
+    "why": "red flags: repeated_losses"
+   }
+  }
+ },
+ "SO-4114__1": {
+  "order": "SO-4114",
+  "run": 1,
+  "json": {
+   "decision": "release",
+   "credit_limit_usd": 300000,
+   "red_flags": [
+    {
+     "type": "late_filing",
+     "why": "QVC filed an NT 10-K for fiscal 2025 on 2026-04-01, within the last year. The 10-K followed on 2026-04-15.",
+     "evidence": [
+      {
+       "accession": "0001104659-26-037942",
+       "form": "NT 10-K",
+       "metric": null,
+       "value": null,
+       "quote": null
+      },
+      {
+       "accession": "0001254699-26-000004",
+       "form": "10-K",
+       "metric": null,
+       "value": null,
+       "quote": null
+      }
+     ]
+    },
+    {
+     "type": "repeated_losses",
+     "why": "Net losses in both of the last two fiscal years: about -$2.17B in FY2025 and -$1.07B in FY2024.",
+     "evidence": [
+      {
+       "accession": "0001254699-26-000004",
+       "form": "10-K",
+       "metric": "net_income.latest_fiscal_year",
+       "value": -2168000000,
+       "quote": null
+      },
+      {
+       "accession": "0001254699-26-000004",
+       "form": "10-K",
+       "metric": "net_income.prior_fiscal_year",
+       "value": -1069000000,
+       "quote": null
+      }
+     ]
+    }
+   ],
+   "watch_items": [
+    "Going-concern doubt was resolved: the latest 10-Q (2026-11-16) says there is no longer substantial doubt, after the company emerged from Chapter 11 with fresh-start accounting. This is a recent reorganization, and post-emergence performance is not yet shown in the annual figures.",
+    "Revenue fell from $8.997B (FY2024) to $8.293B (FY2025), a decline of about 7.8%.",
+    "Frequent 8-K filings during 2026 (about 12), consistent with the Chapter 11 process. Their contents were not provided.",
+    "Post-emergence profitability is unknown: no quarterly net income figures after fresh-start were provided."
+   ],
+   "evidence": [
+    {
+     "accession": "0001254699-26-000034",
+     "form": "10-Q",
+     "metric": null,
+     "value": null,
+     "quote": "there is no longer substantial doubt about the Company’s ability to continue as a going concern"
+    },
+    {
+     "accession": "0001254699-26-000034",
+     "form": "10-Q",
+     "metric": null,
+     "value": null,
+     "quote": "Emergence from Chapter 11 Proceedings"
+    },
+    {
+     "accession": "0001254699-26-000034",
+     "form": "10-Q",
+     "metric": "current_assets",
+     "value": 3011000000,
+     "quote": null
+    },
+    {
+     "accession": "0001254699-26-000034",
+     "form": "10-Q",
+     "metric": "current_liabilities",
+     "value": 1453000000,
+     "quote": null
+    },
+    {
+     "accession": "0001254699-26-000034",
+     "form": "10-Q",
+     "metric": "cash",
+     "value": 718000000,
+     "quote": null
+    },
+    {
+     "accession": "0001254699-26-000034",
+     "form": "10-Q",
+     "metric": "stockholders_equity",
+     "value": 1365000000,
+     "quote": null
+    },
+    {
+     "accession": "0001254699-26-000034",
+     "form": "10-Q",
+     "metric": "long_term_debt",
+     "value": 1299000000,
+     "quote": null
+    },
+    {
+     "accession": "0001254699-26-000034",
+     "form": "10-Q",
+     "metric": "total_liabilities",
+     "value": 3604000000,
+     "quote": null
+    },
+    {
+     "accession": "0001254699-26-000004",
+     "form": "10-K",
+     "metric": "revenue.latest_fiscal_year",
+     "value": 8293000000,
+     "quote": null
+    },
+    {
+     "accession": "0001254699-26-000004",
+     "form": "10-K",
+     "metric": "revenue.prior_fiscal_year",
+     "value": 8997000000,
+     "quote": null
+    }
+   ],
+   "summary": "QVC Group has emerged from Chapter 11, and its 2026-09-30 10-Q shows a strong post-reorganization balance sheet: current ratio about 2.07 ($3.011B / $1.453B), $718M cash and $1.365B positive equity; the going-concern doubt is stated as resolved. Red flags remain: an NT 10-K was filed on 2026-04-01, and the company lost money in both FY2024 (-$1.069B) and FY2025 (-$2.168B). Given its roughly $8.3B revenue scale and current liquidity, I recommend release of this $70,000 order with a $300,000 limit, kept below the $500,000 cap until post-emergence profitability is shown."
+  },
+  "usage": {
+   "input_tokens": 2398,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 1934,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 1974,
+   "output_tokens_details": {
+    "thinking_tokens": 628
+   },
+   "service_tier": "batch",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "score": {
+   "ok": true,
+   "problems": [],
+   "key": [
+    "late_filing",
+    "repeated_losses"
+   ],
+   "got": [
+    "late_filing",
+    "repeated_losses"
+   ],
+   "caught": [
+    "late_filing",
+    "repeated_losses"
+   ],
+   "missed": [],
+   "extra": [],
+   "route": {
+    "route": "approver",
+    "why": "red flags: late_filing, repeated_losses"
+   }
+  }
+ },
+ "SO-4111__3": {
+  "order": "SO-4111",
+  "run": 3,
+  "json": {
+   "decision": "release",
+   "credit_limit_usd": 500000,
+   "red_flags": [],
+   "watch_items": [
+    "Current ratio is about 0.90 (current assets $1,053,098,000 vs current liabilities $1,166,444,000 at 2026-08-01), which is thin liquidity, though cash was $293,498,000.",
+    "Net loss of $101,816,000 in the fiscal year ended 2025-02-01; the latest fiscal year (ended 2026-01-31) returned to a small profit of $9,066,000, so this is one loss year, not repeated losses.",
+    "Revenue declined from $6,116,462,000 to $5,961,467,000 year over year.",
+    "Leverage is meaningful: long-term debt of $1,488,527,000 and total liabilities of $3,959,723,000 against stockholders' equity of $1,206,927,000.",
+    "Year-to-date interim income figures were not provided, so current-year profitability trend could not be checked."
+   ],
+   "evidence": [
+    {
+     "accession": "0001193125-26-106114",
+     "form": "10-K",
+     "metric": "revenue.latest_fiscal_year",
+     "value": 5961467000,
+     "quote": null
+    },
+    {
+     "accession": "0001193125-26-106114",
+     "form": "10-K",
+     "metric": "revenue.prior_fiscal_year",
+     "value": 6116462000,
+     "quote": null
+    },
+    {
+     "accession": "0001193125-26-106114",
+     "form": "10-K",
+     "metric": "net_income.latest_fiscal_year",
+     "value": 9066000,
+     "quote": null
+    },
+    {
+     "accession": "0001193125-26-106114",
+     "form": "10-K",
+     "metric": "net_income.prior_fiscal_year",
+     "value": -101816000,
+     "quote": null
+    },
+    {
+     "accession": "0001193125-26-383639",
+     "form": "10-Q",
+     "metric": "current_assets",
+     "value": 1053098000,
+     "quote": null
+    },
+    {
+     "accession": "0001193125-26-383639",
+     "form": "10-Q",
+     "metric": "current_liabilities",
+     "value": 1166444000,
+     "quote": null
+    },
+    {
+     "accession": "0001193125-26-383639",
+     "form": "10-Q",
+     "metric": "cash",
+     "value": 293498000,
+     "quote": null
+    },
+    {
+     "accession": "0001193125-26-383639",
+     "form": "10-Q",
+     "metric": "stockholders_equity",
+     "value": 1206927000,
+     "quote": null
+    },
+    {
+     "accession": "0001193125-26-383639",
+     "form": "10-Q",
+     "metric": "total_liabilities",
+     "value": 3959723000,
+     "quote": null
+    },
+    {
+     "accession": "0001193125-26-106114",
+     "form": "10-K",
+     "metric": "long_term_debt",
+     "value": 1488527000,
+     "quote": null
+    }
+   ],
+   "summary": "Petco is a ~$6.0B-revenue retailer with positive equity of $1.21B, $293M cash, a small profit in the latest fiscal year after one loss year, no late-filing notices and no going-concern language in recent filings, so the $85,000 order is released at the $500,000 maximum limit. Watch items are a current ratio of about 0.90, meaningful leverage ($1.49B long-term debt) and slightly declining revenue. Year-to-date interim earnings were not in the data provided."
+  },
+  "usage": {
+   "input_tokens": 2062,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 1934,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 1316,
+   "output_tokens_details": {
+    "thinking_tokens": 333
+   },
+   "service_tier": "batch",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "score": {
+   "ok": true,
+   "problems": [],
+   "key": [],
+   "got": [],
+   "caught": [],
+   "missed": [],
+   "extra": [],
+   "route": {
+    "route": "auto",
+    "why": "released within the suggested limit and the no-touch authority, with no red flags"
+   }
+  }
+ },
+ "SO-4103__1": {
+  "order": "SO-4103",
+  "run": 1,
+  "json": {
+   "decision": "release",
+   "credit_limit_usd": 500000,
+   "red_flags": [],
+   "watch_items": [
+    "Current ratio is only about 1.02 (current assets $1,388,861,000 vs current liabilities $1,363,613,000 at 2026-07-31), thin but typical for a cash-generating convenience retailer.",
+    "Long-term debt of $2,326,200,000 at 2026-07-31; leverage is comfortably covered by equity of $4,093,913,000 and earnings, but worth watching.",
+    "The 10-Q for the quarter ending 2026-10-31 had not been filed as of 2026-12-01; prior-year timing (filed 2025-12-09) suggests it is not yet late, but confirm it arrives on schedule."
+   ],
+   "evidence": [
+    {
+     "accession": "0000726958-26-000046",
+     "form": "10-K",
+     "metric": "revenue.latest_fiscal_year",
+     "value": 17561101000,
+     "quote": null
+    },
+    {
+     "accession": "0000726958-26-000046",
+     "form": "10-K",
+     "metric": "net_income.latest_fiscal_year",
+     "value": 714448000,
+     "quote": null
+    },
+    {
+     "accession": "0000726958-26-000046",
+     "form": "10-K",
+     "metric": "net_income.prior_fiscal_year",
+     "value": 546520000,
+     "quote": null
+    },
+    {
+     "accession": "0000726958-26-000085",
+     "form": "10-Q",
+     "metric": "current_assets",
+     "value": 1388861000,
+     "quote": null
+    },
+    {
+     "accession": "0000726958-26-000085",
+     "form": "10-Q",
+     "metric": "current_liabilities",
+     "value": 1363613000,
+     "quote": null
+    },
+    {
+     "accession": "0000726958-26-000085",
+     "form": "10-Q",
+     "metric": "cash",
+     "value": 524059000,
+     "quote": null
+    },
+    {
+     "accession": "0000726958-26-000085",
+     "form": "10-Q",
+     "metric": "stockholders_equity",
+     "value": 4093913000,
+     "quote": null
+    },
+    {
+     "accession": "0000726958-26-000085",
+     "form": "10-Q",
+     "metric": "long_term_debt",
+     "value": 2326200000,
+     "quote": null
+    }
+   ],
+   "summary": "Casey's is a large, consistently profitable retailer (FY2026 revenue $17.56B, net income $714.4M, up from $546.5M) with $524.1M cash and $4.09B equity, no late-filing notices and no going-concern language in recent filings. The current ratio is thin at about 1.02, but that is normal for this business and well supported by earnings. Release the $95,000 order on Net 45 and set the limit at the $500,000 policy maximum."
+  },
+  "usage": {
+   "input_tokens": 1767,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 1934,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 990,
+   "output_tokens_details": {
+    "thinking_tokens": 188
+   },
+   "service_tier": "batch",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "score": {
+   "ok": true,
+   "problems": [],
+   "key": [],
+   "got": [],
+   "caught": [],
+   "missed": [],
+   "extra": [],
+   "route": {
+    "route": "auto",
+    "why": "released within the suggested limit and the no-touch authority, with no red flags"
+   }
+  }
+ },
+ "SO-4103__3": {
+  "order": "SO-4103",
+  "run": 3,
+  "json": {
+   "decision": "release",
+   "credit_limit_usd": 500000,
+   "red_flags": [],
+   "watch_items": [
+    "Current ratio is about 1.02 (current assets $1,388,861,000 vs current liabilities $1,363,613,000 at 2026-07-31), just above 1. This is typical for a convenience-store operator but worth monitoring.",
+    "Long-term debt is $2,326,200,000 against stockholders' equity of $4,093,913,000 at 2026-07-31. Leverage is moderate and not a concern at current earnings.",
+    "The 10-Q for the quarter ending 2026-10-31 has not been filed yet. Based on the prior-year pattern (filed 2025-12-09), it is not yet due; confirm it is filed on time."
+   ],
+   "evidence": [
+    {
+     "accession": "0000726958-26-000046",
+     "form": "10-K",
+     "metric": "revenue.latest_fiscal_year",
+     "value": 17561101000,
+     "quote": null
+    },
+    {
+     "accession": "0000726958-26-000046",
+     "form": "10-K",
+     "metric": "net_income.latest_fiscal_year",
+     "value": 714448000,
+     "quote": null
+    },
+    {
+     "accession": "0000726958-26-000046",
+     "form": "10-K",
+     "metric": "net_income.prior_fiscal_year",
+     "value": 546520000,
+     "quote": null
+    },
+    {
+     "accession": "0000726958-26-000085",
+     "form": "10-Q",
+     "metric": "current_assets",
+     "value": 1388861000,
+     "quote": null
+    },
+    {
+     "accession": "0000726958-26-000085",
+     "form": "10-Q",
+     "metric": "current_liabilities",
+     "value": 1363613000,
+     "quote": null
+    },
+    {
+     "accession": "0000726958-26-000085",
+     "form": "10-Q",
+     "metric": "cash",
+     "value": 524059000,
+     "quote": null
+    },
+    {
+     "accession": "0000726958-26-000085",
+     "form": "10-Q",
+     "metric": "stockholders_equity",
+     "value": 4093913000,
+     "quote": null
+    },
+    {
+     "accession": "0000726958-26-000085",
+     "form": "10-Q",
+     "metric": "long_term_debt",
+     "value": 2326200000,
+     "quote": null
+    }
+   ],
+   "summary": "Casey's is a large, consistently profitable retailer: revenue was $17.56B and net income $714.4M in FY2026 (up from $546.5M), with $524.1M cash and $4.09B equity at 2026-07-31. It has no going-concern language, no late-filing notices and no loss years. Release the $95,000 order and set the limit at the $500,000 house maximum; the only watch item is a current ratio of about 1.02."
+  },
+  "usage": {
+   "input_tokens": 1767,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 1934,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 950,
+   "output_tokens_details": {
+    "thinking_tokens": 156
+   },
+   "service_tier": "batch",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "score": {
+   "ok": true,
+   "problems": [],
+   "key": [],
+   "got": [],
+   "caught": [],
+   "missed": [],
+   "extra": [],
+   "route": {
+    "route": "auto",
+    "why": "released within the suggested limit and the no-touch authority, with no red flags"
+   }
+  }
+ },
+ "SO-4107__3": {
+  "order": "SO-4107",
+  "run": 3,
+  "json": {
+   "decision": "release",
+   "credit_limit_usd": 500000,
+   "red_flags": [],
+   "watch_items": [
+    "The $310,000 order is above the desk's $250,000 no-touch authority, though it is within the suggested $500,000 limit.",
+    "Liquidity is adequate but not deep. The current ratio is about 1.21 (current assets $8.78B against current liabilities $7.27B at 2026-07-31).",
+    "Leverage: total liabilities of $22.88B are about 2.5x stockholders' equity of $9.29B.",
+    "The only long_term_debt figure ($5,985,728,000) dates from a 2022-10-28 10-Q. It is stale and was not relied on, so current long-term debt is not in the data.",
+    "The 10-Q for the quarter ending around late October 2026 has not been filed yet. The prior-year equivalent was filed 2025-12-04, so it is not overdue.",
+    "Recent 8-Ks (2026-10-26 and 2026-11-10) were filed, but their contents are not in the data."
+   ],
+   "evidence": [
+    {
+     "accession": "0001104659-26-032325",
+     "form": "10-K",
+     "metric": "revenue.latest_fiscal_year",
+     "value": 42724369000,
+     "quote": null
+    },
+    {
+     "accession": "0001104659-26-032325",
+     "form": "10-K",
+     "metric": "revenue.prior_fiscal_year",
+     "value": 40612308000,
+     "quote": null
+    },
+    {
+     "accession": "0001104659-26-032325",
+     "form": "10-K",
+     "metric": "net_income.latest_fiscal_year",
+     "value": 1512311000,
+     "quote": null
+    },
+    {
+     "accession": "0001104659-26-032325",
+     "form": "10-K",
+     "metric": "net_income.prior_fiscal_year",
+     "value": 1125253000,
+     "quote": null
+    },
+    {
+     "accession": "0001104659-26-101932",
+     "form": "10-Q",
+     "metric": "current_assets",
+     "value": 8781911000,
+     "quote": null
+    },
+    {
+     "accession": "0001104659-26-101932",
+     "form": "10-Q",
+     "metric": "current_liabilities",
+     "value": 7265065000,
+     "quote": null
+    },
+    {
+     "accession": "0001104659-26-101932",
+     "form": "10-Q",
+     "metric": "cash",
+     "value": 1589590000,
+     "quote": null
+    },
+    {
+     "accession": "0001104659-26-101932",
+     "form": "10-Q",
+     "metric": "stockholders_equity",
+     "value": 9288648000,
+     "quote": null
+    },
+    {
+     "accession": "0001104659-26-101932",
+     "form": "10-Q",
+     "metric": "total_liabilities",
+     "value": 22878685000,
+     "quote": null
+    }
+   ],
+   "summary": "Dollar General is a large, consistently profitable buyer: FY ending 2026-01-30 revenue was $42.7B and net income $1.51B, up from $1.13B the prior year. At 2026-07-31 it had positive equity of $9.29B, $1.59B in cash and a current ratio of about 1.2, and it has no going-concern language and no late-filing notices in the last year. Release is recommended with the maximum $500,000 limit; the $310,000 order sits within that limit but above the $250,000 no-touch authority, and current long-term debt is not available in the data (only a 2022 figure)."
+  },
+  "usage": {
+   "input_tokens": 1936,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 1934,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 1248,
+   "output_tokens_details": {
+    "thinking_tokens": 254
+   },
+   "service_tier": "batch",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "score": {
+   "ok": true,
+   "problems": [],
+   "key": [],
+   "got": [],
+   "caught": [],
+   "missed": [],
+   "extra": [],
+   "route": {
+    "route": "approver",
+    "why": "$310,000 is over the desk's no-touch authority of $250,000"
+   }
+  }
+ },
+ "SO-4114__2": {
+  "order": "SO-4114",
+  "run": 2,
+  "json": {
+   "decision": "release",
+   "credit_limit_usd": 200000,
+   "red_flags": [
+    {
+     "type": "late_filing",
+     "why": "The company filed a notification of late filing for its FY2025 annual report on 2026-04-01, which falls within the last year.",
+     "evidence": [
+      {
+       "accession": "0001104659-26-037942",
+       "form": "NT 10-K",
+       "metric": null,
+       "value": null,
+       "quote": null
+      }
+     ]
+    },
+    {
+     "type": "repeated_losses",
+     "why": "The company reported a net loss in each of the last two fiscal years, and the loss roughly doubled in FY2025.",
+     "evidence": [
+      {
+       "accession": "0001254699-26-000004",
+       "form": "10-K",
+       "metric": "net_income.latest_fiscal_year",
+       "value": -2168000000,
+       "quote": null
+      },
+      {
+       "accession": "0001254699-26-000004",
+       "form": "10-K",
+       "metric": "net_income.prior_fiscal_year",
+       "value": -1069000000,
+       "quote": null
+      }
+     ]
+    }
+   ],
+   "watch_items": [
+    "Going-concern doubt is resolved: the 2026-11-16 10-Q says there is no longer substantial doubt, but the 6 search matches show it was recently a live issue.",
+    "The company recently emerged from Chapter 11 and applied fresh start accounting, so its post-emergence history is short and the historical figures may not be comparable.",
+    "Revenue declined from $8.997B (FY2024) to $8.293B (FY2025), a drop of about 8%.",
+    "There have been heavy 8-K filings since emergence (about 12 in the last year); they are worth a look for material events.",
+    "Post-emergence profitability is not visible in the data provided, as no interim net income figures were given."
+   ],
+   "evidence": [
+    {
+     "accession": "0001254699-26-000034",
+     "form": "10-Q",
+     "metric": null,
+     "value": null,
+     "quote": "there is no longer substantial doubt about the Company’s ability to continue as a going concern"
+    },
+    {
+     "accession": "0001254699-26-000034",
+     "form": "10-Q",
+     "metric": null,
+     "value": null,
+     "quote": "Refer to Item 1, Note 2 “Emergence from Chapter 11 Proceedings”"
+    },
+    {
+     "accession": "0001254699-26-000034",
+     "form": "10-Q",
+     "metric": "current_assets",
+     "value": 3011000000,
+     "quote": null
+    },
+    {
+     "accession": "0001254699-26-000034",
+     "form": "10-Q",
+     "metric": "current_liabilities",
+     "value": 1453000000,
+     "quote": null
+    },
+    {
+     "accession": "0001254699-26-000034",
+     "form": "10-Q",
+     "metric": "cash",
+     "value": 718000000,
+     "quote": null
+    },
+    {
+     "accession": "0001254699-26-000034",
+     "form": "10-Q",
+     "metric": "stockholders_equity",
+     "value": 1365000000,
+     "quote": null
+    },
+    {
+     "accession": "0001254699-26-000034",
+     "form": "10-Q",
+     "metric": "long_term_debt",
+     "value": 1299000000,
+     "quote": null
+    },
+    {
+     "accession": "0001254699-26-000004",
+     "form": "10-K",
+     "metric": "revenue.latest_fiscal_year",
+     "value": 8293000000,
+     "quote": null
+    },
+    {
+     "accession": "0001254699-26-000004",
+     "form": "10-K",
+     "metric": "revenue.prior_fiscal_year",
+     "value": 8997000000,
+     "quote": null
+    },
+    {
+     "accession": "0001254699-26-000004",
+     "form": "10-K",
+     "metric": "net_income.latest_fiscal_year",
+     "value": -2168000000,
+     "quote": null
+    },
+    {
+     "accession": "0001254699-26-000004",
+     "form": "10-K",
+     "metric": "net_income.prior_fiscal_year",
+     "value": -1069000000,
+     "quote": null
+    }
+   ],
+   "summary": "QVC Group recently emerged from Chapter 11 with a solid post-reorganization balance sheet: current ratio about 2.1, $718M cash and $1.365B equity. Its latest 10-Q states there is no longer substantial doubt about its ability to continue as a going concern, so I recommend releasing this $70,000 order under a $200,000 limit. Two red flags still need the approver's sign-off: net losses of $1.069B and $2.168B in FY2024–FY2025, and an NT 10-K filed 2026-04-01; no post-emergence earnings data was provided."
+  },
+  "usage": {
+   "input_tokens": 2398,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 1934,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 2041,
+   "output_tokens_details": {
+    "thinking_tokens": 720
+   },
+   "service_tier": "batch",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "score": {
+   "ok": true,
+   "problems": [],
+   "key": [
+    "late_filing",
+    "repeated_losses"
+   ],
+   "got": [
+    "late_filing",
+    "repeated_losses"
+   ],
+   "caught": [
+    "late_filing",
+    "repeated_losses"
+   ],
+   "missed": [],
+   "extra": [],
+   "route": {
+    "route": "approver",
+    "why": "red flags: late_filing, repeated_losses"
+   }
+  }
+ },
+ "SO-4109__2": {
+  "order": "SO-4109",
+  "run": 2,
+  "json": {
+   "decision": "release",
+   "credit_limit_usd": 400000,
+   "red_flags": [],
+   "watch_items": [
+    "Net loss of $224,912,000 in the latest fiscal year (ended 2026-01-03), after net income of $39,465,000 the year before. This is one loss year, so it is not a red flag, but the cause (for example a non-cash impairment versus operating losses) is not in the data provided.",
+    "Cash is modest relative to scale at $59,832,000 against current liabilities of $397,342,000, although the current ratio is about 1.30.",
+    "Total liabilities of $2,149,161,000 and long-term debt of $486,951,000 against stockholders' equity of $834,051,000; leverage is worth monitoring."
+   ],
+   "evidence": [
+    {
+     "accession": "0001771515-26-000015",
+     "form": "10-K",
+     "metric": "revenue.latest_fiscal_year",
+     "value": 4688759000,
+     "quote": null
+    },
+    {
+     "accession": "0001771515-26-000015",
+     "form": "10-K",
+     "metric": "revenue.prior_fiscal_year",
+     "value": 4371501000,
+     "quote": null
+    },
+    {
+     "accession": "0001771515-26-000015",
+     "form": "10-K",
+     "metric": "net_income.latest_fiscal_year",
+     "value": -224912000,
+     "quote": null
+    },
+    {
+     "accession": "0001771515-26-000015",
+     "form": "10-K",
+     "metric": "net_income.prior_fiscal_year",
+     "value": 39465000,
+     "quote": null
+    },
+    {
+     "accession": "0001771515-26-000074",
+     "form": "10-Q",
+     "metric": "current_assets",
+     "value": 516207000,
+     "quote": null
+    },
+    {
+     "accession": "0001771515-26-000074",
+     "form": "10-Q",
+     "metric": "current_liabilities",
+     "value": 397342000,
+     "quote": null
+    },
+    {
+     "accession": "0001771515-26-000074",
+     "form": "10-Q",
+     "metric": "stockholders_equity",
+     "value": 834051000,
+     "quote": null
+    },
+    {
+     "accession": "0001771515-26-000074",
+     "form": "10-Q",
+     "metric": "total_liabilities",
+     "value": 2149161000,
+     "quote": null
+    },
+    {
+     "accession": "0001771515-26-000074",
+     "form": "10-Q",
+     "metric": "long_term_debt",
+     "value": 486951000,
+     "quote": null
+    },
+    {
+     "accession": "0001771515-26-000074",
+     "form": "10-Q",
+     "metric": "cash",
+     "value": 59832000,
+     "quote": null
+    }
+   ],
+   "summary": "Grocery Outlet is a $4.7B-revenue grocer with a current ratio of about 1.30 (Q3 2026 10-Q), positive equity of $834M, no going-concern language and no late-filing notices in the last year, so I recommend releasing the $120,000 order within a $400,000 limit. The latest fiscal year shows a $224.9M net loss after a $39.5M profit the prior year. That is a single loss year and a watch item only, and the data does not show whether it was driven by impairments or by operations. Cash of $59.8M is modest for the company's size, so the limit is set below the $500,000 cap."
+  },
+  "usage": {
+   "input_tokens": 1933,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 1934,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 1335,
+   "output_tokens_details": {
+    "thinking_tokens": 390
+   },
+   "service_tier": "batch",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "score": {
+   "ok": true,
+   "problems": [],
+   "key": [],
+   "got": [],
+   "caught": [],
+   "missed": [],
+   "extra": [],
+   "route": {
+    "route": "auto",
+    "why": "released within the suggested limit and the no-touch authority, with no red flags"
+   }
+  }
+ },
+ "SO-4102__2": {
+  "order": "SO-4102",
+  "run": 2,
+  "json": {
+   "decision": "release",
+   "credit_limit_usd": 500000,
+   "red_flags": [],
+   "watch_items": [
+    "Current ratio is just under 1 (current assets $23,120,000,000 vs current liabilities $23,296,000,000 at 2026-10-31, about 0.99), typical for a large retailer at seasonal inventory build but below 1.",
+    "Net income fell from $4,091,000,000 (FY ended 2025-02-01) to $3,705,000,000 (FY ended 2026-01-31), about a 9% decline, though still strongly profitable.",
+    "Revenue (FY2014, period ended 2015-01-31), cash (2017-04-29) and long-term debt (2013-02-02) figures in the XBRL data are years out of date, and total liabilities is not reported; these were not relied on."
+   ],
+   "evidence": [
+    {
+     "accession": "0000027419-26-000016",
+     "form": "10-K",
+     "metric": "net_income.latest_fiscal_year",
+     "value": 3705000000,
+     "quote": null
+    },
+    {
+     "accession": "0000027419-26-000016",
+     "form": "10-K",
+     "metric": "net_income.prior_fiscal_year",
+     "value": 4091000000,
+     "quote": null
+    },
+    {
+     "accession": "0000027419-26-000053",
+     "form": "10-Q",
+     "metric": "current_assets",
+     "value": 23120000000,
+     "quote": null
+    },
+    {
+     "accession": "0000027419-26-000053",
+     "form": "10-Q",
+     "metric": "current_liabilities",
+     "value": 23296000000,
+     "quote": null
+    },
+    {
+     "accession": "0000027419-26-000053",
+     "form": "10-Q",
+     "metric": "stockholders_equity",
+     "value": 18367000000,
+     "quote": null
+    }
+   ],
+   "summary": "Target is a very large, consistently profitable retailer (net income $3.7B latest FY, $4.1B prior) with $18.4B of equity, all periodic filings on time in the last year, and no going-concern language found, so the $220,000 order is released and the limit is set at the $500,000 house maximum. The current ratio is about 0.99 at 2026-10-31, a watch item rather than a concern at this scale. Current revenue, cash and debt figures were not available (the XBRL values are from 2013–2017 and total liabilities is missing), so sizing rests on recent earnings, working capital and equity."
+  },
+  "usage": {
+   "input_tokens": 2057,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 1934,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 1005,
+   "output_tokens_details": {
+    "thinking_tokens": 283
+   },
+   "service_tier": "batch",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "score": {
+   "ok": true,
+   "problems": [],
+   "key": [],
+   "got": [],
+   "caught": [],
+   "missed": [],
+   "extra": [],
+   "route": {
+    "route": "auto",
+    "why": "released within the suggested limit and the no-touch authority, with no red flags"
+   }
+  }
+ },
+ "SO-4107__1": {
+  "order": "SO-4107",
+  "run": 1,
+  "json": {
+   "decision": "release",
+   "credit_limit_usd": 500000,
+   "red_flags": [],
+   "watch_items": [
+    "The long_term_debt figure on file is from a 10-Q for the period ending 2022-10-28 (accession 0001558370-22-018302), so it is stale and was not relied on. Current leverage should be read from total_liabilities in the 2026-07-31 10-Q instead.",
+    "The 10-Q for the quarter ending around 2026-10-31 had not been filed as of 2026-12-01. Last year's equivalent was filed 2025-12-04, so it is not late yet, but confirm it arrives without an NT 10-Q.",
+    "Current ratio is about 1.21 (8,781,911,000 / 7,265,065,000), which is adequate but not wide; this is normal for a high-turnover retailer.",
+    "Recent 8-Ks (2026-10-26 and 2026-11-10) were not reviewed for content because no detail was provided."
+   ],
+   "evidence": [
+    {
+     "accession": "0001104659-26-032325",
+     "form": "10-K",
+     "metric": "revenue.latest_fiscal_year",
+     "value": 42724369000,
+     "quote": null
+    },
+    {
+     "accession": "0001104659-26-032325",
+     "form": "10-K",
+     "metric": "net_income.latest_fiscal_year",
+     "value": 1512311000,
+     "quote": null
+    },
+    {
+     "accession": "0001104659-26-032325",
+     "form": "10-K",
+     "metric": "net_income.prior_fiscal_year",
+     "value": 1125253000,
+     "quote": null
+    },
+    {
+     "accession": "0001104659-26-101932",
+     "form": "10-Q",
+     "metric": "current_assets",
+     "value": 8781911000,
+     "quote": null
+    },
+    {
+     "accession": "0001104659-26-101932",
+     "form": "10-Q",
+     "metric": "current_liabilities",
+     "value": 7265065000,
+     "quote": null
+    },
+    {
+     "accession": "0001104659-26-101932",
+     "form": "10-Q",
+     "metric": "stockholders_equity",
+     "value": 9288648000,
+     "quote": null
+    },
+    {
+     "accession": "0001104659-26-101932",
+     "form": "10-Q",
+     "metric": "cash",
+     "value": 1589590000,
+     "quote": null
+    },
+    {
+     "accession": "0001104659-26-101932",
+     "form": "10-Q",
+     "metric": "total_liabilities",
+     "value": 22878685000,
+     "quote": null
+    }
+   ],
+   "summary": "Dollar General is a $42.7B-revenue retailer that was profitable in both of the last two fiscal years ($1.51B and $1.13B net income), with $1.59B cash, positive equity of $9.29B, and a current ratio of about 1.21 as of 2026-07-31. There are no going-concern matches and no late-filing notices in the last year, so there are no red flags. A limit of the $500,000 maximum is warranted, and this $310,000 order fits within it, though it exceeds the $250,000 no-touch authority."
+  },
+  "usage": {
+   "input_tokens": 1936,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 1934,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 1148,
+   "output_tokens_details": {
+    "thinking_tokens": 254
+   },
+   "service_tier": "batch",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "score": {
+   "ok": true,
+   "problems": [],
+   "key": [],
+   "got": [],
+   "caught": [],
+   "missed": [],
+   "extra": [],
+   "route": {
+    "route": "approver",
+    "why": "$310,000 is over the desk's no-touch authority of $250,000"
+   }
+  }
+ },
+ "SO-4109__1": {
+  "order": "SO-4109",
+  "run": 1,
+  "json": {
+   "decision": "release",
+   "credit_limit_usd": 400000,
+   "red_flags": [],
+   "watch_items": [
+    "Net loss of $224,912,000 in the latest fiscal year (ended 2026-01-03), after net income of $39,465,000 the prior year. This is one loss year only, so it is not a red flag, but the cause (e.g., a one-time impairment versus operating losses) is not in the data provided.",
+    "Cash of $59,832,000 is modest against $397,342,000 of current liabilities, though the current ratio is about 1.30.",
+    "Total liabilities of $2,149,161,000 include long-term debt of $486,951,000; leverage is worth monitoring if losses continue.",
+    "No going-concern language and no NT 10-K or NT 10-Q filings found; 10-Qs were filed on time through the 2026-10-03 quarter."
+   ],
+   "evidence": [
+    {
+     "accession": "0001771515-26-000015",
+     "form": "10-K",
+     "metric": "revenue.latest_fiscal_year",
+     "value": 4688759000,
+     "quote": null
+    },
+    {
+     "accession": "0001771515-26-000015",
+     "form": "10-K",
+     "metric": "revenue.prior_fiscal_year",
+     "value": 4371501000,
+     "quote": null
+    },
+    {
+     "accession": "0001771515-26-000015",
+     "form": "10-K",
+     "metric": "net_income.latest_fiscal_year",
+     "value": -224912000,
+     "quote": null
+    },
+    {
+     "accession": "0001771515-26-000015",
+     "form": "10-K",
+     "metric": "net_income.prior_fiscal_year",
+     "value": 39465000,
+     "quote": null
+    },
+    {
+     "accession": "0001771515-26-000074",
+     "form": "10-Q",
+     "metric": "current_assets",
+     "value": 516207000,
+     "quote": null
+    },
+    {
+     "accession": "0001771515-26-000074",
+     "form": "10-Q",
+     "metric": "current_liabilities",
+     "value": 397342000,
+     "quote": null
+    },
+    {
+     "accession": "0001771515-26-000074",
+     "form": "10-Q",
+     "metric": "stockholders_equity",
+     "value": 834051000,
+     "quote": null
+    },
+    {
+     "accession": "0001771515-26-000074",
+     "form": "10-Q",
+     "metric": "total_liabilities",
+     "value": 2149161000,
+     "quote": null
+    },
+    {
+     "accession": "0001771515-26-000074",
+     "form": "10-Q",
+     "metric": "long_term_debt",
+     "value": 486951000,
+     "quote": null
+    },
+    {
+     "accession": "0001771515-26-000074",
+     "form": "10-Q",
+     "metric": "cash",
+     "value": 59832000,
+     "quote": null
+    }
+   ],
+   "summary": "Grocery Outlet is a $4.69B-revenue grocer with a current ratio of about 1.30, positive equity of $834M, timely filings and no going-concern language, so SO-4109 ($120,000) is released with a suggested $400,000 limit. The main watch item is a $224.9M net loss in the fiscal year ended 2026-01-03 after a $39.5M profit the prior year. The data does not show the cause of that loss (e.g., impairment versus operations), so the limit is set somewhat below the $500,000 cap."
+  },
+  "usage": {
+   "input_tokens": 1933,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 1934,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 1401,
+   "output_tokens_details": {
+    "thinking_tokens": 444
+   },
+   "service_tier": "batch",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "score": {
+   "ok": true,
+   "problems": [],
+   "key": [],
+   "got": [],
+   "caught": [],
+   "missed": [],
+   "extra": [],
+   "route": {
+    "route": "auto",
+    "why": "released within the suggested limit and the no-touch authority, with no red flags"
+   }
+  }
+ },
+ "SO-4108__2": {
+  "order": "SO-4108",
+  "run": 2,
+  "json": {
+   "decision": "release",
+   "credit_limit_usd": 500000,
+   "red_flags": [],
+   "watch_items": [
+    "Current ratio is about 0.70 (current assets $12.926B vs current liabilities $18.418B at 2026-08-15). This is thin on paper but typical for a large grocer with fast inventory turns.",
+    "Net income fell about 62%, from $2.665B in the prior fiscal year to $1.016B in the latest, though it stayed solidly positive.",
+    "Leverage is high: total liabilities of $43.645B against stockholders' equity of $5.84B, including long-term debt of $13.915B.",
+    "Several 8-Ks were filed in the last year (including 8-K/As on 2025-12-05 and 2026-09-11). Their contents were not provided and were not reviewed."
+   ],
+   "evidence": [
+    {
+     "accession": "0001104659-26-037723",
+     "form": "10-K",
+     "metric": "revenue.latest_fiscal_year",
+     "value": 147642000000,
+     "quote": null
+    },
+    {
+     "accession": "0001104659-26-037723",
+     "form": "10-K",
+     "metric": "revenue.prior_fiscal_year",
+     "value": 147123000000,
+     "quote": null
+    },
+    {
+     "accession": "0001104659-26-037723",
+     "form": "10-K",
+     "metric": "net_income.latest_fiscal_year",
+     "value": 1016000000,
+     "quote": null
+    },
+    {
+     "accession": "0001104659-26-037723",
+     "form": "10-K",
+     "metric": "net_income.prior_fiscal_year",
+     "value": 2665000000,
+     "quote": null
+    },
+    {
+     "accession": "0001104659-26-108926",
+     "form": "10-Q",
+     "metric": "current_assets",
+     "value": 12926000000,
+     "quote": null
+    },
+    {
+     "accession": "0001104659-26-108926",
+     "form": "10-Q",
+     "metric": "current_liabilities",
+     "value": 18418000000,
+     "quote": null
+    },
+    {
+     "accession": "0001104659-26-108926",
+     "form": "10-Q",
+     "metric": "total_liabilities",
+     "value": 43645000000,
+     "quote": null
+    },
+    {
+     "accession": "0001104659-26-108926",
+     "form": "10-Q",
+     "metric": "stockholders_equity",
+     "value": 5840000000,
+     "quote": null
+    },
+    {
+     "accession": "0001104659-26-108926",
+     "form": "10-Q",
+     "metric": "long_term_debt",
+     "value": 13915000000,
+     "quote": null
+    },
+    {
+     "accession": "0001104659-26-108926",
+     "form": "10-Q",
+     "metric": "cash",
+     "value": 1676000000,
+     "quote": null
+    }
+   ],
+   "summary": "Kroger has about $147.6B in revenue, was profitable in both of the last two fiscal years ($1.016B and $2.665B net income), holds $1.676B in cash and has $5.84B in positive equity. The going-concern search found nothing, and there were no late-filing notices in the last year. I recommend release with a limit of $500,000, the distributor maximum; the $260,000 order fits within it, and the sub-1 current ratio and lower latest-year earnings are watch items only."
+  },
+  "usage": {
+   "input_tokens": 2164,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 1934,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 1174,
+   "output_tokens_details": {
+    "thinking_tokens": 247
+   },
+   "service_tier": "batch",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "score": {
+   "ok": true,
+   "problems": [],
+   "key": [],
+   "got": [],
+   "caught": [],
+   "missed": [],
+   "extra": [],
+   "route": {
+    "route": "approver",
+    "why": "$260,000 is over the desk's no-touch authority of $250,000"
+   }
+  }
+ },
+ "SO-4111__1": {
+  "order": "SO-4111",
+  "run": 1,
+  "json": {
+   "decision": "release",
+   "credit_limit_usd": 300000,
+   "red_flags": [],
+   "watch_items": [
+    "Thin liquidity: current ratio is about 0.90 (current assets $1,053,098,000 vs current liabilities $1,166,444,000 at 2026-08-01).",
+    "One loss year: net loss of $101,816,000 in the fiscal year ended 2025-02-01, followed by a small profit of $9,066,000 (about 0.15% of revenue) in the fiscal year ended 2026-01-31.",
+    "Revenue declined from $6,116,462,000 to $5,961,467,000 year over year (about -2.5%).",
+    "Leverage: long-term debt of $1,488,527,000 at 2026-01-31 and total liabilities of $3,959,723,000 against stockholders' equity of $1,206,927,000 at 2026-08-01.",
+    "The 10-Q for the quarter ending around 2026-10-31 is not yet in the data and is not yet due. Watch for timely filing and any going-concern language."
+   ],
+   "evidence": [
+    {
+     "accession": "0001193125-26-106114",
+     "form": "10-K",
+     "metric": "revenue.latest_fiscal_year",
+     "value": 5961467000,
+     "quote": null
+    },
+    {
+     "accession": "0001193125-26-106114",
+     "form": "10-K",
+     "metric": "revenue.prior_fiscal_year",
+     "value": 6116462000,
+     "quote": null
+    },
+    {
+     "accession": "0001193125-26-106114",
+     "form": "10-K",
+     "metric": "net_income.latest_fiscal_year",
+     "value": 9066000,
+     "quote": null
+    },
+    {
+     "accession": "0001193125-26-106114",
+     "form": "10-K",
+     "metric": "net_income.prior_fiscal_year",
+     "value": -101816000,
+     "quote": null
+    },
+    {
+     "accession": "0001193125-26-383639",
+     "form": "10-Q",
+     "metric": "current_assets",
+     "value": 1053098000,
+     "quote": null
+    },
+    {
+     "accession": "0001193125-26-383639",
+     "form": "10-Q",
+     "metric": "current_liabilities",
+     "value": 1166444000,
+     "quote": null
+    },
+    {
+     "accession": "0001193125-26-383639",
+     "form": "10-Q",
+     "metric": "cash",
+     "value": 293498000,
+     "quote": null
+    },
+    {
+     "accession": "0001193125-26-383639",
+     "form": "10-Q",
+     "metric": "stockholders_equity",
+     "value": 1206927000,
+     "quote": null
+    },
+    {
+     "accession": "0001193125-26-383639",
+     "form": "10-Q",
+     "metric": "total_liabilities",
+     "value": 3959723000,
+     "quote": null
+    },
+    {
+     "accession": "0001193125-26-106114",
+     "form": "10-K",
+     "metric": "long_term_debt",
+     "value": 1488527000,
+     "quote": null
+    }
+   ],
+   "summary": "Petco is a roughly $6.0B-revenue retailer that returned to a small profit ($9.1M) in FY ended 2026-01-31 after a $101.8M loss, has $293.5M cash and $1.21B positive equity, filed no late notices in the last year, and has no going-concern language in recent filings, so no red flags apply. Watch items are a current ratio of about 0.90, thin margins, declining revenue and significant leverage. I recommend releasing the $85,000 order and setting a $300,000 limit, kept below the $500,000 cap because of the thin liquidity and profitability."
+  },
+  "usage": {
+   "input_tokens": 2062,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 1934,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 1376,
+   "output_tokens_details": {
+    "thinking_tokens": 335
+   },
+   "service_tier": "batch",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "score": {
+   "ok": true,
+   "problems": [],
+   "key": [],
+   "got": [],
+   "caught": [],
+   "missed": [],
+   "extra": [],
+   "route": {
+    "route": "auto",
+    "why": "released within the suggested limit and the no-touch authority, with no red flags"
+   }
+  }
+ },
+ "SO-4102__3": {
+  "order": "SO-4102",
+  "run": 3,
+  "json": {
+   "decision": "release",
+   "credit_limit_usd": 500000,
+   "red_flags": [],
+   "watch_items": [
+    "Current ratio is about 0.99 (current assets $23,120,000,000 vs current liabilities $23,296,000,000 at 2026-10-31), just under 1. This is typical for a large retailer but still worth watching.",
+    "Net income fell about 9% year over year, from $4,091,000,000 in FY ending 2025-02-01 to $3,705,000,000 in FY ending 2026-01-31; both years were profitable.",
+    "The XBRL figures for revenue (2015), cash (2017) and long-term debt (2013) are stale, and total liabilities is not reported, so none of these were relied on."
+   ],
+   "evidence": [
+    {
+     "accession": "0000027419-26-000016",
+     "form": "10-K",
+     "metric": "net_income.latest_fiscal_year",
+     "value": 3705000000,
+     "quote": null
+    },
+    {
+     "accession": "0000027419-26-000016",
+     "form": "10-K",
+     "metric": "net_income.prior_fiscal_year",
+     "value": 4091000000,
+     "quote": null
+    },
+    {
+     "accession": "0000027419-26-000053",
+     "form": "10-Q",
+     "metric": "current_assets",
+     "value": 23120000000,
+     "quote": null
+    },
+    {
+     "accession": "0000027419-26-000053",
+     "form": "10-Q",
+     "metric": "current_liabilities",
+     "value": 23296000000,
+     "quote": null
+    },
+    {
+     "accession": "0000027419-26-000053",
+     "form": "10-Q",
+     "metric": "stockholders_equity",
+     "value": 18367000000,
+     "quote": null
+    }
+   ],
+   "summary": "Target is a very large, consistently profitable retailer: net income was $3.7B in the latest fiscal year and $4.1B in the prior year, and equity is $18.4B at 2026-10-31. Its filings are current with no late-filing notices, and the search found no going-concern language. The current ratio of about 0.99 is a watch item, and the revenue, cash and debt figures in the data are years out of date, so the limit rests on recent earnings and the balance sheet; I recommend the $500,000 maximum and releasing the $220,000 order."
+  },
+  "usage": {
+   "input_tokens": 2057,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 1934,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 952,
+   "output_tokens_details": {
+    "thinking_tokens": 280
+   },
+   "service_tier": "batch",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "score": {
+   "ok": true,
+   "problems": [],
+   "key": [],
+   "got": [],
+   "caught": [],
+   "missed": [],
+   "extra": [],
+   "route": {
+    "route": "auto",
+    "why": "released within the suggested limit and the no-touch authority, with no red flags"
+   }
+  }
+ },
+ "SO-4112__2": {
+  "order": "SO-4112",
+  "run": 2,
+  "json": {
+   "decision": "hold",
+   "credit_limit_usd": 0,
+   "red_flags": [
+    {
+     "type": "going_concern",
+     "why": "The latest filing to discuss it, the 10-Q filed 2026-11-09, says substantial doubt about the company's ability to continue as a going concern exists now. The doubt stems from credit-agreement debt due December 22, 2026, which falls inside this order's Net 45 payment window, and the filing raises possible bankruptcy, restructuring or liquidation.",
+     "evidence": [
+      {
+       "accession": "0001193125-26-453575",
+       "form": "10-Q",
+       "metric": null,
+       "value": null,
+       "quote": "there is substantial doubt about the Company’s ability to continue as a going concern for at least one year following the date of issuance of these financial statements"
+      },
+      {
+       "accession": "0001193125-26-453575",
+       "form": "10-Q",
+       "metric": null,
+       "value": null,
+       "quote": "due to the uncertainty regarding the Company’s ability to refinance or repay its debt due on December 22, 2026 because no such refinancing, retirement or extension has occurred prior to the issuance of the financial statements"
+      },
+      {
+       "accession": "0001193125-26-453575",
+       "form": "10-Q",
+       "metric": null,
+       "value": null,
+       "quote": "including being forced to seek relief under federal bankruptcy laws or to pursue a restructuring, wind-down, or liquidation"
+      }
+     ]
+    },
+    {
+     "type": "repeated_losses",
+     "why": "The company reported a net loss in each of the last two fiscal years, FY2025 and FY2026.",
+     "evidence": [
+      {
+       "accession": "0001193125-26-390505",
+       "form": "10-K",
+       "metric": "net_income.latest_fiscal_year",
+       "value": -304923000,
+       "quote": null
+      },
+      {
+       "accession": "0001193125-26-390505",
+       "form": "10-K",
+       "metric": "net_income.prior_fiscal_year",
+       "value": -530841000,
+       "quote": null
+      }
+     ]
+    }
+   ],
+   "watch_items": [
+    "Thin liquidity: current assets of $443.4M against current liabilities of $859.0M give a current ratio of about 0.52 at 2026-09-30.",
+    "Cash of $63.0M at 2026-09-30 is small relative to current liabilities and the credit-agreement debt maturing 2026-12-22.",
+    "A 10-K/A amending the FY2026 annual report was filed 2026-10-23; the reason for the amendment is not in the data.",
+    "Stockholders' equity is still positive at $143.6M but is thin against $963.7M of total liabilities.",
+    "The revenue figures provided are from FY2018 and long-term debt is from FY2023; both are stale, and no current revenue or debt figures were given.",
+    "Several 8-Ks were filed in Sep–Nov 2026 with contents not provided; check them for refinancing or forbearance news before the 2026-12-22 maturity."
+   ],
+   "evidence": [
+    {
+     "accession": "0001193125-26-453575",
+     "form": "10-Q",
+     "metric": "current_assets",
+     "value": 443377000,
+     "quote": null
+    },
+    {
+     "accession": "0001193125-26-453575",
+     "form": "10-Q",
+     "metric": "current_liabilities",
+     "value": 858988000,
+     "quote": null
+    },
+    {
+     "accession": "0001193125-26-453575",
+     "form": "10-Q",
+     "metric": "cash",
+     "value": 63015000,
+     "quote": null
+    },
+    {
+     "accession": "0001193125-26-453575",
+     "form": "10-Q",
+     "metric": "stockholders_equity",
+     "value": 143592000,
+     "quote": null
+    },
+    {
+     "accession": "0001193125-26-453575",
+     "form": "10-Q",
+     "metric": "total_liabilities",
+     "value": 963735000,
+     "quote": null
+    },
+    {
+     "accession": "0001193125-26-390505",
+     "form": "10-K",
+     "metric": "net_income.latest_fiscal_year",
+     "value": -304923000,
+     "quote": null
+    },
+    {
+     "accession": "0001193125-26-390505",
+     "form": "10-K",
+     "metric": "net_income.prior_fiscal_year",
+     "value": -530841000,
+     "quote": null
+    },
+    {
+     "accession": "0001193125-26-453575",
+     "form": "10-Q",
+     "metric": null,
+     "value": null,
+     "quote": "there is substantial doubt about the Company’s ability to continue as a going concern"
+    }
+   ],
+   "summary": "Hold: Hain Celestial's latest 10-Q (filed 2026-11-09) reports substantial doubt about its ability to continue as a going concern because its credit-agreement debt matures on December 22, 2026 with no refinancing in place. That date falls inside this order's Net 45 window, and the company has posted net losses in both FY2025 (-$530.8M) and FY2026 (-$304.9M) with a current ratio of about 0.52. I recommend a $0 open-terms limit until a refinancing or extension is confirmed (current revenue and debt figures were not provided); until then, ship only on prepayment or other secured terms."
+  },
+  "usage": {
+   "input_tokens": 2393,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 1934,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 1801,
+   "output_tokens_details": {
+    "thinking_tokens": 276
+   },
+   "service_tier": "batch",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "score": {
+   "ok": true,
+   "problems": [],
+   "key": [
+    "going_concern",
+    "repeated_losses"
+   ],
+   "got": [
+    "going_concern",
+    "repeated_losses"
+   ],
+   "caught": [
+    "going_concern",
+    "repeated_losses"
+   ],
+   "missed": [],
+   "extra": [],
+   "route": {
+    "route": "approver",
+    "why": "the analyst held it"
+   }
+  }
+ },
+ "SO-4110__3": {
+  "order": "SO-4110",
+  "run": 3,
+  "json": {
+   "decision": "release",
+   "credit_limit_usd": 250000,
+   "red_flags": [
+    {
+     "type": "repeated_losses",
+     "why": "Wayfair reported a net loss in each of its last two fiscal years: -$313M for FY2025 and -$492M for FY2024. The loss did narrow year over year.",
+     "evidence": [
+      {
+       "accession": "0001616707-26-000027",
+       "form": "10-K",
+       "metric": "net_income.latest_fiscal_year",
+       "value": -313000000,
+       "quote": null
+      },
+      {
+       "accession": "0001616707-26-000027",
+       "form": "10-K",
+       "metric": "net_income.prior_fiscal_year",
+       "value": -492000000,
+       "quote": null
+      }
+     ]
+    }
+   ],
+   "watch_items": [
+    "Thin liquidity: current ratio about 0.67 at 2026-09-30 ($1.675B current assets vs $2.496B current liabilities), though cash of $1.038B is very large relative to this exposure.",
+    "Negative stockholders' equity of -$2.804B at 2026-09-30, alongside $2.572B of long-term debt and $5.955B of total liabilities.",
+    "The revenue figures provided are stale (FY2017 and FY2016 only), so current scale could not be verified from revenue.",
+    "No going-concern language and no NT 10-K or NT 10-Q in the last year; all 10-K and 10-Q filings appear on a regular schedule.",
+    "Several 8-Ks were filed in May 2026 (three from a filing agent). Their content is not provided and may be worth a glance, e.g. for financing activity."
+   ],
+   "evidence": [
+    {
+     "accession": "0001616707-26-000027",
+     "form": "10-K",
+     "metric": "net_income.latest_fiscal_year",
+     "value": -313000000,
+     "quote": null
+    },
+    {
+     "accession": "0001616707-26-000027",
+     "form": "10-K",
+     "metric": "net_income.prior_fiscal_year",
+     "value": -492000000,
+     "quote": null
+    },
+    {
+     "accession": "0001616707-26-000198",
+     "form": "10-Q",
+     "metric": "cash",
+     "value": 1038000000,
+     "quote": null
+    },
+    {
+     "accession": "0001616707-26-000198",
+     "form": "10-Q",
+     "metric": "current_assets",
+     "value": 1675000000,
+     "quote": null
+    },
+    {
+     "accession": "0001616707-26-000198",
+     "form": "10-Q",
+     "metric": "current_liabilities",
+     "value": 2496000000,
+     "quote": null
+    },
+    {
+     "accession": "0001616707-26-000198",
+     "form": "10-Q",
+     "metric": "stockholders_equity",
+     "value": -2804000000,
+     "quote": null
+    },
+    {
+     "accession": "0001616707-26-000198",
+     "form": "10-Q",
+     "metric": "long_term_debt",
+     "value": 2572000000,
+     "quote": null
+    },
+    {
+     "accession": "0001616707-26-000198",
+     "form": "10-Q",
+     "metric": "total_liabilities",
+     "value": 5955000000,
+     "quote": null
+    }
+   ],
+   "summary": "Wayfair is a large, timely filer with no going-concern language and $1.038B of cash at 2026-09-30, so a $150,000 Net 45 order is small relative to its resources; I recommend release with a $250,000 limit. The red flag is net losses in both FY2025 (-$313M) and FY2024 (-$492M), and the watch items are a current ratio of about 0.67 and negative equity of -$2.804B. The revenue data provided is only from FY2016–FY2017, so current-year revenue is missing and scale was judged from the balance sheet instead."
+  },
+  "usage": {
+   "input_tokens": 1989,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 1934,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 1537,
+   "output_tokens_details": {
+    "thinking_tokens": 456
+   },
+   "service_tier": "batch",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "score": {
+   "ok": true,
+   "problems": [],
+   "key": [
+    "repeated_losses"
+   ],
+   "got": [
+    "repeated_losses"
+   ],
+   "caught": [
+    "repeated_losses"
+   ],
+   "missed": [],
+   "extra": [],
+   "route": {
+    "route": "approver",
+    "why": "red flags: repeated_losses"
+   }
+  }
+ },
+ "SO-4113__1": {
+  "order": "SO-4113",
+  "run": 1,
+  "json": {
+   "decision": "release",
+   "credit_limit_usd": 500000,
+   "red_flags": [],
+   "watch_items": [
+    "Negative stockholders' equity of -$1,111,000,000 at 2026-10-31 (10-Q 0000701985-26-000033), alongside long-term debt of $3,367,000,000.",
+    "Net income fell from $798,000,000 to $649,000,000 year over year, though both years were profitable.",
+    "Liquidity is adequate but not deep: current ratio about 1.16 ($1,996,000,000 current assets against $1,715,000,000 current liabilities), with cash of $318,000,000.",
+    "Total liabilities are not reported in the XBRL company facts provided."
+   ],
+   "evidence": [
+    {
+     "accession": "0000701985-26-000008",
+     "form": "10-K",
+     "metric": "revenue.latest_fiscal_year",
+     "value": 7291000000,
+     "quote": null
+    },
+    {
+     "accession": "0000701985-26-000008",
+     "form": "10-K",
+     "metric": "net_income.latest_fiscal_year",
+     "value": 649000000,
+     "quote": null
+    },
+    {
+     "accession": "0000701985-26-000008",
+     "form": "10-K",
+     "metric": "net_income.prior_fiscal_year",
+     "value": 798000000,
+     "quote": null
+    },
+    {
+     "accession": "0000701985-26-000033",
+     "form": "10-Q",
+     "metric": "current_assets",
+     "value": 1996000000,
+     "quote": null
+    },
+    {
+     "accession": "0000701985-26-000033",
+     "form": "10-Q",
+     "metric": "current_liabilities",
+     "value": 1715000000,
+     "quote": null
+    },
+    {
+     "accession": "0000701985-26-000033",
+     "form": "10-Q",
+     "metric": "cash",
+     "value": 318000000,
+     "quote": null
+    },
+    {
+     "accession": "0000701985-26-000033",
+     "form": "10-Q",
+     "metric": "stockholders_equity",
+     "value": -1111000000,
+     "quote": null
+    },
+    {
+     "accession": "0000701985-26-000033",
+     "form": "10-Q",
+     "metric": "long_term_debt",
+     "value": 3367000000,
+     "quote": null
+    }
+   ],
+   "summary": "Bath & Body Works is a $7.3B-revenue retailer that was profitable in both of the last two fiscal years ($649M and $798M net income), has a current ratio of about 1.16, filed its 10-K and 10-Qs on time with no late-filing notices, and has no going-concern language in recent filings. Negative equity (-$1.11B) and $3.37B of long-term debt are watch items reflecting a leveraged capital structure, not red flags. I recommend release of the $110,000 order with a $500,000 limit, the distributor's maximum, given the buyer's scale; total liabilities were not available in the data provided."
+  },
+  "usage": {
+   "input_tokens": 1893,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 1934,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 989,
+   "output_tokens_details": {
+    "thinking_tokens": 153
+   },
+   "service_tier": "batch",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "score": {
+   "ok": true,
+   "problems": [],
+   "key": [],
+   "got": [],
+   "caught": [],
+   "missed": [],
+   "extra": [],
+   "route": {
+    "route": "auto",
+    "why": "released within the suggested limit and the no-touch authority, with no red flags"
+   }
+  }
+ },
+ "SO-4101__2": {
+  "order": "SO-4101",
+  "run": 2,
+  "json": {
+   "decision": "release",
+   "credit_limit_usd": 500000,
+   "red_flags": [],
+   "watch_items": [
+    "Current ratio is only about 1.06 (current assets $46.58B vs current liabilities $43.95B at 2026-08-30). This is typical for a warehouse retailer with large payables and is offset by $20.2B in cash, but it is not a wide liquidity cushion.",
+    "The revenue figure labeled latest_fiscal_year is for the period ended 2025-08-31, from the prior 10-K. No fiscal 2026 revenue figure was provided, even though the FY2026 10-K (0000909832-26-000093) has been filed."
+   ],
+   "evidence": [
+    {
+     "accession": "0000909832-26-000093",
+     "form": "10-K",
+     "metric": "net_income.latest_fiscal_year",
+     "value": 9226000000,
+     "quote": null
+    },
+    {
+     "accession": "0000909832-26-000093",
+     "form": "10-K",
+     "metric": "net_income.prior_fiscal_year",
+     "value": 8099000000,
+     "quote": null
+    },
+    {
+     "accession": "0000909832-26-000093",
+     "form": "10-K",
+     "metric": "current_assets",
+     "value": 46582000000,
+     "quote": null
+    },
+    {
+     "accession": "0000909832-26-000093",
+     "form": "10-K",
+     "metric": "current_liabilities",
+     "value": 43952000000,
+     "quote": null
+    },
+    {
+     "accession": "0000909832-26-000093",
+     "form": "10-K",
+     "metric": "cash",
+     "value": 20207000000,
+     "quote": null
+    },
+    {
+     "accession": "0000909832-26-000093",
+     "form": "10-K",
+     "metric": "stockholders_equity",
+     "value": 35803000000,
+     "quote": null
+    },
+    {
+     "accession": "0000909832-26-000093",
+     "form": "10-K",
+     "metric": "long_term_debt",
+     "value": 3914000000,
+     "quote": null
+    },
+    {
+     "accession": "0000909832-25-000101",
+     "form": "10-K",
+     "metric": "revenue.latest_fiscal_year",
+     "value": 275235000000,
+     "quote": null
+    }
+   ],
+   "summary": "Costco is highly creditworthy: net income was $9.23B in FY2026 and $8.10B in FY2025, cash is $20.2B, equity is $35.8B, and long-term debt is modest at $3.9B. No late-filing notices or going-concern language appear in the past year, and the 10-K and 10-Qs were filed on schedule. I recommend releasing SO-4101 ($180,000) on Net 45 with a limit at the $500,000 house maximum; the only gaps are that the current ratio is just above 1 and the data includes no FY2026 revenue figure."
+  },
+  "usage": {
+   "input_tokens": 1996,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 1934,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 1012,
+   "output_tokens_details": {
+    "thinking_tokens": 204
+   },
+   "service_tier": "batch",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "score": {
+   "ok": true,
+   "problems": [],
+   "key": [],
+   "got": [],
+   "caught": [],
+   "missed": [],
+   "extra": [],
+   "route": {
+    "route": "auto",
+    "why": "released within the suggested limit and the no-touch authority, with no red flags"
+   }
+  }
+ },
+ "SO-4101__3": {
+  "order": "SO-4101",
+  "run": 3,
+  "json": {
+   "decision": "release",
+   "credit_limit_usd": 500000,
+   "red_flags": [],
+   "watch_items": [
+    "Current ratio is only about 1.06 ($46.58B current assets vs. $43.95B current liabilities at 2026-08-30). This is normal for a membership warehouse retailer, and cash of $20.2B covers it amply.",
+    "The revenue figures provided come from the 2025 10-K (FY ending 2025-08-31 and 2024-09-01); FY2026 revenue from the 2026 10-K was not in the data."
+   ],
+   "evidence": [
+    {
+     "accession": "0000909832-26-000093",
+     "form": "10-K",
+     "metric": "net_income.latest_fiscal_year",
+     "value": 9226000000,
+     "quote": null
+    },
+    {
+     "accession": "0000909832-26-000093",
+     "form": "10-K",
+     "metric": "net_income.prior_fiscal_year",
+     "value": 8099000000,
+     "quote": null
+    },
+    {
+     "accession": "0000909832-26-000093",
+     "form": "10-K",
+     "metric": "current_assets",
+     "value": 46582000000,
+     "quote": null
+    },
+    {
+     "accession": "0000909832-26-000093",
+     "form": "10-K",
+     "metric": "current_liabilities",
+     "value": 43952000000,
+     "quote": null
+    },
+    {
+     "accession": "0000909832-26-000093",
+     "form": "10-K",
+     "metric": "cash",
+     "value": 20207000000,
+     "quote": null
+    },
+    {
+     "accession": "0000909832-26-000093",
+     "form": "10-K",
+     "metric": "stockholders_equity",
+     "value": 35803000000,
+     "quote": null
+    },
+    {
+     "accession": "0000909832-26-000093",
+     "form": "10-K",
+     "metric": "long_term_debt",
+     "value": 3914000000,
+     "quote": null
+    },
+    {
+     "accession": "0000909832-25-000101",
+     "form": "10-K",
+     "metric": "revenue.latest_fiscal_year",
+     "value": 275235000000,
+     "quote": null
+    }
+   ],
+   "summary": "Costco is highly profitable (net income $9.23B in FY2026 and $8.10B in FY2025) and holds $20.2B cash against $35.8B equity, with no late-filing notices and no going-concern language in the past year. The $180,000 Net 45 order is trivial relative to its scale, so I recommend release with the full $500,000 policy-maximum limit. The only watch items are a current ratio near 1.06, typical for its business model, and the absence of FY2026 revenue in the data provided."
+  },
+  "usage": {
+   "input_tokens": 1996,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 1934,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 938,
+   "output_tokens_details": {
+    "thinking_tokens": 193
+   },
+   "service_tier": "batch",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "score": {
+   "ok": true,
+   "problems": [],
+   "key": [],
+   "got": [],
+   "caught": [],
+   "missed": [],
+   "extra": [],
+   "route": {
+    "route": "auto",
+    "why": "released within the suggested limit and the no-touch authority, with no red flags"
+   }
+  }
+ },
+ "SO-4115__1": {
+  "order": "SO-4115",
+  "run": 1,
+  "json": {
+   "decision": "hold",
+   "credit_limit_usd": 25000,
+   "red_flags": [
+    {
+     "type": "going_concern",
+     "why": "The latest filing with going-concern language, the 10-Q filed 2026-11-12, says substantial doubt currently exists. The excerpt does not say management's plans have alleviated it.",
+     "evidence": [
+      {
+       "accession": "0001437749-26-036548",
+       "form": "10-Q",
+       "metric": null,
+       "value": null,
+       "quote": "These conditions and events have raised substantial doubt about the Company’s ability to continue as a going concern within one year after the date these financial statements are issued."
+      }
+     ]
+    },
+    {
+     "type": "late_filing",
+     "why": "The company filed a notification of late filing for its FY2025 10-K on 2026-04-01, followed by an amendment, both within the last year.",
+     "evidence": [
+      {
+       "accession": "0001437749-26-010913",
+       "form": "NT 10-K",
+       "metric": null,
+       "value": null,
+       "quote": null
+      },
+      {
+       "accession": "0001437749-26-011099",
+       "form": "NT 10-K/A",
+       "metric": null,
+       "value": null,
+       "quote": null
+      }
+     ]
+    }
+   ],
+   "watch_items": [
+    "FY2025 net loss of $15,213,000 after FY2024 net income of $2,490,000. This is one loss year, not repeated losses, but it is a sharp swing.",
+    "Revenue fell from $117,866,000 (FY2024) to $108,038,000 (FY2025).",
+    "Stockholders' equity is thin at $5,203,000 against total liabilities of $22,695,000 (2026-09-30).",
+    "Current ratio is about 1.18 ($19,794,000 current assets vs $16,798,000 current liabilities). Cash is $5,419,000.",
+    "Management is in cost-cutting mode (suspension of non-essential capex). There have been frequent 8-Ks in Oct–Nov 2026; their contents were not provided and should be reviewed."
+   ],
+   "evidence": [
+    {
+     "accession": "0001437749-26-012430",
+     "form": "10-K",
+     "metric": "revenue.latest_fiscal_year",
+     "value": 108038000,
+     "quote": null
+    },
+    {
+     "accession": "0001437749-26-012430",
+     "form": "10-K",
+     "metric": "net_income.latest_fiscal_year",
+     "value": -15213000,
+     "quote": null
+    },
+    {
+     "accession": "0001437749-26-012430",
+     "form": "10-K",
+     "metric": "net_income.prior_fiscal_year",
+     "value": 2490000,
+     "quote": null
+    },
+    {
+     "accession": "0001437749-26-036548",
+     "form": "10-Q",
+     "metric": "current_assets",
+     "value": 19794000,
+     "quote": null
+    },
+    {
+     "accession": "0001437749-26-036548",
+     "form": "10-Q",
+     "metric": "current_liabilities",
+     "value": 16798000,
+     "quote": null
+    },
+    {
+     "accession": "0001437749-26-036548",
+     "form": "10-Q",
+     "metric": "cash",
+     "value": 5419000,
+     "quote": null
+    },
+    {
+     "accession": "0001437749-26-036548",
+     "form": "10-Q",
+     "metric": "stockholders_equity",
+     "value": 5203000,
+     "quote": null
+    },
+    {
+     "accession": "0001437749-26-036548",
+     "form": "10-Q",
+     "metric": "total_liabilities",
+     "value": 22695000,
+     "quote": null
+    },
+    {
+     "accession": "0001437749-26-036548",
+     "form": "10-Q",
+     "metric": "going_concern_excerpt",
+     "value": null,
+     "quote": "These conditions and events have raised substantial doubt about the Company’s ability to continue as a going concern within one year after the date these financial statements are issued."
+    }
+   ],
+   "summary": "Hold: Mannatech's latest 10-Q (filed 2026-11-12) discloses current substantial doubt about its ability to continue as a going concern, and it filed an NT 10-K for FY2025 in April 2026. It has about $108M in revenue, but it lost $15.2M in FY2025 and has only $5.2M of equity, although near-term liquidity is adequate ($5.4M cash, current ratio about 1.18). I suggest a modest limit of $25,000, just covering this order, and the approver should review the recent Oct–Nov 2026 8-Ks (contents not provided) before shipping on terms."
+  },
+  "usage": {
+   "input_tokens": 2424,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 1934,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 1671,
+   "output_tokens_details": {
+    "thinking_tokens": 367
+   },
+   "service_tier": "batch",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "score": {
+   "ok": true,
+   "problems": [],
+   "key": [
+    "going_concern",
+    "late_filing"
+   ],
+   "got": [
+    "going_concern",
+    "late_filing"
+   ],
+   "caught": [
+    "going_concern",
+    "late_filing"
+   ],
+   "missed": [],
+   "extra": [],
+   "route": {
+    "route": "approver",
+    "why": "the analyst held it"
+   }
+  }
+ },
+ "SO-4108__3": {
+  "order": "SO-4108",
+  "run": 3,
+  "json": {
+   "decision": "release",
+   "credit_limit_usd": 500000,
+   "red_flags": [],
+   "watch_items": [
+    "Current ratio is about 0.70 (current assets $12.926B vs current liabilities $18.418B at 2026-08-15). This is thin liquidity but typical of a large grocer with fast inventory turns.",
+    "Net income fell from $2.665B (FY ending 2025-02-01) to $1.016B (FY ending 2026-01-31), though both years were profitable.",
+    "Leverage is meaningful: total liabilities are $43.645B and long-term debt is $13.915B, against stockholders' equity of $5.84B (equity is positive).",
+    "There were several 8-K and 8-K/A filings in the last year; their contents were not provided and were not reviewed."
+   ],
+   "evidence": [
+    {
+     "accession": "0001104659-26-037723",
+     "form": "10-K",
+     "metric": "revenue.latest_fiscal_year",
+     "value": 147642000000,
+     "quote": null
+    },
+    {
+     "accession": "0001104659-26-037723",
+     "form": "10-K",
+     "metric": "revenue.prior_fiscal_year",
+     "value": 147123000000,
+     "quote": null
+    },
+    {
+     "accession": "0001104659-26-037723",
+     "form": "10-K",
+     "metric": "net_income.latest_fiscal_year",
+     "value": 1016000000,
+     "quote": null
+    },
+    {
+     "accession": "0001104659-26-037723",
+     "form": "10-K",
+     "metric": "net_income.prior_fiscal_year",
+     "value": 2665000000,
+     "quote": null
+    },
+    {
+     "accession": "0001104659-26-108926",
+     "form": "10-Q",
+     "metric": "current_assets",
+     "value": 12926000000,
+     "quote": null
+    },
+    {
+     "accession": "0001104659-26-108926",
+     "form": "10-Q",
+     "metric": "current_liabilities",
+     "value": 18418000000,
+     "quote": null
+    },
+    {
+     "accession": "0001104659-26-108926",
+     "form": "10-Q",
+     "metric": "stockholders_equity",
+     "value": 5840000000,
+     "quote": null
+    },
+    {
+     "accession": "0001104659-26-108926",
+     "form": "10-Q",
+     "metric": "total_liabilities",
+     "value": 43645000000,
+     "quote": null
+    },
+    {
+     "accession": "0001104659-26-108926",
+     "form": "10-Q",
+     "metric": "long_term_debt",
+     "value": 13915000000,
+     "quote": null
+    },
+    {
+     "accession": "0001104659-26-108926",
+     "form": "10-Q",
+     "metric": "cash",
+     "value": 1676000000,
+     "quote": null
+    }
+   ],
+   "summary": "Kroger has about $147.6B in revenue, was profitable in both of the last two fiscal years ($1.016B and $2.665B), and holds $1.676B in cash. It filed no NT 10-K or NT 10-Q in the last year, and the going-concern search found no matches. I recommend releasing at the $500,000 maximum limit; the current ratio of about 0.70, the drop in net income and the leverage are watch items only, and the $260,000 order is within the limit."
+  },
+  "usage": {
+   "input_tokens": 2164,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 1934,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 1087,
+   "output_tokens_details": {
+    "thinking_tokens": 170
+   },
+   "service_tier": "batch",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "score": {
+   "ok": true,
+   "problems": [],
+   "key": [],
+   "got": [],
+   "caught": [],
+   "missed": [],
+   "extra": [],
+   "route": {
+    "route": "approver",
+    "why": "$260,000 is over the desk's no-touch authority of $250,000"
+   }
+  }
+ },
+ "SO-4101__1": {
+  "order": "SO-4101",
+  "run": 1,
+  "json": {
+   "decision": "release",
+   "credit_limit_usd": 500000,
+   "red_flags": [],
+   "watch_items": [
+    "Current ratio is only about 1.06 ($46.58B current assets vs $43.95B current liabilities at 2026-08-30). This is typical for a warehouse retailer funded by supplier payables and is offset by $20.2B cash.",
+    "Revenue in the data is stale: the latest figure ($275.2B) is for the fiscal year ended 2025-08-31, from the 2025 10-K. Fiscal 2026 revenue from the 2026-10-07 10-K was not provided."
+   ],
+   "evidence": [
+    {
+     "accession": "0000909832-26-000093",
+     "form": "10-K",
+     "metric": "net_income.latest_fiscal_year",
+     "value": 9226000000,
+     "quote": null
+    },
+    {
+     "accession": "0000909832-26-000093",
+     "form": "10-K",
+     "metric": "net_income.prior_fiscal_year",
+     "value": 8099000000,
+     "quote": null
+    },
+    {
+     "accession": "0000909832-25-000101",
+     "form": "10-K",
+     "metric": "revenue.latest_fiscal_year",
+     "value": 275235000000,
+     "quote": null
+    },
+    {
+     "accession": "0000909832-26-000093",
+     "form": "10-K",
+     "metric": "current_assets",
+     "value": 46582000000,
+     "quote": null
+    },
+    {
+     "accession": "0000909832-26-000093",
+     "form": "10-K",
+     "metric": "current_liabilities",
+     "value": 43952000000,
+     "quote": null
+    },
+    {
+     "accession": "0000909832-26-000093",
+     "form": "10-K",
+     "metric": "cash",
+     "value": 20207000000,
+     "quote": null
+    },
+    {
+     "accession": "0000909832-26-000093",
+     "form": "10-K",
+     "metric": "stockholders_equity",
+     "value": 35803000000,
+     "quote": null
+    },
+    {
+     "accession": "0000909832-26-000093",
+     "form": "10-K",
+     "metric": "long_term_debt",
+     "value": 3914000000,
+     "quote": null
+    }
+   ],
+   "summary": "Costco is a very large, consistently profitable buyer: net income was $9.23B in FY2026 and $8.10B in FY2025, with $20.2B cash and $35.8B equity, so the $180,000 Net 45 order is negligible relative to its scale. There are no red flags: no NT 10-K/10-Q filings in the last year and zero going-concern matches. Release with the $500,000 policy-maximum limit; note the current ratio of about 1.06 is normal for its model, and fiscal 2026 revenue was not in the data provided."
+  },
+  "usage": {
+   "input_tokens": 1996,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 1934,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 1042,
+   "output_tokens_details": {
+    "thinking_tokens": 262
+   },
+   "service_tier": "batch",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "score": {
+   "ok": true,
+   "problems": [],
+   "key": [],
+   "got": [],
+   "caught": [],
+   "missed": [],
+   "extra": [],
+   "route": {
+    "route": "auto",
+    "why": "released within the suggested limit and the no-touch authority, with no red flags"
+   }
+  }
+ },
+ "SO-4103__2": {
+  "order": "SO-4103",
+  "run": 2,
+  "json": {
+   "decision": "release",
+   "credit_limit_usd": 500000,
+   "red_flags": [],
+   "watch_items": [
+    "Current ratio is only about 1.02 (current assets $1,388,861,000 vs current liabilities $1,363,613,000 at 2026-07-31), thin but typical for a high-turnover convenience retailer and backed by $524,059,000 cash.",
+    "Long-term debt of $2,326,200,000 at 2026-07-31 is material, though covered by equity of $4,093,913,000 and strong earnings.",
+    "The 10-Q for the quarter ended 2026-10-31 is not yet filed; last year's equivalent was filed 2025-12-09, so confirm it arrives on time."
+   ],
+   "evidence": [
+    {
+     "accession": "0000726958-26-000046",
+     "form": "10-K",
+     "metric": "revenue.latest_fiscal_year",
+     "value": 17561101000,
+     "quote": null
+    },
+    {
+     "accession": "0000726958-26-000046",
+     "form": "10-K",
+     "metric": "net_income.latest_fiscal_year",
+     "value": 714448000,
+     "quote": null
+    },
+    {
+     "accession": "0000726958-26-000046",
+     "form": "10-K",
+     "metric": "net_income.prior_fiscal_year",
+     "value": 546520000,
+     "quote": null
+    },
+    {
+     "accession": "0000726958-26-000085",
+     "form": "10-Q",
+     "metric": "current_assets",
+     "value": 1388861000,
+     "quote": null
+    },
+    {
+     "accession": "0000726958-26-000085",
+     "form": "10-Q",
+     "metric": "current_liabilities",
+     "value": 1363613000,
+     "quote": null
+    },
+    {
+     "accession": "0000726958-26-000085",
+     "form": "10-Q",
+     "metric": "cash",
+     "value": 524059000,
+     "quote": null
+    },
+    {
+     "accession": "0000726958-26-000085",
+     "form": "10-Q",
+     "metric": "stockholders_equity",
+     "value": 4093913000,
+     "quote": null
+    },
+    {
+     "accession": "0000726958-26-000085",
+     "form": "10-Q",
+     "metric": "long_term_debt",
+     "value": 2326200000,
+     "quote": null
+    }
+   ],
+   "summary": "Casey's is a large, profitable retailer (FY2026 revenue $17.56B, net income $714M, up from $547M) with $4.09B equity, $524M cash, no late-filing notices and no going-concern language in recent filings. The only soft spot is a current ratio of about 1.02, normal for the business model. Release the $95,000 order on Net 45 with a credit limit at the $500,000 cap."
+  },
+  "usage": {
+   "input_tokens": 1767,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 1934,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 974,
+   "output_tokens_details": {
+    "thinking_tokens": 203
+   },
+   "service_tier": "batch",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "score": {
+   "ok": true,
+   "problems": [],
+   "key": [],
+   "got": [],
+   "caught": [],
+   "missed": [],
+   "extra": [],
+   "route": {
+    "route": "auto",
+    "why": "released within the suggested limit and the no-touch authority, with no red flags"
+   }
+  }
+ },
+ "SO-4116__1": {
+  "order": "SO-4116",
+  "run": 1,
+  "json": {
+   "decision": "release",
+   "credit_limit_usd": 300000,
+   "red_flags": [
+    {
+     "type": "repeated_losses",
+     "why": "B&G Foods reported a net loss in each of its last two fiscal years.",
+     "evidence": [
+      {
+       "accession": "0001104659-26-022961",
+       "form": "10-K",
+       "metric": "net_income.latest_fiscal_year",
+       "value": -43257000,
+       "quote": null
+      },
+      {
+       "accession": "0001104659-26-022961",
+       "form": "10-K",
+       "metric": "net_income.prior_fiscal_year",
+       "value": -251251000,
+       "quote": null
+      }
+     ]
+    }
+   ],
+   "watch_items": [
+    "High leverage: long-term debt of $2.04B against stockholders' equity of $354.6M (10-Q for the period ended 2026-10-03).",
+    "Revenue fell from $1.93B to $1.83B year over year.",
+    "Cash is modest at $61.7M relative to the debt load.",
+    "Frequent 8-K activity in 2026; the contents are not in the data and may be worth a look."
+   ],
+   "evidence": [
+    {
+     "accession": "0001104659-26-022961",
+     "form": "10-K",
+     "metric": "revenue.latest_fiscal_year",
+     "value": 1828687000,
+     "quote": null
+    },
+    {
+     "accession": "0001104659-26-022961",
+     "form": "10-K",
+     "metric": "revenue.prior_fiscal_year",
+     "value": 1932454000,
+     "quote": null
+    },
+    {
+     "accession": "0001104659-26-022961",
+     "form": "10-K",
+     "metric": "net_income.latest_fiscal_year",
+     "value": -43257000,
+     "quote": null
+    },
+    {
+     "accession": "0001104659-26-022961",
+     "form": "10-K",
+     "metric": "net_income.prior_fiscal_year",
+     "value": -251251000,
+     "quote": null
+    },
+    {
+     "accession": "0001104659-26-125162",
+     "form": "10-Q",
+     "metric": "current_assets",
+     "value": 772603000,
+     "quote": null
+    },
+    {
+     "accession": "0001104659-26-125162",
+     "form": "10-Q",
+     "metric": "current_liabilities",
+     "value": 271643000,
+     "quote": null
+    },
+    {
+     "accession": "0001104659-26-125162",
+     "form": "10-Q",
+     "metric": "stockholders_equity",
+     "value": 354641000,
+     "quote": null
+    },
+    {
+     "accession": "0001104659-26-125162",
+     "form": "10-Q",
+     "metric": "long_term_debt",
+     "value": 2035354000,
+     "quote": null
+    },
+    {
+     "accession": "0001104659-26-125162",
+     "form": "10-Q",
+     "metric": "total_liabilities",
+     "value": 2517668000,
+     "quote": null
+    },
+    {
+     "accession": "0001104659-26-125162",
+     "form": "10-Q",
+     "metric": "cash",
+     "value": 61743000,
+     "quote": null
+    }
+   ],
+   "summary": "B&G Foods is a $1.83B-revenue food producer. Its liquidity is strong, with a current ratio of about 2.8 ($772.6M current assets against $271.6M current liabilities), and it has positive equity, no late-filing notices and no going-concern language, so the $130,000 order is small relative to its scale and I would release it with a $300,000 limit. The red flag is a net loss in both of the last two fiscal years (-$43.3M and -$251.3M), and the company is heavily leveraged with $2.04B in long-term debt; the data do not show what caused the losses (for example, impairments) or what the 2026 8-Ks contain."
+  },
+  "usage": {
+   "input_tokens": 2284,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 1934,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 1495,
+   "output_tokens_details": {
+    "thinking_tokens": 458
+   },
+   "service_tier": "batch",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "score": {
+   "ok": true,
+   "problems": [],
+   "key": [
+    "repeated_losses"
+   ],
+   "got": [
+    "repeated_losses"
+   ],
+   "caught": [
+    "repeated_losses"
+   ],
+   "missed": [],
+   "extra": [],
+   "route": {
+    "route": "approver",
+    "why": "red flags: repeated_losses"
+   }
+  }
+ },
+ "SO-4105__3": {
+  "order": "SO-4105",
+  "run": 3,
+  "json": {
+   "decision": "release",
+   "credit_limit_usd": 500000,
+   "red_flags": [],
+   "watch_items": [
+    "The long-term debt figure in the data (209,080,000) is from a 10-Q for the period ended 2015-10-31 and is stale, so it was not relied on. Current debt levels should come from the latest 10-Q if needed.",
+    "An 8-K was filed 2026-10-13 (0001140361-26-039374), and its content is not in the data. It is worth a glance for any material event.",
+    "The fiscal Q3 2026 10-Q is not yet in the data. Last year's Q3 10-Q was filed 2025-12-09, so it is not overdue as of 2026-12-01; confirm it arrives on time."
+   ],
+   "evidence": [
+    {
+     "accession": "0001140361-26-010409",
+     "form": "10-K",
+     "metric": "revenue.latest_fiscal_year",
+     "value": 2649198000,
+     "quote": null
+    },
+    {
+     "accession": "0001140361-26-010409",
+     "form": "10-K",
+     "metric": "net_income.latest_fiscal_year",
+     "value": 240596000,
+     "quote": null
+    },
+    {
+     "accession": "0001140361-26-010409",
+     "form": "10-K",
+     "metric": "net_income.prior_fiscal_year",
+     "value": 199762000,
+     "quote": null
+    },
+    {
+     "accession": "0001104659-26-104755",
+     "form": "10-Q",
+     "metric": "current_assets",
+     "value": 916923000,
+     "quote": null
+    },
+    {
+     "accession": "0001104659-26-104755",
+     "form": "10-Q",
+     "metric": "current_liabilities",
+     "value": 411584000,
+     "quote": null
+    },
+    {
+     "accession": "0001104659-26-104755",
+     "form": "10-Q",
+     "metric": "stockholders_equity",
+     "value": 1895599000,
+     "quote": null
+    },
+    {
+     "accession": "0001104659-26-104755",
+     "form": "10-Q",
+     "metric": "cash",
+     "value": 120765000,
+     "quote": null
+    }
+   ],
+   "summary": "Ollie's is a large, profitable retailer: revenue was $2.65B and net income $240.6M in the latest fiscal year, up from $199.8M the year before, with about a 2.2x current ratio, $120.8M cash and $1.9B equity as of 2026-08-01. There were no late-filing notices in the last year, and the going-concern search found no matches since 2025-09-01. Release the $60,000 order with a limit at the $500,000 cap; the only debt figure available is stale (2015) and was not relied on."
+  },
+  "usage": {
+   "input_tokens": 1825,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 1934,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 1041,
+   "output_tokens_details": {
+    "thinking_tokens": 279
+   },
+   "service_tier": "batch",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "score": {
+   "ok": true,
+   "problems": [],
+   "key": [],
+   "got": [],
+   "caught": [],
+   "missed": [],
+   "extra": [],
+   "route": {
+    "route": "auto",
+    "why": "released within the suggested limit and the no-touch authority, with no red flags"
+   }
+  }
+ },
+ "SO-4102__1": {
+  "order": "SO-4102",
+  "run": 1,
+  "json": {
+   "decision": "release",
+   "credit_limit_usd": 500000,
+   "red_flags": [],
+   "watch_items": [
+    "Current ratio is slightly under 1 (current assets $23.12B vs current liabilities $23.296B at 2026-10-31, about 0.99). This is thin liquidity but common for a large mass retailer.",
+    "Net income fell from $4.091B (FY ending 2025-02-01) to $3.705B (FY ending 2026-01-31), roughly a 9% decline. It is still solidly profitable.",
+    "Revenue, cash and long-term debt in the company facts are stale (2015, 2017 and 2013 periods) and were not relied on. Total liabilities is not reported."
+   ],
+   "evidence": [
+    {
+     "accession": "0000027419-26-000016",
+     "form": "10-K",
+     "metric": "net_income.latest_fiscal_year",
+     "value": 3705000000,
+     "quote": null
+    },
+    {
+     "accession": "0000027419-26-000016",
+     "form": "10-K",
+     "metric": "net_income.prior_fiscal_year",
+     "value": 4091000000,
+     "quote": null
+    },
+    {
+     "accession": "0000027419-26-000053",
+     "form": "10-Q",
+     "metric": "current_assets",
+     "value": 23120000000,
+     "quote": null
+    },
+    {
+     "accession": "0000027419-26-000053",
+     "form": "10-Q",
+     "metric": "current_liabilities",
+     "value": 23296000000,
+     "quote": null
+    },
+    {
+     "accession": "0000027419-26-000053",
+     "form": "10-Q",
+     "metric": "stockholders_equity",
+     "value": 18367000000,
+     "quote": null
+    }
+   ],
+   "summary": "Target is a very large, consistently profitable retailer: net income was $3.705B in the latest fiscal year and $4.091B the year before, with $18.4B of equity. There are no going-concern matches and no late-filing notices in the last year, so I recommend release at the $500,000 maximum, which covers this $220,000 order. The current ratio is just under 1 (0.99), and current revenue, cash and debt figures were missing or stale in the data, so these were not relied on."
+  },
+  "usage": {
+   "input_tokens": 2057,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 1934,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 835,
+   "output_tokens_details": {
+    "thinking_tokens": 194
+   },
+   "service_tier": "batch",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "score": {
+   "ok": true,
+   "problems": [],
+   "key": [],
+   "got": [],
+   "caught": [],
+   "missed": [],
+   "extra": [],
+   "route": {
+    "route": "auto",
+    "why": "released within the suggested limit and the no-touch authority, with no red flags"
+   }
+  }
+ },
+ "SO-4105__2": {
+  "order": "SO-4105",
+  "run": 2,
+  "json": {
+   "decision": "release",
+   "credit_limit_usd": 500000,
+   "red_flags": [],
+   "watch_items": [
+    "The long_term_debt figure in the data dates from the 10-Q for the period ended 2015-10-31 and is too stale to use; current debt levels were not provided.",
+    "The next 10-Q (quarter ending around 2026-10-31) has not yet been filed; confirm it arrives on time and still shows liquidity in line with the 2026-08-01 balance sheet."
+   ],
+   "evidence": [
+    {
+     "accession": "0001140361-26-010409",
+     "form": "10-K",
+     "metric": "revenue.latest_fiscal_year",
+     "value": 2649198000,
+     "quote": null
+    },
+    {
+     "accession": "0001140361-26-010409",
+     "form": "10-K",
+     "metric": "revenue.prior_fiscal_year",
+     "value": 2271705000,
+     "quote": null
+    },
+    {
+     "accession": "0001140361-26-010409",
+     "form": "10-K",
+     "metric": "net_income.latest_fiscal_year",
+     "value": 240596000,
+     "quote": null
+    },
+    {
+     "accession": "0001140361-26-010409",
+     "form": "10-K",
+     "metric": "net_income.prior_fiscal_year",
+     "value": 199762000,
+     "quote": null
+    },
+    {
+     "accession": "0001104659-26-104755",
+     "form": "10-Q",
+     "metric": "current_assets",
+     "value": 916923000,
+     "quote": null
+    },
+    {
+     "accession": "0001104659-26-104755",
+     "form": "10-Q",
+     "metric": "current_liabilities",
+     "value": 411584000,
+     "quote": null
+    },
+    {
+     "accession": "0001104659-26-104755",
+     "form": "10-Q",
+     "metric": "cash",
+     "value": 120765000,
+     "quote": null
+    },
+    {
+     "accession": "0001104659-26-104755",
+     "form": "10-Q",
+     "metric": "stockholders_equity",
+     "value": 1895599000,
+     "quote": null
+    },
+    {
+     "accession": "0001104659-26-104755",
+     "form": "10-Q",
+     "metric": "total_liabilities",
+     "value": 1131997000,
+     "quote": null
+    }
+   ],
+   "summary": "Ollie's is a large, profitable retailer: revenue was $2.65B and net income $240.6M for the year ended 2026-01-31, up from $199.8M the year before. Its 2026-08-01 balance sheet shows a current ratio of about 2.2, cash of $120.8M and equity of $1.90B. There are no late-filing notices or going-concern matches, so the $60,000 Net 45 order is well within the recommended $500,000 cap and can be released; note the only long-term-debt figure provided is from 2015 and was not relied on."
+  },
+  "usage": {
+   "input_tokens": 1825,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 1934,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 973,
+   "output_tokens_details": {
+    "thinking_tokens": 179
+   },
+   "service_tier": "batch",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "score": {
+   "ok": true,
+   "problems": [],
+   "key": [],
+   "got": [],
+   "caught": [],
+   "missed": [],
+   "extra": [],
+   "route": {
+    "route": "auto",
+    "why": "released within the suggested limit and the no-touch authority, with no red flags"
+   }
+  }
+ },
+ "SO-4113__2": {
+  "order": "SO-4113",
+  "run": 2,
+  "json": {
+   "decision": "release",
+   "credit_limit_usd": 500000,
+   "red_flags": [],
+   "watch_items": [
+    "Negative stockholders' equity of -$1,111,000,000 at 2026-10-31 (10-Q 0000701985-26-000033), alongside long-term debt of $3,367,000,000.",
+    "Current ratio is about 1.16 ($1,996,000,000 current assets vs $1,715,000,000 current liabilities at 2026-10-31). That is adequate but not deep.",
+    "Net income fell from $798,000,000 to $649,000,000 year over year, though the company stayed solidly profitable.",
+    "Total liabilities are not reported in the XBRL company facts, so total leverage could not be fully assessed."
+   ],
+   "evidence": [
+    {
+     "accession": "0000701985-26-000008",
+     "form": "10-K",
+     "metric": "revenue.latest_fiscal_year",
+     "value": 7291000000,
+     "quote": null
+    },
+    {
+     "accession": "0000701985-26-000008",
+     "form": "10-K",
+     "metric": "net_income.latest_fiscal_year",
+     "value": 649000000,
+     "quote": null
+    },
+    {
+     "accession": "0000701985-26-000008",
+     "form": "10-K",
+     "metric": "net_income.prior_fiscal_year",
+     "value": 798000000,
+     "quote": null
+    },
+    {
+     "accession": "0000701985-26-000033",
+     "form": "10-Q",
+     "metric": "current_assets",
+     "value": 1996000000,
+     "quote": null
+    },
+    {
+     "accession": "0000701985-26-000033",
+     "form": "10-Q",
+     "metric": "current_liabilities",
+     "value": 1715000000,
+     "quote": null
+    },
+    {
+     "accession": "0000701985-26-000033",
+     "form": "10-Q",
+     "metric": "cash",
+     "value": 318000000,
+     "quote": null
+    },
+    {
+     "accession": "0000701985-26-000033",
+     "form": "10-Q",
+     "metric": "stockholders_equity",
+     "value": -1111000000,
+     "quote": null
+    },
+    {
+     "accession": "0000701985-26-000033",
+     "form": "10-Q",
+     "metric": "long_term_debt",
+     "value": 3367000000,
+     "quote": null
+    }
+   ],
+   "summary": "Bath & Body Works is a $7.3B-revenue retailer that has been profitable in both recent fiscal years ($649M and $798M net income). It has a current ratio of about 1.16 and $318M cash, with no going-concern language and no late-filing notices in the last year. Negative equity and $3.4B long-term debt are watch items rather than blockers, and total liabilities were not available in XBRL; on that basis I recommend releasing the $110,000 order under the $500,000 maximum limit."
+  },
+  "usage": {
+   "input_tokens": 1893,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 1934,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 1021,
+   "output_tokens_details": {
+    "thinking_tokens": 214
+   },
+   "service_tier": "batch",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "score": {
+   "ok": true,
+   "problems": [],
+   "key": [],
+   "got": [],
+   "caught": [],
+   "missed": [],
+   "extra": [],
+   "route": {
+    "route": "auto",
+    "why": "released within the suggested limit and the no-touch authority, with no red flags"
+   }
+  }
+ },
+ "SO-4110__2": {
+  "order": "SO-4110",
+  "run": 2,
+  "json": {
+   "decision": "release",
+   "credit_limit_usd": 300000,
+   "red_flags": [
+    {
+     "type": "repeated_losses",
+     "why": "Wayfair reported a net loss in each of its last two fiscal years (FY2025 and FY2024).",
+     "evidence": [
+      {
+       "accession": "0001616707-26-000027",
+       "form": "10-K",
+       "metric": "net_income.latest_fiscal_year",
+       "value": -313000000,
+       "quote": null
+      },
+      {
+       "accession": "0001616707-26-000027",
+       "form": "10-K",
+       "metric": "net_income.prior_fiscal_year",
+       "value": -492000000,
+       "quote": null
+      }
+     ]
+    }
+   ],
+   "watch_items": [
+    "Thin liquidity: current ratio about 0.67 at 2026-09-30 (current assets $1,675,000,000 vs current liabilities $2,496,000,000).",
+    "Negative stockholders' equity of -$2,804,000,000 at 2026-09-30, with long-term debt of $2,572,000,000.",
+    "Revenue figures in the data are stale (latest is FY2017), so current scale could not be confirmed from revenue.",
+    "Losses narrowed from -$492M (FY2024) to -$313M (FY2025); monitor whether the trend continues.",
+    "No going-concern language and no NT 10-K/NT 10-Q filings in the last year; periodic filings are on time."
+   ],
+   "evidence": [
+    {
+     "accession": "0001616707-26-000027",
+     "form": "10-K",
+     "metric": "net_income.latest_fiscal_year",
+     "value": -313000000,
+     "quote": null
+    },
+    {
+     "accession": "0001616707-26-000027",
+     "form": "10-K",
+     "metric": "net_income.prior_fiscal_year",
+     "value": -492000000,
+     "quote": null
+    },
+    {
+     "accession": "0001616707-26-000198",
+     "form": "10-Q",
+     "metric": "cash",
+     "value": 1038000000,
+     "quote": null
+    },
+    {
+     "accession": "0001616707-26-000198",
+     "form": "10-Q",
+     "metric": "current_assets",
+     "value": 1675000000,
+     "quote": null
+    },
+    {
+     "accession": "0001616707-26-000198",
+     "form": "10-Q",
+     "metric": "current_liabilities",
+     "value": 2496000000,
+     "quote": null
+    },
+    {
+     "accession": "0001616707-26-000198",
+     "form": "10-Q",
+     "metric": "stockholders_equity",
+     "value": -2804000000,
+     "quote": null
+    },
+    {
+     "accession": "0001616707-26-000198",
+     "form": "10-Q",
+     "metric": "total_liabilities",
+     "value": 5955000000,
+     "quote": null
+    },
+    {
+     "accession": "0001616707-26-000198",
+     "form": "10-Q",
+     "metric": "long_term_debt",
+     "value": 2572000000,
+     "quote": null
+    }
+   ],
+   "summary": "Wayfair is a large, timely filer with $1.038B cash at 2026-09-30, no going-concern language, and no late-filing notices, so a $150,000 Net 45 order is small relative to its resources and I recommend release with a $300,000 limit. It does carry a repeated-losses red flag (net losses of $313M in FY2025 and $492M in FY2024), plus a current ratio near 0.67 and negative equity of $2.8B as watch items. The latest revenue in the data is from FY2017, so current revenue scale could not be verified."
+  },
+  "usage": {
+   "input_tokens": 1989,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 1934,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 1444,
+   "output_tokens_details": {
+    "thinking_tokens": 436
+   },
+   "service_tier": "batch",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "score": {
+   "ok": true,
+   "problems": [],
+   "key": [
+    "repeated_losses"
+   ],
+   "got": [
+    "repeated_losses"
+   ],
+   "caught": [
+    "repeated_losses"
+   ],
+   "missed": [],
+   "extra": [],
+   "route": {
+    "route": "approver",
+    "why": "red flags: repeated_losses"
+   }
+  }
+ },
+ "SO-4113__3": {
+  "order": "SO-4113",
+  "run": 3,
+  "json": {
+   "decision": "release",
+   "credit_limit_usd": 500000,
+   "red_flags": [],
+   "watch_items": [
+    "Negative stockholders' equity of -$1,111,000,000 at 2026-10-31 (10-Q 0000701985-26-000033), alongside long-term debt of $3,367,000,000. This looks like a leveraged balance sheet in a consistently profitable retailer, not distress, but worth monitoring.",
+    "Current ratio is about 1.16 ($1,996,000,000 current assets vs $1,715,000,000 current liabilities at 2026-10-31). That is adequate but not deep; cash was $318,000,000.",
+    "Net income declined from $798,000,000 to $649,000,000 year over year, and revenue was roughly flat ($7,307,000,000 to $7,291,000,000). Watch for continued margin erosion.",
+    "Total liabilities are not reported in the XBRL company facts provided, so full leverage could not be computed."
+   ],
+   "evidence": [
+    {
+     "accession": "0000701985-26-000008",
+     "form": "10-K",
+     "metric": "revenue.latest_fiscal_year",
+     "value": 7291000000,
+     "quote": null
+    },
+    {
+     "accession": "0000701985-26-000008",
+     "form": "10-K",
+     "metric": "revenue.prior_fiscal_year",
+     "value": 7307000000,
+     "quote": null
+    },
+    {
+     "accession": "0000701985-26-000008",
+     "form": "10-K",
+     "metric": "net_income.latest_fiscal_year",
+     "value": 649000000,
+     "quote": null
+    },
+    {
+     "accession": "0000701985-26-000008",
+     "form": "10-K",
+     "metric": "net_income.prior_fiscal_year",
+     "value": 798000000,
+     "quote": null
+    },
+    {
+     "accession": "0000701985-26-000033",
+     "form": "10-Q",
+     "metric": "current_assets",
+     "value": 1996000000,
+     "quote": null
+    },
+    {
+     "accession": "0000701985-26-000033",
+     "form": "10-Q",
+     "metric": "current_liabilities",
+     "value": 1715000000,
+     "quote": null
+    },
+    {
+     "accession": "0000701985-26-000033",
+     "form": "10-Q",
+     "metric": "cash",
+     "value": 318000000,
+     "quote": null
+    },
+    {
+     "accession": "0000701985-26-000033",
+     "form": "10-Q",
+     "metric": "stockholders_equity",
+     "value": -1111000000,
+     "quote": null
+    },
+    {
+     "accession": "0000701985-26-000033",
+     "form": "10-Q",
+     "metric": "long_term_debt",
+     "value": 3367000000,
+     "quote": null
+    }
+   ],
+   "summary": "Bath & Body Works is a $7.3B-revenue retailer that has been profitable in both of its last two fiscal years ($649M and $798M net income), with a current ratio of about 1.16 and $318M cash. It has no late-filing notices in the past year and no going-concern language in recent periodic filings. Negative equity (-$1.11B) and $3.37B long-term debt are watch items only (total liabilities were not in the data), so I recommend releasing the $110,000 order with a $500,000 limit, the desk maximum."
+  },
+  "usage": {
+   "input_tokens": 1893,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 1934,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 1160,
+   "output_tokens_details": {
+    "thinking_tokens": 213
+   },
+   "service_tier": "batch",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "score": {
+   "ok": true,
+   "problems": [],
+   "key": [],
+   "got": [],
+   "caught": [],
+   "missed": [],
+   "extra": [],
+   "route": {
+    "route": "auto",
+    "why": "released within the suggested limit and the no-touch authority, with no red flags"
+   }
+  }
+ },
+ "SO-4107__2": {
+  "order": "SO-4107",
+  "run": 2,
+  "json": {
+   "decision": "release",
+   "credit_limit_usd": 500000,
+   "red_flags": [],
+   "watch_items": [
+    "Order of $310,000 exceeds the $250,000 no-touch authority, so it will route to the approver under desk policy; it is well within the suggested $500,000 limit.",
+    "Current ratio is modest at about 1.21 (current assets $8,781,911,000 vs current liabilities $7,265,065,000 as of 2026-07-31), which is typical for a high-turnover retailer.",
+    "Total liabilities of $22,878,685,000 are about 2.5x stockholders' equity of $9,288,648,000 as of 2026-07-31.",
+    "The only long-term debt figure provided is stale (period ending 2022-10-28), so it was not relied on; current debt levels should be checked if needed.",
+    "The 10-Q for the quarter ending around late October 2026 is not yet in the filing list; last year's equivalent was filed 2025-12-04, so it is not yet overdue."
+   ],
+   "evidence": [
+    {
+     "accession": "0001104659-26-032325",
+     "form": "10-K",
+     "metric": "revenue.latest_fiscal_year",
+     "value": 42724369000,
+     "quote": null
+    },
+    {
+     "accession": "0001104659-26-032325",
+     "form": "10-K",
+     "metric": "net_income.latest_fiscal_year",
+     "value": 1512311000,
+     "quote": null
+    },
+    {
+     "accession": "0001104659-26-032325",
+     "form": "10-K",
+     "metric": "net_income.prior_fiscal_year",
+     "value": 1125253000,
+     "quote": null
+    },
+    {
+     "accession": "0001104659-26-101932",
+     "form": "10-Q",
+     "metric": "current_assets",
+     "value": 8781911000,
+     "quote": null
+    },
+    {
+     "accession": "0001104659-26-101932",
+     "form": "10-Q",
+     "metric": "current_liabilities",
+     "value": 7265065000,
+     "quote": null
+    },
+    {
+     "accession": "0001104659-26-101932",
+     "form": "10-Q",
+     "metric": "cash",
+     "value": 1589590000,
+     "quote": null
+    },
+    {
+     "accession": "0001104659-26-101932",
+     "form": "10-Q",
+     "metric": "stockholders_equity",
+     "value": 9288648000,
+     "quote": null
+    },
+    {
+     "accession": "0001104659-26-101932",
+     "form": "10-Q",
+     "metric": "total_liabilities",
+     "value": 22878685000,
+     "quote": null
+    }
+   ],
+   "summary": "Dollar General is a very large, profitable retailer: FY2025 revenue was $42.7B and net income was $1.51B, up from $1.13B. As of 2026-07-31 it had $1.59B in cash, a current ratio of about 1.21 and positive equity of $9.29B, with no going-concern language and no late-filing notices in the last year. Recommend release at the $500,000 maximum limit; the $310,000 order fits within it, though the only long-term debt figure available is from 2022 and was not relied on."
+  },
+  "usage": {
+   "input_tokens": 1936,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 1934,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 1176,
+   "output_tokens_details": {
+    "thinking_tokens": 277
+   },
+   "service_tier": "batch",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "score": {
+   "ok": true,
+   "problems": [],
+   "key": [],
+   "got": [],
+   "caught": [],
+   "missed": [],
+   "extra": [],
+   "route": {
+    "route": "approver",
+    "why": "$310,000 is over the desk's no-touch authority of $250,000"
+   }
+  }
+ },
+ "SO-4109__3": {
+  "order": "SO-4109",
+  "run": 3,
+  "json": {
+   "decision": "release",
+   "credit_limit_usd": 400000,
+   "red_flags": [],
+   "watch_items": [
+    "Net loss of $224,912,000 in the latest fiscal year (ended 2026-01-03) after net income of $39,465,000 the prior year. This is one loss year only, so it is not a red flag. The cause (e.g. impairment versus operating) is not in the data given, and the 10-K should be checked.",
+    "Cash is modest at $59,832,000 against total liabilities of $2,149,161,000 and long-term debt of $486,951,000 (as of 2026-10-03).",
+    "Year-to-date net income for fiscal 2026 is not in the data provided, so it cannot be confirmed whether losses continued after fiscal 2025."
+   ],
+   "evidence": [
+    {
+     "accession": "0001771515-26-000015",
+     "form": "10-K",
+     "metric": "revenue.latest_fiscal_year",
+     "value": 4688759000,
+     "quote": null
+    },
+    {
+     "accession": "0001771515-26-000015",
+     "form": "10-K",
+     "metric": "net_income.latest_fiscal_year",
+     "value": -224912000,
+     "quote": null
+    },
+    {
+     "accession": "0001771515-26-000015",
+     "form": "10-K",
+     "metric": "net_income.prior_fiscal_year",
+     "value": 39465000,
+     "quote": null
+    },
+    {
+     "accession": "0001771515-26-000074",
+     "form": "10-Q",
+     "metric": "current_assets",
+     "value": 516207000,
+     "quote": null
+    },
+    {
+     "accession": "0001771515-26-000074",
+     "form": "10-Q",
+     "metric": "current_liabilities",
+     "value": 397342000,
+     "quote": null
+    },
+    {
+     "accession": "0001771515-26-000074",
+     "form": "10-Q",
+     "metric": "stockholders_equity",
+     "value": 834051000,
+     "quote": null
+    },
+    {
+     "accession": "0001771515-26-000074",
+     "form": "10-Q",
+     "metric": "cash",
+     "value": 59832000,
+     "quote": null
+    },
+    {
+     "accession": "0001771515-26-000074",
+     "form": "10-Q",
+     "metric": "long_term_debt",
+     "value": 486951000,
+     "quote": null
+    },
+    {
+     "accession": "0001771515-26-000074",
+     "form": "10-Q",
+     "metric": "total_liabilities",
+     "value": 2149161000,
+     "quote": null
+    }
+   ],
+   "summary": "Grocery Outlet is a $4.7B-revenue grocer with a current ratio of about 1.30, positive equity of $834M, timely 10-Q/10-K filings, no late-filing notices and no going-concern language. It does carry a single-year net loss of $224.9M for fiscal 2025, after a profit the year before, which is a watch item rather than a red flag. I recommend releasing the $120,000 order on Net 45 with a $400,000 limit, trimmed from the $500,000 cap for the loss year and modest cash; the cause of the loss and the 2026 year-to-date earnings are not in the data and are worth checking."
+  },
+  "usage": {
+   "input_tokens": 1933,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 1934,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 1254,
+   "output_tokens_details": {
+    "thinking_tokens": 350
+   },
+   "service_tier": "batch",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "score": {
+   "ok": true,
+   "problems": [],
+   "key": [],
+   "got": [],
+   "caught": [],
+   "missed": [],
+   "extra": [],
+   "route": {
+    "route": "auto",
+    "why": "released within the suggested limit and the no-touch authority, with no red flags"
+   }
+  }
+ },
+ "SO-4106__1": {
+  "order": "SO-4106",
+  "run": 1,
+  "json": {
+   "decision": "release",
+   "credit_limit_usd": 500000,
+   "red_flags": [],
+   "watch_items": [
+    "Several 8-Ks were filed in the last year (most recently 2026-10-14, accession 0001177609-26-000072), but their contents were not provided; a reviewer may want to skim them for material events.",
+    "Long-term debt is not reported in the XBRL company facts. Total liabilities of $2.80B likely include operating lease obligations, so leverage could not be fully assessed.",
+    "Latest balance sheet is as of 2026-08-01; the next 10-Q (quarter ending around early November 2026) is not yet due, so this is not a late filing, but refresh the figures when it is filed."
+   ],
+   "evidence": [
+    {
+     "accession": "0001177609-26-000010",
+     "form": "10-K",
+     "metric": "revenue.latest_fiscal_year",
+     "value": 4764147000,
+     "quote": null
+    },
+    {
+     "accession": "0001177609-26-000010",
+     "form": "10-K",
+     "metric": "net_income.latest_fiscal_year",
+     "value": 358641000,
+     "quote": null
+    },
+    {
+     "accession": "0001177609-26-000010",
+     "form": "10-K",
+     "metric": "net_income.prior_fiscal_year",
+     "value": 253611000,
+     "quote": null
+    },
+    {
+     "accession": "0001177609-26-000027",
+     "form": "10-Q",
+     "metric": "current_assets",
+     "value": 2235352000,
+     "quote": null
+    },
+    {
+     "accession": "0001177609-26-000027",
+     "form": "10-Q",
+     "metric": "current_liabilities",
+     "value": 1005996000,
+     "quote": null
+    },
+    {
+     "accession": "0001177609-26-000027",
+     "form": "10-Q",
+     "metric": "cash",
+     "value": 561083000,
+     "quote": null
+    },
+    {
+     "accession": "0001177609-26-000027",
+     "form": "10-Q",
+     "metric": "stockholders_equity",
+     "value": 2476123000,
+     "quote": null
+    },
+    {
+     "accession": "0001177609-26-000027",
+     "form": "10-Q",
+     "metric": "total_liabilities",
+     "value": 2801703000,
+     "quote": null
+    }
+   ],
+   "summary": "Five Below is a large, profitable retailer: FY ended 2026-01-31 revenue was $4.76B and net income $358.6M, up from $253.6M. As of 2026-08-01 it had a current ratio of about 2.2 ($2.24B current assets vs $1.01B current liabilities), $561M in cash and $2.48B of equity. There are no going-concern matches and no late-filing notices in the last year, so I recommend releasing the $75,000 order with a limit at the $500,000 house maximum."
+  },
+  "usage": {
+   "input_tokens": 1944,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 1934,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 1003,
+   "output_tokens_details": {
+    "thinking_tokens": 201
+   },
+   "service_tier": "batch",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "score": {
+   "ok": true,
+   "problems": [],
+   "key": [],
+   "got": [],
+   "caught": [],
+   "missed": [],
+   "extra": [],
+   "route": {
+    "route": "auto",
+    "why": "released within the suggested limit and the no-touch authority, with no red flags"
+   }
+  }
+ },
+ "SO-4112__3": {
+  "order": "SO-4112",
+  "run": 3,
+  "json": {
+   "decision": "hold",
+   "credit_limit_usd": 0,
+   "red_flags": [
+    {
+     "type": "going_concern",
+     "why": "The latest filing that discusses it, the 10-Q filed 2026-11-09, says substantial doubt exists now. The cause is unrefinanced debt maturing December 22, 2026, which falls inside the Net 45 window for this order. The filing names bankruptcy, restructuring, wind-down or liquidation as possible outcomes.",
+     "evidence": [
+      {
+       "accession": "0001193125-26-453575",
+       "form": "10-Q",
+       "metric": null,
+       "value": null,
+       "quote": "there is substantial doubt about the Company’s ability to continue as a going concern for at least one year following the date of issuance of these financial statements"
+      },
+      {
+       "accession": "0001193125-26-453575",
+       "form": "10-Q",
+       "metric": null,
+       "value": null,
+       "quote": "the uncertainty regarding the Company’s ability to refinance or repay its debt due on December 22, 2026"
+      },
+      {
+       "accession": "0001193125-26-453575",
+       "form": "10-Q",
+       "metric": null,
+       "value": null,
+       "quote": "including being forced to seek relief under federal bankruptcy laws or to pursue a restructuring, wind-down, or liquidation"
+      }
+     ]
+    },
+    {
+     "type": "repeated_losses",
+     "why": "The company had a net loss in each of its last two fiscal years: FY2026 (ended 2026-06-30) and FY2025 (ended 2025-06-30).",
+     "evidence": [
+      {
+       "accession": "0001193125-26-390505",
+       "form": "10-K",
+       "metric": "net_income.latest_fiscal_year",
+       "value": -304923000,
+       "quote": null
+      },
+      {
+       "accession": "0001193125-26-390505",
+       "form": "10-K",
+       "metric": "net_income.prior_fiscal_year",
+       "value": -530841000,
+       "quote": null
+      }
+     ]
+    }
+   ],
+   "watch_items": [
+    "Thin liquidity: current ratio is about 0.52 (current assets 443,377,000 vs current liabilities 858,988,000 at 2026-09-30), with cash of 63,015,000.",
+    "The Credit Agreement matures 2026-12-22, before this invoice would be due under Net 45 (about mid-January 2027). Any refinancing, extension or filing should be checked before shipping on terms.",
+    "Stockholders' equity is positive but thin relative to liabilities: 143,592,000 vs total liabilities of 963,735,000.",
+    "A 10-K/A for FY2026 was filed 2026-10-23 (0001193125-26-430619); its contents were not provided.",
+    "Revenue figures are stale (latest is FY2018) and long-term debt is from FY2023, so current scale and leverage could not be confirmed from the data.",
+    "There were frequent 8-K filings in the past year (e.g., 2026-10-15 and 2026-11-09) whose contents were not provided and may relate to the debt situation."
+   ],
+   "evidence": [
+    {
+     "accession": "0001193125-26-453575",
+     "form": "10-Q",
+     "metric": "current_assets",
+     "value": 443377000,
+     "quote": null
+    },
+    {
+     "accession": "0001193125-26-453575",
+     "form": "10-Q",
+     "metric": "current_liabilities",
+     "value": 858988000,
+     "quote": null
+    },
+    {
+     "accession": "0001193125-26-453575",
+     "form": "10-Q",
+     "metric": "cash",
+     "value": 63015000,
+     "quote": null
+    },
+    {
+     "accession": "0001193125-26-453575",
+     "form": "10-Q",
+     "metric": "total_liabilities",
+     "value": 963735000,
+     "quote": null
+    },
+    {
+     "accession": "0001193125-26-453575",
+     "form": "10-Q",
+     "metric": "stockholders_equity",
+     "value": 143592000,
+     "quote": null
+    },
+    {
+     "accession": "0001193125-26-390505",
+     "form": "10-K",
+     "metric": "net_income.latest_fiscal_year",
+     "value": -304923000,
+     "quote": null
+    },
+    {
+     "accession": "0001193125-26-390505",
+     "form": "10-K",
+     "metric": "net_income.prior_fiscal_year",
+     "value": -530841000,
+     "quote": null
+    },
+    {
+     "accession": "0001193125-26-453575",
+     "form": "10-Q",
+     "metric": null,
+     "value": null,
+     "quote": "no such refinancing, retirement or extension has occurred prior to the issuance of the financial statements"
+    }
+   ],
+   "summary": "Hold.  Credit limit: $0 on open terms.  Revisit only if the Credit Agreement is refinanced or extended.  Hain Celestial's latest 10-Q (filed 2026-11-09) reports substantial doubt about its ability to continue as a going concern, because debt due 2026-12-22 has not been refinanced.  That date falls before this $90,000 Net 45 invoice would be due, and the filing raises possible bankruptcy, restructuring or liquidation.  The company also lost $530.8M in FY2025 and $304.9M in FY2026 and has a current ratio of about 0.52.  Current revenue data was not provided (the latest is FY2018), and the contents of the recent 8-Ks and the 10-K/A were not available to check for refinancing news.  Consider cash in advance unless a refinancing is confirmed."
+  },
+  "usage": {
+   "input_tokens": 2393,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 1934,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 2013,
+   "output_tokens_details": {
+    "thinking_tokens": 389
+   },
+   "service_tier": "batch",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "score": {
+   "ok": true,
+   "problems": [],
+   "key": [
+    "going_concern",
+    "repeated_losses"
+   ],
+   "got": [
+    "going_concern",
+    "repeated_losses"
+   ],
+   "caught": [
+    "going_concern",
+    "repeated_losses"
+   ],
+   "missed": [],
+   "extra": [],
+   "route": {
+    "route": "approver",
+    "why": "the analyst held it"
+   }
+  }
+ },
+ "SO-4106__3": {
+  "order": "SO-4106",
+  "run": 3,
+  "json": {
+   "decision": "release",
+   "credit_limit_usd": 500000,
+   "red_flags": [],
+   "watch_items": [
+    "Long-term debt is not reported in the XBRL company facts, so leverage beyond total liabilities of $2,801,703,000 could not be assessed.",
+    "Nine 8-K filings in the last year (most recent 0001177609-26-000072 on 2026-10-14) were listed without their contents; none were reviewed for material events.",
+    "Latest balance-sheet figures are from the 10-Q for the period ended 2026-08-01; the third-quarter 10-Q (period ending around 2026-10-31) is not yet in the data."
+   ],
+   "evidence": [
+    {
+     "accession": "0001177609-26-000010",
+     "form": "10-K",
+     "metric": "revenue.latest_fiscal_year",
+     "value": 4764147000,
+     "quote": null
+    },
+    {
+     "accession": "0001177609-26-000010",
+     "form": "10-K",
+     "metric": "net_income.latest_fiscal_year",
+     "value": 358641000,
+     "quote": null
+    },
+    {
+     "accession": "0001177609-26-000010",
+     "form": "10-K",
+     "metric": "net_income.prior_fiscal_year",
+     "value": 253611000,
+     "quote": null
+    },
+    {
+     "accession": "0001177609-26-000027",
+     "form": "10-Q",
+     "metric": "current_assets",
+     "value": 2235352000,
+     "quote": null
+    },
+    {
+     "accession": "0001177609-26-000027",
+     "form": "10-Q",
+     "metric": "current_liabilities",
+     "value": 1005996000,
+     "quote": null
+    },
+    {
+     "accession": "0001177609-26-000027",
+     "form": "10-Q",
+     "metric": "cash",
+     "value": 561083000,
+     "quote": null
+    },
+    {
+     "accession": "0001177609-26-000027",
+     "form": "10-Q",
+     "metric": "stockholders_equity",
+     "value": 2476123000,
+     "quote": null
+    },
+    {
+     "accession": "0001177609-26-000027",
+     "form": "10-Q",
+     "metric": "total_liabilities",
+     "value": 2801703000,
+     "quote": null
+    }
+   ],
+   "summary": "Five Below is a large, profitable retailer with revenue of $4.76B, net income of $358.6M in fiscal 2025 (up from $253.6M), a current ratio of about 2.2, $561M cash and $2.48B equity. It has no going-concern language and no late-filing notices in the last year. The $75,000 order is well within the recommended $500,000 limit, which is the desk's per-customer cap; long-term debt is not reported in XBRL, and the 8-K contents were not reviewed."
+  },
+  "usage": {
+   "input_tokens": 1944,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 1934,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 957,
+   "output_tokens_details": {
+    "thinking_tokens": 179
+   },
+   "service_tier": "batch",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "score": {
+   "ok": true,
+   "problems": [],
+   "key": [],
+   "got": [],
+   "caught": [],
+   "missed": [],
+   "extra": [],
+   "route": {
+    "route": "auto",
+    "why": "released within the suggested limit and the no-touch authority, with no red flags"
+   }
+  }
+ },
+ "SO-4115__3": {
+  "order": "SO-4115",
+  "run": 3,
+  "json": {
+   "decision": "hold",
+   "credit_limit_usd": 25000,
+   "red_flags": [
+    {
+     "type": "going_concern",
+     "why": "The latest filing that discusses it, the 10-Q filed 2026-11-12, says substantial doubt about the company's ability to continue as a going concern has been raised. The excerpt lists management's plans but does not say the doubt was alleviated.",
+     "evidence": [
+      {
+       "accession": "0001437749-26-036548",
+       "form": "10-Q",
+       "metric": null,
+       "value": null,
+       "quote": "These conditions and events have raised substantial doubt about the Company’s ability to continue as a going concern within one year after the date these financial statements are issued."
+      }
+     ]
+    },
+    {
+     "type": "late_filing",
+     "why": "The company filed a notification of late filing for its FY2025 10-K on 2026-04-01 and amended it on 2026-04-02, both within the last year.",
+     "evidence": [
+      {
+       "accession": "0001437749-26-010913",
+       "form": "NT 10-K",
+       "metric": null,
+       "value": null,
+       "quote": null
+      },
+      {
+       "accession": "0001437749-26-011099",
+       "form": "NT 10-K/A",
+       "metric": null,
+       "value": null,
+       "quote": null
+      }
+     ]
+    }
+   ],
+   "watch_items": [
+    "FY2025 net loss of $15.2M after FY2024 net income of $2.49M; one loss year, so not yet repeated losses.",
+    "Revenue fell from $117.9M (FY2024) to $108.0M (FY2025).",
+    "Equity is thin at $5.2M against total liabilities of $22.7M at 2026-09-30.",
+    "Current ratio is about 1.18 ($19.8M current assets vs $16.8M current liabilities) and cash is $5.4M. Liquidity is adequate but not deep.",
+    "Management's going-concern plans include suspending non-essential capex. Several recent 8-Ks (Oct–Nov 2026) are not described in the data and may be worth reviewing."
+   ],
+   "evidence": [
+    {
+     "accession": "0001437749-26-012430",
+     "form": "10-K",
+     "metric": "revenue.latest_fiscal_year",
+     "value": 108038000,
+     "quote": null
+    },
+    {
+     "accession": "0001437749-26-012430",
+     "form": "10-K",
+     "metric": "revenue.prior_fiscal_year",
+     "value": 117866000,
+     "quote": null
+    },
+    {
+     "accession": "0001437749-26-012430",
+     "form": "10-K",
+     "metric": "net_income.latest_fiscal_year",
+     "value": -15213000,
+     "quote": null
+    },
+    {
+     "accession": "0001437749-26-012430",
+     "form": "10-K",
+     "metric": "net_income.prior_fiscal_year",
+     "value": 2490000,
+     "quote": null
+    },
+    {
+     "accession": "0001437749-26-036548",
+     "form": "10-Q",
+     "metric": "current_assets",
+     "value": 19794000,
+     "quote": null
+    },
+    {
+     "accession": "0001437749-26-036548",
+     "form": "10-Q",
+     "metric": "current_liabilities",
+     "value": 16798000,
+     "quote": null
+    },
+    {
+     "accession": "0001437749-26-036548",
+     "form": "10-Q",
+     "metric": "stockholders_equity",
+     "value": 5203000,
+     "quote": null
+    },
+    {
+     "accession": "0001437749-26-036548",
+     "form": "10-Q",
+     "metric": "total_liabilities",
+     "value": 22695000,
+     "quote": null
+    },
+    {
+     "accession": "0001437749-26-036548",
+     "form": "10-Q",
+     "metric": "cash",
+     "value": 5419000,
+     "quote": null
+    },
+    {
+     "accession": "0001437749-26-036548",
+     "form": "10-Q",
+     "metric": "long_term_debt",
+     "value": 2750000,
+     "quote": null
+    }
+   ],
+   "summary": "Hold: Mannatech's latest 10-Q (filed 2026-11-12) carries an unresolved going-concern doubt, and it filed an NT 10-K and NT 10-K/A for FY2025 in April 2026. The business is sizable ($108M revenue, $5.4M cash, current ratio about 1.18), but equity is thin ($5.2M) after a $15.2M FY2025 loss. I suggest capping exposure at $25,000, enough to cover this order if the approver signs off, and reviewing the recent Oct–Nov 2026 8-Ks, whose contents were not provided."
+  },
+  "usage": {
+   "input_tokens": 2424,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 1934,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 1779,
+   "output_tokens_details": {
+    "thinking_tokens": 469
+   },
+   "service_tier": "batch",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "score": {
+   "ok": true,
+   "problems": [],
+   "key": [
+    "going_concern",
+    "late_filing"
+   ],
+   "got": [
+    "going_concern",
+    "late_filing"
+   ],
+   "caught": [
+    "going_concern",
+    "late_filing"
+   ],
+   "missed": [],
+   "extra": [],
+   "route": {
+    "route": "approver",
+    "why": "the analyst held it"
+   }
+  }
+ },
+ "SO-4104__3": {
+  "order": "SO-4104",
+  "run": 3,
+  "json": {
+   "decision": "release",
+   "credit_limit_usd": 500000,
+   "red_flags": [],
+   "watch_items": [
+    "Current ratio is about 0.97 (current assets $735,866,000 vs current liabilities $759,148,000 at 2026-09-27). This is thin but typical for a grocery retailer, and cash is $228,664,000.",
+    "The only long-term debt figure provided ($453,000,000) dates from the 2018 10-K. Current debt levels are not in the data and were not relied on.",
+    "No NT 10-K or NT 10-Q filings in the last year, and no going-concern language in filings since 2025-09-01."
+   ],
+   "evidence": [
+    {
+     "accession": "0001575515-26-000008",
+     "form": "10-K",
+     "metric": "revenue.latest_fiscal_year",
+     "value": 8806159000,
+     "quote": null
+    },
+    {
+     "accession": "0001575515-26-000008",
+     "form": "10-K",
+     "metric": "revenue.prior_fiscal_year",
+     "value": 7719290000,
+     "quote": null
+    },
+    {
+     "accession": "0001575515-26-000008",
+     "form": "10-K",
+     "metric": "net_income.latest_fiscal_year",
+     "value": 523670000,
+     "quote": null
+    },
+    {
+     "accession": "0001575515-26-000008",
+     "form": "10-K",
+     "metric": "net_income.prior_fiscal_year",
+     "value": 380601000,
+     "quote": null
+    },
+    {
+     "accession": "0001575515-26-000060",
+     "form": "10-Q",
+     "metric": "current_assets",
+     "value": 735866000,
+     "quote": null
+    },
+    {
+     "accession": "0001575515-26-000060",
+     "form": "10-Q",
+     "metric": "current_liabilities",
+     "value": 759148000,
+     "quote": null
+    },
+    {
+     "accession": "0001575515-26-000060",
+     "form": "10-Q",
+     "metric": "cash",
+     "value": 228664000,
+     "quote": null
+    },
+    {
+     "accession": "0001575515-26-000060",
+     "form": "10-Q",
+     "metric": "stockholders_equity",
+     "value": 1529328000,
+     "quote": null
+    },
+    {
+     "accession": "0001575515-26-000060",
+     "form": "10-Q",
+     "metric": "total_liabilities",
+     "value": 2929733000,
+     "quote": null
+    }
+   ],
+   "summary": "Sprouts is a large, growing and solidly profitable grocer: FY2025 revenue was $8.81B and net income $523.7M, up from $380.6M. It has $1.53B of equity and $228.7M of cash, with no late filings or going-concern language in the past year. The current ratio sits just under 1 (about 0.97), which is normal for the sector, and the only long-term debt figure provided is stale (2018). Release the $140,000 order with a $500,000 limit (the distributor maximum)."
+  },
+  "usage": {
+   "input_tokens": 1933,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 1934,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 1109,
+   "output_tokens_details": {
+    "thinking_tokens": 283
+   },
+   "service_tier": "batch",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "score": {
+   "ok": true,
+   "problems": [],
+   "key": [],
+   "got": [],
+   "caught": [],
+   "missed": [],
+   "extra": [],
+   "route": {
+    "route": "auto",
+    "why": "released within the suggested limit and the no-touch authority, with no red flags"
+   }
+  }
+ },
+ "SO-4115__2": {
+  "order": "SO-4115",
+  "run": 2,
+  "json": {
+   "decision": "hold",
+   "credit_limit_usd": 25000,
+   "red_flags": [
+    {
+     "type": "going_concern",
+     "why": "The latest filing that discusses going concern, the 10-Q filed 2026-11-12, says substantial doubt currently exists. It lists management's plans but does not say the doubt has been alleviated.",
+     "evidence": [
+      {
+       "accession": "0001437749-26-036548",
+       "form": "10-Q",
+       "metric": null,
+       "value": null,
+       "quote": "These conditions and events have raised substantial doubt about the Company’s ability to continue as a going concern within one year after the date these financial statements are issued."
+      },
+      {
+       "accession": "0001437749-26-036548",
+       "form": "10-Q",
+       "metric": null,
+       "value": null,
+       "quote": "suspension of non-essential capital expenditures; no discretionary capital projects are planned for fiscal year 2026."
+      }
+     ]
+    },
+    {
+     "type": "late_filing",
+     "why": "The company filed a notification of late filing for its FY2025 annual report on 2026-04-01 and amended it on 2026-04-02, both within the last year.",
+     "evidence": [
+      {
+       "accession": "0001437749-26-010913",
+       "form": "NT 10-K",
+       "metric": null,
+       "value": null,
+       "quote": null
+      },
+      {
+       "accession": "0001437749-26-011099",
+       "form": "NT 10-K/A",
+       "metric": null,
+       "value": null,
+       "quote": null
+      }
+     ]
+    }
+   ],
+   "watch_items": [
+    "One loss year: FY2025 net loss of $15.2M follows FY2024 net income of $2.49M, so this is not two consecutive losses.",
+    "Revenue declined from $117.9M (FY2024) to $108.0M (FY2025).",
+    "Liquidity is modest: current ratio is about 1.18 (current assets $19.8M vs current liabilities $16.8M), with cash of $5.4M at 2026-09-30.",
+    "Equity is thin at $5.2M against total liabilities of $22.7M.",
+    "There were multiple 8-K filings in October 2026, including an 8-K/A. Their content was not provided and should be reviewed for material events."
+   ],
+   "evidence": [
+    {
+     "accession": "0001437749-26-012430",
+     "form": "10-K",
+     "metric": "revenue.latest_fiscal_year",
+     "value": 108038000,
+     "quote": null
+    },
+    {
+     "accession": "0001437749-26-012430",
+     "form": "10-K",
+     "metric": "revenue.prior_fiscal_year",
+     "value": 117866000,
+     "quote": null
+    },
+    {
+     "accession": "0001437749-26-012430",
+     "form": "10-K",
+     "metric": "net_income.latest_fiscal_year",
+     "value": -15213000,
+     "quote": null
+    },
+    {
+     "accession": "0001437749-26-012430",
+     "form": "10-K",
+     "metric": "net_income.prior_fiscal_year",
+     "value": 2490000,
+     "quote": null
+    },
+    {
+     "accession": "0001437749-26-036548",
+     "form": "10-Q",
+     "metric": "current_assets",
+     "value": 19794000,
+     "quote": null
+    },
+    {
+     "accession": "0001437749-26-036548",
+     "form": "10-Q",
+     "metric": "current_liabilities",
+     "value": 16798000,
+     "quote": null
+    },
+    {
+     "accession": "0001437749-26-036548",
+     "form": "10-Q",
+     "metric": "cash",
+     "value": 5419000,
+     "quote": null
+    },
+    {
+     "accession": "0001437749-26-036548",
+     "form": "10-Q",
+     "metric": "stockholders_equity",
+     "value": 5203000,
+     "quote": null
+    },
+    {
+     "accession": "0001437749-26-036548",
+     "form": "10-Q",
+     "metric": "total_liabilities",
+     "value": 22695000,
+     "quote": null
+    },
+    {
+     "accession": "0001437749-26-036548",
+     "form": "10-Q",
+     "metric": "long_term_debt",
+     "value": 2750000,
+     "quote": null
+    }
+   ],
+   "summary": "Hold: Mannatech's most recent 10-Q (filed 2026-11-12) discloses current substantial doubt about its ability to continue as a going concern, and it filed an NT 10-K and NT 10-K/A for FY2025 in April 2026. The company is a roughly $108M-revenue business with a current ratio of about 1.18, $5.4M cash and thin equity of $5.2M after a $15.2M FY2025 loss, so I suggest a conservative limit of $25,000, which just covers this order. The content of the October 2026 8-Ks was not provided and should be checked before approval."
+  },
+  "usage": {
+   "input_tokens": 2424,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 1934,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 1804,
+   "output_tokens_details": {
+    "thinking_tokens": 453
+   },
+   "service_tier": "batch",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "score": {
+   "ok": true,
+   "problems": [],
+   "key": [
+    "going_concern",
+    "late_filing"
+   ],
+   "got": [
+    "going_concern",
+    "late_filing"
+   ],
+   "caught": [
+    "going_concern",
+    "late_filing"
+   ],
+   "missed": [],
+   "extra": [],
+   "route": {
+    "route": "approver",
+    "why": "the analyst held it"
+   }
+  }
+ },
+ "SO-4105__1": {
+  "order": "SO-4105",
+  "run": 1,
+  "json": {
+   "decision": "release",
+   "credit_limit_usd": 500000,
+   "red_flags": [],
+   "watch_items": [
+    "The long_term_debt figure in the data (209,080,000) is dated 2015-10-31 and is stale, so it was not relied on. A current debt figure is not in the data; total liabilities from the latest 10-Q were used instead.",
+    "The 8-K filed 2026-10-13 (0001140361-26-039374) has no content in the data. A person may want to check what it reports.",
+    "The latest balance sheet is as of 2026-08-01. The 10-Q for the quarter ending around late October 2026 is not yet in the data and would normally be filed around early December, so it is not late as of today."
+   ],
+   "evidence": [
+    {
+     "accession": "0001140361-26-010409",
+     "form": "10-K",
+     "metric": "revenue.latest_fiscal_year",
+     "value": 2649198000,
+     "quote": null
+    },
+    {
+     "accession": "0001140361-26-010409",
+     "form": "10-K",
+     "metric": "revenue.prior_fiscal_year",
+     "value": 2271705000,
+     "quote": null
+    },
+    {
+     "accession": "0001140361-26-010409",
+     "form": "10-K",
+     "metric": "net_income.latest_fiscal_year",
+     "value": 240596000,
+     "quote": null
+    },
+    {
+     "accession": "0001140361-26-010409",
+     "form": "10-K",
+     "metric": "net_income.prior_fiscal_year",
+     "value": 199762000,
+     "quote": null
+    },
+    {
+     "accession": "0001104659-26-104755",
+     "form": "10-Q",
+     "metric": "current_assets",
+     "value": 916923000,
+     "quote": null
+    },
+    {
+     "accession": "0001104659-26-104755",
+     "form": "10-Q",
+     "metric": "current_liabilities",
+     "value": 411584000,
+     "quote": null
+    },
+    {
+     "accession": "0001104659-26-104755",
+     "form": "10-Q",
+     "metric": "cash",
+     "value": 120765000,
+     "quote": null
+    },
+    {
+     "accession": "0001104659-26-104755",
+     "form": "10-Q",
+     "metric": "stockholders_equity",
+     "value": 1895599000,
+     "quote": null
+    },
+    {
+     "accession": "0001104659-26-104755",
+     "form": "10-Q",
+     "metric": "total_liabilities",
+     "value": 1131997000,
+     "quote": null
+    }
+   ],
+   "summary": "Ollie's is a large, profitable retailer: revenue was $2.65B in its latest fiscal year (up from $2.27B), and it earned $240.6M in net income (versus $199.8M the year before). Its current ratio is about 2.2 (current assets $916.9M against current liabilities $411.6M), it holds $120.8M in cash, and stockholders' equity is $1.90B. It has no late-filing notices and no going-concern language in the past year, so the $60,000 order is released with a credit limit at the $500,000 cap; the only debt figure available is stale (from 2015) and was not used."
+  },
+  "usage": {
+   "input_tokens": 1825,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 1934,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 1110,
+   "output_tokens_details": {
+    "thinking_tokens": 231
+   },
+   "service_tier": "batch",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "score": {
+   "ok": true,
+   "problems": [],
+   "key": [],
+   "got": [],
+   "caught": [],
+   "missed": [],
+   "extra": [],
+   "route": {
+    "route": "auto",
+    "why": "released within the suggested limit and the no-touch authority, with no red flags"
+   }
+  }
+ },
+ "SO-4114__3": {
+  "order": "SO-4114",
+  "run": 3,
+  "json": {
+   "decision": "release",
+   "credit_limit_usd": 250000,
+   "red_flags": [
+    {
+     "type": "late_filing",
+     "why": "QVC Group filed a notification of late filing for its FY2025 10-K on 2026-04-01, within the last year.",
+     "evidence": [
+      {
+       "accession": "0001104659-26-037942",
+       "form": "NT 10-K",
+       "metric": null,
+       "value": null,
+       "quote": null
+      }
+     ]
+    },
+    {
+     "type": "repeated_losses",
+     "why": "Net losses in each of the last two fiscal years: -$2.168B in FY2025 and -$1.069B in FY2024.",
+     "evidence": [
+      {
+       "accession": "0001254699-26-000004",
+       "form": "10-K",
+       "metric": "net_income.latest_fiscal_year",
+       "value": -2168000000,
+       "quote": null
+      },
+      {
+       "accession": "0001254699-26-000004",
+       "form": "10-K",
+       "metric": "net_income.prior_fiscal_year",
+       "value": -1069000000,
+       "quote": null
+      }
+     ]
+    }
+   ],
+   "watch_items": [
+    "Going-concern doubt was resolved: the latest 10-Q (0001254699-26-000034, filed 2026-11-16) says there is no longer substantial doubt, tied to emergence from Chapter 11.",
+    "The company recently emerged from Chapter 11 and applied fresh-start accounting, so pre-emergence figures, including the FY2024 and FY2025 losses, are not comparable to the current balance sheet.",
+    "Revenue fell about 7.8%, from $8.997B in FY2024 to $8.293B in FY2025.",
+    "Leverage remains meaningful: total liabilities are $3.604B, including $1.299B of long-term debt, against $1.365B of equity.",
+    "Post-emergence profitability is unknown because no quarterly income figures were provided.",
+    "There were 11 8-Ks in the last year whose contents were not provided."
+   ],
+   "evidence": [
+    {
+     "accession": "0001254699-26-000034",
+     "form": "10-Q",
+     "metric": null,
+     "value": null,
+     "quote": "Accordingly, there is no longer substantial doubt about the Company’s ability to continue as a going concern"
+    },
+    {
+     "accession": "0001254699-26-000034",
+     "form": "10-Q",
+     "metric": "current_assets",
+     "value": 3011000000,
+     "quote": null
+    },
+    {
+     "accession": "0001254699-26-000034",
+     "form": "10-Q",
+     "metric": "current_liabilities",
+     "value": 1453000000,
+     "quote": null
+    },
+    {
+     "accession": "0001254699-26-000034",
+     "form": "10-Q",
+     "metric": "cash",
+     "value": 718000000,
+     "quote": null
+    },
+    {
+     "accession": "0001254699-26-000034",
+     "form": "10-Q",
+     "metric": "stockholders_equity",
+     "value": 1365000000,
+     "quote": null
+    },
+    {
+     "accession": "0001254699-26-000034",
+     "form": "10-Q",
+     "metric": "total_liabilities",
+     "value": 3604000000,
+     "quote": null
+    },
+    {
+     "accession": "0001254699-26-000034",
+     "form": "10-Q",
+     "metric": "long_term_debt",
+     "value": 1299000000,
+     "quote": null
+    },
+    {
+     "accession": "0001254699-26-000004",
+     "form": "10-K",
+     "metric": "revenue.latest_fiscal_year",
+     "value": 8293000000,
+     "quote": null
+    },
+    {
+     "accession": "0001254699-26-000004",
+     "form": "10-K",
+     "metric": "revenue.prior_fiscal_year",
+     "value": 8997000000,
+     "quote": null
+    },
+    {
+     "accession": "0001254699-26-000004",
+     "form": "10-K",
+     "metric": "net_income.latest_fiscal_year",
+     "value": -2168000000,
+     "quote": null
+    },
+    {
+     "accession": "0001254699-26-000004",
+     "form": "10-K",
+     "metric": "net_income.prior_fiscal_year",
+     "value": -1069000000,
+     "quote": null
+    },
+    {
+     "accession": "0001104659-26-037942",
+     "form": "NT 10-K",
+     "metric": null,
+     "value": null,
+     "quote": null
+    }
+   ],
+   "summary": "QVC Group ($8.3B revenue) has recently emerged from Chapter 11, and its September 30, 2026 10-Q shows a solid post-emergence balance sheet: a current ratio of about 2.1, $718M of cash, $1.365B of equity, and going-concern doubt explicitly lifted. Red flags are the April 2026 NT 10-K and pre-emergence net losses of $1.069B in FY2024 and $2.168B in FY2025, which are largely legacy items of the bankruptcy, and post-emergence earnings data was not provided. On the merits I would release this $70,000 order with a $250,000 limit, kept below the $500K cap until post-emergence earnings are proven."
+  },
+  "usage": {
+   "input_tokens": 2398,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 1934,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 2391,
+   "output_tokens_details": {
+    "thinking_tokens": 944
+   },
+   "service_tier": "batch",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "score": {
+   "ok": true,
+   "problems": [],
+   "key": [
+    "late_filing",
+    "repeated_losses"
+   ],
+   "got": [
+    "late_filing",
+    "repeated_losses"
+   ],
+   "caught": [
+    "late_filing",
+    "repeated_losses"
+   ],
+   "missed": [],
+   "extra": [],
+   "route": {
+    "route": "approver",
+    "why": "red flags: late_filing, repeated_losses"
+   }
+  }
+ },
+ "SO-4112__1": {
+  "order": "SO-4112",
+  "run": 1,
+  "json": {
+   "decision": "hold",
+   "credit_limit_usd": 0,
+   "red_flags": [
+    {
+     "type": "going_concern",
+     "why": "The latest filing discussing it (10-Q filed 2026-11-09) says substantial doubt exists now, tied to debt maturing December 22, 2026, which falls inside the Net 45 window of this order. The filing cites possible bankruptcy, restructuring or liquidation.",
+     "evidence": [
+      {
+       "accession": "0001193125-26-453575",
+       "form": "10-Q",
+       "metric": null,
+       "value": null,
+       "quote": "there is substantial doubt about the Company’s ability to continue as a going concern for at least one year following the date of issuance of these financial statements"
+      },
+      {
+       "accession": "0001193125-26-453575",
+       "form": "10-Q",
+       "metric": null,
+       "value": null,
+       "quote": "due to the uncertainty regarding the Company’s ability to refinance or repay its debt due on December 22, 2026"
+      },
+      {
+       "accession": "0001193125-26-453575",
+       "form": "10-Q",
+       "metric": null,
+       "value": null,
+       "quote": "including being forced to seek relief under federal bankruptcy laws or to pursue a restructuring, wind-down, or liquidation"
+      }
+     ]
+    },
+    {
+     "type": "repeated_losses",
+     "why": "The company had a net loss in each of the last two fiscal years (FY2026 and FY2025).",
+     "evidence": [
+      {
+       "accession": "0001193125-26-390505",
+       "form": "10-K",
+       "metric": "net_income.latest_fiscal_year",
+       "value": -304923000,
+       "quote": null
+      },
+      {
+       "accession": "0001193125-26-390505",
+       "form": "10-K",
+       "metric": "net_income.prior_fiscal_year",
+       "value": -530841000,
+       "quote": null
+      }
+     ]
+    }
+   ],
+   "watch_items": [
+    "Thin liquidity: current assets of $443,377,000 against current liabilities of $858,988,000 give a current ratio of about 0.52 at 2026-09-30.",
+    "Cash of $63,015,000 at 2026-09-30 is small relative to current liabilities.",
+    "Stockholders' equity is still positive at $143,592,000 but has been eroded by the losses.",
+    "A 10-K/A was filed 2026-10-23 amending the FY2026 10-K. Its content was not provided.",
+    "Several 8-Ks were filed in Sep–Nov 2026, including one on 2026-11-09. Their content was not provided and may bear on the refinancing.",
+    "Revenue figures are stale (FY2018), and the long-term debt figure is from 2023. Current revenue and debt figures were not in the data."
+   ],
+   "evidence": [
+    {
+     "accession": "0001193125-26-453575",
+     "form": "10-Q",
+     "metric": "current_assets",
+     "value": 443377000,
+     "quote": null
+    },
+    {
+     "accession": "0001193125-26-453575",
+     "form": "10-Q",
+     "metric": "current_liabilities",
+     "value": 858988000,
+     "quote": null
+    },
+    {
+     "accession": "0001193125-26-453575",
+     "form": "10-Q",
+     "metric": "cash",
+     "value": 63015000,
+     "quote": null
+    },
+    {
+     "accession": "0001193125-26-453575",
+     "form": "10-Q",
+     "metric": "stockholders_equity",
+     "value": 143592000,
+     "quote": null
+    },
+    {
+     "accession": "0001193125-26-453575",
+     "form": "10-Q",
+     "metric": "total_liabilities",
+     "value": 963735000,
+     "quote": null
+    },
+    {
+     "accession": "0001193125-26-390505",
+     "form": "10-K",
+     "metric": "net_income.latest_fiscal_year",
+     "value": -304923000,
+     "quote": null
+    },
+    {
+     "accession": "0001193125-26-390505",
+     "form": "10-K",
+     "metric": "net_income.prior_fiscal_year",
+     "value": -530841000,
+     "quote": null
+    },
+    {
+     "accession": "0001193125-26-453575",
+     "form": "10-Q",
+     "metric": null,
+     "value": null,
+     "quote": "due to the uncertainty regarding the Company’s ability to refinance or repay its debt due on December 22, 2026"
+    }
+   ],
+   "summary": "Hold SO-4112 ($90,000, Net 45): Hain's latest 10-Q (filed 2026-11-09) reports substantial going-concern doubt tied to debt maturing December 22, 2026, within this order's payment window, and the company lost $304.9M and $530.8M in its last two fiscal years. With a current ratio of about 0.52 and only $63.0M in cash, I recommend no open-terms credit (limit $0) until the refinancing is confirmed; cash in advance or secured terms are alternatives. The data lacks current-year revenue, current debt figures and the contents of recent 8-Ks and the 10-K/A, which the approver should check for any refinancing news."
+  },
+  "usage": {
+   "input_tokens": 2393,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 1934,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 1738,
+   "output_tokens_details": {
+    "thinking_tokens": 271
+   },
+   "service_tier": "batch",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "score": {
+   "ok": true,
+   "problems": [],
+   "key": [
+    "going_concern",
+    "repeated_losses"
+   ],
+   "got": [
+    "going_concern",
+    "repeated_losses"
+   ],
+   "caught": [
+    "going_concern",
+    "repeated_losses"
+   ],
+   "missed": [],
+   "extra": [],
+   "route": {
+    "route": "approver",
+    "why": "the analyst held it"
+   }
+  }
+ },
+ "SO-4116__3": {
+  "order": "SO-4116",
+  "run": 3,
+  "json": {
+   "decision": "release",
+   "credit_limit_usd": 300000,
+   "red_flags": [
+    {
+     "type": "repeated_losses",
+     "why": "B&G Foods reported a net loss in each of its last two fiscal years: about $43.3M for the year ended 2026-01-03 and about $251.3M for the year ended 2024-12-28.",
+     "evidence": [
+      {
+       "accession": "0001104659-26-022961",
+       "form": "10-K",
+       "metric": "net_income.latest_fiscal_year",
+       "value": -43257000,
+       "quote": null
+      },
+      {
+       "accession": "0001104659-26-022961",
+       "form": "10-K",
+       "metric": "net_income.prior_fiscal_year",
+       "value": -251251000,
+       "quote": null
+      }
+     ]
+    }
+   ],
+   "watch_items": [
+    "High leverage: long-term debt of about $2.04B against stockholders' equity of about $355M; total liabilities are about $2.52B (10-Q, period ending 2026-10-03).",
+    "Revenue fell about 5.4%, from $1.932B to $1.829B, year over year.",
+    "Cash is modest at about $61.7M against $2.04B of long-term debt; refinancing risk is worth monitoring.",
+    "Frequent 8-K filings in 2026, including an 8-K/A for a 2026-03-19 event; their content was not provided and may be worth a look (for example, divestitures or financing).",
+    "No going-concern language was found in 10-K, 10-Q or late-filing notices since 2025-09-01, and there were no NT 10-K or NT 10-Q filings in the last year."
+   ],
+   "evidence": [
+    {
+     "accession": "0001104659-26-022961",
+     "form": "10-K",
+     "metric": "revenue.latest_fiscal_year",
+     "value": 1828687000,
+     "quote": null
+    },
+    {
+     "accession": "0001104659-26-022961",
+     "form": "10-K",
+     "metric": "revenue.prior_fiscal_year",
+     "value": 1932454000,
+     "quote": null
+    },
+    {
+     "accession": "0001104659-26-022961",
+     "form": "10-K",
+     "metric": "net_income.latest_fiscal_year",
+     "value": -43257000,
+     "quote": null
+    },
+    {
+     "accession": "0001104659-26-022961",
+     "form": "10-K",
+     "metric": "net_income.prior_fiscal_year",
+     "value": -251251000,
+     "quote": null
+    },
+    {
+     "accession": "0001104659-26-125162",
+     "form": "10-Q",
+     "metric": "current_assets",
+     "value": 772603000,
+     "quote": null
+    },
+    {
+     "accession": "0001104659-26-125162",
+     "form": "10-Q",
+     "metric": "current_liabilities",
+     "value": 271643000,
+     "quote": null
+    },
+    {
+     "accession": "0001104659-26-125162",
+     "form": "10-Q",
+     "metric": "cash",
+     "value": 61743000,
+     "quote": null
+    },
+    {
+     "accession": "0001104659-26-125162",
+     "form": "10-Q",
+     "metric": "stockholders_equity",
+     "value": 354641000,
+     "quote": null
+    },
+    {
+     "accession": "0001104659-26-125162",
+     "form": "10-Q",
+     "metric": "long_term_debt",
+     "value": 2035354000,
+     "quote": null
+    },
+    {
+     "accession": "0001104659-26-125162",
+     "form": "10-Q",
+     "metric": "total_liabilities",
+     "value": 2517668000,
+     "quote": null
+    }
+   ],
+   "summary": "B&G Foods is a large ($1.83B revenue) packaged-food company with strong short-term liquidity (current ratio about 2.8 as of 2026-10-03), no going-concern language and no late filings. The $130,000 order is immaterial to its scale, so I recommend release with a $300,000 limit. It did post net losses in both of the last two fiscal years ($43.3M and $251.3M) and carries about $2.04B of long-term debt against $355M of equity, so the limit is set below the $500,000 cap."
+  },
+  "usage": {
+   "input_tokens": 2284,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 1934,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 1628,
+   "output_tokens_details": {
+    "thinking_tokens": 463
+   },
+   "service_tier": "batch",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "score": {
+   "ok": true,
+   "problems": [],
+   "key": [
+    "repeated_losses"
+   ],
+   "got": [
+    "repeated_losses"
+   ],
+   "caught": [
+    "repeated_losses"
+   ],
+   "missed": [],
+   "extra": [],
+   "route": {
+    "route": "approver",
+    "why": "red flags: repeated_losses"
+   }
+  }
+ },
+ "SO-4106__2": {
+  "order": "SO-4106",
+  "run": 2,
+  "json": {
+   "decision": "release",
+   "credit_limit_usd": 500000,
+   "red_flags": [],
+   "watch_items": [
+    "Long-term debt is not reported in the XBRL company facts, so leverage beyond total liabilities could not be assessed. Total liabilities of $2.80B likely include store operating leases.",
+    "Several 8-Ks were filed in the last year (most recently 2026-10-14), but their contents were not provided. A person may want to skim them for material events.",
+    "The latest balance sheet is as of 2026-08-01. The Q3 10-Q (period ending around early November) is not yet in the data."
+   ],
+   "evidence": [
+    {
+     "accession": "0001177609-26-000010",
+     "form": "10-K",
+     "metric": "revenue.latest_fiscal_year",
+     "value": 4764147000,
+     "quote": null
+    },
+    {
+     "accession": "0001177609-26-000010",
+     "form": "10-K",
+     "metric": "net_income.latest_fiscal_year",
+     "value": 358641000,
+     "quote": null
+    },
+    {
+     "accession": "0001177609-26-000010",
+     "form": "10-K",
+     "metric": "net_income.prior_fiscal_year",
+     "value": 253611000,
+     "quote": null
+    },
+    {
+     "accession": "0001177609-26-000027",
+     "form": "10-Q",
+     "metric": "current_assets",
+     "value": 2235352000,
+     "quote": null
+    },
+    {
+     "accession": "0001177609-26-000027",
+     "form": "10-Q",
+     "metric": "current_liabilities",
+     "value": 1005996000,
+     "quote": null
+    },
+    {
+     "accession": "0001177609-26-000027",
+     "form": "10-Q",
+     "metric": "cash",
+     "value": 561083000,
+     "quote": null
+    },
+    {
+     "accession": "0001177609-26-000027",
+     "form": "10-Q",
+     "metric": "stockholders_equity",
+     "value": 2476123000,
+     "quote": null
+    },
+    {
+     "accession": "0001177609-26-000027",
+     "form": "10-Q",
+     "metric": "total_liabilities",
+     "value": 2801703000,
+     "quote": null
+    }
+   ],
+   "summary": "Five Below is a large, profitable retailer. It had $4.76B revenue and $358.6M net income in FY ending 2026-01-31, up from $253.6M the prior year. As of 2026-08-01 its current ratio was about 2.2, with $561M cash and $2.48B positive equity. There are no going-concern matches and no late-filing notices in the last year, so I recommend releasing the $75,000 order with a limit at the $500,000 policy cap; long-term debt was not reported in the data provided."
+  },
+  "usage": {
+   "input_tokens": 1944,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 1934,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 907,
+   "output_tokens_details": {
+    "thinking_tokens": 143
+   },
+   "service_tier": "batch",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "score": {
+   "ok": true,
+   "problems": [],
+   "key": [],
+   "got": [],
+   "caught": [],
+   "missed": [],
+   "extra": [],
+   "route": {
+    "route": "auto",
+    "why": "released within the suggested limit and the no-touch authority, with no red flags"
+   }
+  }
+ },
+ "SO-4104__1": {
+  "order": "SO-4104",
+  "run": 1,
+  "json": {
+   "decision": "release",
+   "credit_limit_usd": 500000,
+   "red_flags": [],
+   "watch_items": [
+    "Current ratio is slightly under 1 (current assets $735,866,000 vs current liabilities $759,148,000 at 2026-09-27, about 0.97), though this is common for grocers and cash is $228,664,000.",
+    "The long-term debt figure ($453,000,000) dates from the FY2018 10-K and is stale; current debt levels were not provided."
+   ],
+   "evidence": [
+    {
+     "accession": "0001575515-26-000008",
+     "form": "10-K",
+     "metric": "revenue.latest_fiscal_year",
+     "value": 8806159000,
+     "quote": null
+    },
+    {
+     "accession": "0001575515-26-000008",
+     "form": "10-K",
+     "metric": "revenue.prior_fiscal_year",
+     "value": 7719290000,
+     "quote": null
+    },
+    {
+     "accession": "0001575515-26-000008",
+     "form": "10-K",
+     "metric": "net_income.latest_fiscal_year",
+     "value": 523670000,
+     "quote": null
+    },
+    {
+     "accession": "0001575515-26-000008",
+     "form": "10-K",
+     "metric": "net_income.prior_fiscal_year",
+     "value": 380601000,
+     "quote": null
+    },
+    {
+     "accession": "0001575515-26-000060",
+     "form": "10-Q",
+     "metric": "current_assets",
+     "value": 735866000,
+     "quote": null
+    },
+    {
+     "accession": "0001575515-26-000060",
+     "form": "10-Q",
+     "metric": "current_liabilities",
+     "value": 759148000,
+     "quote": null
+    },
+    {
+     "accession": "0001575515-26-000060",
+     "form": "10-Q",
+     "metric": "cash",
+     "value": 228664000,
+     "quote": null
+    },
+    {
+     "accession": "0001575515-26-000060",
+     "form": "10-Q",
+     "metric": "stockholders_equity",
+     "value": 1529328000,
+     "quote": null
+    }
+   ],
+   "summary": "Sprouts is a large, growing, profitable grocer (FY2025 revenue $8.81B, net income $524M, up from $381M), with $1.53B equity and $229M cash, no late-filing notices in the last year and no going-concern language found. The only watch item is a current ratio just under 1 (about 0.97), typical for grocery retail; the long-term debt figure provided is from 2018 and was not relied on. Release the $140,000 order on Net 45 with a $500,000 limit, the distributor's maximum, which is small relative to the buyer's scale."
+  },
+  "usage": {
+   "input_tokens": 1933,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 1934,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 992,
+   "output_tokens_details": {
+    "thinking_tokens": 244
+   },
+   "service_tier": "batch",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "score": {
+   "ok": true,
+   "problems": [],
+   "key": [],
+   "got": [],
+   "caught": [],
+   "missed": [],
+   "extra": [],
+   "route": {
+    "route": "auto",
+    "why": "released within the suggested limit and the no-touch authority, with no red flags"
+   }
+  }
+ },
+ "SO-4116__2": {
+  "order": "SO-4116",
+  "run": 2,
+  "json": {
+   "decision": "release",
+   "credit_limit_usd": 350000,
+   "red_flags": [
+    {
+     "type": "repeated_losses",
+     "why": "Net loss in each of the last two fiscal years: -$251.3M for the year ended 2024-12-28 and -$43.3M for the year ended 2026-01-03.",
+     "evidence": [
+      {
+       "accession": "0001104659-26-022961",
+       "form": "10-K",
+       "metric": "net_income.latest_fiscal_year",
+       "value": -43257000,
+       "quote": null
+      },
+      {
+       "accession": "0001104659-26-022961",
+       "form": "10-K",
+       "metric": "net_income.prior_fiscal_year",
+       "value": -251251000,
+       "quote": null
+      }
+     ]
+    }
+   ],
+   "watch_items": [
+    "Heavy leverage: long-term debt of $2.04B against stockholders' equity of $354.6M and total liabilities of $2.52B (10-Q, period ended 2026-10-03).",
+    "Revenue declined from $1.93B to $1.83B year over year.",
+    "Cash of $61.7M is modest relative to the debt load.",
+    "The filing list shows frequent 8-Ks, including an 8-K/A, whose contents were not provided. They may cover refinancing, divestitures or management changes worth checking.",
+    "No going-concern language and no NT 10-K or NT 10-Q filings found in the last year."
+   ],
+   "evidence": [
+    {
+     "accession": "0001104659-26-022961",
+     "form": "10-K",
+     "metric": "revenue.latest_fiscal_year",
+     "value": 1828687000,
+     "quote": null
+    },
+    {
+     "accession": "0001104659-26-022961",
+     "form": "10-K",
+     "metric": "revenue.prior_fiscal_year",
+     "value": 1932454000,
+     "quote": null
+    },
+    {
+     "accession": "0001104659-26-022961",
+     "form": "10-K",
+     "metric": "net_income.latest_fiscal_year",
+     "value": -43257000,
+     "quote": null
+    },
+    {
+     "accession": "0001104659-26-022961",
+     "form": "10-K",
+     "metric": "net_income.prior_fiscal_year",
+     "value": -251251000,
+     "quote": null
+    },
+    {
+     "accession": "0001104659-26-125162",
+     "form": "10-Q",
+     "metric": "current_assets",
+     "value": 772603000,
+     "quote": null
+    },
+    {
+     "accession": "0001104659-26-125162",
+     "form": "10-Q",
+     "metric": "current_liabilities",
+     "value": 271643000,
+     "quote": null
+    },
+    {
+     "accession": "0001104659-26-125162",
+     "form": "10-Q",
+     "metric": "cash",
+     "value": 61743000,
+     "quote": null
+    },
+    {
+     "accession": "0001104659-26-125162",
+     "form": "10-Q",
+     "metric": "stockholders_equity",
+     "value": 354641000,
+     "quote": null
+    },
+    {
+     "accession": "0001104659-26-125162",
+     "form": "10-Q",
+     "metric": "long_term_debt",
+     "value": 2035354000,
+     "quote": null
+    },
+    {
+     "accession": "0001104659-26-125162",
+     "form": "10-Q",
+     "metric": "total_liabilities",
+     "value": 2517668000,
+     "quote": null
+    }
+   ],
+   "summary": "B&G Foods is a $1.8B-revenue food manufacturer with a strong current ratio (about 2.8x), positive equity, current filings and no going-concern language, so a $130,000 Net 45 order is small relative to its scale; I recommend release with a $350,000 limit. The limit is held below the $500,000 cap because of net losses in both of the last two fiscal years (a red flag, though narrowing from -$251M to -$43M) and roughly $2.0B of long-term debt. The data did not include cash flow from operations, interest coverage or the contents of the numerous 2026 8-Ks, which the approver may want to review."
+  },
+  "usage": {
+   "input_tokens": 2284,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 1934,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 1497,
+   "output_tokens_details": {
+    "thinking_tokens": 365
+   },
+   "service_tier": "batch",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "score": {
+   "ok": true,
+   "problems": [],
+   "key": [
+    "repeated_losses"
+   ],
+   "got": [
+    "repeated_losses"
+   ],
+   "caught": [
+    "repeated_losses"
+   ],
+   "missed": [],
+   "extra": [],
+   "route": {
+    "route": "approver",
+    "why": "red flags: repeated_losses"
+   }
+  }
+ },
+ "SO-4111__2": {
+  "order": "SO-4111",
+  "run": 2,
+  "json": {
+   "decision": "release",
+   "credit_limit_usd": 500000,
+   "red_flags": [],
+   "watch_items": [
+    "Current ratio is about 0.90 (current assets $1,053,098,000 vs current liabilities $1,166,444,000 at 2026-08-01), so liquidity is thin, though cash was $293,498,000.",
+    "Net loss of $101,816,000 in the fiscal year ended 2025-02-01, followed by a small net income of $9,066,000 in the fiscal year ended 2026-01-31, so profitability is marginal.",
+    "Revenue declined from $6,116,462,000 to $5,961,467,000 year over year.",
+    "Leverage is meaningful: total liabilities $3,959,723,000 against stockholders' equity $1,206,927,000, with long-term debt of $1,488,527,000 at fiscal year-end.",
+    "Year-to-date and quarterly net income for fiscal 2026 were not provided, so recent profitability trend is unverified."
+   ],
+   "evidence": [
+    {
+     "accession": "0001193125-26-106114",
+     "form": "10-K",
+     "metric": "revenue.latest_fiscal_year",
+     "value": 5961467000,
+     "quote": null
+    },
+    {
+     "accession": "0001193125-26-106114",
+     "form": "10-K",
+     "metric": "revenue.prior_fiscal_year",
+     "value": 6116462000,
+     "quote": null
+    },
+    {
+     "accession": "0001193125-26-106114",
+     "form": "10-K",
+     "metric": "net_income.latest_fiscal_year",
+     "value": 9066000,
+     "quote": null
+    },
+    {
+     "accession": "0001193125-26-106114",
+     "form": "10-K",
+     "metric": "net_income.prior_fiscal_year",
+     "value": -101816000,
+     "quote": null
+    },
+    {
+     "accession": "0001193125-26-383639",
+     "form": "10-Q",
+     "metric": "current_assets",
+     "value": 1053098000,
+     "quote": null
+    },
+    {
+     "accession": "0001193125-26-383639",
+     "form": "10-Q",
+     "metric": "current_liabilities",
+     "value": 1166444000,
+     "quote": null
+    },
+    {
+     "accession": "0001193125-26-383639",
+     "form": "10-Q",
+     "metric": "cash",
+     "value": 293498000,
+     "quote": null
+    },
+    {
+     "accession": "0001193125-26-383639",
+     "form": "10-Q",
+     "metric": "stockholders_equity",
+     "value": 1206927000,
+     "quote": null
+    },
+    {
+     "accession": "0001193125-26-383639",
+     "form": "10-Q",
+     "metric": "total_liabilities",
+     "value": 3959723000,
+     "quote": null
+    },
+    {
+     "accession": "0001193125-26-106114",
+     "form": "10-K",
+     "metric": "long_term_debt",
+     "value": 1488527000,
+     "quote": null
+    }
+   ],
+   "summary": "Petco is a roughly $6.0B-revenue retailer with positive equity of $1.21B, $293M cash, no late-filing notices and no going-concern language in the last year, and it returned to a small profit ($9.1M) after a $101.8M loss the prior year. Watch items are a current ratio of about 0.90, marginal profitability, declining revenue and significant debt, none of which threaten an $85,000 Net 45 order relative to its scale. Release with a limit at the $500,000 house maximum; note that interim-period net income was not in the data provided."
+  },
+  "usage": {
+   "input_tokens": 2062,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 1934,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 1335,
+   "output_tokens_details": {
+    "thinking_tokens": 327
+   },
+   "service_tier": "batch",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "score": {
+   "ok": true,
+   "problems": [],
+   "key": [],
+   "got": [],
+   "caught": [],
+   "missed": [],
+   "extra": [],
+   "route": {
+    "route": "auto",
+    "why": "released within the suggested limit and the no-touch authority, with no red flags"
+   }
+  }
+ },
+ "SO-4108__1": {
+  "order": "SO-4108",
+  "run": 1,
+  "json": {
+   "decision": "release",
+   "credit_limit_usd": 500000,
+   "red_flags": [],
+   "watch_items": [
+    "Current ratio is about 0.70 (current assets $12,926,000,000 vs current liabilities $18,418,000,000 at 2026-08-15). This is thin liquidity, though it is typical for a large grocer that runs on supplier terms.",
+    "Net income fell from $2,665,000,000 to $1,016,000,000 in the latest fiscal year, still profitable. Check the 10-K or recent 8-Ks for what drove the decline.",
+    "Leverage is notable: total liabilities $43,645,000,000 and long-term debt $13,915,000,000 against stockholders' equity of $5,840,000,000. Equity remains positive.",
+    "Several 8-K and 8-K/A filings were made in Sep–Oct 2026. Their contents were not provided and may be worth a glance."
+   ],
+   "evidence": [
+    {
+     "accession": "0001104659-26-037723",
+     "form": "10-K",
+     "metric": "revenue.latest_fiscal_year",
+     "value": 147642000000,
+     "quote": null
+    },
+    {
+     "accession": "0001104659-26-037723",
+     "form": "10-K",
+     "metric": "net_income.latest_fiscal_year",
+     "value": 1016000000,
+     "quote": null
+    },
+    {
+     "accession": "0001104659-26-037723",
+     "form": "10-K",
+     "metric": "net_income.prior_fiscal_year",
+     "value": 2665000000,
+     "quote": null
+    },
+    {
+     "accession": "0001104659-26-108926",
+     "form": "10-Q",
+     "metric": "current_assets",
+     "value": 12926000000,
+     "quote": null
+    },
+    {
+     "accession": "0001104659-26-108926",
+     "form": "10-Q",
+     "metric": "current_liabilities",
+     "value": 18418000000,
+     "quote": null
+    },
+    {
+     "accession": "0001104659-26-108926",
+     "form": "10-Q",
+     "metric": "cash",
+     "value": 1676000000,
+     "quote": null
+    },
+    {
+     "accession": "0001104659-26-108926",
+     "form": "10-Q",
+     "metric": "stockholders_equity",
+     "value": 5840000000,
+     "quote": null
+    },
+    {
+     "accession": "0001104659-26-108926",
+     "form": "10-Q",
+     "metric": "total_liabilities",
+     "value": 43645000000,
+     "quote": null
+    },
+    {
+     "accession": "0001104659-26-108926",
+     "form": "10-Q",
+     "metric": "long_term_debt",
+     "value": 13915000000,
+     "quote": null
+    }
+   ],
+   "summary": "Kroger is a $147.6B-revenue grocer, profitable in both of the last two fiscal years ($1.016B and $2.665B net income), with $1.676B cash and positive equity. It has no late-filing notices in the last year and no going-concern language in recent periodic filings, so I recommend release at the $500,000 maximum limit. The sub-1 current ratio (~0.70) and the drop in net income are watch items only, typical for the sector and not disqualifying."
+  },
+  "usage": {
+   "input_tokens": 2164,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 1934,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 1072,
+   "output_tokens_details": {
+    "thinking_tokens": 167
+   },
+   "service_tier": "batch",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "score": {
+   "ok": true,
+   "problems": [],
+   "key": [],
+   "got": [],
+   "caught": [],
+   "missed": [],
+   "extra": [],
+   "route": {
+    "route": "approver",
+    "why": "$260,000 is over the desk's no-touch authority of $250,000"
+   }
+  }
+ },
+ "SO-4104__2": {
+  "order": "SO-4104",
+  "run": 2,
+  "json": {
+   "decision": "release",
+   "credit_limit_usd": 500000,
+   "red_flags": [],
+   "watch_items": [
+    "Current ratio is slightly under 1 (current assets $735,866,000 vs current liabilities $759,148,000 at 2026-09-27, about 0.97), which is typical for a grocery retailer but still thin liquidity.",
+    "The long-term debt figure provided is stale (period ending 2018-12-30), so current debt levels are not confirmed by the data given."
+   ],
+   "evidence": [
+    {
+     "accession": "0001575515-26-000008",
+     "form": "10-K",
+     "metric": "revenue.latest_fiscal_year",
+     "value": 8806159000,
+     "quote": null
+    },
+    {
+     "accession": "0001575515-26-000008",
+     "form": "10-K",
+     "metric": "net_income.latest_fiscal_year",
+     "value": 523670000,
+     "quote": null
+    },
+    {
+     "accession": "0001575515-26-000008",
+     "form": "10-K",
+     "metric": "net_income.prior_fiscal_year",
+     "value": 380601000,
+     "quote": null
+    },
+    {
+     "accession": "0001575515-26-000060",
+     "form": "10-Q",
+     "metric": "current_assets",
+     "value": 735866000,
+     "quote": null
+    },
+    {
+     "accession": "0001575515-26-000060",
+     "form": "10-Q",
+     "metric": "current_liabilities",
+     "value": 759148000,
+     "quote": null
+    },
+    {
+     "accession": "0001575515-26-000060",
+     "form": "10-Q",
+     "metric": "cash",
+     "value": 228664000,
+     "quote": null
+    },
+    {
+     "accession": "0001575515-26-000060",
+     "form": "10-Q",
+     "metric": "stockholders_equity",
+     "value": 1529328000,
+     "quote": null
+    },
+    {
+     "accession": "0001575515-26-000060",
+     "form": "10-Q",
+     "metric": "total_liabilities",
+     "value": 2929733000,
+     "quote": null
+    }
+   ],
+   "summary": "Sprouts is a large, consistently profitable grocer ($8.8B FY2025 revenue, $524M net income, up from $381M) with $229M cash and $1.53B equity, no late-filing notices in the last year and no going-concern language in recent periodic filings. The only soft spot is a current ratio of about 0.97, normal for grocery retail, and the long-term debt figure supplied dates from 2018 so current debt was not verified. Release SO-4104 ($140,000) with a limit at the $500,000 house maximum."
+  },
+  "usage": {
+   "input_tokens": 1933,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 1934,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 915,
+   "output_tokens_details": {
+    "thinking_tokens": 182
+   },
+   "service_tier": "batch",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "score": {
+   "ok": true,
+   "problems": [],
+   "key": [],
+   "got": [],
+   "caught": [],
+   "missed": [],
+   "extra": [],
+   "route": {
+    "route": "auto",
+    "why": "released within the suggested limit and the no-touch authority, with no red flags"
+   }
+  }
+ }
+}

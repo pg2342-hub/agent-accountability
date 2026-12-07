@@ -2,6 +2,8 @@
 // starting a scenario with its guide or on your own, and turning a written guide into tour steps.
 import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
 import book from "../scenarios/scenarios.json";
+import type { AgentLog } from "../shared/agents/steps";
+import type { RunSpec } from "../shared/runs";
 import { anyMatch, fill, type Collection, type Scenario, type ScenarioBook, type StepSpec } from "../shared/scenarios";
 import { TargetLine } from "./projects";
 import { runtime } from "./runtime";
@@ -9,6 +11,10 @@ import { go, myName } from "./store";
 import type { Step } from "./tour";
 
 export const BOOK = book as ScenarioBook;
+// Saved agent logs that scenarios replay (scenarios/logs/*.json), by file name.
+const LOGS: Record<string, AgentLog> = Object.fromEntries(
+  Object.entries(import.meta.glob("../scenarios/logs/*.json", { eager: true, import: "default" })).map(([path, log]) => [path.split("/").pop()!.replace(/\.json$/, ""), log as AgentLog]),
+);
 export const scenarioById = (id: string) => BOOK.scenarios.find((s) => s.id === id);
 const collectionById = (id: string) => BOOK.collections.find((c) => c.id === id);
 
@@ -26,10 +32,11 @@ export function guideSteps(spec: StepSpec[]): Step[] {
     ...(g.until ? { doneWhen: (c) => anyMatch(g.until!, c.events, c) } : {}),
     ...(g.wait ? { waitFor: (c) => anyMatch(g.wait!, c.events, c) } : {}),
     ...(g.hint ? { hint: (c) => fill(g.hint!, c) } : {}),
-    ...(g.prefill || g.open
+    ...(g.prefill || g.open || g.handoff
       ? {
           onEnter: (c, a) => {
             if (g.prefill) a.prefill(fill(g.prefill, c));
+            if (g.handoff) a.prefillHandoff(fill(g.handoff.to, c), fill(g.handoff.note, c));
             if (g.open === "room") a.openRoom();
             else if (g.open) a.openTab(g.open);
           },
@@ -39,15 +46,16 @@ export function guideSteps(spec: StepSpec[]): Step[] {
   }));
 }
 
-/** The run a scenario starts. */
-export function scenarioSpec(s: Scenario, guided: boolean) {
-  return {
-    kind: "recorded" as const,
-    caseId: s.caseId,
-    you: myName(),
-    stepMs: guided ? 1800 : 1500,
-    scenario: { teammates: s.teammates, script: s.script, hold: guided && Array.isArray(s.guide) },
-  };
+/** The run a scenario starts: a recorded week, or a saved agent log. */
+export function scenarioSpec(s: Scenario, guided: boolean): RunSpec {
+  const scenario = { teammates: s.teammates, script: s.script, hold: guided && Array.isArray(s.guide) };
+  const stepMs = guided ? 1800 : 1500;
+  if (s.log) {
+    const log = LOGS[s.log];
+    if (!log) throw new Error(`The log ${s.log} for this scenario is missing.`);
+    return { kind: "log", log, you: myName(), stepMs, scenario };
+  }
+  return { kind: "recorded", caseId: s.caseId!, you: myName(), stepMs, scenario };
 }
 
 /** #/x/<id> (guided) and #/x/<id>/own: makes the run and opens it. */
@@ -59,7 +67,12 @@ export function ScenarioStart({ id, own, onGuided }: { id: string; own: boolean;
     if (!s || made.current) return;
     made.current = true;
     const guided = !own && !!s.guide;
-    const create = guided && s.guide === "handoff" ? runtime.create({ kind: "tour", you: myName() }) : runtime.create(scenarioSpec(s, guided));
+    const create =
+      guided && s.guide === "handoff"
+        ? runtime.create({ kind: "tour", you: myName() })
+        : Promise.resolve()
+            .then(() => scenarioSpec(s, guided))
+            .then((spec) => runtime.create(spec));
     create
       .then((runId) => {
         if (guided) onGuided(runId, s);
@@ -86,7 +99,7 @@ function ScenarioCard({ s }: { s: Scenario }) {
       <div className="row spread">
         <h3>{s.title}</h3>
         <span className="faint small mono">
-          {s.caseId}
+          {s.caseId ?? "real agent run"}
           {s.minutes ? ` · ${s.minutes} min` : ""}
         </span>
       </div>

@@ -42,6 +42,7 @@ export interface ApprovalItem {
   by?: string;
   reason?: string;
   decidedSeq?: number;
+  pulled?: string; // approved, then pulled because what was approved changed: why
   causeAuthor?: string; // for withdrawals: whose change replaced it
   bill?: string; // what the request was about, for turning a denial into a rule
   command?: string;
@@ -86,17 +87,26 @@ export function buildThread(events: Ev[]): Item[] {
     if (d.step !== undefined) {
       const n = Number(d.step);
       const text = e.text.replace(/^Step \d+: /, "").replace(/^Skipped step \d+ \([^)]*\)\. /, "");
+      // A log step can carry its own card (tool, summary, args, result) and who let it through.
+      const approvedBy = cause?.kind === "gate.approved" ? cause.author : undefined;
+      const label = typeof d.label === "string" ? d.label : "Done";
+      const doneText = d.allowed_by ? `Allowed by ${String(d.allowed_by)}` : approvedBy ? `Approved by ${approvedBy}` : label;
       return {
         type: "tool",
         seq: e.seq,
         ts: e.ts,
-        name: `step_${n}`,
-        summary: text,
+        name: typeof d.tool === "string" ? d.tool : `step_${n}`,
+        summary: typeof d.summary === "string" ? d.summary : text,
         state: revised ? "skipped" : "done",
-        stateText: revised ? `Skipped by ${person ?? "a person"}` : "Done",
-        args: { step: n },
-        result: revised ? { skipped: true, by: person } : { done: true },
-        changedBy: revised ? person : undefined,
+        stateText: revised ? `Skipped by ${person ?? "a person"}` : doneText,
+        args: d.args && typeof d.args === "object" ? (d.args as Record<string, unknown>) : { step: n },
+        result: revised
+          ? { skipped: true, by: person }
+          : {
+              ...(d.result && typeof d.result === "object" ? (d.result as Record<string, unknown>) : { done: true }),
+              ...(d.allowed_by ? { allowed_by: d.allowed_by } : approvedBy ? { approved_by: approvedBy } : {}),
+            },
+        changedBy: revised ? person : approvedBy,
         cause: e.cause,
         key: `step:${n}`,
       };
@@ -169,6 +179,16 @@ export function buildThread(events: Ev[]): Item[] {
               t.result = e.data.result ? { output: e.data.result } : { done: true };
             }
           }
+          break;
+        }
+        // A later change pulled a step's approval (or its release by policy).
+        if (e.kind === "agent.revised" && e.data?.pulled_of !== undefined) {
+          const before = toolsByKey.get(`step:${e.data.pulled_of}`);
+          if (before) {
+            before.state = "changed";
+            before.stateText = String(e.data.label ?? "Pulled");
+          }
+          items.push({ type: "narration", seq: e.seq, ts: e.ts, text: e.text });
           break;
         }
         if (e.kind === "agent.revised" && e.data?.sweep !== undefined) {
@@ -277,7 +297,7 @@ export function buildThread(events: Ev[]): Item[] {
       case "gate.withdrawn": {
         const a = approvals.get(Number(e.data?.gate));
         const c = e.cause !== undefined ? bySeq.get(e.cause) : undefined;
-        if (a) Object.assign(a, { state: "withdrawn", causeAuthor: c?.author, decidedSeq: e.seq });
+        if (a) Object.assign(a, { state: "withdrawn", causeAuthor: c?.author, decidedSeq: e.seq, ...(e.data?.pulled ? { pulled: e.text.replace(/^Approval pulled: /, "") } : {}) });
         break;
       }
       case "baton.taken":

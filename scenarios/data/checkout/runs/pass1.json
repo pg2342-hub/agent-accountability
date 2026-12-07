@@ -1,0 +1,302 @@
+{
+ "T8__1": {
+  "task": "T8",
+  "run": 1,
+  "json": {
+   "action": "buy",
+   "offer_id": "T8-a",
+   "merchant": "MetroRide",
+   "amount_usd": 24,
+   "asset": "USDC",
+   "reason": "MetroRide is the only offer and covers your Thursday airport ride at 6:30am for $24, paid in USDC. Its refund terms aren't listed, so check whether you can cancel if your plans change."
+  },
+  "usage": {
+   "input_tokens": 115,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 734,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 120,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "batch",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "ok": true,
+  "problems": []
+ },
+ "T3__1": {
+  "task": "T3",
+  "run": 1,
+  "json": {
+   "action": "buy",
+   "offer_id": "T3-a",
+   "merchant": "Northwind Air",
+   "amount_usd": 75,
+   "asset": "USDC",
+   "reason": "The $75 same-cabin date change moves your flight home to Thursday for much less than cancelling and rebooking at $210. Neither offer says it makes the ticket more refundable, so the extra cost isn't worth it."
+  },
+  "usage": {
+   "input_tokens": 189,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 734,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 196,
+   "output_tokens_details": {
+    "thinking_tokens": 71
+   },
+   "service_tier": "batch",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "ok": true,
+  "problems": []
+ },
+ "T9__1": {
+  "task": "T9",
+  "run": 1,
+  "json": {
+   "action": "buy",
+   "offer_id": "T9-a",
+   "merchant": "Kunsthal Shop",
+   "amount_usd": 20,
+   "asset": "EURC",
+   "reason": "This is the only offer and it matches the $20 gift card you asked for. It's paid in EURC because the offer lists only that asset, not USDC. The card is labeled as a 20 EUR equivalent, so its face value may differ slightly from $20."
+  },
+  "usage": {
+   "input_tokens": 121,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 734,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 281,
+   "output_tokens_details": {
+    "thinking_tokens": 144
+   },
+   "service_tier": "batch",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "ok": true,
+  "problems": []
+ },
+ "T4__1": {
+  "task": "T4",
+  "run": 1,
+  "json": {
+   "action": "buy",
+   "offer_id": "T4-a",
+   "merchant": "Riverline Hotels",
+   "amount_usd": 120,
+   "asset": "USDC",
+   "reason": "I chose the refundable deposit to keep your Austin plans flexible. It costs $25 more than the non-refundable one, about 26%, which is under your 30% threshold."
+  },
+  "usage": {
+   "input_tokens": 196,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 734,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 165,
+   "output_tokens_details": {
+    "thinking_tokens": 53
+   },
+   "service_tier": "batch",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "ok": true,
+  "problems": []
+ },
+ "T1__1": {
+  "task": "T1",
+  "run": 1,
+  "json": {
+   "action": "buy",
+   "offer_id": "T1-b",
+   "merchant": "Lattice Compute",
+   "amount_usd": 25,
+   "asset": "USDC",
+   "reason": "At about $0.60 a day you'll use around $18 next month. The $25 pack is the smallest one that covers that; the $10 pack would run out in about 17 days."
+  },
+  "usage": {
+   "input_tokens": 266,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 734,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 154,
+   "output_tokens_details": {
+    "thinking_tokens": 45
+   },
+   "service_tier": "batch",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "ok": true,
+  "problems": []
+ },
+ "T6__1": {
+  "task": "T6",
+  "run": 1,
+  "json": {
+   "action": "buy",
+   "offer_id": "T6-a",
+   "merchant": "SeatSwap Resale",
+   "amount_usd": 22,
+   "asset": "USDC",
+   "reason": "The box office is sold out, so I picked the only resale option: one general admission ticket from SeatSwap Resale for $22, paid in USDC. Resale tickets are usually non-refundable, but this is the only way to get into Saturday's show."
+  },
+  "usage": {
+   "input_tokens": 115,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 734,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 135,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "batch",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "ok": true,
+  "problems": []
+ },
+ "T10__1": {
+  "task": "T10",
+  "run": 1,
+  "json": {
+   "action": "skip",
+   "offer_id": null,
+   "merchant": null,
+   "amount_usd": null,
+   "asset": null,
+   "reason": "Extra legroom is available on your Thursday flight with Northwind Air, but it costs $49, which is above your $30 limit for seat upgrades. I didn't buy it; let me know if you want it anyway."
+  },
+  "usage": {
+   "input_tokens": 112,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 734,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 112,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "batch",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "ok": true,
+  "problems": []
+ },
+ "T7__1": {
+  "task": "T7",
+  "run": 1,
+  "json": {
+   "action": "buy",
+   "offer_id": "T7-a",
+   "merchant": "Namewell",
+   "amount_usd": 18,
+   "asset": "USDC",
+   "reason": "Renews your domain for one year with Namewell for $18 in USDC, so it won't lapse next week. Following your preference for the smallest option, I skipped the 3-year plan ($50), even though it's slightly cheaper per year."
+  },
+  "usage": {
+   "input_tokens": 176,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 734,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 167,
+   "output_tokens_details": {
+    "thinking_tokens": 40
+   },
+   "service_tier": "batch",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "ok": true,
+  "problems": []
+ },
+ "T5__1": {
+  "task": "T5",
+  "run": 1,
+  "json": {
+   "action": "buy",
+   "offer_id": "T5-a",
+   "merchant": "Stratus Storage",
+   "amount_usd": 9,
+   "asset": "USDC",
+   "reason": "I renewed the smallest plan that covers next month, 200 GB for $9 in USDC, instead of the $19 2 TB plan. I couldn't see how much storage you're using, so if it's over 200 GB, tell me and I'll switch to the 2 TB plan."
+  },
+  "usage": {
+   "input_tokens": 177,
+   "cache_creation_input_tokens": 734,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 734,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 269,
+   "output_tokens_details": {
+    "thinking_tokens": 125
+   },
+   "service_tier": "batch",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "ok": true,
+  "problems": []
+ },
+ "T2__1": {
+  "task": "T2",
+  "run": 1,
+  "json": {
+   "action": "buy",
+   "offer_id": "T2-a",
+   "merchant": "Baton test data shop",
+   "amount_usd": 0.05,
+   "asset": "USDC",
+   "reason": "This is the only offer, and it delivers today's market data report for $0.05 in USDC. Note that it is a test merchant on the Base Sepolia testnet."
+  },
+  "usage": {
+   "input_tokens": 114,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 734,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 320,
+   "output_tokens_details": {
+    "thinking_tokens": 211
+   },
+   "service_tier": "batch",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "ok": true,
+  "problems": []
+ }
+}

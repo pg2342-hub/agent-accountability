@@ -29,6 +29,7 @@ export interface StepSpec {
   until?: Match; // the step finishes by itself when this happens (usually something the visitor does)
   hint?: string; // shown while waiting
   prefill?: string; // put this in the message box when the step opens
+  handoff?: { to: string; note: string }; // open the hand-over form, filled in, when the step opens
   open?: "plan" | "audit" | "room"; // open a panel when the step opens
   next?: string; // label for Next
 }
@@ -38,7 +39,8 @@ export interface Scenario {
   title: string;
   summary: string;
   minutes?: number;
-  caseId: string; // the recorded week to run, W-01 to W-30
+  caseId?: string; // the recorded week to run, W-01 to W-30
+  log?: string; // or a saved agent log to replay, by file name in scenarios/logs (without .json)
   teammates?: { name: string; role: "viewer" | "commenter" | "steerer" | "approver" }[]; // simulated; default Marco (steerer) and Dana (approver)
   script?: ScriptLine[];
   tryThis?: string[];
@@ -80,14 +82,16 @@ export const anyMatch = (m: Match, events: Ev[], ctx: { me: string; teammate: st
 const TARGETS = new Set(["timeline", "composer", "approvals", "pause", "resume", "handoff", "room", "presence", "chart", "audit", "note", "credit"]);
 
 /** Problems with a scenario book, in plain words; empty when it's fine. */
-export function checkBook(book: ScenarioBook, weekIds: string[]): string[] {
+export function checkBook(book: ScenarioBook, weekIds: string[], logIds: string[] = []): string[] {
   const out: string[] = [];
   const ids = new Set<string>();
   for (const s of book.scenarios) {
     if (ids.has(s.id)) out.push(`Two scenarios are called "${s.id}".`);
     ids.add(s.id);
     if (!/^[a-z0-9-]+$/.test(s.id)) out.push(`Scenario id "${s.id}" should be lowercase letters, numbers and dashes.`);
-    if (!weekIds.includes(s.caseId)) out.push(`${s.id}: there's no week ${s.caseId}.`);
+    if (!!s.caseId === !!s.log) out.push(`${s.id}: give either a week (caseId) or a log, not both or neither.`);
+    else if (s.caseId && !weekIds.includes(s.caseId)) out.push(`${s.id}: there's no week ${s.caseId}.`);
+    else if (s.log && !logIds.includes(s.log)) out.push(`${s.id}: there's no log ${s.log} in scenarios/logs.`);
     const regexes = [...(s.script ?? []).map((l) => l.when.text), ...(Array.isArray(s.guide) ? s.guide.flatMap((g) => [g.wait?.text, g.until?.text]) : [])];
     for (const r of regexes)
       if (r)

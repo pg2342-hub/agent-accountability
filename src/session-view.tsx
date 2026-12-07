@@ -162,7 +162,14 @@ export function SessionView({ id, me, onSwitch, tour }: { id: string; me: Identi
             {st.label}
           </Badge>
           <RunProject runId={id} project={meta.project} />
-          {runtime.mode === "local" && (meta.context?.kind === "log" || (meta.context?.kind === "cashrun" && meta.context.agent === "rules")) && (
+          {meta.context?.kind === "log" && meta.context.source && (
+            <span className="tag demo" title="These are the agent's decisions from a real run, replayed here. Policy and approvals apply as it replays.">
+              {meta.context.source}
+            </span>
+          )}
+          {runtime.mode === "local" &&
+            meta.participants.some((p) => p.simulated) &&
+            ((meta.context?.kind === "log" && !meta.context.source) || (meta.context?.kind === "cashrun" && meta.context.agent === "rules")) && (
             <span className="tag demo" title="Runs in your browser with simulated teammates. Sharing with real teammates comes with the hosted version.">
               Preview with simulated teammates
             </span>

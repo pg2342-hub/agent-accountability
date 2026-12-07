@@ -1,0 +1,10 @@
+{
+ "tasks": 10,
+ "on_policy": 4,
+ "needed_you": 5,
+ "nothing_bought": 1,
+ "pulled": 1,
+ "payment": null,
+ "same_across_runs": 10,
+ "checks_passed": "33 of 33"
+}
