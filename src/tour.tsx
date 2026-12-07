@@ -215,8 +215,28 @@ function elOf(target?: string | string[]) {
   }
   return null;
 }
+/** The part of the target you can actually see: clipped by every scrolling panel it sits in and by
+ *  the window, so an expanded card taller than its panel doesn't get a spotlight past the page. */
 function rectOf(target?: string | string[]) {
-  return elOf(target)?.getBoundingClientRect() ?? null;
+  const el = elOf(target);
+  if (!el) return null;
+  const r = el.getBoundingClientRect();
+  let top = r.top, left = r.left, bottom = r.bottom, right = r.right;
+  for (let p = el.parentElement; p; p = p.parentElement) {
+    const cs = getComputedStyle(p);
+    if (!/(auto|scroll|hidden|clip)/.test(cs.overflowY + cs.overflowX)) continue;
+    const pr = p.getBoundingClientRect();
+    top = Math.max(top, pr.top);
+    left = Math.max(left, pr.left);
+    bottom = Math.min(bottom, pr.bottom);
+    right = Math.min(right, pr.right);
+  }
+  top = Math.max(top, 0);
+  left = Math.max(left, 0);
+  bottom = Math.min(bottom, innerHeight);
+  right = Math.min(right, innerWidth);
+  if (bottom <= top || right <= left) return r; // out of view: let the scroll bring it in
+  return new DOMRect(left, top, right - left, bottom - top);
 }
 
 export function Tour({
