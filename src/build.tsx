@@ -1,6 +1,7 @@
 // Bring your own week: bills, balances and expected cash, typed in or uploaded as CSV. The rules agent
 // drafts the plan, and people steer and approve it. Everything stays in this browser.
 import { useMemo, useState } from "react";
+import { TargetLine } from "./projects";
 import { play, rulesPlan, usd } from "../shared/agents/forecast";
 import type { Bill, CashEvent, Week } from "../shared/types";
 import { billsFromCsv, type BillRow as Row } from "../shared/csv";
@@ -153,6 +154,7 @@ export function Build() {
       <div className="head">
         <div>
           <h1>Bring your own week</h1>
+          <TargetLine />
           <p className="lead">
             Enter the bills you need to pay and the cash you expect. A rules agent drafts the plan: it holds unapproved bills, takes early-pay discounts and
             pays the rest on the due date. It doesn&rsquo;t read notes, so a risky note is yours to catch. This is a preview: it runs in your browser with

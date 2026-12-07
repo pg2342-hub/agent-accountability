@@ -101,3 +101,24 @@ describe("file store", () => {
     expect(await store.getDoc("rules:nobody")).toBeNull();
   });
 });
+
+describe("projects", () => {
+  it("files a run, keeps it through a restore, and groups runs", async () => {
+    const { groupByProject, runLabel } = await import("./projects");
+    const s = waitingRun();
+    const seen: string[] = [];
+    s.subscribe((x) => x.type === "meta" && seen.push("meta"));
+    s.moveTo("p1");
+    s.moveTo("p1"); // no change, no signal
+    expect(seen).toEqual(["meta"]);
+    expect(restoreRun(save(s)).meta().project).toBe("p1");
+    const projects = [{ id: "p1", name: "Showcase", by: "Priya", created: 1 }];
+    const runs = [{ id: "a", project: "p1" }, { id: "b" }, { id: "c", project: "gone" }];
+    expect(groupByProject(projects, runs).map((g) => [g.project?.id ?? null, g.runs.map((r) => r.id)])).toEqual([
+      ["p1", ["a"]],
+      [null, ["b", "c"]],
+    ]);
+    expect(runLabel("Weekly cash run: Omnichannel furniture brand (W-04)")).toBe("W-04 · Omnichannel furniture brand");
+    expect(runLabel("Claude Code in dogfood")).toBe("Claude Code in dogfood");
+  });
+});

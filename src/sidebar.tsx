@@ -2,6 +2,8 @@
 import { useEffect, useState, type ReactNode } from "react";
 import type { Meta } from "../shared/types";
 import { useAccount } from "./account-ctx";
+import { runLabel } from "../shared/projects";
+import { ProjectsNav } from "./projects";
 import { runtime } from "./runtime";
 import { myName, setMyName, store } from "./store";
 
@@ -50,7 +52,9 @@ function Item({ href, icon, children, here }: { href: string; icon: keyof typeof
 
 const DOT: Record<Meta["status"], string> = { ready: "", running: "run", paused: "attn", waiting: "attn", done: "done" };
 
-export function Sidebar({ page, runId, open, onClose }: { page: string; runId: string | null; open: boolean; onClose: () => void }) {
+const RECENT = 8;
+
+export function Sidebar({ page, runId, projectId = null, open, onClose }: { page: string; runId: string | null; projectId?: string | null; open: boolean; onClose: () => void }) {
   const account = useAccount();
   const [runs, setRuns] = useState<Meta[]>([]);
   const [name, setName] = useState(myName);
@@ -99,15 +103,24 @@ export function Sidebar({ page, runId, open, onClose }: { page: string; runId: s
         )}
       </div>
 
-      <p className="nav__label">Recent</p>
+      <ProjectsNav here={page === "p" ? projectId : null} onNavigate={onClose} />
+
+      <div className="nav__labelrow">
+        <p className="nav__label">Recent</p>
+        {runs.length > 0 && (
+          <a className="nav__all" href="#/runs" onClick={onClose} aria-current={page === "runs" ? "page" : undefined}>
+            All runs
+          </a>
+        )}
+      </div>
       <div className="nav__recent" onClick={onClose}>
         {runs.length === 0 ? (
           <p className="faint small nav__empty">No runs yet</p>
         ) : (
-          runs.map((r) => (
+          runs.slice(0, RECENT).map((r) => (
             <a key={r.id} href={`#/s/${r.id}`} className="nav__run" aria-current={r.id === runId ? "page" : undefined} title={r.title}>
               <i className={`sdot ${DOT[r.status]}`} aria-label={r.status} />
-              <span>{r.title.replace(/^Weekly cash run: /, "")}</span>
+              <span>{runLabel(r.title)}</span>
             </a>
           ))
         )}

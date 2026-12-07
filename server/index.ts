@@ -8,6 +8,7 @@ import { extname, join, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
 import { WebSocketServer, type WebSocket } from "ws";
 import { Bridge, type HookPayload } from "../shared/bridge";
+import { cleanName, newProjectId, type Project } from "../shared/projects";
 import { nextRuleId, type Rule } from "../shared/rules";
 import { buildRun, type RunSpec } from "../shared/runs";
 import { countRuleUse } from "../src/runtime/count";
@@ -16,7 +17,7 @@ import { apply, type Session } from "../shared/session";
 import { ROLE_RANK, ROLES, type ClientMsg, type Role, type ServerMsg } from "../shared/types";
 import { authOn, bearer, KeyStore, LOCAL, lastRejection, whoFromToken, type AgentKey, type Who } from "./auth";
 import { loadLibrary } from "./fixtures";
-import { openStore } from "./store";
+import { openStore, storeProblem } from "./store";
 
 const PORT = Number(process.env.PORT ?? 8787);
 // The commit a deployment was built from (written by the build in .replit), shown at /api/health.
@@ -47,6 +48,7 @@ const LOCAL_OWNER = process.env.BATON_USER || "Priya";
 interface Team {
   id: string;
   rules: Rule[];
+  projects: Project[];
   bridge: Bridge;
 }
 interface Live {
@@ -86,6 +88,7 @@ async function loadTeam(id: string): Promise<Team> {
   const team: Team = {
     id,
     rules,
+    projects: (await store.getDoc<Project[]>(`projects:${id}`)) ?? [],
     bridge: new Bridge(
       {
         owner: LOCAL_OWNER,
@@ -104,6 +107,7 @@ async function loadTeam(id: string): Promise<Team> {
   };
   return team;
 }
+const saveProjects = (t: Team) => void store.setDoc(`projects:${t.id}`, t.projects).catch(logSaveError(`projects ${t.id}`));
 const saveRules = (t: Team) => void store.setDoc(`rules:${t.id}`, t.rules).catch(logSaveError(`rules ${t.id}`));
 const bump = (t: Team, id: string) => {
   t.rules = t.rules.map((r) => (r.id === id ? { ...r, applied: r.applied + 1 } : r));
@@ -132,6 +136,7 @@ function create(spec: RunSpec, team: Team): Session {
     built.session.start();
     built.run().catch((e) => console.error(`[${id}]`, e));
   };
+  if (spec.project && team.projects.some((p) => p.id === spec.project)) built.session.project = spec.project;
   track(built.session, team.id, start);
   if (built.autostart) start();
   return built.session;
@@ -185,7 +190,7 @@ const SIGN_IN = { error: "Sign in to Baton first." };
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url ?? "/", "http://x");
   const path = url.pathname;
-  if (path === "/api/health") return json(res, 200, { ok: true, version: VERSION, runs: sessions.size, auth: authOn, store: store.kind });
+  if (path === "/api/health") return json(res, 200, { ok: true, version: VERSION, runs: sessions.size, auth: authOn, store: store.kind, ...(storeProblem ? { storeProblem } : {}) });
 
   // Agents connect with a key. Never break the agent because of Baton: errors answer with "carry on".
   if (req.method === "POST" && path === "/api/bridge/claude") {
@@ -226,6 +231,39 @@ const server = http.createServer(async (req, res) => {
       team.rules = team.rules.filter((r) => r.id !== del[1]);
       saveRules(team);
       return json(res, 200, {});
+    }
+
+    // Projects: anyone on the team can make one and file runs; admins rename and delete.
+    if (path === "/api/projects" && req.method === "GET") return json(res, 200, team.projects);
+    if (path === "/api/projects" && req.method === "POST") {
+      const name = cleanName((await body<{ name?: string }>(req)).name ?? "");
+      if (!name) return json(res, 400, { error: "Name the project." });
+      const p: Project = { id: newProjectId(), name, by: me.name || "you", created: Date.now() };
+      team.projects = [...team.projects, p];
+      saveProjects(team);
+      return json(res, 201, p);
+    }
+    const proj = /^\/api\/projects\/(p\w+)$/.exec(path);
+    if (proj && (req.method === "PATCH" || req.method === "DELETE")) {
+      if (me.maxRole !== "approver") return json(res, 403, { error: "Only team admins can rename or delete projects." });
+      if (!team.projects.some((p) => p.id === proj[1])) return json(res, 404, { error: "No such project" });
+      if (req.method === "DELETE") team.projects = team.projects.filter((p) => p.id !== proj[1]);
+      else {
+        const name = cleanName((await body<{ name?: string }>(req)).name ?? "");
+        if (!name) return json(res, 400, { error: "Name the project." });
+        team.projects = team.projects.map((p) => (p.id === proj[1] ? { ...p, name } : p));
+      }
+      saveProjects(team);
+      return json(res, 200, {});
+    }
+    const moving = /^\/api\/sessions\/([\w-]+)\/project$/.exec(path);
+    if (moving && req.method === "POST") {
+      const to = (await body<{ project?: string | null }>(req)).project ?? null;
+      if (to && !team.projects.some((p) => p.id === to)) return json(res, 404, { error: "No such project" });
+      const x = await runOf(moving[1], team.id);
+      if (!x) return json(res, 404, { error: "No such run" });
+      x.s.moveTo(to);
+      return json(res, 200, x.s.meta());
     }
 
     if (path === "/api/keys" && req.method === "GET") return json(res, 200, keys.list(team.id));

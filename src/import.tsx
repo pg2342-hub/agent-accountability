@@ -1,5 +1,6 @@
 // Replay your own agent's log as a shared run. Parsed in the browser; nothing is uploaded.
 import { useMemo, useState } from "react";
+import { TargetLine } from "./projects";
 import { LOG_TEMPLATE, parseLog } from "../shared/agents/steps";
 import { NameField, Pace } from "./controls";
 import { runtime } from "./runtime";
@@ -35,6 +36,7 @@ export function ImportLog() {
       <div className="head">
         <div>
           <h1>Replay your own agent&rsquo;s log</h1>
+          <TargetLine />
           <p className="lead">
             Paste the steps any agent took, from a trace, a transcript or a list you write by hand. Mark the risky steps for approval, then replay the run with
             your team: watch it, skip steps, approve or deny, hand it off.

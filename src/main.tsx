@@ -5,6 +5,7 @@ import { Build } from "./build";
 import { Home } from "./home";
 import { ImportLog } from "./import";
 import { Recorded } from "./recorded";
+import { AllRuns, ProjectPage } from "./projects";
 import { Rules } from "./rules";
 import { Brand, Sidebar } from "./sidebar";
 import { runtime } from "./runtime";
@@ -86,12 +87,14 @@ function App() {
   else if (page === "import") body = <ImportLog />;
   else if (page === "recorded") body = <Recorded />;
   else if (page === "rules") body = <Rules />;
+  else if (page === "runs") body = <AllRuns />;
+  else if (page === "p" && hash.split("/")[2]) body = <ProjectPage key={hash.split("/")[2]} id={hash.split("/")[2]} />;
   else if (page === "team" && account) body = <account.TeamPage />;
   else body = <Home />;
 
   return (
     <div className="shell">
-      <Sidebar page={m ? "run" : page} runId={m ? m[1] : null} open={menu} onClose={() => setMenu(false)} />
+      <Sidebar page={m ? "run" : page} runId={m ? m[1] : null} projectId={page === "p" ? (hash.split("/")[2] ?? null) : null} open={menu} onClose={() => setMenu(false)} />
       {menu && <div className="scrim" onClick={() => setMenu(false)} />}
       <div className="content">
         <header className="mobilebar">

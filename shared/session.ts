@@ -27,6 +27,7 @@ export class Session {
   readonly events: Ev[] = [];
   owner: string | null;
   context?: SessionContext;
+  project: string | null = null;
   private started = false;
   private paused = false;
   private done = false;
@@ -62,6 +63,7 @@ export class Session {
     for (const p of meta.participants) s.people.set(p.name, { role: p.role, conns: 0, simulated: !!p.simulated });
     s.owner = meta.owner;
     if (meta.context) s.context = meta.context;
+    s.project = meta.project ?? null;
     s.started = meta.status !== "ready";
     s.done = meta.status === "done";
     return s;
@@ -75,6 +77,13 @@ export class Session {
     this.paused = false;
     this.push("system", "session.done", text, { stopped: true, ...data });
     this.done = true;
+    this.signalMeta();
+  }
+
+  /** Files the run under a project (or none). Not a team action on the run, so it isn't logged. */
+  moveTo(project: string | null): void {
+    if (this.project === project) return;
+    this.project = project;
     this.signalMeta();
   }
 
@@ -97,6 +106,7 @@ export class Session {
       participants: [...this.people].map(([name, p]) => ({ name, role: p.role, online: p.conns > 0, ...(p.simulated ? { simulated: true } : {}) })),
       pendingGates: [...this.gates.keys()],
       ...(this.context ? { context: this.context } : {}),
+      ...(this.project ? { project: this.project } : {}),
     };
   }
 

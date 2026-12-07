@@ -1,6 +1,7 @@
 // The start page: one box and three suggestions. Paste the steps an agent took (or drop its log)
 // and they replay as a shared run; everything else lives in the sidebar.
 import { useRef, useState } from "react";
+import { TargetLine } from "./projects";
 import { LOG_TEMPLATE, parseLog } from "../shared/agents/steps";
 import { SPEEDS } from "./controls";
 import { runtime } from "./runtime";
@@ -49,6 +50,7 @@ export function Home() {
         <Brand swing size={56} />
       </div>
       <p className="home__line">Watch an agent work with your team. Pause it, steer it, approve what it does, hand it off.</p>
+      <TargetLine />
 
       <div className="suggest">
         <button className="suggest__card" onClick={() => go("tour")}>

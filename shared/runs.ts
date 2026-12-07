@@ -7,11 +7,12 @@ import type { Rule } from "./rules";
 import { Session } from "./session";
 import type { Role, Week } from "./types";
 
-export type RunSpec =
+export type RunSpec = (
   | { kind: "tour"; you: string }
   | { kind: "recorded"; caseId: string; you: string; stepMs?: number }
   | { kind: "week"; week: Week; you: string; stepMs?: number }
-  | { kind: "log"; log: AgentLog; you: string; stepMs?: number };
+  | { kind: "log"; log: AgentLog; you: string; stepMs?: number }
+) & { project?: string }; // file the new run under this project
 
 export interface Library {
   week(caseId: string): Week | undefined;

@@ -100,6 +100,7 @@ export interface Meta {
   participants: Participant[];
   pendingGates: number[];
   context?: SessionContext;
+  project?: string; // the project (folder) the run is filed under, if any
 }
 
 export type ClientMsg =

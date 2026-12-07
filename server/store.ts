@@ -176,11 +176,22 @@ export class PgStore implements Store {
   }
 }
 
-/** Postgres if DATABASE_URL is set, otherwise files in `dir`. */
+/** Why the database wasn't used, when DATABASE_URL is set but Postgres couldn't be reached. */
+export let storeProblem = "";
+
+/** Postgres if DATABASE_URL is set and reachable, otherwise files in `dir`. Never fails to start:
+ *  an unreachable database falls back to files, and /api/health says why. */
 export async function openStore(dir: string): Promise<Store> {
   const url = process.env.DATABASE_URL;
   if (!url) return new FileStore(dir);
-  const { default: pg } = await import("pg");
-  const pool = new pg.Pool({ connectionString: url, max: 5 });
-  return PgStore.open(pool);
+  try {
+    const { default: pg } = await import("pg");
+    const pool = new pg.Pool({ connectionString: url, max: 5, connectionTimeoutMillis: 8000 });
+    pool.on("error", (e) => console.error("[db]", e.message));
+    return await PgStore.open(pool);
+  } catch (e) {
+    storeProblem = (e as Error).message;
+    console.error(`[db] couldn't use DATABASE_URL (${storeProblem}); saving to files instead, which a redeploy resets`);
+    return new FileStore(dir);
+  }
 }

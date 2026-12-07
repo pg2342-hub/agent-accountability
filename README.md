@@ -27,6 +27,10 @@ In the demo, everything runs in the browser tab: no server, no model calls, noth
 - **Agent keys.** The Team page makes a key for an agent. An agent that sends it opens runs in your team, as you. Keys are shown once, stored only as a hash, and can be revoked.
 - **No model calls** here either: runs replay recorded plans, run the rules agent, replay pasted logs, or follow a real Claude Code session on your own machine.
 
+## Projects
+
+Runs can be filed into projects, a team's folders: make one from the sidebar, choose **New run here** and the runs you start go into it, or move any run from its header or from **All runs**, which groups every run by project. In the demo, projects live in your browser; on the live version they belong to the team, anyone can make one and file runs, and admins rename and delete them. Deleting a project keeps its runs, unfiled.
+
 ## What a run looks like
 
 Like the agent products people already use, with the team and the accountability on top (direction in [`PRODUCT.md`](PRODUCT.md)):
@@ -88,7 +92,7 @@ With Clerk keys set, people sign in first. Teams are Clerk organizations: runs, 
 
 Locally, put the two Clerk keys in `.env.local` (git-ignored); both Vite and the server read it.
 
-Deploys ship GitHub's `main`: the deployment build in `.replit` fetches it, records the commit (`/api/health` shows it as `version`), runs `npm ci` and builds, so edits made only in the Replit workspace never ship. After a push, publishing the Replit app is the deploy; Claude Code does it through Replit's connector and waits until the new commit is live. Runs, rules and agent keys are saved in Postgres when `DATABASE_URL` is set (Replit's database), and as JSON files in the data folder otherwise; `/api/health` says which (`store`). Replit's deployment disk isn't kept between deploys, so the live version needs the database.
+Deploys ship GitHub's `main`: the deployment build in `.replit` fetches it, records the commit (`/api/health` shows it as `version`), runs `npm ci` and builds, so edits made only in the Replit workspace never ship. After a push, publishing the Replit app is the deploy; Claude Code does it through Replit's connector and waits until the new commit is live. Runs, rules, projects and agent keys are saved in Postgres when `DATABASE_URL` is set (Replit's database), and as JSON files in the data folder otherwise; `/api/health` says which (`store`). If the database can't be reached, the server still starts, on files, and `/api/health` gives the reason (`storeProblem`). Replit creates the deployment's production database on publish only once the development database has data, so run the app in the workspace first. Replit's deployment disk isn't kept between deploys, so the live version needs the database.
 
 ## Layout
 
@@ -100,6 +104,8 @@ shared/agents/steps.ts     replay of any agent's log
 shared/runs.ts             scenarios, simulated teammates, the tour script
 shared/bridge.ts           Claude Code hooks to a Baton run: live cards, steering, pause, approvals
 shared/rules.ts            corrections that become rules: conditions, matching, suggestions
+shared/projects.ts         projects: grouping runs, run labels
+src/projects.tsx           the projects sidebar, project page, All runs and the run header's project picker
 shared/persist.ts          saving runs and bringing them back (closing out ones that never finished)
 server/store.ts            where the server saves: Postgres, or files
 scripts/baton-hook.mjs     the hook Claude Code runs (fails open if Baton isn't running)

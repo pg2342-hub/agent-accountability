@@ -1,5 +1,6 @@
 // The 30 recorded Claude runs from weekly-cash-run, one row each.
 import { useState } from "react";
+import { TargetLine } from "./projects";
 import { usd } from "../shared/agents/forecast";
 import { Pace } from "./controls";
 import { runtime } from "./runtime";
@@ -22,6 +23,7 @@ export function Recorded() {
       <div className="head">
         <div>
           <h1>Recorded runs</h1>
+          <TargetLine />
           <p className="lead">
             30 synthetic brand-weeks from weekly-cash-run, each with a problem hidden in the notes: a vendor bank change by email, a duplicate invoice, a paused
             payout. The agent replays the plan Claude wrote for that week, and you run it with your team.

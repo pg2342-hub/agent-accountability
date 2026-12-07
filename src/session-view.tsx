@@ -4,6 +4,7 @@ import { ROLE_HELP, ROLE_RANK, ROLES, type ClientMsg, type Ev, type Meta, type R
 import { useAccount } from "./account-ctx";
 import { Composer, type ComposerCtl } from "./run/composer";
 import { Conversation } from "./run/conversation";
+import { RunProject } from "./projects";
 import { Room } from "./run/room";
 import { Side, type SideTab } from "./run/side";
 import { runtime } from "./runtime";
@@ -153,13 +154,14 @@ export function SessionView({ id, me, onSwitch, tour }: { id: string; me: Identi
     <div className="run">
       <header className="runhead">
         <div className="runhead__title">
-          <a href="#/" className="crumb">
+          <a href="#/runs" className="crumb">
             Runs
           </a>
           <h1>{meta.title}</h1>
           <Badge tone={st.tone} dot live={meta.status === "running"}>
             {st.label}
           </Badge>
+          <RunProject runId={id} project={meta.project} />
           {runtime.mode === "local" && (meta.context?.kind === "log" || (meta.context?.kind === "cashrun" && meta.context.agent === "rules")) && (
             <span className="tag demo" title="Runs in your browser with simulated teammates. Sharing with real teammates comes with the hosted version.">
               Preview with simulated teammates

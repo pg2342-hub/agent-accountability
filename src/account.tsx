@@ -6,6 +6,7 @@ import type { Role } from "../shared/types";
 import { AccountCtx, type Account } from "./account-ctx";
 import { authed, setTokenSource } from "./runtime/auth";
 import { Brand } from "./sidebar";
+import { setTargetScope } from "./project-target";
 import { setAccountName } from "./store";
 
 // Baton uses its own Clerk app directly (teams need its Organizations), not Replit's managed Clerk.
@@ -92,6 +93,7 @@ function Gate({ children }: { children: ReactNode }) {
       })
       .then((m) => {
         setAccountName(m.name);
+        setTargetScope(m.team);
         setMe(m);
       })
       .catch((e: Error) => setFailed(e.message));

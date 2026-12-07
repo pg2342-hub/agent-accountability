@@ -3,9 +3,11 @@
 import type { RunSpec } from "../../shared/runs";
 import { recordRun, restoreRun, type RunSummary, type SavedRun } from "../../shared/persist";
 import { apply, type Session } from "../../shared/session";
+import { cleanName, newProjectId, type Project } from "../../shared/projects";
 import { nextRuleId, type Rule } from "../../shared/rules";
 import type { ClientMsg, Meta, Role, ServerMsg } from "../../shared/types";
 import { store } from "../store";
+import { getTarget } from "../project-target";
 import { authed, token } from "./auth";
 import { countRuleUse } from "./count";
 import { library } from "./library";
@@ -21,9 +23,19 @@ export interface Rulebook {
   add(r: NewRule): Promise<Rule>;
   remove(id: string): Promise<void>;
 }
+export interface Projects {
+  list(): Promise<Project[]>;
+  add(name: string): Promise<Project>;
+  rename(id: string, name: string): Promise<void>;
+  /** Its runs stay, unfiled. */
+  remove(id: string): Promise<void>;
+  /** Files a run under a project, or none. */
+  move(runId: string, project: string | null): Promise<void>;
+}
 export interface Runtime {
   mode: "local" | "server";
   rules: Rulebook;
+  projects: Projects;
   create(spec: RunSpec): Promise<string>;
   start(id: string): Promise<void>;
   list(): Promise<RunSummary[]>;
@@ -73,9 +85,37 @@ function saveLocal(id: string, meta: Meta, fresh: import("../../shared/types").E
   store.set(RUNS, JSON.stringify(ids));
 }
 
+const PROJECTS = "aa.projects.v1";
+
+/** New runs go into the chosen project, except the tour. */
+const withTarget = (spec: RunSpec): RunSpec => (spec.kind === "tour" || spec.project ? spec : { ...spec, ...(getTarget() ? { project: getTarget()! } : {}) });
+
 class LocalRuntime implements Runtime {
   mode = "local" as const;
   private runs = new Map<string, { s: Session; start: () => void }>();
+  projects: Projects = {
+    list: async () => readJson<Project[]>(PROJECTS) ?? [],
+    add: async (name) => {
+      const p: Project = { id: newProjectId(), name: cleanName(name) || "Untitled project", by: "you", created: Date.now() };
+      store.set(PROJECTS, JSON.stringify([...(readJson<Project[]>(PROJECTS) ?? []), p]));
+      return p;
+    },
+    rename: async (id, name) => {
+      const n = cleanName(name);
+      if (n) store.set(PROJECTS, JSON.stringify((readJson<Project[]>(PROJECTS) ?? []).map((p) => (p.id === id ? { ...p, name: n } : p))));
+    },
+    remove: async (id) => store.set(PROJECTS, JSON.stringify((readJson<Project[]>(PROJECTS) ?? []).filter((p) => p.id !== id))),
+    move: async (runId, project) => {
+      const live = this.runs.get(runId)?.s;
+      if (live) return live.moveTo(project); // saved by its recorder
+      const saved = readJson<SavedRun>(RUN(runId));
+      if (!saved) return;
+      const meta = { ...saved.meta };
+      if (project) meta.project = project;
+      else delete meta.project;
+      saveLocal(runId, meta, []);
+    },
+  };
   rules: Rulebook = {
     list: async () => readRules(),
     add: async (r) => {
@@ -88,8 +128,10 @@ class LocalRuntime implements Runtime {
   };
 
   async create(spec: RunSpec) {
+    spec = withTarget(spec);
     const id = Math.random().toString(36).slice(2, 9);
     const built = buildRun(id, spec, library, readRules());
+    if (spec.project) built.session.project = spec.project;
     if (spec.kind !== "tour") recordRun(built.session, (meta, fresh) => saveLocal(id, meta, fresh));
     countRuleUse(built.session, (rid) => writeRules(readRules().map((r) => (r.id === rid ? { ...r, applied: r.applied + 1 } : r))));
     // In this tab the visitor plays everyone, so their own person stays present while they act as a teammate.
@@ -165,6 +207,30 @@ class LocalRuntime implements Runtime {
 
 class ServerRuntime implements Runtime {
   mode = "server" as const;
+  projects: Projects = {
+    list: async () => {
+      const r = await authed("/api/projects");
+      return r.ok ? ((await r.json()) as Project[]) : [];
+    },
+    add: async (name) => {
+      const r = await authed("/api/projects", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ name }) });
+      const b = await r.json();
+      if (!r.ok) throw new Error(b.error ?? "Couldn't make the project.");
+      return b as Project;
+    },
+    rename: async (id, name) => {
+      const r = await authed(`/api/projects/${id}`, { method: "PATCH", headers: { "content-type": "application/json" }, body: JSON.stringify({ name }) });
+      if (!r.ok) throw new Error(((await r.json()) as { error?: string }).error ?? "Couldn't rename it.");
+    },
+    remove: async (id) => {
+      const r = await authed(`/api/projects/${id}`, { method: "DELETE" });
+      if (!r.ok) throw new Error(((await r.json()) as { error?: string }).error ?? "Couldn't delete it.");
+    },
+    move: async (runId, project) => {
+      const r = await authed(`/api/sessions/${runId}/project`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ project }) });
+      if (!r.ok) throw new Error(((await r.json()) as { error?: string }).error ?? "Couldn't move the run.");
+    },
+  };
   rules: Rulebook = {
     list: async () => {
       const r = await authed("/api/rules");
@@ -179,6 +245,7 @@ class ServerRuntime implements Runtime {
     },
   };
   async create(spec: RunSpec) {
+    spec = withTarget(spec);
     const r = await authed("/api/sessions", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(spec) });
     const body = await r.json();
     if (!r.ok) throw new Error(body.error ?? "Couldn't start the run.");
