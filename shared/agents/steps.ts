@@ -176,6 +176,11 @@ export async function runLog(s: Session, log: AgentLog, opts: { stepMs?: number 
     let skip = skipped.get(n);
     let decision: { by: string; seq: number } | null = null;
     let gateSeq: number | undefined;
+    const card = { step: n, progress, ...(st.tool ? { tool: st.tool } : {}), ...(st.summary ? { summary: st.summary } : {}), ...(st.args ? { args: st.args } : {}), ...(st.result ? { result: st.result } : {}), ...(st.label ? { label: st.label } : {}) };
+    // A step with its own card shows it while it waits, so the approver can read it before deciding.
+    const rich = !!(st.tool || st.args || st.result);
+    let shown: number | undefined;
+    if (!skip && mustAsk && rich) shown = s.emit("agent.action", `Step ${n}: ${st.text}`, { ...card, awaiting: true }).seq;
     if (!skip && mustAsk) {
       const req = s.requestGate(`Step ${n}: ${st.summary ?? st.text}`, { kind: "step", step: n, ...(st.amends ? { amends: st.amends } : {}) });
       gateSeq = req.seq;
@@ -200,7 +205,18 @@ export async function runLog(s: Session, log: AgentLog, opts: { stepMs?: number 
       }
     }
     done = n;
-    const card = { step: n, progress, ...(st.tool ? { tool: st.tool } : {}), ...(st.summary ? { summary: st.summary } : {}), ...(st.args ? { args: st.args } : {}), ...(st.result ? { result: st.result } : {}), ...(st.label ? { label: st.label } : {}) };
+    if (shown !== undefined) {
+      // Settle the card that was waiting.
+      if (skip) {
+        skips++;
+        outcome.set(n, { skipped: true });
+        s.emit("agent.revised", `Did not go ahead with step ${n} (${skip.by}${skip.why ? `: ${skip.why}` : ""}).`, { decided_of: shown, declined: true, by: skip.by, reason: skip.why, step: n, progress }, skip.cause);
+      } else {
+        outcome.set(n, { approvedBy: decision!.by, gate: gateSeq });
+        s.emit("agent.revised", `Step ${n}: ${st.text}`, { decided_of: shown, approved: true, by: decision!.by, step: n, progress, ...(st.label ? { label: st.label } : {}) }, decision!.seq);
+      }
+      continue;
+    }
     if (skip) {
       skips++;
       outcome.set(n, { skipped: true });

@@ -79,7 +79,7 @@ export function build({ keyFor, route }) {
     else
       steps.push({
         tool: "credit_review",
-        summary: `${o.id} · ${nameOf(o.ticker)} · ${usd(o.amount)}: the analyst recommends ${a.decision === "release" ? "releasing it" : "holding it"} (${r.why}). Agree?`,
+        summary: `${o.id} · ${nameOf(o.ticker)} · ${usd(o.amount)}: the analyst recommends ${a.decision === "release" ? "releasing it" : "holding it"} (${r.why}).`,
         ...c,
         text: `${o.id} for ${nameOf(o.ticker)} went to the credit approver: ${r.why}.`,
         approval: true,
@@ -93,7 +93,7 @@ export function build({ keyFor, route }) {
   steps.push({
     tool: "credit_review",
     amends: stepOf[o.id],
-    summary: `${o.id} · ${nameOf(o.ticker)} · now ${usd(am.amendment.to)} (was ${usd(am.amendment.from)}): the analyst recommends ${amended.json.decision === "release" ? "releasing it" : "holding it"} (${ar.why}). Agree?`,
+    summary: `${o.id} · ${nameOf(o.ticker)} · now ${usd(am.amendment.to)} (was ${usd(am.amendment.from)}): the analyst recommends ${amended.json.decision === "release" ? "releasing it" : "holding it"} (${ar.why}).`,
     ...card({ ...o, amount: am.amendment.to }, amended.json),
     text: `The buyer raised the quantity on ${o.id}: now ${usd(am.amendment.to)}, was ${usd(am.amendment.from)}. Claude reviewed it again; ${ar.why}.`,
     label: amended.json.decision === "release" ? "Released after sign-off" : "Held after sign-off",

@@ -24,7 +24,7 @@ export interface ScriptLine {
 export interface StepSpec {
   title: string;
   body: string; // **bold** and {me} / {teammate} work
-  target?: string | string[]; // where to point: timeline, composer, approvals, pause, resume, handoff, room, presence, chart, audit, note, credit
+  target?: string | string[]; // where to point: timeline, composer, approvals, pause, resume, handoff, room, presence, chart, audit, note, credit, or step:N (step N's card in a replayed log)
   wait?: Match; // show Next only once this has happened
   until?: Match; // the step finishes by itself when this happens (usually something the visitor does)
   hint?: string; // shown while waiting
@@ -102,7 +102,7 @@ export function checkBook(book: ScenarioBook, weekIds: string[], logIds: string[
         }
     if (Array.isArray(s.guide)) {
       if (!s.guide.length) out.push(`${s.id}: the guide has no steps.`);
-      for (const g of s.guide) for (const t of [g.target ?? []].flat()) if (!TARGETS.has(t)) out.push(`${s.id}: "${t}" isn't a place a step can point at.`);
+      for (const g of s.guide) for (const t of [g.target ?? []].flat()) if (!TARGETS.has(t) && !/^step:\d+$/.test(t)) out.push(`${s.id}: "${t}" isn't a place a step can point at.`);
     }
     const names = new Set((s.teammates ?? [{ name: "Marco" }, { name: "Dana" }]).map((t) => t.name));
     for (const l of s.script ?? []) if (!names.has(l.by)) out.push(`${s.id}: ${l.by} says a line but isn't one of the teammates.`);

@@ -96,9 +96,9 @@
           "hint": "Approve the request when it appears."
         },
         {
-          "target": "timeline",
+          "target": "step:3",
           "title": "Small and familiar goes through",
-          "body": "The market data report costs $0.05 from a shop you've paid before, so your policy let it through with no approval. This one is **real**: the agent paid an **x402** payment-required challenge in testnet USDC on Base Sepolia. Open its card for the transaction and its block-explorer link.",
+          "body": "The market data report costs $0.05 from a shop you've paid before, so your policy let it through with no approval. This one is **real**: the agent paid an **x402** payment-required challenge in testnet USDC on Base Sepolia. **Click the card to open it**: under Result you'll find the transaction and its block-explorer link.",
           "wait": {
             "kind": "agent.action",
             "text": "market data report"
@@ -201,12 +201,28 @@
         {
           "target": "approvals",
           "title": "Red flags come with their filing",
-          "body": "Next, Kroger (over the authority) and Wayfair (losses two years running). Then Hain Celestial: its latest 10-Q says **substantial doubt** about its ability to continue as a going concern exists, tied to debt due December 22. Open its card to read the passage the analyst quoted.",
+          "body": "Next, Kroger (over the desk's authority) and Wayfair (losses two years running). Decide both.",
+          "until": {
+            "kind": "gate.requested",
+            "text": "^Step 13:"
+          },
+          "hint": "Decide Kroger and Wayfair."
+        },
+        {
+          "target": "step:13",
+          "title": "Read the evidence before you decide",
+          "body": "This is the analyst's review of Hain Celestial. **Click the card to open it.** Under Result, **red_flags** says why it's holding, and **evidence** quotes the 10-Q word for word, with a **link** to the filing on SEC EDGAR: substantial doubt about Hain's ability to continue as a going concern, tied to debt due December 22.",
+          "next": "I've read it"
+        },
+        {
+          "target": "approvals",
+          "title": "Now decide",
+          "body": "Approve to agree with the hold, or deny with a reason if you'd ship it anyway.",
           "until": {
             "kind": "gate.requested",
             "text": "^Step 15:"
           },
-          "hint": "Decide Kroger, Wayfair and Hain Celestial."
+          "hint": "Decide Hain Celestial."
         },
         {
           "target": "approvals",

@@ -89,6 +89,21 @@ export function buildThread(events: Ev[]): Item[] {
       const text = e.text.replace(/^Step \d+: /, "").replace(/^Skipped step \d+ \([^)]*\)\. /, "");
       // A log step can carry its own card (tool, summary, args, result) and who let it through.
       const approvedBy = cause?.kind === "gate.approved" ? cause.author : undefined;
+      if (d.awaiting && !revised) {
+        return {
+          type: "tool",
+          seq: e.seq,
+          ts: e.ts,
+          name: typeof d.tool === "string" ? d.tool : `step_${n}`,
+          summary: typeof d.summary === "string" ? d.summary : text,
+          state: "planned",
+          stateText: "Waiting for approval",
+          args: d.args && typeof d.args === "object" ? (d.args as Record<string, unknown>) : { step: n },
+          result: d.result && typeof d.result === "object" ? (d.result as Record<string, unknown>) : {},
+          cause: e.cause,
+          key: `step:${n}`,
+        };
+      }
       const label = typeof d.label === "string" ? d.label : "Done";
       const doneText = d.allowed_by ? `Allowed by ${String(d.allowed_by)}` : approvedBy ? `Approved by ${approvedBy}` : label;
       return {
@@ -178,6 +193,25 @@ export function buildThread(events: Ev[]): Item[] {
               t.stateText = t.stateText.startsWith("Approved") ? `${t.stateText}, done` : "Done";
               t.result = e.data.result ? { output: e.data.result } : { done: true };
             }
+          }
+          break;
+        }
+        // A waiting card, settled by the approver's decision.
+        if (e.kind === "agent.revised" && e.data?.decided_of !== undefined) {
+          const t = items.find((x): x is ToolItem => x.type === "tool" && x.seq === Number(e.data!.decided_of));
+          if (t) {
+            const by = String(e.data.by ?? "a person");
+            if (e.data.declined) {
+              t.state = "skipped";
+              t.stateText = `Not approved by ${by}`;
+              t.result = { ...t.result, not_approved_by: by, ...(e.data.reason ? { reason: e.data.reason } : {}) };
+            } else {
+              t.state = "done";
+              t.stateText = `Approved by ${by}${typeof e.data.label === "string" ? `, ${e.data.label.charAt(0).toLowerCase()}${e.data.label.slice(1)}` : ""}`;
+              t.result = { ...t.result, approved_by: by };
+            }
+            t.changedBy = by;
+            t.cause = e.cause;
           }
           break;
         }
@@ -319,6 +353,14 @@ export function buildThread(events: Ev[]): Item[] {
         items.push({ type: "done", seq: e.seq, ts: e.ts, text: e.text });
         break;
     }
+  }
+  // "See what caused this" must land on something on the page: a decision points at its approval,
+  // and an applied message at the message itself.
+  for (const it of items) {
+    if (it.type !== "tool" || it.cause === undefined) continue;
+    const c = bySeq.get(it.cause);
+    if (c && (c.kind === "gate.approved" || c.kind === "gate.denied" || c.kind === "gate.withdrawn") && c.data?.gate !== undefined) it.cause = Number(c.data.gate);
+    else if (c && (c.kind === "steer.applied" || c.kind === "steer.noted") && c.cause !== undefined) it.cause = c.cause;
   }
   return items;
 }

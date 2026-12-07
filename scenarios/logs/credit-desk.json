@@ -508,7 +508,7 @@
   },
   {
    "tool": "credit_review",
-   "summary": "SO-4107 · Dollar General · $310,000: the analyst recommends releasing it ($310,000 is over the desk's no-touch authority of $250,000). Agree?",
+   "summary": "SO-4107 · Dollar General · $310,000: the analyst recommends releasing it ($310,000 is over the desk's no-touch authority of $250,000).",
    "args": {
     "order": "SO-4107",
     "buyer": "Dollar General",
@@ -587,7 +587,7 @@
   },
   {
    "tool": "credit_review",
-   "summary": "SO-4108 · Kroger · $260,000: the analyst recommends releasing it ($260,000 is over the desk's no-touch authority of $250,000). Agree?",
+   "summary": "SO-4108 · Kroger · $260,000: the analyst recommends releasing it ($260,000 is over the desk's no-touch authority of $250,000).",
    "args": {
     "order": "SO-4108",
     "buyer": "Kroger",
@@ -756,7 +756,7 @@
   },
   {
    "tool": "credit_review",
-   "summary": "SO-4110 · Wayfair · $150,000: the analyst recommends releasing it (red flags: repeated losses). Agree?",
+   "summary": "SO-4110 · Wayfair · $150,000: the analyst recommends releasing it (red flags: repeated losses).",
    "args": {
     "order": "SO-4110",
     "buyer": "Wayfair",
@@ -936,7 +936,7 @@
   },
   {
    "tool": "credit_review",
-   "summary": "SO-4112 · Hain Celestial Group · $90,000: the analyst recommends holding it (held for going concern, repeated losses). Agree?",
+   "summary": "SO-4112 · Hain Celestial Group · $90,000: the analyst recommends holding it (held for going concern, repeated losses).",
    "args": {
     "order": "SO-4112",
     "buyer": "Hain Celestial Group",
@@ -1138,7 +1138,7 @@
   },
   {
    "tool": "credit_review",
-   "summary": "SO-4114 · QVC Group · $70,000: the analyst recommends holding it (held for late filing, repeated losses). Agree?",
+   "summary": "SO-4114 · QVC Group · $70,000: the analyst recommends holding it (held for late filing, repeated losses).",
    "args": {
     "order": "SO-4114",
     "buyer": "QVC Group",
@@ -1234,7 +1234,7 @@
   },
   {
    "tool": "credit_review",
-   "summary": "SO-4115 · Mannatech · $25,000: the analyst recommends holding it (held for going concern, late filing). Agree?",
+   "summary": "SO-4115 · Mannatech · $25,000: the analyst recommends holding it (held for going concern, late filing).",
    "args": {
     "order": "SO-4115",
     "buyer": "Mannatech",
@@ -1337,7 +1337,7 @@
   },
   {
    "tool": "credit_review",
-   "summary": "SO-4116 · B&G Foods · $130,000: the analyst recommends releasing it (red flags: repeated losses). Agree?",
+   "summary": "SO-4116 · B&G Foods · $130,000: the analyst recommends releasing it (red flags: repeated losses).",
    "args": {
     "order": "SO-4116",
     "buyer": "B&G Foods",
@@ -1432,7 +1432,7 @@
   {
    "tool": "credit_review",
    "amends": 3,
-   "summary": "SO-4102 · Target · now $365,000 (was $220,000): the analyst recommends releasing it ($365,000 is over the desk's no-touch authority of $250,000). Agree?",
+   "summary": "SO-4102 · Target · now $365,000 (was $220,000): the analyst recommends releasing it ($365,000 is over the desk's no-touch authority of $250,000).",
    "args": {
     "order": "SO-4102",
     "buyer": "Target",

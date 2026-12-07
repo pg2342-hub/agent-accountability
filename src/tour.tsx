@@ -209,7 +209,8 @@ const STEPS: Step[] = [
 
 function elOf(target?: string | string[]) {
   for (const t of [target ?? []].flat()) {
-    const el = document.querySelector(`[data-tour="${t}"]`);
+    // "step:13" points at step 13's card in a replayed log.
+    const el = document.querySelector(t.startsWith("step:") ? `[data-step="${t.slice(5)}"]` : `[data-tour="${t}"]`);
     if (el) return el;
   }
   return null;
@@ -238,6 +239,18 @@ export function Tour({
   const lead = String(events.find((e) => e.kind === "session.started")?.data?.owner ?? me.name);
   const c: Ctx = { meta, events, me: me.name, teammate, lead };
   const [rect, setRect] = useState<DOMRect | null>(null);
+  // The card's real height, so it's placed where all of it fits (cards differ a lot in length).
+  const cardRef = useRef<HTMLDivElement | null>(null);
+  const [cardH, setCardH] = useState(260);
+  useLayoutEffect(() => {
+    const el = cardRef.current;
+    if (!el) return;
+    const measure = () => setCardH((h) => (Math.abs(h - el.offsetHeight) > 1 ? el.offsetHeight : h));
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  });
 
   // run a step's setup once when it opens
   const entered = useRef(-1);
@@ -289,17 +302,18 @@ export function Tour({
   const pad = 8;
   const W = Math.min(340, innerWidth - 32);
   let style: React.CSSProperties = { width: W, left: "50%", top: "50%", transform: "translate(-50%, -50%)" };
+  const H = Math.min(cardH, innerHeight - 32);
   if (rect && rect.width > 0) {
     const below = rect.bottom + 14;
     const above = rect.top - 14;
     const left = Math.min(Math.max(16, rect.left), innerWidth - W - 16);
-    if (innerHeight - below > 230) style = { width: W, left, top: below };
-    else if (above > 230) style = { width: W, left, bottom: innerHeight - above };
+    if (innerHeight - below - 16 >= H) style = { width: W, left, top: below };
+    else if (above - 16 >= H) style = { width: W, left, top: above - H };
     else {
-      const top = Math.max(16, Math.min(Math.max(rect.top, 16), innerHeight - 300));
+      const top = Math.max(16, Math.min(Math.max(rect.top, 16), innerHeight - H - 16));
       if (rect.left - W - 14 >= 16) style = { width: W, left: rect.left - W - 14, top };
       else if (innerWidth - rect.right - 14 >= W + 16) style = { width: W, left: rect.right + 14, top };
-      else style = { width: W, right: 16, bottom: 16 };
+      else style = { width: W, right: 16, top: innerHeight - H - 16 };
     }
   }
   const waiting = !!s.doneWhen || (!!s.waitFor && !s.waitFor(c));
@@ -311,7 +325,7 @@ export function Tour({
       ) : (
         <div className="tour__dim" />
       )}
-      <div className="tour__card" style={style}>
+      <div className="tour__card" style={style} ref={cardRef}>
         <p className="tour__n">
           {step + 1} of {steps.length}
         </p>

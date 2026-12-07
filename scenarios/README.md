@@ -75,7 +75,7 @@ Useful ones:
 ```
 
 - `body`: `**bold**` works, and `{me}` and `{teammate}` become names.
-- `target` (optional): where the card points. One of `timeline` (the conversation), `composer` (the message box), `approvals` (the open request), `pause`, `resume`, `handoff`, `room` (who's here), `presence`, `chart` (the cash forecast), `audit`, `note` (a teammate's note), `credit`. No target means a centred card.
+- `target` (optional): where the card points. One of `timeline` (the conversation), `composer` (the message box), `approvals` (the open request), `pause`, `resume`, `handoff`, `room` (who's here), `presence`, `chart` (the cash forecast), `audit`, `note` (a teammate's note), `credit`, or `step:N` for step N's card in a replayed log. No target means a centred card.
 - `wait` (optional): Next appears only after this happens.
 - `until` (optional): the step moves on by itself when this happens. Use it for something the visitor has to do.
 - `hint` (optional): shown while waiting.
