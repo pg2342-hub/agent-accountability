@@ -30,6 +30,7 @@ export interface BridgeOptions {
   gateTools?: string[]; // tools that always need approval, e.g. ["Write", "Edit"]
   approvalWaitMs?: number; // give up waiting for an approver after this long, and block
   rules?: () => Rule[]; // the team's saved rules, read fresh on every call
+  taken?: (runId: string) => boolean; // run ids already used (saved runs), so a new run picks another
   now?: () => number;
 }
 
@@ -107,7 +108,9 @@ export class Bridge {
     let r = this.runs.get(sid);
     if (!r) {
       const where = p.cwd ? short(p.cwd) : "a project";
-      const s = new Session(`cc-${sid.slice(0, 8)}`, `Claude Code in ${where}`, `Watch Claude Code work in ${where}, steer it between steps, and approve risky commands.`, owner, this.opts.now);
+      let id = `cc-${sid.slice(0, 8)}`;
+      for (let n = 2; this.opts.taken?.(id); n++) id = `cc-${sid.slice(0, 8)}-${n}`;
+      const s = new Session(id, `Claude Code in ${where}`, `Watch Claude Code work in ${where}, steer it between steps, and approve risky commands.`, owner, this.opts.now);
       s.context = { kind: "external", agent: "Claude Code", cwd: p.cwd ?? "" };
       s.start();
       s.emit("agent.note", `Claude Code is connected through its hooks. Messages from whoever has control reach it before its next step; risky commands wait for an approver.`);

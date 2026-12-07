@@ -2,7 +2,7 @@
 // the browser instead). Hosted, it also serves the interface and signs people in with Clerk: runs, rules
 // and agent keys belong to a team, and roles are capped by the person's place in it (server/auth.ts).
 import "./env";
-import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, statSync } from "node:fs";
 import http from "node:http";
 import { extname, join, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -11,10 +11,12 @@ import { Bridge, type HookPayload } from "../shared/bridge";
 import { nextRuleId, type Rule } from "../shared/rules";
 import { buildRun, type RunSpec } from "../shared/runs";
 import { countRuleUse } from "../src/runtime/count";
+import { recordRun, restoreRun, type RunSummary } from "../shared/persist";
 import { apply, type Session } from "../shared/session";
 import { ROLE_RANK, ROLES, type ClientMsg, type Role, type ServerMsg } from "../shared/types";
-import { authOn, bearer, KeyStore, LOCAL, lastRejection, whoFromToken, type Who } from "./auth";
+import { authOn, bearer, KeyStore, LOCAL, lastRejection, whoFromToken, type AgentKey, type Who } from "./auth";
 import { loadLibrary } from "./fixtures";
+import { openStore } from "./store";
 
 const PORT = Number(process.env.PORT ?? 8787);
 // The commit a deployment was built from (written by the build in .replit), shown at /api/health.
@@ -27,37 +29,58 @@ const VERSION = (() => {
 })();
 const lib = loadLibrary();
 
-// Saved state (rules, agent keys) survives restarts. Locally it sits next to the server (git-ignored);
-// hosted, BATON_DATA_DIR points at a mounted volume.
+// Runs, rules and agent keys outlive the server: in Postgres when DATABASE_URL is set (Replit's
+// database), otherwise as files in the data folder (git-ignored locally; BATON_DATA_DIR elsewhere).
 const DATA_DIR = process.env.BATON_DATA_DIR || fileURLToPath(new URL("../.baton-data/", import.meta.url));
-mkdirSync(join(DATA_DIR, "rules"), { recursive: true });
 const LEGACY_RULES = fileURLToPath(new URL("../.baton-rules.json", import.meta.url)); // before teams
-const keys = new KeyStore(join(DATA_DIR, "keys.json"));
+const store = await openStore(DATA_DIR);
+const logSaveError = (what: string) => (e: unknown) => console.error(`[save ${what}]`, (e as Error).message ?? e);
+const keys = new KeyStore((await store.getDoc<AgentKey[]>("keys")) ?? [], (k) => void store.setDoc("keys", k).catch(logSaveError("keys")));
+const usedIds = new Set(await store.runIds());
 
 // Without sign-in, BATON_TOKEN (if set) is the one key agents send, and they run as BATON_USER.
 const AGENT_TOKEN = process.env.BATON_TOKEN;
 const LOCAL_OWNER = process.env.BATON_USER || "Priya";
 
-// One team's rules and its bridge for connected agents. Live runs are held in memory.
+// One team's rules and its bridge for connected agents. Live runs are held in memory and saved as
+// they change; finished and earlier runs load from the store when someone opens them.
 interface Team {
   id: string;
   rules: Rule[];
   bridge: Bridge;
 }
-const teams = new Map<string, Team>();
-const sessions = new Map<string, { s: Session; team: string; start: () => void }>();
+interface Live {
+  s: Session;
+  team: string;
+  start: () => void;
+}
+const teams = new Map<string, Promise<Team>>();
+const sessions = new Map<string, Live>();
 
-const rulesFile = (team: string) => join(DATA_DIR, "rules", `${team.replace(/[^\w-]/g, "_")}.json`);
-function teamOf(id: string): Team {
+/** Keeps a run in memory and saves it as it changes. `from`: events already saved. */
+function track(s: Session, team: string, start: () => void, from = 0): Live {
+  const live = { s, team, start };
+  sessions.set(s.id, live);
+  usedIds.add(s.id);
+  recordRun(s, (meta, fresh) => store.saveRun(s.id, team, meta, fresh), { from, onError: logSaveError(`run ${s.id}`) });
+  return live;
+}
+
+function teamOf(id: string): Promise<Team> {
   let t = teams.get(id);
-  if (t) return t;
-  let rules: Rule[] = [];
-  for (const f of [rulesFile(id), ...(id === "local" ? [LEGACY_RULES] : [])]) {
+  if (!t) {
+    t = loadTeam(id);
+    teams.set(id, t);
+  }
+  return t;
+}
+async function loadTeam(id: string): Promise<Team> {
+  let rules = (await store.getDoc<Rule[]>(`rules:${id}`)) ?? [];
+  if (!rules.length && id === "local" && existsSync(LEGACY_RULES)) {
     try {
-      rules = JSON.parse(readFileSync(f, "utf8")) as Rule[];
-      break;
+      rules = JSON.parse(readFileSync(LEGACY_RULES, "utf8")) as Rule[];
     } catch {
-      /* none yet */
+      /* unreadable: start empty */
     }
   }
   const team: Team = {
@@ -71,24 +94,35 @@ function teamOf(id: string): Team {
           .map((x) => x.trim())
           .filter(Boolean),
         rules: () => team.rules,
+        taken: (runId) => usedIds.has(runId),
       },
       (s) => {
-        sessions.set(s.id, { s, team: id, start: () => {} });
+        track(s, id, () => {});
         countRuleUse(s, (rid) => bump(team, rid));
       },
     ),
   };
-  teams.set(id, team);
   return team;
 }
-const saveRules = (t: Team) => writeFileSync(rulesFile(t.id), JSON.stringify(t.rules, null, 2));
+const saveRules = (t: Team) => void store.setDoc(`rules:${t.id}`, t.rules).catch(logSaveError(`rules ${t.id}`));
 const bump = (t: Team, id: string) => {
   t.rules = t.rules.map((r) => (r.id === id ? { ...r, applied: r.applied + 1 } : r));
   saveRules(t);
 };
 
+/** A run of this team: live in memory, or loaded from the store (and closed out if it never finished). */
+async function runOf(id: string, team: string): Promise<Live | null> {
+  const live = sessions.get(id);
+  if (live) return live.team === team ? live : null;
+  const saved = await store.loadRun(id);
+  if (!saved || saved.team !== team) return null;
+  if (sessions.has(id)) return sessions.get(id)!; // loaded meanwhile
+  return track(restoreRun(saved), team, () => {}, saved.events.length);
+}
+
 function create(spec: RunSpec, team: Team): Session {
-  const id = Math.random().toString(36).slice(2, 9);
+  let id = Math.random().toString(36).slice(2, 9);
+  while (usedIds.has(id)) id = Math.random().toString(36).slice(2, 9);
   const built = buildRun(id, spec, lib, team.rules);
   countRuleUse(built.session, (rid) => bump(team, rid));
   let started = false;
@@ -98,7 +132,7 @@ function create(spec: RunSpec, team: Team): Session {
     built.session.start();
     built.run().catch((e) => console.error(`[${id}]`, e));
   };
-  sessions.set(id, { s: built.session, team: team.id, start });
+  track(built.session, team.id, start);
   if (built.autostart) start();
   return built.session;
 }
@@ -151,7 +185,7 @@ const SIGN_IN = { error: "Sign in to Baton first." };
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url ?? "/", "http://x");
   const path = url.pathname;
-  if (path === "/api/health") return json(res, 200, { ok: true, version: VERSION, runs: sessions.size, auth: authOn });
+  if (path === "/api/health") return json(res, 200, { ok: true, version: VERSION, runs: sessions.size, auth: authOn, store: store.kind });
 
   // Agents connect with a key. Never break the agent because of Baton: errors answer with "carry on".
   if (req.method === "POST" && path === "/api/bridge/claude") {
@@ -160,9 +194,9 @@ const server = http.createServer(async (req, res) => {
     let as: string | undefined;
     const key = token && token.startsWith("bk_") ? keys.find(token) : undefined;
     if (key) {
-      team = teamOf(key.team);
+      team = await teamOf(key.team);
       as = key.name;
-    } else if (!authOn && (!AGENT_TOKEN || token === AGENT_TOKEN)) team = teamOf("local");
+    } else if (!authOn && (!AGENT_TOKEN || token === AGENT_TOKEN)) team = await teamOf("local");
     else return json(res, 401, { error: "Wrong or missing agent key. Make one on the Team page." });
     try {
       return json(res, 200, await team.bridge.handle(await body<HookPayload>(req), as));
@@ -175,7 +209,7 @@ const server = http.createServer(async (req, res) => {
   if (path.startsWith("/api/")) {
     const me = await who(bearer(req.headers.authorization));
     if (!me) return json(res, 401, { ...SIGN_IN, reason: lastRejection });
-    const team = teamOf(me.team);
+    const team = await teamOf(me.team);
 
     if (path === "/api/me") return json(res, 200, { ...me, auth: authOn });
 
@@ -202,17 +236,22 @@ const server = http.createServer(async (req, res) => {
     const delKey = /^\/api\/keys\/(\w+)$/.exec(path);
     if (delKey && req.method === "DELETE") return json(res, keys.remove(team.id, delKey[1]) ? 200 : 404, {});
 
-    const mine = [...sessions.values()].filter((x) => x.team === team.id);
-    if (req.method === "GET" && path === "/api/sessions")
-      return json(
-        res,
-        200,
-        mine.reverse().map((x) => x.s.meta()),
-      );
+    if (req.method === "GET" && path === "/api/sessions") {
+      // Saved runs, newest first, with live ones showing their current state; runs too new to be
+      // saved yet go on top.
+      const saved = await store.listRuns(team.id);
+      const seen = new Set(saved.map((r) => r.id));
+      const now = Date.now();
+      const fresh: RunSummary[] = [...sessions.values()]
+        .filter((x) => x.team === team.id && !seen.has(x.s.id))
+        .map((x) => ({ ...x.s.meta(), updated: now }));
+      const list = [...fresh.reverse(), ...saved.map((r) => (sessions.has(r.id) ? { ...sessions.get(r.id)!.s.meta(), updated: r.updated } : r))];
+      return json(res, 200, list);
+    }
     const started = /^\/api\/sessions\/([\w-]+)\/start$/.exec(path);
     if (req.method === "POST" && started) {
-      const x = sessions.get(started[1]);
-      if (!x || x.team !== team.id) return json(res, 404, { error: "No such run" });
+      const x = await runOf(started[1], team.id);
+      if (!x) return json(res, 404, { error: "No such run" });
       x.start();
       return json(res, 200, x.s.meta());
     }
@@ -240,8 +279,8 @@ wss.on("connection", async (ws, req) => {
   const q = new URL(req.url ?? "/", "http://x").searchParams;
   const me = await who(q.get("token"));
   if (!me) return ws.close(4401, "Sign in to Baton first.");
-  const x = sessions.get(q.get("session") ?? "");
-  if (!x || x.team !== me.team) return ws.close(4404, "No such session");
+  const x = await runOf(q.get("session") ?? "", me.team);
+  if (!x) return ws.close(4404, "No such session");
   const s = x.s;
   // Signed in, the name is the account's and the role can't go above the person's place in the team.
   const name = (authOn ? me.name : (q.get("name") ?? "")).trim().slice(0, 40);
@@ -269,4 +308,13 @@ wss.on("connection", async (ws, req) => {
   });
 });
 
-server.listen(PORT, () => console.log(`session server on http://localhost:${PORT}${authOn ? " (sign-in on)" : ""}`));
+// Runs that were going when the server last stopped can't continue: their agents were in memory.
+// Close them out now, so their logs say so and nothing looks like it's still waiting.
+for (const saved of await store.unfinished()) {
+  const s = restoreRun(saved);
+  const rec = recordRun(s, (meta, fresh) => store.saveRun(s.id, saved.team, meta, fresh), { from: saved.events.length, onError: logSaveError(`run ${s.id}`) });
+  await rec.flush();
+  rec.stop();
+}
+
+server.listen(PORT, () => console.log(`session server on http://localhost:${PORT}${authOn ? " (sign-in on)" : ""}, saving to ${store.kind}`));

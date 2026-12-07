@@ -119,7 +119,9 @@ export function Sidebar({ page, runId, open, onClose }: { page: string; runId: s
             The brand-weeks are synthetic: fictional brands, vendors, bills and notes written for{" "}
             <a href="https://github.com/pg2342-hub/weekly-cash-run">weekly-cash-run</a>. Their plans were written by Claude (claude-opus-5-5) once and are
             replayed here, so nothing calls a model. Teammates marked simulated are scripted.{" "}
-            {runtime.mode === "local" ? "What you enter stays in this tab." : "Live runs are kept on Baton's server until it restarts; rules and agent keys are saved for your team."}
+            {runtime.mode === "local"
+              ? "What you enter stays in this browser: runs and rules are saved here, and nowhere else."
+              : "Runs, rules and agent keys are saved for your team. A run that's going when Baton restarts stops there, and its log says so."}
           </div>
         )}
         <button className="nav__item" onClick={() => setAbout(!about)} aria-expanded={about}>

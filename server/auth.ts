@@ -3,7 +3,6 @@
 // personal space), and the highest role they may take. Without it (local development), everyone is
 // one local team and roles are self-declared, as before.
 import { createHash, randomBytes } from "node:crypto";
-import { readFileSync, writeFileSync } from "node:fs";
 import { createClerkClient, verifyToken } from "@clerk/backend";
 import type { Role } from "../shared/types";
 
@@ -88,16 +87,13 @@ export type PublicKey = Omit<AgentKey, "hash">;
 const sha = (s: string) => createHash("sha256").update(s).digest("hex");
 
 export class KeyStore {
-  private keys: AgentKey[];
-  constructor(private file: string) {
-    try {
-      this.keys = JSON.parse(readFileSync(file, "utf8")) as AgentKey[];
-    } catch {
-      this.keys = [];
-    }
-  }
+  /** `persist` gets the full list after every change (the store saves it as one document). */
+  constructor(
+    private keys: AgentKey[] = [],
+    private persist: (keys: AgentKey[]) => void = () => {},
+  ) {}
   private save() {
-    writeFileSync(this.file, JSON.stringify(this.keys, null, 2));
+    this.persist(this.keys.map((k) => ({ ...k })));
   }
   list(team: string): PublicKey[] {
     return this.keys.filter((k) => k.team === team).map(({ hash: _h, ...k }) => k);

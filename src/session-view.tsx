@@ -124,8 +124,8 @@ export function SessionView({ id, me, onSwitch, tour }: { id: string; me: Identi
         <h1>This run isn't here</h1>
         <p className="muted">
           {runtime.mode === "local"
-            ? "Runs live in the browser tab that started them, so a link opened in another tab or after a reload has nothing to show."
-            : "The session server doesn't have this run. It may have restarted."}
+            ? "Runs are saved in the browser that started them, so a link opened in another browser or on another device has nothing to show. The guided tour isn't saved."
+            : "Baton has no run at this link for the team you have open. Check the link, or switch teams from the account menu."}
         </p>
         <p>
           <a className="btn primary" href="#/">

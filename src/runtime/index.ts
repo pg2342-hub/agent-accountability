@@ -1,6 +1,7 @@
 // Where sessions live. The demo page runs them in this tab (local); `npm run dev:multi` points the
 // client at the session server instead, for real multiplayer across computers.
 import type { RunSpec } from "../../shared/runs";
+import { recordRun, restoreRun, type RunSummary, type SavedRun } from "../../shared/persist";
 import { apply, type Session } from "../../shared/session";
 import { nextRuleId, type Rule } from "../../shared/rules";
 import type { ClientMsg, Meta, Role, ServerMsg } from "../../shared/types";
@@ -25,7 +26,7 @@ export interface Runtime {
   rules: Rulebook;
   create(spec: RunSpec): Promise<string>;
   start(id: string): Promise<void>;
-  list(): Promise<Meta[]>;
+  list(): Promise<RunSummary[]>;
   connect(id: string, me: { name: string; role: Role }, onMsg: (m: ServerMsg) => void): Connection;
 }
 
@@ -39,6 +40,38 @@ const readRules = (): Rule[] => {
   }
 };
 const writeRules = (r: Rule[]) => store.set(KEY, JSON.stringify(r));
+
+// Runs are saved in this browser too, so they survive a reload: an index (newest first) plus one
+// entry per run. The tour isn't saved. Older runs drop off past the limit or when storage is full.
+const RUNS = "aa.runs.v1";
+const RUN = (id: string) => `aa.run.v1.${id}`;
+const KEEP = 30;
+const readJson = <T>(key: string): T | null => {
+  try {
+    const t = store.get(key);
+    return t ? (JSON.parse(t) as T) : null;
+  } catch {
+    return null;
+  }
+};
+const savedIds = () => readJson<string[]>(RUNS) ?? [];
+function saveLocal(id: string, meta: Meta, fresh: import("../../shared/types").Ev[]) {
+  const now = Date.now();
+  const r = readJson<SavedRun>(RUN(id)) ?? { meta, events: [], team: "local", created: now, updated: now };
+  const have = r.events.length ? r.events[r.events.length - 1].seq : 0;
+  r.events.push(...fresh.filter((e) => e.seq > have));
+  Object.assign(r, { meta, updated: now });
+  const ids = [id, ...savedIds().filter((x) => x !== id)];
+  for (const old of ids.splice(KEEP)) store.set(RUN(old), null);
+  // If storage is full, drop the oldest runs until this one fits.
+  const text = JSON.stringify(r);
+  for (;;) {
+    store.set(RUN(id), text);
+    if (store.get(RUN(id)) === text || ids.length <= 1) break;
+    store.set(RUN(ids.pop()!), null);
+  }
+  store.set(RUNS, JSON.stringify(ids));
+}
 
 class LocalRuntime implements Runtime {
   mode = "local" as const;
@@ -57,6 +90,7 @@ class LocalRuntime implements Runtime {
   async create(spec: RunSpec) {
     const id = Math.random().toString(36).slice(2, 9);
     const built = buildRun(id, spec, library, readRules());
+    if (spec.kind !== "tour") recordRun(built.session, (meta, fresh) => saveLocal(id, meta, fresh));
     countRuleUse(built.session, (rid) => writeRules(readRules().map((r) => (r.id === rid ? { ...r, applied: r.applied + 1 } : r))));
     // In this tab the visitor plays everyone, so their own person stays present while they act as a teammate.
     built.session.join(built.session.owner!, "approver");
@@ -76,12 +110,29 @@ class LocalRuntime implements Runtime {
     this.runs.get(id)?.start();
   }
 
-  async list() {
-    return [...this.runs.values()].reverse().map((x) => x.s.meta());
+  async list(): Promise<RunSummary[]> {
+    const now = Date.now();
+    const live = [...this.runs.values()].reverse().map((x) => ({ ...x.s.meta(), updated: now }));
+    const saved = savedIds()
+      .filter((id) => !this.runs.has(id))
+      .map((id) => readJson<SavedRun>(RUN(id)))
+      .filter((r): r is SavedRun => !!r)
+      .map((r) => ({ ...r.meta, updated: r.updated }));
+    return [...live, ...saved];
+  }
+
+  /** A run saved in this browser, brought back (and closed out if the page closed mid-run). */
+  private revive(id: string): Session | undefined {
+    const saved = readJson<SavedRun>(RUN(id));
+    if (!saved) return undefined;
+    const s = restoreRun(saved, "the page was closed or reloaded");
+    recordRun(s, (meta, fresh) => saveLocal(id, meta, fresh), { from: saved.events.length });
+    this.runs.set(id, { s, start: () => {} });
+    return s;
   }
 
   connect(id: string, me: { name: string; role: Role }, onMsg: (m: ServerMsg) => void): Connection {
-    const s = this.runs.get(id)?.s;
+    const s = this.runs.get(id)?.s ?? this.revive(id);
     if (!s) {
       queueMicrotask(() => onMsg({ type: "error", message: "gone" }));
       return { send() {}, close() {} };
@@ -138,7 +189,7 @@ class ServerRuntime implements Runtime {
   }
   async list() {
     const r = await authed("/api/sessions");
-    return r.ok ? ((await r.json()) as Meta[]) : [];
+    return r.ok ? ((await r.json()) as RunSummary[]) : [];
   }
   connect(id: string, me: { name: string; role: Role }, onMsg: (m: ServerMsg) => void): Connection {
     const proto = location.protocol === "https:" ? "wss" : "ws";

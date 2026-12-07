@@ -25,5 +25,6 @@ Vite demo unless the user explicitly requests it.
 - Clerk's `verifyToken` returns the verified payload directly and throws on failure
   (server/auth.ts; covered by server/token-auth.test.ts).
 
-Live runs are held in memory and end when the server restarts. Rules and agent keys are saved under
-`.baton-data/` (or `BATON_DATA_DIR`), which a redeploy resets.
+Runs, rules and agent keys are saved in Postgres when `DATABASE_URL` is set (attach Replit's
+PostgreSQL database); without it they go to `.baton-data/`, which a redeploy resets. `/api/health`
+reports which (`store`). A run that's going when the server restarts comes back stopped.

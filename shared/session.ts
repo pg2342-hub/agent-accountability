@@ -49,6 +49,35 @@ export class Session {
     this.push("system", "session.started", goal, { owner: creator });
   }
 
+  /**
+   * A saved run brought back from its log: everyone starts offline, nothing is waiting on an agent,
+   * and new actions go on the end of the same log. A run that hadn't finished is restored as it
+   * stood; see stopRestored in persist.ts for closing it out.
+   */
+  static restore(meta: Meta, events: Ev[], now: () => number = Date.now): Session {
+    const s = new Session(meta.id, meta.title, meta.goal, meta.owner ?? "system", now);
+    s.events.length = 0;
+    s.events.push(...events);
+    s.people.clear();
+    for (const p of meta.participants) s.people.set(p.name, { role: p.role, conns: 0, simulated: !!p.simulated });
+    s.owner = meta.owner;
+    if (meta.context) s.context = meta.context;
+    s.started = meta.status !== "ready";
+    s.done = meta.status === "done";
+    return s;
+  }
+
+  /** Ends a run with no agent behind it any more (restored, or its agent went away). */
+  stop(text: string, data?: Record<string, unknown>): void {
+    if (this.done) return;
+    this.gates.clear();
+    this.inbox.length = 0;
+    this.paused = false;
+    this.push("system", "session.done", text, { stopped: true, ...data });
+    this.done = true;
+    this.signalMeta();
+  }
+
   // ---- reading --------------------------------------------------------------------------------
 
   get status(): Status {

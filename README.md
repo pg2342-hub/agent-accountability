@@ -80,14 +80,15 @@ With Clerk keys set, people sign in first. Teams are Clerk organizations: runs, 
 |---|---|
 | `CLERK_SECRET_KEY` | Turns sign-in on (server). |
 | `VITE_CLERK_PUBLISHABLE_KEY` | The same Clerk app's publishable key, read when the interface is built. |
-| `BATON_DATA_DIR` | Folder for saved rules and agent keys. Point it at a mounted volume (for example `/data`). |
+| `DATABASE_URL` | Postgres for runs, rules and agent keys (Replit's database sets it). Without it, they're files in the data folder. |
+| `BATON_DATA_DIR` | That data folder (default `.baton-data/`). |
 | `CLERK_PUBLISHABLE_KEY` | Optional, the same publishable key; Replit's Clerk setup asks for it. |
 | `BATON_ORIGINS` | Optional: the addresses allowed to use sign-in tokens, for example `https://batonpass.replit.app`. |
 | `BATON_TOKEN` | Without sign-in only: the one key agents must send. |
 
 Locally, put the two Clerk keys in `.env.local` (git-ignored); both Vite and the server read it.
 
-Deploys ship GitHub's `main`: the deployment build in `.replit` fetches it, records the commit (`/api/health` shows it as `version`), runs `npm ci` and builds, so edits made only in the Replit workspace never ship. After a push, publishing the Replit app is the deploy; Claude Code does it through Replit's connector and waits until the new commit is live. Replit's deployment disk is not kept between deploys, so saved rules and agent keys reset on redeploy until they move to Replit's Postgres.
+Deploys ship GitHub's `main`: the deployment build in `.replit` fetches it, records the commit (`/api/health` shows it as `version`), runs `npm ci` and builds, so edits made only in the Replit workspace never ship. After a push, publishing the Replit app is the deploy; Claude Code does it through Replit's connector and waits until the new commit is live. Runs, rules and agent keys are saved in Postgres when `DATABASE_URL` is set (Replit's database), and as JSON files in the data folder otherwise; `/api/health` says which (`store`). Replit's deployment disk isn't kept between deploys, so the live version needs the database.
 
 ## Layout
 
@@ -99,6 +100,8 @@ shared/agents/steps.ts     replay of any agent's log
 shared/runs.ts             scenarios, simulated teammates, the tour script
 shared/bridge.ts           Claude Code hooks to a Baton run: live cards, steering, pause, approvals
 shared/rules.ts            corrections that become rules: conditions, matching, suggestions
+shared/persist.ts          saving runs and bringing them back (closing out ones that never finished)
+server/store.ts            where the server saves: Postgres, or files
 scripts/baton-hook.mjs     the hook Claude Code runs (fails open if Baton isn't running)
 shared/panel.ts            state panel derived from the log
 src/runtime/               in-browser runtime (default) or the session server
@@ -114,7 +117,7 @@ fixtures/weekly-cash-run/  30 synthetic brand-weeks and Claude's recorded plans
 
 ## Data
 
-The 30 brand-weeks are synthetic (fictional brands, vendors, bills and notes) from [weekly-cash-run](https://github.com/pg2342-hub/weekly-cash-run). Their plans were written by Claude (`claude-opus-5-5`) through the API once and are replayed here. Teammates marked simulated are scripted. In the demo, weeks and logs a visitor enters stay in their browser; on the live version they're held on Baton's server for the length of the run, and only the team can see them.
+The 30 brand-weeks are synthetic (fictional brands, vendors, bills and notes) from [weekly-cash-run](https://github.com/pg2342-hub/weekly-cash-run). Their plans were written by Claude (`claude-opus-5-5`) through the API once and are replayed here. Teammates marked simulated are scripted. In the demo, weeks and logs a visitor enters, and their runs, stay in their browser; on the live version runs are saved for the team, and only the team can see them.
 
 ## Corrections become rules
 
@@ -128,8 +131,8 @@ When someone corrects the agent (holds a bill, denies a payment or a command, or
 
 **Simulated teammates are still in every run.** In the demo, "Be Marco" stands in for real people. On the live version real teammates can join from the link, but the scripted ones are still there too.
 
-- In the browser demo, runs live in one tab: a link opened elsewhere, or a reload, has nothing to show. Cross-computer multiplayer is the live version.
-- On the live version, runs are kept in memory and end when it redeploys, and saved rules and agent keys reset on redeploy until they move to a database.
+- In the browser demo, runs are saved in the visitor's browser (the 30 most recent), so another browser or device has nothing to show. Cross-computer multiplayer is the live version.
+- A run that's going when the page reloads (demo) or the server restarts (live) can't continue, because its agent lived in memory. It comes back stopped: open approvals withdrawn, running tool calls marked stopped, and a last line saying so.
 - The agents act on fixed commands, not free text. A live Claude agent is next.
 - No fork or rewind, no notifications.
 
@@ -140,7 +143,7 @@ Planned together with a live Claude agent, because steering pays off on an agent
 1. Done: the session server is hosted, and teammates join a run from its link as themselves.
 2. No simulated teammates or seat switching in shared runs.
 3. Done: sign-in and teams, with roles set by the team (admins approve, members steer).
-4. Saved runs, rules and agent keys that survive a restart (Replit's Postgres).
+4. Done: saved runs, rules and agent keys that survive a restart (Postgres on the live version, the browser in the demo).
 5. A live Claude agent in the same session, so messages and approvals change what it does.
 6. A remote MCP connector, so Claude, ChatGPT and Gemini can join a run without a terminal.
 
