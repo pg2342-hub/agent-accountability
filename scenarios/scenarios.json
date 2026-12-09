@@ -306,7 +306,7 @@
           },
           "by": "Renee",
           "do": "approve",
-          "delayMs": 6000,
+          "delayMs": 1200,
           "say": "Read the final rules: they apply to plan years beginning after December 31, 2027, as the proposed rule says."
         },
         {
@@ -371,7 +371,7 @@
           "by": "Renee",
           "do": "approve",
           "gate": "its source was corrected",
-          "delayMs": 9000,
+          "delayMs": 5000,
           "say": "Read the correction: it fixes one cross-reference in the preamble to Sec. 1.410(b)-2(f). The rule we approved doesn't change."
         }
       ],
@@ -402,12 +402,11 @@
             "timeline"
           ],
           "title": "Rule changes wait for the tax lead",
-          "body": "A rule change, a new fact, or a figure that fails a check goes to Renee's queue (rule T2). The agent doesn't stop: it keeps reading, and each card settles when she decides.",
+          "body": "A rule change, a new fact, or a figure that fails a check goes to Renee's queue (rule T2). The agent doesn't stop for it: it keeps reading, and each card settles when she decides. Watch her decide this one.",
           "wait": {
-            "kind": "gate.approved",
-            "by": "teammate"
+            "kind": "gate.requested"
           },
-          "hint": "Waiting for Renee's first decision."
+          "hint": "Waiting for the first change."
         },
         {
           "target": "step:20",
@@ -434,22 +433,20 @@
         {
           "target": "step:50",
           "title": "Renee signs off a rule change",
-          "body": "Nov 18: final rules on section 414A automatic enrollment (Federal Register **2026-23530**). Renee read them and approved. Remember this one.",
+          "body": "Nov 18: final rules on section 414A automatic enrollment (Federal Register **2026-23530**). Renee reads them and approves; the card settles as she does. Remember this one.",
           "wait": {
-            "kind": "gate.approved",
-            "by": "teammate",
-            "text": "plan years beginning after"
+            "kind": "agent.action",
+            "text": "^Step 50:"
           },
           "hint": "Waiting for Nov 18."
         },
         {
           "target": "step:65",
           "title": "Three penalties wait for a person",
-          "body": "Rev. Proc. 2026-35 sets the information return penalties for returns due in 2028. For these the agent quoted bare table cells (the row label, or just **$4,327,500**), so a check failed and code sent them to Renee instead of entering them. **Open the card** to see the quote. Renee read the full row in sec. 3.62 and approved.",
+          "body": "Rev. Proc. 2026-35 sets the information return penalties for returns due in 2028. For these the agent quoted bare table cells (the row label, or just **$4,327,500**), so a check failed and code sent them to Renee instead of entering them. **Open the card** to see the quote. Renee reads the full row in sec. 3.62 and approves.",
           "wait": {
-            "kind": "gate.approved",
-            "by": "teammate",
-            "text": "sec\\. 3\\.62"
+            "kind": "gate.requested",
+            "text": "6721 max, small filers"
           },
           "hint": "Waiting for Nov 23."
         },

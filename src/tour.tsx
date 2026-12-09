@@ -19,6 +19,7 @@ export interface TourActions {
   prefillHandoff: (to: string, note: string) => void;
   openTab: (t: "plan" | "audit") => void;
   openRoom: () => void;
+  pace?: (hold: boolean, fast: boolean) => void; // hold the agent, or fast-forward it (guided scenarios)
 }
 
 export interface Ctx {
@@ -37,6 +38,8 @@ export interface Step {
   hint?: (c: Ctx) => string;
   onEnter?: (c: Ctx, a: TourActions) => void;
   next?: string; // label for the Next button
+  byMe?: boolean; // doneWhen is something the visitor does (so the agent waits for them)
+  needsRequest?: boolean; // ...on a request the agent has to make first (approve, deny)
 }
 
 const has = (c: Ctx, f: (e: Ev) => boolean) => c.events.some(f);
@@ -311,6 +314,14 @@ export function Tour({
     return () => cancelAnimationFrame(raf);
   }, [step]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  // A scenario's guide sets the agent's pace: it waits while the visitor reads a step or does what
+  // the step asks, and fast-forwards while the guide waits for its next moment.
+  const paceMode = !ctl.steps || !s || step === 0 ? null : step === steps.length - 1 ? "free" : (s.doneWhen ? !!s.byMe && (!s.needsRequest || c.meta.pendingGates.length > 0) : !(s.waitFor && !s.waitFor(c))) ? "hold" : "fast";
+  useEffect(() => {
+    if (paceMode) actions.pace?.(paceMode === "hold", paceMode === "fast");
+  }, [paceMode]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => () => actions.pace?.(false, false), []); // eslint-disable-line react-hooks/exhaustive-deps
+
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && ctl.end();
     addEventListener("keydown", onKey);
@@ -358,7 +369,13 @@ export function Tour({
         </p>
         <h2 id="tour-t">{s.title}</h2>
         <p>{s.body(c)}</p>
-        {waiting && <p className="tour__do">{s.hint?.(c)}</p>}
+        {waiting && paceMode !== "hold" && <p className="tour__do">{s.hint?.(c)}</p>}
+        {paceMode === "hold" && (
+          <p className="tour__held">
+            <svg viewBox="0 0 12 12" aria-hidden="true"><rect x="2.5" y="2" width="2.4" height="8" rx="0.6" /><rect x="7.1" y="2" width="2.4" height="8" rx="0.6" /></svg>{s.doneWhen ? `${s.hint?.(c) ?? "Do this to go on."} The agent waits for you.` : "The agent is paused while you read."}
+          </p>
+        )}
+        {paceMode === "fast" && waiting && <p className="tour__held">Skipping ahead to the next moment…</p>}
         <div className="tour__foot">
           <button type="button" className="tour__skip" onClick={ctl.end}>
             {last ? "Close" : "Skip tour"}

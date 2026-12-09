@@ -56,6 +56,7 @@ export function buildRun(id: string, spec: RunSpec, lib: Library, rules: Rule[] 
     const s = new Session(id, spec.log.title, spec.log.goal, you);
     s.context = { kind: "log", steps: spec.log.steps.length, ...(spec.log.source ? { source: spec.log.source } : {}) };
     if (spec.scenario?.youRole) s.fixRole(you, spec.scenario.youRole);
+    if (spec.scenario?.hold) s.guided = true;
     const want = spec.scenario?.teammates ?? [
       { name: "Marco", role: "steerer" },
       { name: "Dana", role: "approver" },

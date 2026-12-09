@@ -30,6 +30,9 @@ export class Session {
   project: string | null = null;
   private started = false;
   private paused = false;
+  private held = false; // a guide holding the agent while its visitor reads (not a team action, so not logged)
+  private fast = false; // a guide fast-forwarding to its next moment
+  guided = false; // a guided scenario run: its creator's guide may set the pace
   private done = false;
   private people = new Map<string, { role: Role; conns: number; simulated: boolean }>();
   private fixed = new Map<string, Role>(); // people whose role the run sets, whatever they ask for
@@ -43,7 +46,7 @@ export class Session {
     readonly id: string,
     readonly title: string,
     readonly goal: string,
-    creator: string,
+    readonly creator: string,
     private now: () => number = Date.now,
   ) {
     this.people.set(creator, { role: "approver", conns: 0, simulated: false });
@@ -108,6 +111,7 @@ export class Session {
       pendingGates: [...this.gates.keys()],
       ...(this.context ? { context: this.context } : {}),
       ...(this.project ? { project: this.project } : {}),
+      ...(this.held && this.started && !this.done ? { held: true } : {}),
     };
   }
 
@@ -251,6 +255,23 @@ export class Session {
     return ok;
   }
 
+  /** A guided scenario's guide sets the pace for its visitor: hold the agent while they read or act,
+   *  fast-forward while waiting for the next moment. Anyone else's request is ignored. */
+  pace(name: string, hold: boolean, fast: boolean): Result {
+    if (!this.guided || name !== this.creator || this.done) return ok;
+    const was = this.held;
+    this.held = hold;
+    this.fast = fast;
+    if (was && !hold) for (const w of this.resumeWaiters.splice(0)) w();
+    if (was !== hold) this.signalMeta();
+    return ok;
+  }
+
+  /** How much of a step's usual time the agent takes now (a guide fast-forwarding takes less). */
+  get pace_(): number {
+    return this.fast ? 0.07 : 1;
+  }
+
   // ---- agent side -----------------------------------------------------------------------------
 
   /** Lets the agent begin. Until then the run shows as ready, so people can join first. */
@@ -267,7 +288,7 @@ export class Session {
 
   /** Called by the agent between steps: waits until started and not paused, then hands over queued steers. */
   async boundary(): Promise<Ev[]> {
-    while (!this.started || this.paused) await new Promise<void>((r) => this.resumeWaiters.push(r));
+    while (!this.started || this.paused || this.held) await new Promise<void>((r) => this.resumeWaiters.push(r));
     return this.inbox.splice(0);
   }
 
@@ -335,5 +356,6 @@ export function apply(s: Session, name: string, m: ClientMsg): Result {
     case "handoff": return s.handoff(name, m.to, m.note);
     case "decide": return s.decide(name, m.gate, m.approve, m.reason);
     case "undo": return s.undo(name, m.step, m.reason);
+    case "pace": return s.pace(name, m.hold, m.fast);
   }
 }

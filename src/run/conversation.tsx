@@ -258,9 +258,13 @@ export function Conversation({
       <div className="convo__inner" aria-live="polite">
         {items.map(render)}
         <div className="item status">
-          {meta.status === "running" && <ThinkingLoader phases={["Working on the next step"]} size="sm" />}
+          {meta.held ? (
+            <span className="statuspill">Paused for the guide. The agent goes on when you continue.</span>
+          ) : (
+            meta.status === "running" && <ThinkingLoader phases={["Working on the next step"]} size="sm" />
+          )}
           {meta.status === "paused" && <span className="statuspill">Paused by {pausedBy ?? "someone"}. The agent waits at its next step.</span>}
-          {meta.status === "waiting" && <span className="statuspill attn">Waiting for an approver</span>}
+          {meta.status === "waiting" && !meta.held && <span className="statuspill attn">Waiting for an approver</span>}
           {meta.status === "ready" && <span className="statuspill">The agent starts when the run starts.</span>}
         </div>
       </div>

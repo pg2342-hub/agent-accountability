@@ -102,6 +102,7 @@ export interface Meta {
   pendingGates: number[];
   context?: SessionContext;
   project?: string; // the project (folder) the run is filed under, if any
+  held?: boolean; // a guided scenario is holding the agent while its visitor reads or acts
 }
 
 export type ClientMsg =
@@ -112,7 +113,8 @@ export type ClientMsg =
   | { type: "take" }
   | { type: "handoff"; to: string; note: string }
   | { type: "decide"; gate: number; approve: boolean; reason: string }
-  | { type: "undo"; step: number; reason: string };
+  | { type: "undo"; step: number; reason: string }
+  | { type: "pace"; hold: boolean; fast: boolean };
 
 export type ServerMsg =
   | { type: "snapshot"; meta: Meta; events: Ev[]; you: { name: string; role: Role } }

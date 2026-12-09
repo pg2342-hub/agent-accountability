@@ -184,6 +184,8 @@ table.edit input.pct { width: 64px; text-align: right; }
 .tour__foot > span { display: flex; align-items: center; gap: 8px; }
 .tour__skip { border: 0; background: none; padding: 6px 2px; color: var(--fg3); font: inherit; font-size: 13px; cursor: pointer; }
 .tour__skip:hover { color: var(--fg); }
+.tour__card p.tour__held { margin-top: 12px; display: flex; gap: 8px; align-items: flex-start; color: var(--fg2); font: 500 12.5px/1.4 var(--mono); }
+.tour__held svg { flex: none; width: 12px; height: 12px; margin-top: 2px; fill: currentColor; }
 .tour__card p.tour__do { margin-top: 12px; padding: 8px 10px; border-radius: var(--r); background: var(--warnwash); color: var(--warn); font: 500 12.5px/1.4 var(--mono); }
 @media (prefers-reduced-motion: reduce) { .tour__spot, .chart .line { transition: none; } }
 

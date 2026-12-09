@@ -29,7 +29,7 @@ export function guideSteps(spec: StepSpec[]): Step[] {
     target: g.target,
     title: g.title,
     body: (c) => rich(fill(g.body, c)),
-    ...(g.until ? { doneWhen: (c) => anyMatch(g.until!, c.events, c) } : {}),
+    ...(g.until ? { doneWhen: (c) => anyMatch(g.until!, c.events, c), byMe: g.until.by === "me", needsRequest: [g.until.kind ?? []].flat().some((k) => k === "gate.approved" || k === "gate.denied") } : {}),
     ...(g.wait ? { waitFor: (c) => anyMatch(g.wait!, c.events, c) } : {}),
     ...(g.hint ? { hint: (c) => fill(g.hint!, c) } : {}),
     ...(g.prefill || g.open || g.handoff
