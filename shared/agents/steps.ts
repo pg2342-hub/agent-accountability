@@ -169,7 +169,7 @@ export async function runLog(s: Session, log: AgentLog, opts: { stepMs?: number 
   for (const [i, st] of log.steps.entries()) {
     const n = i + 1;
     await applySteers();
-    await sleep(step * s.pace_);
+    await sleep(step);
     await applySteers();
     const progress = { done: n, total, unit: "steps" };
     if (st.note) {

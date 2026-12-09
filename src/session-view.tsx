@@ -323,7 +323,7 @@ export function SessionView({ id, me, onSwitch, tour }: { id: string; me: Identi
             },
             openTab,
             openRoom: () => setRoomSignal((n) => n + 1),
-            pace: (hold, fast) => send({ type: "pace", hold, fast }),
+            pace: (hold) => send({ type: "pace", hold }),
           }}
         />
       )}

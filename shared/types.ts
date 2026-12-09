@@ -114,7 +114,7 @@ export type ClientMsg =
   | { type: "handoff"; to: string; note: string }
   | { type: "decide"; gate: number; approve: boolean; reason: string }
   | { type: "undo"; step: number; reason: string }
-  | { type: "pace"; hold: boolean; fast: boolean };
+  | { type: "pace"; hold: boolean };
 
 export type ServerMsg =
   | { type: "snapshot"; meta: Meta; events: Ev[]; you: { name: string; role: Role } }

@@ -185,6 +185,12 @@ table.edit input.pct { width: 64px; text-align: right; }
 .tour__skip { border: 0; background: none; padding: 6px 2px; color: var(--fg3); font: inherit; font-size: 13px; cursor: pointer; }
 .tour__skip:hover { color: var(--fg); }
 .tour__card p.tour__held { margin-top: 12px; display: flex; gap: 8px; align-items: flex-start; color: var(--fg2); font: 500 12.5px/1.4 var(--mono); }
+/* On a phone, a guide card waiting on the run shrinks to its title and the countdown. */
+@media (max-width: 640px) { .tour__card--docked > p:not(.tour__n), .tour__card--docked .tour__foot { display: none; } .tour__card--docked { padding-bottom: 14px; } }
+.tour__wait { margin-top: 12px; padding: 10px 12px; border-radius: var(--r); background: var(--sub); }
+.tour__card .tour__wait p { margin: 0; color: var(--fg2); font: 500 12.5px/1.45 var(--mono); font-variant-numeric: tabular-nums; }
+.tour__bar { margin-top: 8px; height: 4px; border-radius: 2px; background: var(--rule); overflow: hidden; }
+.tour__bar span { display: block; height: 100%; background: var(--fg2); transition: width .4s ease; }
 .tour__held svg { flex: none; width: 12px; height: 12px; margin-top: 2px; fill: currentColor; }
 .tour__card p.tour__do { margin-top: 12px; padding: 8px 10px; border-radius: var(--r); background: var(--warnwash); color: var(--warn); font: 500 12.5px/1.4 var(--mono); }
 @media (prefers-reduced-motion: reduce) { .tour__spot, .chart .line { transition: none; } }

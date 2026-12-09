@@ -82,7 +82,7 @@ function App() {
           setStep: (n) => setTour((t) => (t ? { ...t, step: n } : t)),
           start: () => runtime.start(tour.runId),
           end,
-          ...(sc && Array.isArray(sc.guide) ? { steps: guideSteps(sc.guide) } : {}),
+          ...(sc && Array.isArray(sc.guide) ? { steps: guideSteps(sc.guide, sc) } : {}),
           ...(sc ? { finish: finishFor(sc, end) } : {}),
         }
       : undefined;

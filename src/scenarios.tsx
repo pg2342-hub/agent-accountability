@@ -4,7 +4,7 @@ import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
 import book from "../scenarios/scenarios.json";
 import type { AgentLog } from "../shared/agents/steps";
 import type { RunSpec } from "../shared/runs";
-import { anyMatch, fill, type Collection, type Scenario, type ScenarioBook, type StepSpec } from "../shared/scenarios";
+import { anyMatch, fill, type Collection, type Match, type Scenario, type ScenarioBook, type StepSpec } from "../shared/scenarios";
 import { TargetLine } from "./projects";
 import { runtime } from "./runtime";
 import { go, myName } from "./store";
@@ -24,8 +24,28 @@ function rich(t: string): ReactNode {
 }
 
 /** A written guide as tour steps. */
-export function guideSteps(spec: StepSpec[]): Step[] {
+/** The step of a replayed log where a guide step's moment happens, so the guide can say how far off it is. */
+function stepOf(m: Match | undefined, log: AgentLog | undefined): number | undefined {
+  if (!m || !log || m.by === "me") return undefined;
+  const kinds = [m.kind ?? []].flat();
+  if (kinds.includes("gate.withdrawn")) {
+    const i = log.steps.findIndex((s) => s.amends);
+    return i < 0 ? undefined : i + 1;
+  }
+  if (!m.text || !kinds.some((k) => k === "agent.action" || k === "gate.requested")) return undefined;
+  const re = new RegExp(m.text, "i");
+  const i = log.steps.findIndex((s, j) => (kinds.includes("agent.action") && re.test(`Step ${j + 1}: ${s.text}`)) || (kinds.includes("gate.requested") && re.test(`Step ${j + 1}: ${s.summary ?? s.text}`)));
+  return i < 0 ? undefined : i + 1;
+}
+
+export function guideSteps(spec: StepSpec[], sc?: Scenario): Step[] {
+  const log = sc?.log ? LOGS[sc.log] : undefined;
+  const stepMs = sc?.stepMs ?? 1800;
   return spec.map((g) => ({
+    ...(() => {
+      const at = stepOf(g.wait, log); // only a "wait": an "until" step is usually the visitor's to finish
+      return at !== undefined ? { atStep: at, stepMs } : {};
+    })(),
     target: g.target,
     title: g.title,
     body: (c) => rich(fill(g.body, c)),

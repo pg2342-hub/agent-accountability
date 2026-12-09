@@ -19,7 +19,7 @@ export interface TourActions {
   prefillHandoff: (to: string, note: string) => void;
   openTab: (t: "plan" | "audit") => void;
   openRoom: () => void;
-  pace?: (hold: boolean, fast: boolean) => void; // hold the agent, or fast-forward it (guided scenarios)
+  pace?: (hold: boolean) => void; // hold the agent while the visitor reads or acts (guided scenarios)
 }
 
 export interface Ctx {
@@ -40,6 +40,8 @@ export interface Step {
   next?: string; // label for the Next button
   byMe?: boolean; // doneWhen is something the visitor does (so the agent waits for them)
   needsRequest?: boolean; // ...on a request the agent has to make first (approve, deny)
+  atStep?: number; // the step of the replayed log where the moment this step waits for happens
+  stepMs?: number; // the agent's time per step, to say roughly how long the wait is
 }
 
 const has = (c: Ctx, f: (e: Ev) => boolean) => c.events.some(f);
@@ -242,6 +244,28 @@ function rectOf(target?: string | string[]) {
   return new DOMRect(left, top, right - left, bottom - top);
 }
 
+/** While the guide waits on the agent: where it is, and how far the next moment is. */
+function Waiting({ at, prog, stepMs, done }: { at?: number; prog?: { done: number; total: number }; stepMs?: number; done: boolean }) {
+  if (done || !prog) return null;
+  const left = at !== undefined ? Math.max(0, at - prog.done) : undefined;
+  const secs = left !== undefined && stepMs ? Math.round((left * stepMs) / 1000) : undefined;
+  const of = at ?? prog.total;
+  return (
+    <div className="tour__wait" role="status">
+      <p>
+        {left === undefined
+          ? `The agent is working in real time: step ${prog.done} of ${prog.total}. This moment comes up as it goes; it can take a little while.`
+          : left === 0
+            ? `The agent is on step ${prog.done} of ${prog.total}. This moment is happening now.`
+            : `The agent is working in real time: step ${prog.done} of ${prog.total}. This moment is at step ${at}, ${left} step${left === 1 ? "" : "s"} away${secs ? ` (about ${secs} seconds)` : ""}. Please wait.`}
+      </p>
+      <div className="tour__bar" aria-hidden="true">
+        <span style={{ width: `${Math.min(100, (prog.done / of) * 100)}%` }} />
+      </div>
+    </div>
+  );
+}
+
 export function Tour({
   ctl,
   meta,
@@ -314,13 +338,15 @@ export function Tour({
     return () => cancelAnimationFrame(raf);
   }, [step]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // A scenario's guide sets the agent's pace: it waits while the visitor reads a step or does what
-  // the step asks, and fast-forwards while the guide waits for its next moment.
-  const paceMode = !ctl.steps || !s || step === 0 ? null : step === steps.length - 1 ? "free" : (s.doneWhen ? !!s.byMe && (!s.needsRequest || c.meta.pendingGates.length > 0) : !(s.waitFor && !s.waitFor(c))) ? "hold" : "fast";
+  // A scenario's guide holds the agent while the visitor reads a step or does what it asks; while the
+  // guide waits for its next moment, the agent runs in real time and the card says how far it is.
+  const paceMode = !ctl.steps || !s || step === 0 ? null : step === steps.length - 1 ? "run" : (s.doneWhen ? !!s.byMe && (!s.needsRequest || c.meta.pendingGates.length > 0) : !(s.waitFor && !s.waitFor(c))) ? "hold" : "run";
   useEffect(() => {
-    if (paceMode) actions.pace?.(paceMode === "hold", paceMode === "fast");
+    if (paceMode) actions.pace?.(paceMode === "hold");
   }, [paceMode]); // eslint-disable-line react-hooks/exhaustive-deps
-  useEffect(() => () => actions.pace?.(false, false), []); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => () => actions.pace?.(false), []); // eslint-disable-line react-hooks/exhaustive-deps
+  // Where the agent is: the newest step it reported.
+  const prog = [...events].reverse().find((e) => e.author === "agent" && e.data?.progress)?.data?.progress as { done: number; total: number } | undefined;
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && ctl.end();
@@ -355,27 +381,30 @@ export function Tour({
     }
   }
   const waiting = !!s.doneWhen || (!!s.waitFor && !s.waitFor(c));
+  // While the guide waits on the live run, it steps aside to a corner so the run stays in view.
+  const docked = paceMode === "run" && waiting && s.atStep !== undefined && !(rect && rect.width > 0);
+  if (docked) style = { width: W, right: 16, bottom: 16 };
 
   return (
     <div className="tour" role="dialog" aria-modal="false" aria-labelledby="tour-t">
       {rect && rect.width > 0 ? (
         <div className="tour__spot" style={{ left: rect.left - pad, top: rect.top - pad, width: rect.width + pad * 2, height: rect.height + pad * 2 }} />
-      ) : (
+      ) : docked ? null : (
         <div className="tour__dim" />
       )}
-      <div className="tour__card" style={style} ref={cardRef}>
+      <div className={`tour__card${docked ? " tour__card--docked" : ""}`} style={style} ref={cardRef}>
         <p className="tour__n">
           {step + 1} of {steps.length}
         </p>
         <h2 id="tour-t">{s.title}</h2>
         <p>{s.body(c)}</p>
-        {waiting && paceMode !== "hold" && <p className="tour__do">{s.hint?.(c)}</p>}
+        {waiting && paceMode !== "hold" && (!ctl.steps || s.doneWhen || s.atStep === undefined) && <p className="tour__do">{s.hint?.(c)}</p>}
         {paceMode === "hold" && (
           <p className="tour__held">
             <svg viewBox="0 0 12 12" aria-hidden="true"><rect x="2.5" y="2" width="2.4" height="8" rx="0.6" /><rect x="7.1" y="2" width="2.4" height="8" rx="0.6" /></svg>{s.doneWhen ? `${s.hint?.(c) ?? "Do this to go on."} The agent waits for you.` : "The agent is paused while you read."}
           </p>
         )}
-        {paceMode === "fast" && waiting && <p className="tour__held">Skipping ahead to the next moment…</p>}
+        {paceMode === "run" && waiting && ctl.steps && s.atStep !== undefined && <Waiting at={s.atStep} prog={prog} stepMs={s.stepMs} done={c.meta.status === "done"} />}
         <div className="tour__foot">
           <button type="button" className="tour__skip" onClick={ctl.end}>
             {last ? "Close" : "Skip tour"}

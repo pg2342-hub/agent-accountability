@@ -211,24 +211,23 @@ describe("a review queue, scripted teammates and undo", () => {
 });
 
 describe("a guide sets the pace", () => {
-  it("holds the agent while the visitor reads, fast-forwards while waiting, and only for its own visitor", async () => {
+  it("holds the agent while the visitor reads or acts, and only for its own visitor", async () => {
     const { Session } = await import("./session");
     const s = new Session("r", "t", "g", "Priya");
     s.start();
-    s.pace("Priya", true, false);
+    s.pace("Priya", true);
     expect(s.meta().held).toBeUndefined(); // not a guided run: ignored
     s.guided = true;
-    s.pace("Omar", true, false);
+    s.pace("Omar", true);
     expect(s.meta().held).toBeUndefined(); // not the guide's visitor
-    s.pace("Priya", true, false);
+    s.pace("Priya", true);
     expect(s.meta().held).toBe(true);
     let through = false;
     const b = s.boundary().then(() => (through = true));
     await new Promise((r) => setTimeout(r, 5));
     expect(through).toBe(false);
-    s.pace("Priya", false, true);
+    s.pace("Priya", false);
     await b;
-    expect(s.pace_).toBeLessThan(1);
     expect(s.events.some((e) => /pace|held/.test(e.kind))).toBe(false); // not part of the team's record
   });
 });

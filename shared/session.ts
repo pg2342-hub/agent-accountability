@@ -31,7 +31,6 @@ export class Session {
   private started = false;
   private paused = false;
   private held = false; // a guide holding the agent while its visitor reads (not a team action, so not logged)
-  private fast = false; // a guide fast-forwarding to its next moment
   guided = false; // a guided scenario run: its creator's guide may set the pace
   private done = false;
   private people = new Map<string, { role: Role; conns: number; simulated: boolean }>();
@@ -255,21 +254,15 @@ export class Session {
     return ok;
   }
 
-  /** A guided scenario's guide sets the pace for its visitor: hold the agent while they read or act,
-   *  fast-forward while waiting for the next moment. Anyone else's request is ignored. */
-  pace(name: string, hold: boolean, fast: boolean): Result {
+  /** A guided scenario's guide holds the agent while its visitor reads a step or does what it asks.
+   *  Anyone else's request is ignored. */
+  pace(name: string, hold: boolean): Result {
     if (!this.guided || name !== this.creator || this.done) return ok;
     const was = this.held;
     this.held = hold;
-    this.fast = fast;
     if (was && !hold) for (const w of this.resumeWaiters.splice(0)) w();
     if (was !== hold) this.signalMeta();
     return ok;
-  }
-
-  /** How much of a step's usual time the agent takes now (a guide fast-forwarding takes less). */
-  get pace_(): number {
-    return this.fast ? 0.07 : 1;
   }
 
   // ---- agent side -----------------------------------------------------------------------------
@@ -356,6 +349,6 @@ export function apply(s: Session, name: string, m: ClientMsg): Result {
     case "handoff": return s.handoff(name, m.to, m.note);
     case "decide": return s.decide(name, m.gate, m.approve, m.reason);
     case "undo": return s.undo(name, m.step, m.reason);
-    case "pace": return s.pace(name, m.hold, m.fast);
+    case "pace": return s.pace(name, m.hold);
   }
 }
