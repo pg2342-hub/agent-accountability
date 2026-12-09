@@ -1,0 +1,2718 @@
+{
+ "source": "Recorded Claude run (claude-opus-5-5)",
+ "title": "Tax knowledge desk: IRS guidance into the knowledge files",
+ "goal": "Keep the six workflow knowledge files current with what the IRS and Treasury publish, every change quoted from its source, and every rule change, new fact or failed check signed off by the tax lead.",
+ "queue": true,
+ "steps": [
+  {
+   "note": true,
+   "text": "The watcher agent (Claude, claude-opus-5-5) read IRS and Treasury guidance published Sep 9 to Dec 8, 2026: the Internal Revenue Bulletin, IRS documents in the Federal Register and IRS news releases. These are its decisions from a real recorded run over real IRS documents, replayed in date order. 150 documents came in; code screened out 39 before the model (3 meeting notices, 33 paperwork comment requests, 3 staffing notices), and the agent read 111. The desk's rules: T1, a new year's figure on a fact marked safe goes in on its own when the quote, figure, year and size checks all pass. T2, rule changes, new facts and figures with a failed check wait for the tax lead. T3, a later copy of a figure already on file is skipped. T4, an approval is pulled if its source document is corrected after sign-off."
+  },
+  {
+   "tool": "read_documents",
+   "summary": "18 documents, Sep 9 to Sep 21: no change to the knowledge files",
+   "args": {
+    "from": "2026-09-09",
+    "to": "2026-09-21",
+    "documents": 18
+   },
+   "result": {
+    "documents": [
+     {
+      "document": "FR 2026-18264",
+      "title": "Superfund Tax on Chemical Substances; Request To Modify List of Taxable Substances; Notice of Filing for Butadiene-acrylonitrile-methyl Methacrylate-styrene Copolymer; w=124.79, x=424.05, y=129.62, z=72.41",
+      "date": "2026-09-09",
+      "agent_call": "not relevant",
+      "agent_summary": "A petition to add Modified SAN Latex to the Superfund chemical excise tax list is open for comment, which does not affect any of these workflows.",
+      "link": "https://www.federalregister.gov/documents/2026/09/09/2026-18264/superfund-tax-on-chemical-substances-request-to-modify-list-of-taxable-substances-notice-of-filing"
+     },
+     {
+      "document": "FR 2026-18265",
+      "title": "Superfund Tax on Chemical Substances; Request To Modify List of Taxable Substances; Notice of Filing for Vinyl Acetate-dibutyl Maleate Copolymer in a Styrene Solution; x=6.17, y=1, s=10.94",
+      "date": "2026-09-09",
+      "agent_call": "not relevant",
+      "agent_summary": "A petition to add a chemical copolymer to the Superfund excise tax list of taxable substances is open for comment; it does not affect any of these workflows.",
+      "link": "https://www.federalregister.gov/documents/2026/09/09/2026-18265/superfund-tax-on-chemical-substances-request-to-modify-list-of-taxable-substances-notice-of-filing"
+     },
+     {
+      "document": "FR 2026-18267",
+      "title": "Superfund Tax on Chemical Substances; Request To Modify List of Taxable Substances; Notice of Filing for Solution Styrene Butadiene Rubber; m=5,474.21, n=504.08, a=3.30",
+      "date": "2026-09-09",
+      "agent_call": "not relevant",
+      "agent_summary": "The IRS is asking for comments on a petition to add solution styrene butadiene rubber to the Superfund chemical excise tax list, which none of these workflows handle.",
+      "link": "https://www.federalregister.gov/documents/2026/09/09/2026-18267/superfund-tax-on-chemical-substances-request-to-modify-list-of-taxable-substances-notice-of-filing"
+     },
+     {
+      "document": "FR 2026-18268",
+      "title": "Superfund Tax on Chemical Substances; Request To Modify List of Taxable Substances; Notice of Filing for Acrylonitrile-butadiene Rubber; x=3,344.33, y=1,335.09, a=2.98",
+      "date": "2026-09-09",
+      "agent_call": "not relevant",
+      "agent_summary": "The IRS has received a petition to add acrylonitrile-butadiene rubber (NBR) to the Superfund chemical excise tax list and is asking for comments; this is not a determination and does not affect any of these workflows.",
+      "link": "https://www.federalregister.gov/documents/2026/09/09/2026-18268/superfund-tax-on-chemical-substances-request-to-modify-list-of-taxable-substances-notice-of-filing"
+     },
+     {
+      "document": "IR-2026-109",
+      "title": "IRS reminder: Direct Pay offers free, easy way to pay taxes",
+      "date": "2026-09-10",
+      "agent_call": "not relevant",
+      "agent_summary": "IRS reminder that Direct Pay lets taxpayers pay federal taxes free from a bank account; no tax figures or rules change.",
+      "link": "https://www.irs.gov/newsroom/irs-reminder-direct-pay-offers-free-easy-way-to-pay-taxes"
+     },
+     {
+      "document": "REG-116506-25",
+      "title": "ACTION: Notice of proposed rulemaking and notice of public hearing.",
+      "date": "2026-09-11",
+      "agent_call": "relevant, no change",
+      "agent_summary": "Proposed regulations would require qualified opportunity funds to file Form 8996 as a separate information return and furnish investor statements by March 1 (January 15 to brokers), would require opportunity zone businesses to furnish statements to their funds, and would add procedures to revoke or voluntarily decertify a fund; nothing is final yet, so no stored figures or rules change.",
+      "link": "https://www.irs.gov/irb/2026-43_irb"
+     },
+     {
+      "document": "REG-117273-25",
+      "title": "ACTION: Notice of proposed rulemaking.",
+      "date": "2026-09-11",
+      "agent_call": "relevant, no change",
+      "agent_summary": "Proposed regulations explain how domestic corporations allocate deductions for the FDDEI deduction and for the foreign tax credit limit on section 951A (net CFC tested income) category income, applying to tax years beginning after December 31, 2025; taxpayers may rely on them now.",
+      "link": "https://www.irs.gov/irb/2026-40_irb"
+     },
+     {
+      "document": "Notice 2026-51",
+      "title": "This notice provides guidance on the corporate bond monthly yield curve, the corresponding spot segment rates used under § 417(e)(3), and the 24-month average segment rates under § 430(h)(2) of the In",
+      "date": "2026-09-14",
+      "agent_call": "relevant, no change",
+      "agent_summary": "Monthly pension segment rates and 30-year Treasury rates for July/August 2026, plus proposed rules on which funds Trump accounts may hold, are useful to plan actuaries and advisers, but no stored limit or rule changes.",
+      "link": "https://www.irs.gov/irb/2026-38_irb"
+     },
+     {
+      "document": "REG-107855-25",
+      "title": "ACTION: Notice of proposed rulemaking.",
+      "date": "2026-09-14",
+      "agent_call": "relevant, no change",
+      "agent_summary": "Proposed regulations would update single-employer defined benefit minimum funding rules (target normal cost, funding target, post-year-end plan adoptions and benefit-increase amendments under 401(b)(2)/(b)(3)), applying only after final rules are issued, so nothing stored changes now.",
+      "link": "https://www.irs.gov/irb/2026-38_irb"
+     },
+     {
+      "document": "REG-117130-25",
+      "title": "ACTION: Notice of proposed rulemaking.",
+      "date": "2026-09-14",
+      "agent_call": "relevant, no change",
+      "agent_summary": "Proposed regulations under section 250 would exclude a corporation's gain from selling intangible property or depreciable, amortizable or depletable business assets (but not inventory or copyrighted articles) from the FDDEI deduction base for sales after June 16, 2025; taxpayers may rely on them now, but no stored figure or rule changes.",
+      "link": "https://www.irs.gov/irb/2026-38_irb"
+     },
+     {
+      "document": "REG-119882-25",
+      "title": "ACTION: Notice of proposed rulemaking and notice of public hearing.",
+      "date": "2026-09-14",
+      "agent_call": "relevant, no change",
+      "agent_summary": "Proposed regulations would bar aliens who are not qualified aliens under PRWORA from receiving the refunded portion of the adoption credit, child tax credit, American opportunity credit and earned income credit, and would require a penalty-of-perjury status declaration (Schedule 3-A); they are proposed only, apply once finalized, and comments are due October 5, 2026.",
+      "link": "https://www.irs.gov/irb/2026-38_irb"
+     },
+     {
+      "document": "IR-2026-110",
+      "title": "IRS announces extension of tax relief for farmers and ranchers affected by drought in 49 states, other regions",
+      "date": "2026-09-15",
+      "agent_call": "relevant, no change",
+      "agent_summary": "Farmers and ranchers in drought areas listed in Notice 2026-54 who sold draft, dairy or breeding livestock because of drought get an extended replacement period, so a period ending at the end of 2026 now runs to the end of the next tax year.",
+      "link": "https://www.irs.gov/newsroom/irs-announces-extension-of-tax-relief-for-farmers-and-ranchers-affected-by-drought-in-49-states-other-regions"
+     },
+     {
+      "document": "REG-119986-25",
+      "title": "ACTION: Notice of proposed rulemaking.",
+      "date": "2026-09-16",
+      "agent_call": "not relevant",
+      "agent_summary": "Proposed regulations would deny section 501(c)(3) exemption to private schools that discriminate on the basis of race, color, or national or ethnic origin, for school taxable years beginning after May 31, 2027; this is an exempt-organization matter with nothing for these workflows to change now.",
+      "link": "https://www.irs.gov/irb/2026-39_irb"
+     },
+     {
+      "document": "IR-2026-111",
+      "title": "Security Summit closes summer series with data security reminder for tax pros",
+      "date": "2026-09-16",
+      "agent_call": "not relevant",
+      "agent_summary": "IRS and Security Summit data security reminder for tax professionals; no tax figures or rules change.",
+      "link": "https://www.irs.gov/newsroom/security-summit-closes-summer-series-with-data-security-reminder-for-tax-pros"
+     },
+     {
+      "document": "IR-2026-112",
+      "title": "IRS warns of tax credit scams targeting the tribal community",
+      "date": "2026-09-18",
+      "agent_call": "not relevant",
+      "agent_summary": "IRS warns that so-called Tribal Tax Credits sold by promoters do not exist under federal law; this is a scam alert with no change to stored figures or rules.",
+      "link": "https://www.irs.gov/newsroom/irs-warns-of-tax-credit-scams-targeting-the-tribal-community"
+     },
+     {
+      "document": "Announcement 2026-16",
+      "title": "Generally, the IRS will not disallow deductions for contributions made to a listed organization on or before the date of announcement in the Internal Revenue Bulletin that an organization no longer qu",
+      "date": "2026-09-21",
+      "agent_call": "relevant, no change",
+      "agent_summary": "IRS revoked 501(c)(3) status for twelve listed organizations; check donee status before deducting gifts made to them.",
+      "link": "https://www.irs.gov/irb/2026-39_irb"
+     },
+     {
+      "document": "REG-115646-25",
+      "title": "ACTION: Notice of proposed rulemaking.",
+      "date": "2026-09-21",
+      "agent_call": "relevant, no change",
+      "agent_summary": "Proposed regulations would set new pro rata share rules for subpart F income and net CFC tested income after OBBBA (daily proration, mandatory year closing when a foreign corporation becomes or stops being a CFC, an elective closing for ownership shifts over 50 points, and changes to Form 5471 reporting) for foreign corporation years beginning after 2025; taxpayers may rely on them now, but no stored figure or rule changes.",
+      "link": "https://www.irs.gov/irb/2026-39_irb"
+     },
+     {
+      "document": "Rev. Proc. 2026-32",
+      "title": "This revenue procedure modifies section 7 of Rev. Proc. 2025-23, 2025-24 I.R.B. 1476, as modified by Rev. Proc. 2025-28, 2025-38 I.R.B. 393, with respect to the procedures under § 446 of the Internal ",
+      "date": "2026-09-21",
+      "agent_call": "relevant, no change",
+      "agent_summary": "Rev. Proc. 2026-32 updates the automatic accounting method change procedures for research expenditures under sections 174 and 174A and adds a new automatic change (DCN 275) for residential construction contracts under the amended section 460(e); no stored figure or rule changes.",
+      "link": "https://www.irs.gov/irb/2026-39_irb"
+     }
+    ]
+   },
+   "text": "Read 18 documents (Sep 9 to Sep 21); none changes the knowledge files.",
+   "label": "No change"
+  },
+  {
+   "tool": "propose_change",
+   "summary": "T.D. 10054 · Car loan interest deduction (rule change): a rule change always goes to the tax lead",
+   "args": {
+    "document": "T.D. 10054",
+    "date": "2026-09-21",
+    "workflow": "individual-1040",
+    "fact": "car_loan_interest_deduction",
+    "label": "Car loan interest deduction (QPVLI)",
+    "change": "rule change"
+   },
+   "result": {
+    "proposed_rule": "For 2025 to 2028, interest on a loan taken out after December 31, 2024 to buy a new vehicle for personal use (over 50% expected personal use at the time of the loan), secured by a first lien and with U.S. final assembly, is deductible up to $10,000 per return regardless of filing status, itemizing or not. Interest from several qualifying loans is added together before the $10,000 limit. The deduction is reduced by $200 per $1,000 of MAGI over $100,000 ($200,000 joint; head of household uses $100,000). Interest on negative equity rolled in from a trade-in, credit card purchases, used or lease-buyout vehicles does not qualify. Mixed loans are split pro rata. The VIN must be on the return. Nonresident aliens generally cannot claim it (T.D. 10054).",
+    "why_it_matters": "Preparers need the final eligibility, limit and phase-out rules to compute the car loan interest deduction.",
+    "source_quote": "The Treasury Department and the IRS clarify that under section 163(h)(4) a taxpayer with multiple SPVLs may aggregate interest from these loans to determine the total amount of QPVLI prior to applying the $10,000 per return limit.",
+    "source_cite": "T.D. 10054, preamble part II.G",
+    "link": "https://www.irs.gov/irb/2026-39_irb"
+   },
+   "text": "T.D. 10054: proposed a rule change for Car loan interest deduction (QPVLI). It waits for the tax lead (a rule change always goes to the tax lead).",
+   "approval": true,
+   "label": "rule change added"
+  },
+  {
+   "tool": "propose_change",
+   "summary": "T.D. 10054 · Form 1098-VLI vehicle loan interest reporting (rule change): a rule change always goes to the tax lead",
+   "args": {
+    "document": "T.D. 10054",
+    "date": "2026-09-21",
+    "workflow": "information-returns",
+    "fact": "form_1098_vli_reporting",
+    "label": "Form 1098-VLI vehicle loan interest reporting",
+    "change": "rule change"
+   },
+   "result": {
+    "proposed_rule": "A business that receives $600 or more of interest in a calendar year on a qualifying new-vehicle loan (tested loan by loan) files Form 1098-VLI and furnishes a statement to the payor of record, showing interest, beginning principal, origination date, date acquired, vehicle year/make/model/VIN, and a legend that the full amount may not be deductible. Sections 6721/6722 penalties apply. For 2025 interest, Notice 2025-57 statement relief applies; no further transition relief (T.D. 10054, effective November 9, 2026).",
+    "why_it_matters": "Lender clients now have a finalized Form 1098-VLI filing and furnishing obligation with penalties.",
+    "source_quote": "The final regulations include a revision to proposed § 301.6011-2 to reflect that Form 1098-VLI is used to report information required under section 6050AA.",
+    "source_cite": "T.D. 10054, preamble part IV",
+    "link": "https://www.irs.gov/irb/2026-39_irb"
+   },
+   "text": "T.D. 10054: proposed a rule change for Form 1098-VLI vehicle loan interest reporting. It waits for the tax lead (a rule change always goes to the tax lead).",
+   "approval": true,
+   "label": "rule change added"
+  },
+  {
+   "tool": "read_documents",
+   "summary": "1 document, Sep 21: no change to the knowledge files",
+   "args": {
+    "from": "2026-09-21",
+    "to": "2026-09-21",
+    "documents": 1
+   },
+   "result": {
+    "documents": [
+     {
+      "document": "IR-2026-113",
+      "title": "IRS wraps up successful Nationwide Tax Forums with nearly 13,000 attendees",
+      "date": "2026-09-21",
+      "agent_call": "not relevant",
+      "agent_summary": "IRS reports attendance and activities at the 2026 Nationwide Tax Forums; no tax figures or rules change.",
+      "link": "https://www.irs.gov/newsroom/irs-wraps-up-successful-nationwide-tax-forums-with-nearly-13000-attendees"
+     }
+    ]
+   },
+   "text": "Read 1 document (Sep 21); none changes the knowledge files.",
+   "label": "No change"
+  },
+  {
+   "tool": "propose_change",
+   "summary": "T.D. 10055 · User fee for estate tax closing letter (Letter 627), requests received after October 26, 2026 (new fact, 2026: $76): a new fact always goes to the tax lead",
+   "args": {
+    "document": "T.D. 10055",
+    "date": "2026-09-25",
+    "workflow": "estates-gifts",
+    "fact": "estate_closing_letter_fee",
+    "label": "User fee for estate tax closing letter (Letter 627), requests received after October 26, 2026",
+    "change": "add fact",
+    "tax_year": 2026,
+    "value": "$76"
+   },
+   "result": {
+    "why_it_matters": "Preparers requesting closing letters for Form 706 filers must pay $76 instead of $56 for requests received after October 26, 2026.",
+    "source_quote": "(b) Fee. The fee for issuing an estate tax closing letter is $76.",
+    "source_cite": "T.D. 10055, 26 CFR 300.12(b)",
+    "link": "https://www.irs.gov/irb/2026-44_IRB"
+   },
+   "text": "T.D. 10055: proposed a new fact for User fee for estate tax closing letter (Letter 627), requests received after October 26, 2026. It waits for the tax lead (a new fact always goes to the tax lead).",
+   "approval": true,
+   "label": "fact added"
+  },
+  {
+   "tool": "read_documents",
+   "summary": "2 documents, Sep 25 to Sep 28: no change to the knowledge files",
+   "args": {
+    "from": "2026-09-25",
+    "to": "2026-09-28",
+    "documents": 2
+   },
+   "result": {
+    "documents": [
+     {
+      "document": "IR-2026-114",
+      "title": "IRS launches new mobile app, expanding digital services for taxpayers",
+      "date": "2026-09-25",
+      "agent_call": "not relevant",
+      "agent_summary": "The IRS launched a new mobile app replacing IRS2Go with account features; no tax figures or rules change.",
+      "link": "https://www.irs.gov/newsroom/irs-launches-new-mobile-app-expanding-digital-services-for-taxpayers"
+     },
+     {
+      "document": "IR-2026-115",
+      "title": "Treasury, IRS issue proposed regulations on installment payments for tax on certain farmland sales",
+      "date": "2026-09-28",
+      "agent_call": "relevant, no change",
+      "agent_summary": "Proposed regulations explain the new section 1062 election to pay tax on gain from qualifying farmland sold to qualified farmers in four equal annual installments; they are only proposed, with comments due Nov. 30, 2026.",
+      "link": "https://www.irs.gov/newsroom/treasury-irs-issue-proposed-regulations-on-installment-payments-for-tax-on-certain-farmland-sales"
+     }
+    ]
+   },
+   "text": "Read 2 documents (Sep 25 to Sep 28); none changes the knowledge files.",
+   "label": "No change"
+  },
+  {
+   "tool": "propose_change",
+   "summary": "REG-117095-25 · Section 1062 farmland sale tax installment election (rule change): a rule change always goes to the tax lead",
+   "args": {
+    "document": "REG-117095-25",
+    "date": "2026-09-29",
+    "workflow": "individual-1040",
+    "fact": "farmland_sale_installment_election",
+    "label": "Section 1062 farmland sale tax installment election",
+    "change": "rule change"
+   },
+   "result": {
+    "proposed_rule": "For sales of qualified farmland property to a qualified farmer in tax years beginning after July 4, 2025, the seller may elect to pay the tax caused by the recognized gain in four equal annual installments of 25% each. Make the election by filing Form 1062 and Schedule A (Form 1062) with a timely filed return, extensions included. Attach a copy of the recorded 10-year farming-use covenant; without it, the property does not qualify. The first installment is due on the original return due date, not the extended date. Partners, S corporation shareholders and beneficiaries elect on their own returns. The pass-through entity must file Schedule A, give owners a copy of it and of the covenant, and report each owner's share of the gain on Schedule K-1; if it does not, its owners cannot elect. Death, a late installment, or a C corporation, trust or estate liquidating or selling substantially all its assets speeds up the remaining installments. Taxpayers may rely on the proposed regulations (REG-117095-25) if they apply them in full.",
+    "why_it_matters": "Preparers need a stored rule on how to make the new farmland installment election and on what pass-through entities must provide to their owners.",
+    "source_quote": "Proposed § 1.1062-2(c)(1) would provide that, if a taxpayer makes a section 1062 election, the amount of each installment payment is 25 percent of the taxpayer’s applicable net tax liability.",
+    "source_cite": "REG-117095-25, proposed § 1.1062-2",
+    "link": "https://www.irs.gov/irb/2026-44_IRB"
+   },
+   "text": "REG-117095-25: proposed a rule change for Section 1062 farmland sale tax installment election. It waits for the tax lead (a rule change always goes to the tax lead).",
+   "approval": true,
+   "label": "rule change added"
+  },
+  {
+   "tool": "read_documents",
+   "summary": "5 documents, Sep 30 to Oct 1: no change to the knowledge files",
+   "args": {
+    "from": "2026-09-30",
+    "to": "2026-10-01",
+    "documents": 5
+   },
+   "result": {
+    "documents": [
+     {
+      "document": "FR 2026-20021",
+      "title": "Employer Contributions to Trump Accounts and Nondiscrimination Rules for Dependent Care Assistance Programs; Hearing",
+      "date": "2026-09-30",
+      "agent_call": "not relevant",
+      "agent_summary": "The IRS changed the October 15, 2026 hearing on proposed rules for employer Trump account contributions and dependent care nondiscrimination to telephone only; nothing about the rules themselves changed.",
+      "link": "https://www.federalregister.gov/documents/2026/09/30/2026-20021/employer-contributions-to-trump-accounts-and-nondiscrimination-rules-for-dependent-care-assistance"
+     },
+     {
+      "document": "FR 2026-20027",
+      "title": "Trump Accounts",
+      "date": "2026-09-30",
+      "agent_call": "relevant, no change",
+      "agent_summary": "Treasury proposed regulations on Trump accounts (automatic enrollment of children, claiming auto accounts, and private qualified general contributions), replacing the March 2026 proposal; taxpayers may not rely on them, and nothing stored changes.",
+      "link": "https://www.federalregister.gov/documents/2026/09/30/2026-20027/trump-accounts"
+     },
+     {
+      "document": "T.D. 10056",
+      "title": "ACTION: Temporary regulations.",
+      "date": "2026-09-30",
+      "agent_call": "relevant, no change",
+      "agent_summary": "Temporary regulations on Trump accounts set up automatic Treasury-created accounts for eligible children starting on or about October 1, 2026, and set rules for charity- and government-funded class contributions, including contributions of stock; no stored figure or rule changes.",
+      "link": "https://www.irs.gov/irb/2026-44_IRB"
+     },
+     {
+      "document": "IR-2026-116",
+      "title": "IRS announces new relief for eligible taxpayers affected by ongoing events in Israel: due dates for eligible returns and payments may be postponed to Sept. 30, 2027; additional relief may be available",
+      "date": "2026-09-30",
+      "agent_call": "relevant, no change",
+      "agent_summary": "Notice 2026-63 extends postponed filing and payment deadlines for taxpayers affected by the conflict in Israel, the West Bank and Gaza to Sept. 30, 2027; no stored figures or rules change.",
+      "link": "https://www.irs.gov/newsroom/irs-announces-new-relief-for-eligible-taxpayers-affected-by-ongoing-events-in-israel-due-dates-for-eligible-returns-and-payments-may-be-postponed-to-sept-30-2027-additional-relief-may-be-available"
+     },
+     {
+      "document": "FR 2026-20061",
+      "title": "Superfund Tax on Chemical Substances; Request To Modify List of Taxable Substances; Notice of Filing for Styrene Isoprene Block Copolymer; x+z=482, y=2,178.51, a=1.70",
+      "date": "2026-10-01",
+      "agent_call": "not relevant",
+      "agent_summary": "A petition to add SIS Rubber to the Superfund chemical excise tax list is open for comment; this excise tax matter does not affect any of these workflows.",
+      "link": "https://www.federalregister.gov/documents/2026/10/01/2026-20061/superfund-tax-on-chemical-substances-request-to-modify-list-of-taxable-substances-notice-of-filing"
+     }
+    ]
+   },
+   "text": "Read 5 documents (Sep 30 to Oct 1); none changes the knowledge files.",
+   "label": "No change"
+  },
+  {
+   "tool": "propose_change",
+   "summary": "IR-2026-117 · Education Freedom Tax Credit (rule change): a rule change always goes to the tax lead",
+   "args": {
+    "document": "IR-2026-117",
+    "date": "2026-10-01",
+    "workflow": "individual-1040",
+    "fact": "education_freedom_credit_25f",
+    "label": "Education Freedom Tax Credit (section 25F)",
+    "change": "rule change"
+   },
+   "result": {
+    "proposed_rule": "For tax years ending after December 31, 2026, individuals may claim a nonrefundable credit of up to $1,700 ($3,400 combined for married filing jointly, per proposed regulations) for qualified cash contributions to a scholarship granting organization (SGO) on a participating state's list or the IRS SGO list. Unused credit may be carried forward up to five years. A taxpayer-favorable ordering rule applies when state tax credits are also claimed. The rules are proposed; follow final regulations and IRS instructions when issued.",
+    "why_it_matters": "Preparers need a rule for the new credit that applies to 2027 returns, covering its cap, carryforward and SGO eligibility check.",
+    "source_quote": "Individual taxpayers may claim a nonrefundable federal income tax credit of up to $1,700 for qualified cash contributions to eligible SGOs and married taxpayers filing jointly may claim a combined credit of up to $3,400, which will use those funds to provide scholarships to eligible elementary and secondary school students.",
+    "source_cite": "IR-2026-117, The education freedom tax credit",
+    "link": "https://www.irs.gov/newsroom/the-trump-administration-advances-the-establishment-of-americas-first-nationwide-school-choice-program"
+   },
+   "text": "IR-2026-117: proposed a rule change for Education Freedom Tax Credit (section 25F). It waits for the tax lead (a rule change always goes to the tax lead).",
+   "approval": true,
+   "label": "rule change added"
+  },
+  {
+   "tool": "read_documents",
+   "summary": "19 documents, Oct 1 to Oct 16: no change to the knowledge files",
+   "args": {
+    "from": "2026-10-01",
+    "to": "2026-10-16",
+    "documents": 19
+   },
+   "result": {
+    "documents": [
+     {
+      "document": "IR-2026-118",
+      "title": "The IRS seeks community partners and volunteers to support free tax services",
+      "date": "2026-10-01",
+      "agent_call": "not relevant",
+      "agent_summary": "The IRS is recruiting VITA and TCE volunteers and community partners for the coming filing season; nothing in return preparation, payroll or planning changes.",
+      "link": "https://www.irs.gov/newsroom/the-irs-seeks-community-partners-and-volunteers-to-support-free-tax-services"
+     },
+     {
+      "document": "REG-117199-25",
+      "title": "ACTION: Notice of proposed rulemaking and public hearing.",
+      "date": "2026-10-02",
+      "agent_call": "relevant, no change",
+      "agent_summary": "Proposed regulations for the new section 25F scholarship tax credit would set the credit at up to $1,700 per individual, so up to $3,400 on a joint return when each spouse contributes; contributions made through partnerships or S corporations would not count, unused credit would carry forward five years, and claims would be made on Form 8525 using the donor number the scholarship organization gives the donor by January 31; the credit applies to tax years ending after December 31, 2026, and these rules are only proposed, so nothing stored changes yet.",
+      "link": "https://www.irs.gov/irb/2026-48_irb"
+     },
+     {
+      "document": "T.D. 10057",
+      "title": "Federal Scholarship Tax Credit",
+      "date": "2026-10-02",
+      "agent_call": "relevant, no change",
+      "agent_summary": "Temporary regulations set out how States elect into the new section 25F scholarship tax credit for contributions made in 2027 and later. They also set out how scholarship granting organizations register with the IRS and acknowledge donors: a written acknowledgement with a unique donor number is due by January 31, and the organization reports to the IRS by February 28. Nothing stored in the knowledge base changes.",
+      "link": "https://www.irs.gov/irb/2026-48_irb"
+     },
+     {
+      "document": "IR-2026-119",
+      "title": "IRS reminder: Cybersecurity Awareness Month offers simple steps to protect tax data",
+      "date": "2026-10-02",
+      "agent_call": "not relevant",
+      "agent_summary": "IRS Cybersecurity Awareness Month reminder about scams and data security; no tax figures or rules change.",
+      "link": "https://www.irs.gov/newsroom/irs-reminder-cybersecurity-awareness-month-offers-simple-steps-to-protect-tax-data"
+     },
+     {
+      "document": "Notice 2026-47",
+      "title": "This notice republishes the inflation adjustment factor and applicable amounts for calendar year 2026 for the clean electricity production credit allowable under section 45Y (section 45Y credit) of th",
+      "date": "2026-10-05",
+      "agent_call": "not relevant",
+      "agent_summary": "IRS republished the 2026 inflation factor and per-kilowatt-hour amounts for the section 45Y clean electricity production credit (0.6 cents base, 3.1 cents alternative), which no workflow here tracks.",
+      "link": "https://www.irs.gov/irb/2026-41_IRB"
+     },
+     {
+      "document": "Notice 2026-53",
+      "title": "This notice provides guidance on the establishment of emissions rates under § 45Z(b)(1)(B) of the Internal Revenue Code (Code)1 for the clean fuel production credit determined under § 45Z (§ 45Z credi",
+      "date": "2026-10-05",
+      "agent_call": "relevant, no change",
+      "agent_summary": "Notice 2026-53 publishes the 2026 emissions rate table for the section 45Z clean fuel production credit and explains how to apply the 2025 law changes (no indirect land-use emissions, separate manure rates, no negative rates, and North American feedstocks only), but no stored figure or rule changes.",
+      "link": "https://www.irs.gov/irb/2026-41_IRB"
+     },
+     {
+      "document": "Rev. Proc. 2026-29",
+      "title": "Part 1 - SUBSTITUTE FORMS W-2C AND W-3C",
+      "date": "2026-10-05",
+      "agent_call": "relevant, no change",
+      "agent_summary": "The IRS updated its specifications for substitute Forms W-2c and W-3c, including the split of box 14 into 14a (Other) and 14b (Treasury Tipped Occupation Code); this matters to anyone producing correction forms, but no stored figure or rule changes.",
+      "link": "https://www.irs.gov/irb/2026-41_IRB"
+     },
+     {
+      "document": "FR 2026-20447",
+      "title": "Transparency in Coverage",
+      "date": "2026-10-06",
+      "agent_call": "not relevant",
+      "agent_summary": "Final Transparency in Coverage rule changes health plan price-disclosure files and adds a phone cost-sharing requirement; it does not affect tax figures, payroll benefit limits or return preparation in these workflows.",
+      "link": "https://www.federalregister.gov/documents/2026/10/06/2026-20447/transparency-in-coverage"
+     },
+     {
+      "document": "IR-2026-120",
+      "title": "IRS highlights partnership with UK tax authority’s new whistleblower program",
+      "date": "2026-10-07",
+      "agent_call": "not relevant",
+      "agent_summary": "IRS news release about its partnership with the UK's whistleblower program; it is enforcement news and changes nothing a preparer files or calculates.",
+      "link": "https://www.irs.gov/newsroom/irs-highlights-partnership-with-uk-tax-authoritys-new-whistleblower-program"
+     },
+     {
+      "document": "Notice 2026-54",
+      "title": "This notice provides guidance regarding an extension of the replacement period under § 1033(e) of the Internal Revenue Code for livestock sold on account of drought in specified counties.",
+      "date": "2026-10-13",
+      "agent_call": "relevant, no change",
+      "agent_summary": "IRS annual drought list extends the section 1033(e) livestock replacement period for farmers whose four-year period would end in 2026 if their county or a neighboring county is listed (including many New York counties); no stored figure or rule changes.",
+      "link": "https://www.irs.gov/irb/2026-42_irb"
+     },
+     {
+      "document": "Notice 2026-55",
+      "title": "This notice requests comments on issues arising under § 1400Z-2 of the Internal Revenue Code (Code)1, as amended by § 70421 of Public Law 119-21, 139 Stat. 72 (July 4, 2025), commonly known as the One",
+      "date": "2026-10-13",
+      "agent_call": "relevant, no change",
+      "agent_summary": "The IRS is asking for comments by November 23, 2026 on opportunity zone rules as amended by the 2025 law; it sets no new figures or rules.",
+      "link": "https://www.irs.gov/irb/2026-42_irb"
+     },
+     {
+      "document": "Notice 2026-57",
+      "title": "This notice provides guidance on the corporate bond monthly yield curve, the corresponding spot segment rates used under § 417(e)(3), and the 24-month average segment rates under § 430(h)(2) of the In",
+      "date": "2026-10-13",
+      "agent_call": "relevant, no change",
+      "agent_summary": "Monthly pension funding segment rates, the corporate bond yield curve and 30-year Treasury rates for August/September 2026, used by defined benefit plan actuaries; no stored limits change.",
+      "link": "https://www.irs.gov/irb/2026-42_irb"
+     },
+     {
+      "document": "Notice 2026-58",
+      "title": "This notice continues the process of eliminating extraneous and unnecessary items of guidance published in the Internal Revenue Bulletin (I.R.B.) by identifying and obsoleting 71 revenue rulings, reve",
+      "date": "2026-10-13",
+      "agent_call": "relevant, no change",
+      "agent_summary": "The IRS obsoleted 71 old guidance items, including the Form 1099-K transition-period notices tied to the repealed $600 threshold, old capitalization rulings now covered by final regulations, and old estate and gift rulings; no current figures or rules change.",
+      "link": "https://www.irs.gov/irb/2026-42_irb"
+     },
+     {
+      "document": "Rev. Rul. 2026-18",
+      "title": "For purposes of the taxation of fringe benefits under section 61 of the Internal Revenue Code, section 1.61-21(g) of the Income Tax Regulations provides a rule for valuing noncommercial flights on emp",
+      "date": "2026-10-13",
+      "agent_call": "relevant, no change",
+      "agent_summary": "The IRS published the SIFL terminal charge ($58.95) and cents-per-mile rates for valuing personal flights on employer-provided aircraft taken July 1 to December 31, 2026, which payroll uses to compute the taxable fringe benefit.",
+      "link": "https://www.irs.gov/irb/2026-42_irb"
+     },
+     {
+      "document": "Rev. Rul. 2026-19",
+      "title": "This revenue ruling provides various prescribed rates for federal income tax purposes for October 2026 (the current month). Table 1 contains the short-term, mid-term, and long-term applicable federal ",
+      "date": "2026-10-13",
+      "agent_call": "relevant, no change",
+      "agent_summary": "Monthly applicable federal rates for October 2026, including a 5.60% section 7520 rate for valuing annuities, life interests and remainders; the knowledge base stores no monthly AFR facts.",
+      "link": "https://www.irs.gov/irb/2026-42_irb"
+     },
+     {
+      "document": "IR-2026-121",
+      "title": "Treasury and IRS move to protect health care benefits for eligible Americans",
+      "date": "2026-10-14",
+      "agent_call": "relevant, no change",
+      "agent_summary": "Treasury and IRS proposed regulations to carry out the 2025 law's Premium Tax Credit changes: starting in 2027, eligibility is limited to U.S. citizens, U.S. nationals and certain lawfully present noncitizens, with new verification checks before advance payments are made.",
+      "link": "https://www.irs.gov/newsroom/treasury-and-irs-move-to-protect-health-care-benefits-for-eligible-americans"
+     },
+     {
+      "document": "IR-2026-122",
+      "title": "IRS provides dyed diesel fuel relief related to excise tax following President Trump’s Executive Order",
+      "date": "2026-10-14",
+      "agent_call": "not relevant",
+      "agent_summary": "The IRS will not penalize highway use or sale of dyed diesel fuel from Oct. 1 to Dec. 31, 2026; this is fuel excise relief outside these workflows.",
+      "link": "https://www.irs.gov/newsroom/irs-provides-dyed-diesel-fuel-relief-related-to-excise-tax-following-president-trumps-executive-order"
+     },
+     {
+      "document": "FR 2026-21056",
+      "title": "Premium Tax Credit",
+      "date": "2026-10-15",
+      "agent_call": "relevant, no change",
+      "agent_summary": "Proposed regulations would update the premium tax credit rules to reflect the 2025 law changes: full repayment of excess advance credit from 2026, no credit for lawfully present aliens below 100% of the poverty line, the eligible-alien limits from 2027, Medicaid community-engagement deemed coverage, and Exchange verification from 2028; comments are due November 30, 2026.",
+      "link": "https://www.federalregister.gov/documents/2026/10/15/2026-21056/premium-tax-credit"
+     },
+     {
+      "document": "T.D. 10059",
+      "title": "Non-Applicability of Section 357(c) to Consolidated Groups",
+      "date": "2026-10-16",
+      "agent_call": "relevant, no change",
+      "agent_summary": "Final regulations clarify that in intragroup section 351 transfers within a consolidated group, assumed liabilities described in section 357(c)(3)(A) do not reduce the transferor's basis in the transferee stock; this applies to consolidated return years whose return is due after October 16, 2026, and no stored figure or rule changes.",
+      "link": "https://www.irs.gov/irb/2026-47_IRB"
+     }
+    ]
+   },
+   "text": "Read 19 documents (Oct 1 to Oct 16); none changes the knowledge files.",
+   "label": "No change"
+  },
+  {
+   "tool": "propose_change",
+   "summary": "IR-2026-123 · Adoption credit carryforward and 2025 refundable portion (rule change): a rule change always goes to the tax lead",
+   "args": {
+    "document": "IR-2026-123",
+    "date": "2026-10-16",
+    "workflow": "individual-1040",
+    "fact": "adoption_credit_carryforward_refundable_2025",
+    "label": "Adoption credit carryforward and 2025 refundable portion",
+    "change": "rule change"
+   },
+   "result": {
+    "proposed_rule": "For tax year 2025 only, adoption credit carryforwards from 2020-2024 can increase the refundable part of the 2025 adoption credit, limited to $5,000 per qualifying child. The IRS is adjusting affected accounts automatically and sending notices, so clients do not need to file amended returns. Compare any IRS notice with the client's 2025 return and keep it with the records. Returns filed under extension or with account issues are reviewed later in 2026.",
+    "why_it_matters": "Preparers need this rule to treat 2025 adoption credit carryforwards correctly and to avoid unnecessary amended returns.",
+    "source_quote": "Under the new interpretation, for tax year 2025 only, adoption tax credit carryforwards from prior tax years (2020-2024) can increase the amount of the adoption tax credit that is refundable in 2025, subject to the $5,000 per qualifying child limitation.",
+    "source_cite": "IR-2026-123",
+    "link": "https://www.irs.gov/newsroom/irs-has-begun-issuing-automatic-refunds-to-individuals-who-claimed-adoption-tax-credit-carryforward-from-prior-years"
+   },
+   "text": "IR-2026-123: proposed a rule change for Adoption credit carryforward and 2025 refundable portion. It waits for the tax lead (a rule change always goes to the tax lead).",
+   "approval": true,
+   "label": "rule change added"
+  },
+  {
+   "tool": "read_documents",
+   "summary": "2 documents, Oct 16 to Oct 19: no change to the knowledge files",
+   "args": {
+    "from": "2026-10-16",
+    "to": "2026-10-19",
+    "documents": 2
+   },
+   "result": {
+    "documents": [
+     {
+      "document": "IR-2026-124",
+      "title": "IRS announces 2026 Tax Professional Awareness Week, highlighting resources to help tax professionals prepare for the 2027 filing season",
+      "date": "2026-10-16",
+      "agent_call": "not relevant",
+      "agent_summary": "The IRS announced a Tax Professional Awareness Week of webinars and training resources, with no change to any tax figure or rule.",
+      "link": "https://www.irs.gov/newsroom/irs-announces-2026-tax-professional-awareness-week-highlighting-resources-to-help-tax-professionals-prepare-for-the-2027-filing-season"
+     },
+     {
+      "document": "Notice 2026-52",
+      "title": "This notice extends the relief provided in Notice 2025-55, 2025-43 I.R.B. 625, in connection with the excise tax imposed on certain remittance transfers by section 4475 of the Internal Revenue Code1 (",
+      "date": "2026-10-19",
+      "agent_call": "not relevant",
+      "agent_summary": "IRS extends penalty relief for remittance transfer providers depositing the section 4475 remittance transfer excise tax until final regulations apply; this does not touch individual, business, payroll, estate, retirement or information-return work.",
+      "link": "https://www.irs.gov/irb/2026-43_irb"
+     }
+    ]
+   },
+   "text": "Read 2 documents (Oct 16 to Oct 19); none changes the knowledge files.",
+   "label": "No change"
+  },
+  {
+   "tool": "propose_change",
+   "summary": "Notice 2026-60 · High-low per diem rate, high-cost locality (new fact, 2026: $329): a new fact always goes to the tax lead",
+   "args": {
+    "document": "Notice 2026-60",
+    "date": "2026-10-19",
+    "workflow": "payroll-benefits",
+    "fact": "per_diem_high_low_high_rate",
+    "label": "High-low per diem rate, high-cost locality (period starting Oct 1 of the year)",
+    "change": "add fact",
+    "tax_year": 2026,
+    "value": "$329"
+   },
+   "result": {
+    "why_it_matters": "Accountable-plan travel allowances paid from October 1, 2026 can be substantiated at $329 per day for high-cost localities.",
+    "source_quote": "For purposes of the high-low substantiation method, the per diem rates in lieu of the rates described in Notice 2025-54 (the per diem substantiation method) are $329 for travel to any high-cost locality and $230 for travel to any other locality within CONUS.",
+    "source_cite": "Notice 2026-60 sec. 5.1",
+    "link": "https://www.irs.gov/irb/2026-43_irb"
+   },
+   "text": "Notice 2026-60: proposed a new fact for High-low per diem rate, high-cost locality (period starting Oct 1 of the year). It waits for the tax lead (a new fact always goes to the tax lead).",
+   "approval": true,
+   "label": "fact added"
+  },
+  {
+   "tool": "propose_change",
+   "summary": "Notice 2026-60 · High-low per diem rate, other CONUS locality (new fact, 2026: $230): a new fact always goes to the tax lead",
+   "args": {
+    "document": "Notice 2026-60",
+    "date": "2026-10-19",
+    "workflow": "payroll-benefits",
+    "fact": "per_diem_high_low_low_rate",
+    "label": "High-low per diem rate, other CONUS locality (period starting Oct 1 of the year)",
+    "change": "add fact",
+    "tax_year": 2026,
+    "value": "$230"
+   },
+   "result": {
+    "why_it_matters": "Accountable-plan travel allowances paid from October 1, 2026 can be substantiated at $230 per day for other CONUS localities.",
+    "source_quote": "For purposes of the high-low substantiation method, the per diem rates in lieu of the rates described in Notice 2025-54 (the per diem substantiation method) are $329 for travel to any high-cost locality and $230 for travel to any other locality within CONUS.",
+    "source_cite": "Notice 2026-60 sec. 5.1",
+    "link": "https://www.irs.gov/irb/2026-43_irb"
+   },
+   "text": "Notice 2026-60: proposed a new fact for High-low per diem rate, other CONUS locality (period starting Oct 1 of the year). It waits for the tax lead (a new fact always goes to the tax lead).",
+   "approval": true,
+   "label": "fact added"
+  },
+  {
+   "tool": "propose_change",
+   "summary": "Notice 2026-60 · Transportation industry special M&IE rate, CONUS (new fact, 2026: $80): a new fact always goes to the tax lead",
+   "args": {
+    "document": "Notice 2026-60",
+    "date": "2026-10-19",
+    "workflow": "business-depreciation",
+    "fact": "transport_industry_mie_conus",
+    "label": "Transportation industry special M&IE rate, CONUS (period starting Oct 1 of the year)",
+    "change": "add fact",
+    "tax_year": 2026,
+    "value": "$80"
+   },
+   "result": {
+    "why_it_matters": "Transportation-industry business returns use $80 per day for CONUS meals from October 1, 2026.",
+    "source_quote": "The special M&IE rates for taxpayers in the transportation industry are $80 for any locality of travel in the continental United States (CONUS) and $86 for any locality of travel outside the continental United States (OCONUS).",
+    "source_cite": "Notice 2026-60 sec. 3",
+    "link": "https://www.irs.gov/irb/2026-43_irb"
+   },
+   "text": "Notice 2026-60: proposed a new fact for Transportation industry special M&IE rate, CONUS (period starting Oct 1 of the year). It waits for the tax lead (a new fact always goes to the tax lead).",
+   "approval": true,
+   "label": "fact added"
+  },
+  {
+   "tool": "propose_change",
+   "summary": "Notice 2026-60 · Transportation industry special M&IE rate, OCONUS (new fact, 2026: $86): a new fact always goes to the tax lead",
+   "args": {
+    "document": "Notice 2026-60",
+    "date": "2026-10-19",
+    "workflow": "business-depreciation",
+    "fact": "transport_industry_mie_oconus",
+    "label": "Transportation industry special M&IE rate, OCONUS (period starting Oct 1 of the year)",
+    "change": "add fact",
+    "tax_year": 2026,
+    "value": "$86"
+   },
+   "result": {
+    "why_it_matters": "Transportation-industry business returns use $86 per day for OCONUS meals from October 1, 2026.",
+    "source_quote": "The special M&IE rates for taxpayers in the transportation industry are $80 for any locality of travel in the continental United States (CONUS) and $86 for any locality of travel outside the continental United States (OCONUS).",
+    "source_cite": "Notice 2026-60 sec. 3",
+    "link": "https://www.irs.gov/irb/2026-43_irb"
+   },
+   "text": "Notice 2026-60: proposed a new fact for Transportation industry special M&IE rate, OCONUS (period starting Oct 1 of the year). It waits for the tax lead (a new fact always goes to the tax lead).",
+   "approval": true,
+   "label": "fact added"
+  },
+  {
+   "tool": "propose_change",
+   "summary": "Notice 2026-60 · Incidental expenses only per diem rate (new fact, 2026: $5): a new fact always goes to the tax lead",
+   "args": {
+    "document": "Notice 2026-60",
+    "date": "2026-10-19",
+    "workflow": "payroll-benefits",
+    "fact": "incidental_expenses_only_rate",
+    "label": "Incidental expenses only per diem rate (period starting Oct 1 of the year)",
+    "change": "add fact",
+    "tax_year": 2026,
+    "value": "$5"
+   },
+   "result": {
+    "why_it_matters": "The incidental-only allowance stays at $5 per day from October 1, 2026.",
+    "source_quote": "The rate for any CONUS or OCONUS locality of travel for the incidental expenses only deduction is $5 per day.",
+    "source_cite": "Notice 2026-60 sec. 4",
+    "link": "https://www.irs.gov/irb/2026-43_irb"
+   },
+   "text": "Notice 2026-60: proposed a new fact for Incidental expenses only per diem rate (period starting Oct 1 of the year). It waits for the tax lead (a new fact always goes to the tax lead).",
+   "approval": true,
+   "label": "fact added"
+  },
+  {
+   "tool": "read_documents",
+   "summary": "18 documents, Oct 19 to Nov 5: no change to the knowledge files",
+   "args": {
+    "from": "2026-10-19",
+    "to": "2026-11-05",
+    "documents": 18
+   },
+   "result": {
+    "documents": [
+     {
+      "document": "Notice 2026-61",
+      "title": "The anti-abuse rule provided in §1.871-15(o) will continue to apply during the phase-in years described in this Notice. As a result, a transaction that would not otherwise be treated as a section 871(",
+      "date": "2026-10-19",
+      "agent_call": "not relevant",
+      "agent_summary": "Notice 2026-61 extends section 871(m) dividend-equivalent withholding transition relief for foreign persons, qualified derivatives dealers and securities lenders through 2028, which none of these workflows handle.",
+      "link": "https://www.irs.gov/irb/2026-43_irb"
+     },
+     {
+      "document": "Notice 2026-62",
+      "title": "Concurrently with this notice, the Treasury Department and the IRS are issuing Rev. Rul. 2026-20, this Bulletin, on the federal tax characterization of a transaction described in section 2.02(2) of th",
+      "date": "2026-10-19",
+      "agent_call": "not relevant",
+      "agent_summary": "Notice 2026-62 asks for comments on abusive ETF and tax-aware fund strategies (section 351 conversions, box spreads, straddles, NPC terminations) and changes no figure or rule these workflows use.",
+      "link": "https://www.irs.gov/irb/2026-43_irb"
+     },
+     {
+      "document": "Rev. Proc. 2026-20",
+      "title": "SECTION 2. BACKGROUND - DIGITAL ASSETS AND STAKING",
+      "date": "2026-10-19",
+      "agent_call": "not relevant",
+      "agent_summary": "Rev. Proc. 2026-20 updates the safe harbor letting crypto investment/grantor trusts (exchange-traded products) stake digital assets; it does not affect individual returns, payroll, retirement, estate, depreciation or information-return figures or rules on file.",
+      "link": "https://www.irs.gov/irb/2026-43_irb"
+     },
+     {
+      "document": "Rev. Rul. 2026-20",
+      "title": "Should a transfer of securities to a newly formed exchange traded fund that is intended to qualify as an exchange to which § 351 of the Internal Revenue Code (Code)1 applies fail to qualify as such if",
+      "date": "2026-10-19",
+      "agent_call": "relevant, no change",
+      "agent_summary": "Rev. Rul. 2026-20 holds that contributing appreciated securities to a new ETF under section 351, as part of a plan in which the ETF uses those securities to redeem an authorized participant, is treated as a taxable exchange by the investor, so the gain must be recognized.",
+      "link": "https://www.irs.gov/irb/2026-43_irb"
+     },
+     {
+      "document": "T.D. 10060",
+      "title": "Regulations Regarding Payment of Tax by Commercially Acceptable Means",
+      "date": "2026-10-19",
+      "agent_call": "not relevant",
+      "agent_summary": "Final regulations let the IRS contract for card payment processing and pass the full processing fee to taxpayers who pay tax by credit or debit card; no figures or preparation rules in these workflows change.",
+      "link": "https://www.irs.gov/irb/2026-49_irb"
+     },
+     {
+      "document": "REG-134016-15",
+      "title": "ACTION: Partial withdrawal of notice of proposed rulemaking.",
+      "date": "2026-10-21",
+      "agent_call": "not relevant",
+      "agent_summary": "The IRS withdrew parts of 2016 proposed section 355 spin-off regulations (the per se device test and anti-abuse rules), which does not affect any figure or rule these workflows use.",
+      "link": "https://www.irs.gov/irb/2026-47_IRB"
+     },
+     {
+      "document": "IR-2026-125",
+      "title": "Temporary reporting and recordkeeping relief for certain fuel uses",
+      "date": "2026-10-21",
+      "agent_call": "not relevant",
+      "agent_summary": "The IRS gave temporary Form 720 reporting and recordkeeping relief for section 4041(a) tax on taxable uses of dyed diesel from October 1 through December 31, 2026, which does not touch any workflow in the knowledge base.",
+      "link": "https://www.irs.gov/newsroom/temporary-reporting-and-recordkeeping-relief-for-certain-fuel-uses"
+     },
+     {
+      "document": "IR-2026-126",
+      "title": "Treasury, IRS update retirement plan correction program and establish correction program for individual retirement accounts",
+      "date": "2026-10-22",
+      "agent_call": "relevant, no change",
+      "agent_summary": "IRS issued Rev. Proc. 2026-34, an updated EPCRS that replaces Rev. Proc. 2021-30 effective Oct. 22, 2026, and Rev. Proc. 2026-33, a new IRA correction program (ICRS) effective May 1, 2027 that will also handle 60-day rollover waiver requests; no stored limits change.",
+      "link": "https://www.irs.gov/newsroom/treasury-irs-update-retirement-plan-correction-program-and-establish-correction-program-for-individual-retirement-accounts"
+     },
+     {
+      "document": "IR-2026-127",
+      "title": "IRS reminder: Take steps now to protect tax information",
+      "date": "2026-10-22",
+      "agent_call": "not relevant",
+      "agent_summary": "IRS reminder to protect online account credentials and get an IP PIN before the system's mid-November maintenance; nothing stored changes.",
+      "link": "https://www.irs.gov/newsroom/irs-reminder-take-steps-now-to-protect-tax-information"
+     },
+     {
+      "document": "IR-2026-128",
+      "title": "IRS reminder: Year-round tax planning can make filing easier",
+      "date": "2026-10-23",
+      "agent_call": "relevant, no change",
+      "agent_summary": "IRS reminder encouraging year-round tax planning (check withholding, estimated payments, organize records, use online tools) ahead of the 2027 filing season; no new figures or rules.",
+      "link": "https://www.irs.gov/newsroom/irs-reminder-year-round-tax-planning-can-make-filing-easier"
+     },
+     {
+      "document": "Notice 2026-63",
+      "title": "This notice provides relief under section 7508A of the Internal Revenue Code1 for persons that the Secretary of the Treasury has determined to be affected by the terroristic action in the State of Isr",
+      "date": "2026-10-26",
+      "agent_call": "relevant, no change",
+      "agent_summary": "Taxpayers affected by terroristic action in Israel, the West Bank or Gaza get until September 30, 2027 to file returns, pay taxes, make retirement plan contributions and do other acts due from September 30, 2026 through September 29, 2027, and earlier postponed acts are extended to the same date.",
+      "link": "https://www.irs.gov/irb/2026-44_IRB"
+     },
+     {
+      "document": "Rev. Proc. 2026-31",
+      "title": "Part 1 - INTRODUCTION TO SUBSTITUTE FORMS",
+      "date": "2026-10-26",
+      "agent_call": "not relevant",
+      "agent_summary": "Rev. Proc. 2026-31 updates the rules for developing and getting IRS approval of substitute tax forms (with only editorial changes), and the same bulletin carries proposed Trump account regulations that do not change any stored figure or rule.",
+      "link": "https://www.irs.gov/irb/2026-44_IRB"
+     },
+     {
+      "document": "IR-2026-129",
+      "title": "IRS achieved historic performance in 2026 for American taxpayers, efficiently delivering new tax benefits to working families",
+      "date": "2026-10-29",
+      "agent_call": "not relevant",
+      "agent_summary": "IRS fiscal year 2026 performance announcement covering collections, refunds and digital services; no figures or rules for return preparation change.",
+      "link": "https://www.irs.gov/newsroom/irs-achieved-historic-performance-in-2026-for-american-taxpayers-efficiently-delivering-new-tax-benefits-to-working-families"
+     },
+     {
+      "document": "FR 2026-22229",
+      "title": "Quarterly Publication of Individuals, Who Have Chosen To Expatriate",
+      "date": "2026-10-30",
+      "agent_call": "not relevant",
+      "agent_summary": "Quarterly IRS list of individuals who expatriated during the quarter ending September 30, 2026; it contains no figures or rules used by these workflows.",
+      "link": "https://www.federalregister.gov/documents/2026/10/30/2026-22229/quarterly-publication-of-individuals-who-have-chosen-to-expatriate"
+     },
+     {
+      "document": "FR 2026-22506",
+      "title": "Guidance on Eligible Investments for Trump Accounts; Hearing",
+      "date": "2026-11-04",
+      "agent_call": "not relevant",
+      "agent_summary": "This notice only schedules a public hearing on proposed Trump account investment rules and changes no figures or rules a preparer uses.",
+      "link": "https://www.federalregister.gov/documents/2026/11/04/2026-22506/guidance-on-eligible-investments-for-trump-accounts-hearing"
+     },
+     {
+      "document": "IR-2026-130",
+      "title": "IRS reminder: Tax professionals should renew their PTINs for 2027",
+      "date": "2026-11-04",
+      "agent_call": "not relevant",
+      "agent_summary": "The IRS is reminding paid preparers to renew their PTINs for 2027 ($18.75 fee); this is practitioner administration and changes no return, payroll or plan figures.",
+      "link": "https://www.irs.gov/newsroom/irs-reminder-tax-professionals-should-renew-their-ptins-for-2027"
+     },
+     {
+      "document": "IR-2026-131",
+      "title": "IRS Nationwide Tax Forum Online offers new 2026 seminars",
+      "date": "2026-11-04",
+      "agent_call": "not relevant",
+      "agent_summary": "The IRS launched its online continuing-education seminars from the 2026 Nationwide Tax Forum; it contains no tax figures or rule changes.",
+      "link": "https://www.irs.gov/newsroom/irs-nationwide-tax-forum-online-offers-new-2026-seminars"
+     },
+     {
+      "document": "IR-2026-132",
+      "title": "Treasury, IRS announce Opportunity Zones designations for over 6,500 communities across America",
+      "date": "2026-11-05",
+      "agent_call": "relevant, no change",
+      "agent_summary": "Treasury and the IRS designated 6,576 census tracts (2,594 rural) as Qualified Opportunity Zones effective January 1, 2027 for ten years; no stored figure or rule changes.",
+      "link": "https://www.irs.gov/newsroom/treasury-irs-announce-opportunity-zones-designations-for-over-6500-communities-across-america"
+     }
+    ]
+   },
+   "text": "Read 18 documents (Oct 19 to Nov 5); none changes the knowledge files.",
+   "label": "No change"
+  },
+  {
+   "tool": "update_knowledge",
+   "summary": "CHG-0001 · IR-2026-133 · Standard deduction, married filing jointly, 2027: $33,200",
+   "args": {
+    "document": "IR-2026-133",
+    "date": "2026-11-05",
+    "workflow": "individual-1040",
+    "fact": "std_deduction_mfj",
+    "label": "Standard deduction, married filing jointly",
+    "tax_year": 2027,
+    "value": "$33,200"
+   },
+   "result": {
+    "change_id": "CHG-0001",
+    "source_quote": "For tax year 2027, the standard deduction increases to $33,200 for married couples filing jointly, up $1,000 from 2026.",
+    "source_cite": "IR-2026-133",
+    "link": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts",
+    "checks_passed": [
+     "quote is in the document word for word",
+     "quote is long enough to tie the figure to its sentence or row",
+     "figure is in the quote",
+     "year is in the document",
+     "fact is already in the knowledge file",
+     "figure moved no more than 25% from the latest year",
+     "figure is not last year's"
+    ]
+   },
+   "text": "Entered Standard deduction, married filing jointly for 2027: $33,200 (CHG-0001, from IR-2026-133).",
+   "allowed_by": "rule T1: a new year's figure with every check passed",
+   "label": "Entered as CHG-0001"
+  },
+  {
+   "tool": "update_knowledge",
+   "summary": "CHG-0002 · IR-2026-133 · Standard deduction, single or married filing separately, 2027: $16,600",
+   "args": {
+    "document": "IR-2026-133",
+    "date": "2026-11-05",
+    "workflow": "individual-1040",
+    "fact": "std_deduction_single",
+    "label": "Standard deduction, single or married filing separately",
+    "tax_year": 2027,
+    "value": "$16,600"
+   },
+   "result": {
+    "change_id": "CHG-0002",
+    "source_quote": "For single taxpayers and married individuals filing separately, the standard deduction rises to $16,600 for tax year 2027, and for heads of households, the standard deduction will be $24,925.",
+    "source_cite": "IR-2026-133",
+    "link": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts",
+    "checks_passed": [
+     "quote is in the document word for word",
+     "quote is long enough to tie the figure to its sentence or row",
+     "figure is in the quote",
+     "year is in the document",
+     "fact is already in the knowledge file",
+     "figure moved no more than 25% from the latest year",
+     "figure is not last year's"
+    ]
+   },
+   "text": "Entered Standard deduction, single or married filing separately for 2027: $16,600 (CHG-0002, from IR-2026-133).",
+   "allowed_by": "rule T1: a new year's figure with every check passed",
+   "label": "Entered as CHG-0002"
+  },
+  {
+   "tool": "update_knowledge",
+   "summary": "CHG-0003 · IR-2026-133 · Standard deduction, head of household, 2027: $24,925",
+   "args": {
+    "document": "IR-2026-133",
+    "date": "2026-11-05",
+    "workflow": "individual-1040",
+    "fact": "std_deduction_hoh",
+    "label": "Standard deduction, head of household",
+    "tax_year": 2027,
+    "value": "$24,925"
+   },
+   "result": {
+    "change_id": "CHG-0003",
+    "source_quote": "For single taxpayers and married individuals filing separately, the standard deduction rises to $16,600 for tax year 2027, and for heads of households, the standard deduction will be $24,925.",
+    "source_cite": "IR-2026-133",
+    "link": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts",
+    "checks_passed": [
+     "quote is in the document word for word",
+     "quote is long enough to tie the figure to its sentence or row",
+     "figure is in the quote",
+     "year is in the document",
+     "fact is already in the knowledge file",
+     "figure moved no more than 25% from the latest year",
+     "figure is not last year's"
+    ]
+   },
+   "text": "Entered Standard deduction, head of household for 2027: $24,925 (CHG-0003, from IR-2026-133).",
+   "allowed_by": "rule T1: a new year's figure with every check passed",
+   "label": "Entered as CHG-0003"
+  },
+  {
+   "tool": "update_knowledge",
+   "summary": "CHG-0004 · IR-2026-133 · 37% bracket start, single, 2027: $661,375",
+   "args": {
+    "document": "IR-2026-133",
+    "date": "2026-11-05",
+    "workflow": "individual-1040",
+    "fact": "bracket_37_single",
+    "label": "37% bracket start, single",
+    "tax_year": 2027,
+    "value": "$661,375"
+   },
+   "result": {
+    "change_id": "CHG-0004",
+    "source_quote": "For tax year 2027, the top tax rate remains 37% for individual single taxpayers with incomes greater than $661,375 ($793,650 for married couples filing jointly).",
+    "source_cite": "IR-2026-133",
+    "link": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts",
+    "checks_passed": [
+     "quote is in the document word for word",
+     "quote is long enough to tie the figure to its sentence or row",
+     "figure is in the quote",
+     "year is in the document",
+     "fact is already in the knowledge file",
+     "figure moved no more than 25% from the latest year",
+     "figure is not last year's"
+    ]
+   },
+   "text": "Entered 37% bracket start, single for 2027: $661,375 (CHG-0004, from IR-2026-133).",
+   "allowed_by": "rule T1: a new year's figure with every check passed",
+   "label": "Entered as CHG-0004"
+  },
+  {
+   "tool": "update_knowledge",
+   "summary": "CHG-0005 · IR-2026-133 · 37% bracket start, married filing jointly, 2027: $793,650",
+   "args": {
+    "document": "IR-2026-133",
+    "date": "2026-11-05",
+    "workflow": "individual-1040",
+    "fact": "bracket_37_mfj",
+    "label": "37% bracket start, married filing jointly",
+    "tax_year": 2027,
+    "value": "$793,650"
+   },
+   "result": {
+    "change_id": "CHG-0005",
+    "source_quote": "For tax year 2027, the top tax rate remains 37% for individual single taxpayers with incomes greater than $661,375 ($793,650 for married couples filing jointly).",
+    "source_cite": "IR-2026-133",
+    "link": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts",
+    "checks_passed": [
+     "quote is in the document word for word",
+     "quote is long enough to tie the figure to its sentence or row",
+     "figure is in the quote",
+     "year is in the document",
+     "fact is already in the knowledge file",
+     "figure moved no more than 25% from the latest year",
+     "figure is not last year's"
+    ]
+   },
+   "text": "Entered 37% bracket start, married filing jointly for 2027: $793,650 (CHG-0005, from IR-2026-133).",
+   "allowed_by": "rule T1: a new year's figure with every check passed",
+   "label": "Entered as CHG-0005"
+  },
+  {
+   "tool": "update_knowledge",
+   "summary": "CHG-0006 · IR-2026-133 · AMT exemption, unmarried, 2027: $93,000",
+   "args": {
+    "document": "IR-2026-133",
+    "date": "2026-11-05",
+    "workflow": "individual-1040",
+    "fact": "amt_exemption_single",
+    "label": "AMT exemption, unmarried",
+    "tax_year": 2027,
+    "value": "$93,000"
+   },
+   "result": {
+    "change_id": "CHG-0006",
+    "source_quote": "For tax year 2027, the exemption amount for unmarried individuals is $93,000 and begins to phase out at $515,950 ($144,700 for married couples filing jointly for whom the exemption begins to phase out at $1,031,900).",
+    "source_cite": "IR-2026-133",
+    "link": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts",
+    "checks_passed": [
+     "quote is in the document word for word",
+     "quote is long enough to tie the figure to its sentence or row",
+     "figure is in the quote",
+     "year is in the document",
+     "fact is already in the knowledge file",
+     "figure moved no more than 25% from the latest year",
+     "figure is not last year's"
+    ]
+   },
+   "text": "Entered AMT exemption, unmarried for 2027: $93,000 (CHG-0006, from IR-2026-133).",
+   "allowed_by": "rule T1: a new year's figure with every check passed",
+   "label": "Entered as CHG-0006"
+  },
+  {
+   "tool": "update_knowledge",
+   "summary": "CHG-0007 · IR-2026-133 · AMT exemption, married filing jointly, 2027: $144,700",
+   "args": {
+    "document": "IR-2026-133",
+    "date": "2026-11-05",
+    "workflow": "individual-1040",
+    "fact": "amt_exemption_mfj",
+    "label": "AMT exemption, married filing jointly",
+    "tax_year": 2027,
+    "value": "$144,700"
+   },
+   "result": {
+    "change_id": "CHG-0007",
+    "source_quote": "For tax year 2027, the exemption amount for unmarried individuals is $93,000 and begins to phase out at $515,950 ($144,700 for married couples filing jointly for whom the exemption begins to phase out at $1,031,900).",
+    "source_cite": "IR-2026-133",
+    "link": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts",
+    "checks_passed": [
+     "quote is in the document word for word",
+     "quote is long enough to tie the figure to its sentence or row",
+     "figure is in the quote",
+     "year is in the document",
+     "fact is already in the knowledge file",
+     "figure moved no more than 25% from the latest year",
+     "figure is not last year's"
+    ]
+   },
+   "text": "Entered AMT exemption, married filing jointly for 2027: $144,700 (CHG-0007, from IR-2026-133).",
+   "allowed_by": "rule T1: a new year's figure with every check passed",
+   "label": "Entered as CHG-0007"
+  },
+  {
+   "tool": "update_knowledge",
+   "summary": "CHG-0008 · IR-2026-133 · Maximum EITC, three or more children, 2027: $8,496",
+   "args": {
+    "document": "IR-2026-133",
+    "date": "2026-11-05",
+    "workflow": "individual-1040",
+    "fact": "eitc_max_3plus",
+    "label": "Maximum EITC, three or more children",
+    "tax_year": 2027,
+    "value": "$8,496"
+   },
+   "result": {
+    "change_id": "CHG-0008",
+    "source_quote": "The tax year 2027 maximum Earned Income Tax Credit (EITC) amount is $8,496 for qualifying taxpayers who have three or more qualifying children, up from $8,231 for tax year 2026.",
+    "source_cite": "IR-2026-133",
+    "link": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts",
+    "checks_passed": [
+     "quote is in the document word for word",
+     "quote is long enough to tie the figure to its sentence or row",
+     "figure is in the quote",
+     "year is in the document",
+     "fact is already in the knowledge file",
+     "figure moved no more than 25% from the latest year",
+     "figure is not last year's"
+    ]
+   },
+   "text": "Entered Maximum EITC, three or more children for 2027: $8,496 (CHG-0008, from IR-2026-133).",
+   "allowed_by": "rule T1: a new year's figure with every check passed",
+   "label": "Entered as CHG-0008"
+  },
+  {
+   "tool": "update_knowledge",
+   "summary": "CHG-0009 · IR-2026-133 · Foreign earned income exclusion, 2027: $137,300",
+   "args": {
+    "document": "IR-2026-133",
+    "date": "2026-11-05",
+    "workflow": "individual-1040",
+    "fact": "foreign_earned_income_exclusion",
+    "label": "Foreign earned income exclusion",
+    "tax_year": 2027,
+    "value": "$137,300"
+   },
+   "result": {
+    "change_id": "CHG-0009",
+    "source_quote": "For tax year 2027, the foreign earned income exclusion is $137,300 up from $132,900 for tax year 2026.",
+    "source_cite": "IR-2026-133",
+    "link": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts",
+    "checks_passed": [
+     "quote is in the document word for word",
+     "quote is long enough to tie the figure to its sentence or row",
+     "figure is in the quote",
+     "year is in the document",
+     "fact is already in the knowledge file",
+     "figure moved no more than 25% from the latest year",
+     "figure is not last year's"
+    ]
+   },
+   "text": "Entered Foreign earned income exclusion for 2027: $137,300 (CHG-0009, from IR-2026-133).",
+   "allowed_by": "rule T1: a new year's figure with every check passed",
+   "label": "Entered as CHG-0009"
+  },
+  {
+   "tool": "update_knowledge",
+   "summary": "CHG-0010 · IR-2026-133 · Adoption credit, maximum, 2027: $18,250",
+   "args": {
+    "document": "IR-2026-133",
+    "date": "2026-11-05",
+    "workflow": "individual-1040",
+    "fact": "adoption_credit_max",
+    "label": "Adoption credit, maximum",
+    "tax_year": 2027,
+    "value": "$18,250"
+   },
+   "result": {
+    "change_id": "CHG-0010",
+    "source_quote": "The maximum credit allowed for adoptions for tax year 2027 is the amount of qualified adoption expenses up to $18,250, up from $17,670 for 2026.",
+    "source_cite": "IR-2026-133",
+    "link": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts",
+    "checks_passed": [
+     "quote is in the document word for word",
+     "quote is long enough to tie the figure to its sentence or row",
+     "figure is in the quote",
+     "year is in the document",
+     "fact is already in the knowledge file",
+     "figure moved no more than 25% from the latest year",
+     "figure is not last year's"
+    ]
+   },
+   "text": "Entered Adoption credit, maximum for 2027: $18,250 (CHG-0010, from IR-2026-133).",
+   "allowed_by": "rule T1: a new year's figure with every check passed",
+   "label": "Entered as CHG-0010"
+  },
+  {
+   "tool": "update_knowledge",
+   "summary": "CHG-0011 · IR-2026-133 · Basic exclusion amount, 2027: $15,480,000",
+   "args": {
+    "document": "IR-2026-133",
+    "date": "2026-11-05",
+    "workflow": "estates-gifts",
+    "fact": "basic_exclusion_amount",
+    "label": "Basic exclusion amount",
+    "tax_year": 2027,
+    "value": "$15,480,000"
+   },
+   "result": {
+    "change_id": "CHG-0011",
+    "source_quote": "Estates of decedents who die during 2027 have a basic exclusion amount of $15,480,000, up from a total of $15,000,000 for estates of decedents who died in 2026.",
+    "source_cite": "IR-2026-133",
+    "link": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts",
+    "checks_passed": [
+     "quote is in the document word for word",
+     "quote is long enough to tie the figure to its sentence or row",
+     "figure is in the quote",
+     "year is in the document",
+     "fact is already in the knowledge file",
+     "figure moved no more than 25% from the latest year",
+     "figure is not last year's"
+    ]
+   },
+   "text": "Entered Basic exclusion amount for 2027: $15,480,000 (CHG-0011, from IR-2026-133).",
+   "allowed_by": "rule T1: a new year's figure with every check passed",
+   "label": "Entered as CHG-0011"
+  },
+  {
+   "tool": "update_knowledge",
+   "summary": "CHG-0012 · IR-2026-133 · Annual gift exclusion, 2027: $20,000",
+   "args": {
+    "document": "IR-2026-133",
+    "date": "2026-11-05",
+    "workflow": "estates-gifts",
+    "fact": "annual_gift_exclusion",
+    "label": "Annual gift exclusion",
+    "tax_year": 2027,
+    "value": "$20,000"
+   },
+   "result": {
+    "change_id": "CHG-0012",
+    "source_quote": "For calendar year 2027, the annual exclusion for gifts increases to $20,000, up from $19,000 for calendar year 2026.",
+    "source_cite": "IR-2026-133",
+    "link": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts",
+    "checks_passed": [
+     "quote is in the document word for word",
+     "quote is long enough to tie the figure to its sentence or row",
+     "figure is in the quote",
+     "year is in the document",
+     "fact is already in the knowledge file",
+     "figure moved no more than 25% from the latest year",
+     "figure is not last year's"
+    ]
+   },
+   "text": "Entered Annual gift exclusion for 2027: $20,000 (CHG-0012, from IR-2026-133).",
+   "allowed_by": "rule T1: a new year's figure with every check passed",
+   "label": "Entered as CHG-0012"
+  },
+  {
+   "tool": "update_knowledge",
+   "summary": "CHG-0013 · IR-2026-133 · Noncitizen spouse gift exclusion, 2027: $201,000",
+   "args": {
+    "document": "IR-2026-133",
+    "date": "2026-11-05",
+    "workflow": "estates-gifts",
+    "fact": "noncitizen_spouse_gift_exclusion",
+    "label": "Noncitizen spouse gift exclusion",
+    "tax_year": 2027,
+    "value": "$201,000"
+   },
+   "result": {
+    "change_id": "CHG-0013",
+    "source_quote": "(However, the annual exclusion for gifts to a spouse who is not a citizen of the United States increases to $201,000 for calendar year 2027, up from $194,000 for calendar year 2026.)",
+    "source_cite": "IR-2026-133",
+    "link": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts",
+    "checks_passed": [
+     "quote is in the document word for word",
+     "quote is long enough to tie the figure to its sentence or row",
+     "figure is in the quote",
+     "year is in the document",
+     "fact is already in the knowledge file",
+     "figure moved no more than 25% from the latest year",
+     "figure is not last year's"
+    ]
+   },
+   "text": "Entered Noncitizen spouse gift exclusion for 2027: $201,000 (CHG-0013, from IR-2026-133).",
+   "allowed_by": "rule T1: a new year's figure with every check passed",
+   "label": "Entered as CHG-0013"
+  },
+  {
+   "tool": "update_knowledge",
+   "summary": "CHG-0014 · IR-2026-133 · Section 179 limit, 2027: $2,640,000",
+   "args": {
+    "document": "IR-2026-133",
+    "date": "2026-11-05",
+    "workflow": "business-depreciation",
+    "fact": "sec179_limit",
+    "label": "Section 179 limit",
+    "tax_year": 2027,
+    "value": "$2,640,000"
+   },
+   "result": {
+    "change_id": "CHG-0014",
+    "source_quote": "For tax year 2027 taxpayers can expense up to $2,640,000 of section 179 property, up from $2,560,000 for tax year 2026.",
+    "source_cite": "IR-2026-133",
+    "link": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts",
+    "checks_passed": [
+     "quote is in the document word for word",
+     "quote is long enough to tie the figure to its sentence or row",
+     "figure is in the quote",
+     "year is in the document",
+     "fact is already in the knowledge file",
+     "figure moved no more than 25% from the latest year",
+     "figure is not last year's"
+    ]
+   },
+   "text": "Entered Section 179 limit for 2027: $2,640,000 (CHG-0014, from IR-2026-133).",
+   "allowed_by": "rule T1: a new year's figure with every check passed",
+   "label": "Entered as CHG-0014"
+  },
+  {
+   "tool": "update_knowledge",
+   "summary": "CHG-0015 · IR-2026-133 · Section 179 SUV cap, 2027: $33,100",
+   "args": {
+    "document": "IR-2026-133",
+    "date": "2026-11-05",
+    "workflow": "business-depreciation",
+    "fact": "sec179_suv_cap",
+    "label": "Section 179 SUV cap",
+    "tax_year": 2027,
+    "value": "$33,100"
+   },
+   "result": {
+    "change_id": "CHG-0015",
+    "source_quote": "The limit for sport utility vehicles for tax year 2027 is $33,100, up from $32,000 for tax year 2026.",
+    "source_cite": "IR-2026-133",
+    "link": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts",
+    "checks_passed": [
+     "quote is in the document word for word",
+     "quote is long enough to tie the figure to its sentence or row",
+     "figure is in the quote",
+     "year is in the document",
+     "fact is already in the knowledge file",
+     "figure moved no more than 25% from the latest year",
+     "figure is not last year's"
+    ]
+   },
+   "text": "Entered Section 179 SUV cap for 2027: $33,100 (CHG-0015, from IR-2026-133).",
+   "allowed_by": "rule T1: a new year's figure with every check passed",
+   "label": "Entered as CHG-0015"
+  },
+  {
+   "tool": "update_knowledge",
+   "summary": "CHG-0016 · IR-2026-133 · Transit and parking monthly exclusion, 2027: $350",
+   "args": {
+    "document": "IR-2026-133",
+    "date": "2026-11-05",
+    "workflow": "payroll-benefits",
+    "fact": "transit_parking_monthly",
+    "label": "Transit and parking monthly exclusion",
+    "tax_year": 2027,
+    "value": "$350"
+   },
+   "result": {
+    "change_id": "CHG-0016",
+    "source_quote": "For tax year 2027, the monthly limitation for the qualified transportation fringe benefit and the monthly limitation for qualified parking increases to $350, up $10 from 2026.",
+    "source_cite": "IR-2026-133",
+    "link": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts",
+    "checks_passed": [
+     "quote is in the document word for word",
+     "quote is long enough to tie the figure to its sentence or row",
+     "figure is in the quote",
+     "year is in the document",
+     "fact is already in the knowledge file",
+     "figure moved no more than 25% from the latest year",
+     "figure is not last year's"
+    ]
+   },
+   "text": "Entered Transit and parking monthly exclusion for 2027: $350 (CHG-0016, from IR-2026-133).",
+   "allowed_by": "rule T1: a new year's figure with every check passed",
+   "label": "Entered as CHG-0016"
+  },
+  {
+   "tool": "update_knowledge",
+   "summary": "CHG-0017 · IR-2026-133 · Health FSA limit, 2027: $3,500",
+   "args": {
+    "document": "IR-2026-133",
+    "date": "2026-11-05",
+    "workflow": "payroll-benefits",
+    "fact": "health_fsa_limit",
+    "label": "Health FSA limit",
+    "tax_year": 2027,
+    "value": "$3,500"
+   },
+   "result": {
+    "change_id": "CHG-0017",
+    "source_quote": "For tax years beginning in 2027, the dollar limitation for voluntary employee salary reductions for contributions to health flexible spending arrangements increases to $3,500, up $100 from the prior year.",
+    "source_cite": "IR-2026-133",
+    "link": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts",
+    "checks_passed": [
+     "quote is in the document word for word",
+     "quote is long enough to tie the figure to its sentence or row",
+     "figure is in the quote",
+     "year is in the document",
+     "fact is already in the knowledge file",
+     "figure moved no more than 25% from the latest year",
+     "figure is not last year's"
+    ]
+   },
+   "text": "Entered Health FSA limit for 2027: $3,500 (CHG-0017, from IR-2026-133).",
+   "allowed_by": "rule T1: a new year's figure with every check passed",
+   "label": "Entered as CHG-0017"
+  },
+  {
+   "tool": "update_knowledge",
+   "summary": "CHG-0018 · IR-2026-133 · Health FSA carryover, 2027: $700",
+   "args": {
+    "document": "IR-2026-133",
+    "date": "2026-11-05",
+    "workflow": "payroll-benefits",
+    "fact": "health_fsa_carryover",
+    "label": "Health FSA carryover",
+    "tax_year": 2027,
+    "value": "$700"
+   },
+   "result": {
+    "change_id": "CHG-0018",
+    "source_quote": "For cafeteria plans that permit the carryover of unused amounts, the maximum carryover amount is $700, an increase of $20 from tax years beginning in 2026.",
+    "source_cite": "IR-2026-133",
+    "link": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts",
+    "checks_passed": [
+     "quote is in the document word for word",
+     "quote is long enough to tie the figure to its sentence or row",
+     "figure is in the quote",
+     "year is in the document",
+     "fact is already in the knowledge file",
+     "figure moved no more than 25% from the latest year",
+     "figure is not last year's"
+    ]
+   },
+   "text": "Entered Health FSA carryover for 2027: $700 (CHG-0018, from IR-2026-133).",
+   "allowed_by": "rule T1: a new year's figure with every check passed",
+   "label": "Entered as CHG-0018"
+  },
+  {
+   "tool": "read_documents",
+   "summary": "5 documents, Nov 6 to Nov 9: no change to the knowledge files",
+   "args": {
+    "from": "2026-11-06",
+    "to": "2026-11-09",
+    "documents": 5
+   },
+   "result": {
+    "documents": [
+     {
+      "document": "IR-2026-134",
+      "title": "IRS expands Tax Pro Account for business client payments",
+      "date": "2026-11-06",
+      "agent_call": "not relevant",
+      "agent_summary": "The IRS now lets authorized tax professionals make payments for business clients through Tax Pro Account; this is an online-service update that changes no stored figure or rule.",
+      "link": "https://www.irs.gov/newsroom/irs-expands-tax-pro-account-for-business-client-payments"
+     },
+     {
+      "document": "Announcement 2026-17",
+      "title": "The disciplinary sanctions imposed for violation of the applicable standards are:",
+      "date": "2026-11-09",
+      "agent_call": "not relevant",
+      "agent_summary": "OPR announcement of disciplinary sanctions against tax practitioners; stray footnotes from other IRB items do not change any stored figures or rules.",
+      "link": "https://www.irs.gov/irb/2026-46_irb"
+     },
+     {
+      "document": "Notice 2026-65",
+      "title": "This notice provides guidance on the corporate bond monthly yield curve, the corresponding spot segment rates used under § 417(e)(3), and the 24-month average segment rates under § 430(h)(2) of the In",
+      "date": "2026-11-09",
+      "agent_call": "relevant, no change",
+      "agent_summary": "Monthly pension segment rates and yield curve for September/October 2026, used for defined benefit funding and lump-sum calculations; the knowledge base holds no segment rate facts, so nothing stored changes.",
+      "link": "https://www.irs.gov/irb/2026-46_irb"
+     },
+     {
+      "document": "Rev. Proc. 2026-33",
+      "title": "SECTION 1. PURPOSE, BACKGROUND, AND OVERVIEW",
+      "date": "2026-11-09",
+      "agent_call": "relevant, no change",
+      "agent_summary": "Rev. Proc. 2026-33 creates the IRA Compliance Resolution System (IRA Voluntary Correction Program), effective May 1, 2027, for correcting missed IRA RMDs, wrongly established IRAs, nonspouse beneficiary rollover errors and missed 60-day rollovers (including waiver requests), with a $3,500 user fee; no stored limit or rule changes.",
+      "link": "https://www.irs.gov/irb/2026-46_irb"
+     },
+     {
+      "document": "Rev. Proc. 2026-34",
+      "title": "PART I. INTRODUCTION TO EMPLOYEE PLANS COMPLIANCE RESOLUTION SYSTEM",
+      "date": "2026-11-09",
+      "agent_call": "relevant, no change",
+      "agent_summary": "Rev. Proc. 2026-34 replaces Rev. Proc. 2021-30 as the updated EPCRS program for correcting retirement plan failures, adding the SECURE 2.0 expansions to self-correction (including loan failures), the elective deferral safe harbor and the inadvertent overpayment rules; it changes no stored limits.",
+      "link": "https://www.irs.gov/irb/2026-46_irb"
+     }
+    ]
+   },
+   "text": "Read 5 documents (Nov 6 to Nov 9); none changes the knowledge files.",
+   "label": "No change"
+  },
+  {
+   "tool": "propose_change",
+   "summary": "IR-2026-135 · Charitable deduction for non-itemizers (rule change): a rule change always goes to the tax lead",
+   "args": {
+    "document": "IR-2026-135",
+    "date": "2026-11-10",
+    "workflow": "individual-1040",
+    "fact": "nonitemizer_charitable_deduction",
+    "label": "Charitable deduction for non-itemizers",
+    "change": "rule change"
+   },
+   "result": {
+    "proposed_rule": "Beginning with tax year 2026, taxpayers who do not itemize may deduct up to $1,000 ($2,000 married filing jointly) of qualifying cash contributions to qualified charitable organizations. This deduction is permanent. Noncash contributions do not qualify, and neither do cash gifts to supporting organizations or to establish or maintain a donor advised fund. Keep receipts, bank records or written acknowledgments, and confirm the recipient is a qualified charity (see Publication 6196).",
+    "why_it_matters": "Preparers must apply the new above-the-line charitable deduction for standard-deduction filers on 2026 returns.",
+    "source_quote": "Beginning with tax year 2026, individuals who do not itemize may deduct up to $1,000 of qualifying cash contributions made to certain qualified charitable organizations, or $2,000 for married taxpayers filing jointly.",
+    "source_cite": "IR-2026-135, What to know",
+    "link": "https://www.irs.gov/newsroom/irs-reminder-permanent-charitable-contribution-deduction-begins-for-returns-filed-next-year-for-taxpayers-who-do-not-itemize"
+   },
+   "text": "IR-2026-135: proposed a rule change for Charitable deduction for non-itemizers. It waits for the tax lead (a rule change always goes to the tax lead).",
+   "approval": true,
+   "label": "rule change added"
+  },
+  {
+   "tool": "update_knowledge",
+   "summary": "CHG-0019 · IR-2026-136 · Elective deferral limit, 401(k), 403(b), most 457 plans, TSP, 2027: $25,500",
+   "args": {
+    "document": "IR-2026-136",
+    "date": "2026-11-12",
+    "workflow": "retirement-plans",
+    "fact": "deferral_402g",
+    "label": "Elective deferral limit, 401(k), 403(b), most 457 plans, TSP",
+    "tax_year": 2027,
+    "value": "$25,500"
+   },
+   "result": {
+    "change_id": "CHG-0019",
+    "source_quote": "The annual contribution limit for employees who participate in 401(k), 403(b), governmental 457 plans, and the federal government’s Thrift Savings Plan is increased to $25,500, up from $24,500 for 2026.",
+    "source_cite": "IR-2026-136",
+    "link": "https://www.irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500",
+    "checks_passed": [
+     "quote is in the document word for word",
+     "quote is long enough to tie the figure to its sentence or row",
+     "figure is in the quote",
+     "year is in the document",
+     "fact is already in the knowledge file",
+     "figure moved no more than 25% from the latest year",
+     "figure is not last year's"
+    ]
+   },
+   "text": "Entered Elective deferral limit, 401(k), 403(b), most 457 plans, TSP for 2027: $25,500 (CHG-0019, from IR-2026-136).",
+   "allowed_by": "rule T1: a new year's figure with every check passed",
+   "label": "Entered as CHG-0019"
+  },
+  {
+   "tool": "update_knowledge",
+   "summary": "CHG-0020 · IR-2026-136 · Catch-up contribution, age 50 and over, 2027: $8,500",
+   "args": {
+    "document": "IR-2026-136",
+    "date": "2026-11-12",
+    "workflow": "retirement-plans",
+    "fact": "catchup_50",
+    "label": "Catch-up contribution, age 50 and over",
+    "tax_year": 2027,
+    "value": "$8,500"
+   },
+   "result": {
+    "change_id": "CHG-0020",
+    "source_quote": "The catch-up contribution limit that generally applies for employees aged 50 and over who participate in most 401(k), 403(b), governmental 457 plans, and the federal government’s Thrift Savings Plan is increased to $8,500, up from $8,000 for 2026.",
+    "source_cite": "IR-2026-136",
+    "link": "https://www.irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500",
+    "checks_passed": [
+     "quote is in the document word for word",
+     "quote is long enough to tie the figure to its sentence or row",
+     "figure is in the quote",
+     "year is in the document",
+     "fact is already in the knowledge file",
+     "figure moved no more than 25% from the latest year",
+     "figure is not last year's"
+    ]
+   },
+   "text": "Entered Catch-up contribution, age 50 and over for 2027: $8,500 (CHG-0020, from IR-2026-136).",
+   "allowed_by": "rule T1: a new year's figure with every check passed",
+   "label": "Entered as CHG-0020"
+  },
+  {
+   "tool": "update_knowledge",
+   "summary": "CHG-0021 · IR-2026-136 · Higher catch-up contribution, ages 60 to 63, 2027: $11,750",
+   "args": {
+    "document": "IR-2026-136",
+    "date": "2026-11-12",
+    "workflow": "retirement-plans",
+    "fact": "catchup_60_63",
+    "label": "Higher catch-up contribution, ages 60 to 63",
+    "tax_year": 2027,
+    "value": "$11,750"
+   },
+   "result": {
+    "change_id": "CHG-0021",
+    "source_quote": "For 2027, this higher catch-up contribution limit is $11,750 instead of the $8,500 noted above.",
+    "source_cite": "IR-2026-136",
+    "link": "https://www.irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500",
+    "checks_passed": [
+     "quote is in the document word for word",
+     "quote is long enough to tie the figure to its sentence or row",
+     "figure is in the quote",
+     "year is in the document",
+     "fact is already in the knowledge file",
+     "figure moved no more than 25% from the latest year",
+     "figure is not last year's"
+    ]
+   },
+   "text": "Entered Higher catch-up contribution, ages 60 to 63 for 2027: $11,750 (CHG-0021, from IR-2026-136).",
+   "allowed_by": "rule T1: a new year's figure with every check passed",
+   "label": "Entered as CHG-0021"
+  },
+  {
+   "tool": "update_knowledge",
+   "summary": "CHG-0022 · IR-2026-136 · IRA contribution limit, 2027: $7,500",
+   "args": {
+    "document": "IR-2026-136",
+    "date": "2026-11-12",
+    "workflow": "retirement-plans",
+    "fact": "ira_limit",
+    "label": "IRA contribution limit",
+    "tax_year": 2027,
+    "value": "$7,500"
+   },
+   "result": {
+    "change_id": "CHG-0022",
+    "source_quote": "The limit on annual contributions to an Individual Retirement Account remains $7,500.",
+    "source_cite": "IR-2026-136",
+    "link": "https://www.irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500",
+    "checks_passed": [
+     "quote is in the document word for word",
+     "quote is long enough to tie the figure to its sentence or row",
+     "figure is in the quote",
+     "year is in the document",
+     "fact is already in the knowledge file",
+     "figure moved no more than 25% from the latest year",
+     "figure is not last year's"
+    ]
+   },
+   "text": "Entered IRA contribution limit for 2027: $7,500 (CHG-0022, from IR-2026-136).",
+   "allowed_by": "rule T1: a new year's figure with every check passed",
+   "label": "Entered as CHG-0022"
+  },
+  {
+   "tool": "update_knowledge",
+   "summary": "CHG-0023 · IR-2026-136 · IRA catch-up contribution, age 50 and over, 2027: $1,100",
+   "args": {
+    "document": "IR-2026-136",
+    "date": "2026-11-12",
+    "workflow": "retirement-plans",
+    "fact": "ira_catchup",
+    "label": "IRA catch-up contribution, age 50 and over",
+    "tax_year": 2027,
+    "value": "$1,100"
+   },
+   "result": {
+    "change_id": "CHG-0023",
+    "source_quote": "The IRA catch‑up contribution limit for individuals aged 50 and over, which was amended under the SECURE 2.0 Act of 2022 (SECURE 2.0) to include an annual cost‑of‑living adjustment, remains $1,100.",
+    "source_cite": "IR-2026-136",
+    "link": "https://www.irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500",
+    "checks_passed": [
+     "quote is in the document word for word",
+     "quote is long enough to tie the figure to its sentence or row",
+     "figure is in the quote",
+     "year is in the document",
+     "fact is already in the knowledge file",
+     "figure moved no more than 25% from the latest year",
+     "figure is not last year's"
+    ]
+   },
+   "text": "Entered IRA catch-up contribution, age 50 and over for 2027: $1,100 (CHG-0023, from IR-2026-136).",
+   "allowed_by": "rule T1: a new year's figure with every check passed",
+   "label": "Entered as CHG-0023"
+  },
+  {
+   "tool": "update_knowledge",
+   "summary": "CHG-0024 · IR-2026-136 · SIMPLE plan deferral limit, 2027: $17,500",
+   "args": {
+    "document": "IR-2026-136",
+    "date": "2026-11-12",
+    "workflow": "retirement-plans",
+    "fact": "simple_deferral",
+    "label": "SIMPLE plan deferral limit",
+    "tax_year": 2027,
+    "value": "$17,500"
+   },
+   "result": {
+    "change_id": "CHG-0024",
+    "source_quote": "The amount individuals can generally contribute to their SIMPLE retirement accounts is increased to $17,500, up from $17,000 for 2026.",
+    "source_cite": "IR-2026-136",
+    "link": "https://www.irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500",
+    "checks_passed": [
+     "quote is in the document word for word",
+     "quote is long enough to tie the figure to its sentence or row",
+     "figure is in the quote",
+     "year is in the document",
+     "fact is already in the knowledge file",
+     "figure moved no more than 25% from the latest year",
+     "figure is not last year's"
+    ]
+   },
+   "text": "Entered SIMPLE plan deferral limit for 2027: $17,500 (CHG-0024, from IR-2026-136).",
+   "allowed_by": "rule T1: a new year's figure with every check passed",
+   "label": "Entered as CHG-0024"
+  },
+  {
+   "tool": "update_knowledge",
+   "summary": "CHG-0025 · IR-2026-136 · SIMPLE catch-up contribution, age 50 and over, 2027: $4,000",
+   "args": {
+    "document": "IR-2026-136",
+    "date": "2026-11-12",
+    "workflow": "retirement-plans",
+    "fact": "simple_catchup",
+    "label": "SIMPLE catch-up contribution, age 50 and over",
+    "tax_year": 2027,
+    "value": "$4,000"
+   },
+   "result": {
+    "change_id": "CHG-0025",
+    "source_quote": "The catch-up contribution limit that generally applies for employees aged 50 and over who participate in most SIMPLE plans remains $4,000.",
+    "source_cite": "IR-2026-136",
+    "link": "https://www.irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500",
+    "checks_passed": [
+     "quote is in the document word for word",
+     "quote is long enough to tie the figure to its sentence or row",
+     "figure is in the quote",
+     "year is in the document",
+     "fact is already in the knowledge file",
+     "figure moved no more than 25% from the latest year",
+     "figure is not last year's"
+    ]
+   },
+   "text": "Entered SIMPLE catch-up contribution, age 50 and over for 2027: $4,000 (CHG-0025, from IR-2026-136).",
+   "allowed_by": "rule T1: a new year's figure with every check passed",
+   "label": "Entered as CHG-0025"
+  },
+  {
+   "tool": "read_documents",
+   "summary": "7 documents, Nov 12 to Nov 17: no change to the knowledge files",
+   "args": {
+    "from": "2026-11-12",
+    "to": "2026-11-17",
+    "documents": 7
+   },
+   "result": {
+    "documents": [
+     {
+      "document": "IR-2026-137",
+      "title": "IRS shares Agency Financial Report for fiscal year 2026",
+      "date": "2026-11-12",
+      "agent_call": "not relevant",
+      "agent_summary": "The IRS published its fiscal year 2026 Agency Financial Report; this is agency operations news with no effect on return preparation, payroll or planning.",
+      "link": "https://www.irs.gov/newsroom/irs-shares-agency-financial-report-for-fiscal-year-2026"
+     },
+     {
+      "document": "IR-2026-138",
+      "title": "IRS appoints 10 new members to Electronic Tax Administration Advisory Committee",
+      "date": "2026-11-13",
+      "agent_call": "not relevant",
+      "agent_summary": "The IRS named 10 new members to its Electronic Tax Administration Advisory Committee, which has no effect on return preparation or payroll.",
+      "link": "https://www.irs.gov/newsroom/irs-appoints-10-new-members-to-electronic-tax-administration-advisory-committee"
+     },
+     {
+      "document": "IR-2026-139",
+      "title": "IRS issues frequently asked questions about the Low-income Communities Bonus Credit Amount Program",
+      "date": "2026-11-13",
+      "agent_call": "not relevant",
+      "agent_summary": "The IRS issued FAQs (Fact Sheet 2026-15) on the Low-income Communities Bonus Credit Amount Program for clean energy facilities, which none of these workflows track.",
+      "link": "https://www.irs.gov/newsroom/irs-issues-frequently-asked-questions-about-the-low-income-communities-bonus-credit-amount-program"
+     },
+     {
+      "document": "Rev. Rul. 2026-21",
+      "title": "This revenue ruling provides various prescribed rates for federal income tax purposes for November 2026 (the current month). Table 1 contains the short-term, mid-term, and long-term applicable federal",
+      "date": "2026-11-16",
+      "agent_call": "relevant, no change",
+      "agent_summary": "The IRS published the November 2026 applicable federal rates, with a section 7520 rate of 6.20% and a short-term AFR of 4.67% (annual); monthly rates like these are not stored in the knowledge base.",
+      "link": "https://www.irs.gov/irb/2026-47_IRB"
+     },
+     {
+      "document": "Rev. Rul. 2026-22",
+      "title": "Does the use of a pension plan’s section 401(h) account assets to pay for medical benefits described in section 401(h) of plan participants who, in accordance with section 401(a)(36) of the Internal R",
+      "date": "2026-11-16",
+      "agent_call": "relevant, no change",
+      "agent_summary": "Rev. Rul. 2026-22 holds that a pension plan's 401(h) retiree medical account may pay medical benefits for working participants age 59½ and older who can take in-service distributions, without hurting the plan's qualified status.",
+      "link": "https://www.irs.gov/irb/2026-47_IRB"
+     },
+     {
+      "document": "IR-2026-140",
+      "title": "IRS reminder: Take steps now to make tax filing in 2027 easier",
+      "date": "2026-11-16",
+      "agent_call": "relevant, no change",
+      "agent_summary": "IRS filing-season reminder urging taxpayers to gather W-2s, 1099s and bank details now for 2026 returns filed in 2027; no new figures or rules.",
+      "link": "https://www.irs.gov/newsroom/irs-reminder-take-steps-now-to-make-tax-filing-in-2027-easier"
+     },
+     {
+      "document": "FR 2026-23384",
+      "title": "Publication of the Tier 2 Tax Rates",
+      "date": "2026-11-17",
+      "agent_call": "relevant, no change",
+      "agent_summary": "The IRS published the 2027 railroad retirement tier 2 tax rates: 4.9% for employees and 13.1% for employers and employee representatives; the knowledge base holds no railroad tax figures, so nothing stored changes.",
+      "link": "https://www.federalregister.gov/documents/2026/11/17/2026-23384/publication-of-the-tier-2-tax-rates"
+     }
+    ]
+   },
+   "text": "Read 7 documents (Nov 12 to Nov 17); none changes the knowledge files.",
+   "label": "No change"
+  },
+  {
+   "tool": "propose_change",
+   "summary": "IR-2026-141 · SECURE 2.0 mandatory automatic enrollment (rule change): a rule change always goes to the tax lead",
+   "args": {
+    "document": "IR-2026-141",
+    "date": "2026-11-17",
+    "workflow": "retirement-plans",
+    "fact": "secure2_auto_enrollment",
+    "label": "SECURE 2.0 mandatory automatic enrollment",
+    "change": "rule change"
+   },
+   "result": {
+    "proposed_rule": "Covered 401(k) and 403(b) plans must automatically enroll eligible employees at a 3% default contribution rate. After an initial participation period, the default rate rises by at least 1 percentage point a year until it reaches at least 10%, with a 15% maximum. Employees may opt out or choose a different rate. There are exceptions for qualifying small and new businesses, governmental plans, church plans and SIMPLE 401(k) plans. The final regulations generally apply to plan years beginning after December 31, 2027. They also cover notice simplification and plan mergers.",
+    "why_it_matters": "Plan administration and payroll deferral setup must apply the mandatory auto-enrollment rules for plan years beginning after 2027.",
+    "source_quote": "Covered retirement plans generally must automatically enroll eligible employees at a contribution rate of three percent.",
+    "source_cite": "IR-2026-141",
+    "link": "https://www.irs.gov/newsroom/treasury-irs-issue-final-rules-to-help-hardworking-americans-build-a-financially-secure-retirement"
+   },
+   "text": "IR-2026-141: proposed a rule change for SECURE 2.0 mandatory automatic enrollment. It waits for the tax lead (a rule change always goes to the tax lead).",
+   "approval": true,
+   "label": "rule change added"
+  },
+  {
+   "tool": "read_documents",
+   "summary": "1 document, Nov 18: no change to the knowledge files",
+   "args": {
+    "from": "2026-11-18",
+    "to": "2026-11-18",
+    "documents": 1
+   },
+   "result": {
+    "documents": [
+     {
+      "document": "FR 2026-23514",
+      "title": "Income Taxes",
+      "date": "2026-11-18",
+      "agent_call": "not relevant",
+      "agent_summary": "An editorial correction to the printed CFR text of the premium tax credit regulation (section 1.36B-2) that restores a cross-reference sentence and an example heading, with no change to any figure or rule.",
+      "link": "https://www.federalregister.gov/documents/2026/11/18/2026-23514/income-taxes"
+     }
+    ]
+   },
+   "text": "Read 1 document (Nov 18); none changes the knowledge files.",
+   "label": "No change"
+  },
+  {
+   "tool": "propose_change",
+   "summary": "FR 2026-23530 · Mandatory automatic enrollment (rule change): a rule change always goes to the tax lead",
+   "args": {
+    "document": "FR 2026-23530",
+    "date": "2026-11-18",
+    "workflow": "retirement-plans",
+    "fact": "auto_enrollment_414a",
+    "label": "Mandatory automatic enrollment (section 414A)",
+    "change": "rule change"
+   },
+   "result": {
+    "proposed_rule": "401(k) and 403(b) plans first adopted on or after December 29, 2022 must be eligible automatic contribution arrangements covering every employee eligible to defer (including employees eligible before the plan became subject, unless they have an affirmative election in effect). The default rate for the initial period (from first eligibility through the end of the following plan year) is a uniform 3% to 10%, then rises by at least 1 point no later than the first day of each later plan year until at least 10%, never above 15%. Plans must allow 90-day permissible withdrawals and, if ERISA plans with participant direction, invest defaults in a QDIA. Exceptions: SIMPLE 401(k), governmental and church plans, employers in existence under 3 years, and employers until the first plan year beginning at least 12 months after the first taxable year with more than 10 employees (counted under COBRA rules, controlled groups aggregated). Final regulations (TD 10061) apply to plan years beginning after December 31, 2027; earlier years use a reasonable good-faith interpretation, and pre-414A employees must be covered by the first day of the 2028 plan year.",
+    "why_it_matters": "Plan setup and payroll deferral defaults for newer plans must follow these final automatic enrollment rules.",
+    "source_quote": "Section 1.414A-1(f)(2) provides that Sec.  1.414A-1 applies to plan years beginning after December 31, 2027.",
+    "source_cite": "TD 10061, 26 CFR 1.414A-1(c)(3)(ii)(B) and (f)(2)",
+    "link": "https://www.federalregister.gov/documents/2026/11/18/2026-23530/automatic-enrollment-requirements-under-section-414a"
+   },
+   "text": "FR 2026-23530: proposed a rule change for Mandatory automatic enrollment (section 414A). It waits for the tax lead (a rule change always goes to the tax lead).",
+   "approval": true,
+   "label": "rule change added"
+  },
+  {
+   "tool": "read_documents",
+   "summary": "5 documents, Nov 18 to Nov 23: no change to the knowledge files",
+   "args": {
+    "from": "2026-11-18",
+    "to": "2026-11-23",
+    "documents": 5
+   },
+   "result": {
+    "documents": [
+     {
+      "document": "IR-2026-142",
+      "title": "IRS Advisory Council issues annual public report",
+      "date": "2026-11-18",
+      "agent_call": "not relevant",
+      "agent_summary": "The IRS Advisory Council released its annual report of recommendations; it changes no figures or rules preparers use.",
+      "link": "https://www.irs.gov/newsroom/irs-advisory-council-issues-annual-public-report"
+     },
+     {
+      "document": "IR-2026-143",
+      "title": "IRS announces 2027 Tax Counseling for the Elderly and Volunteer Income Tax Assistance program grants",
+      "date": "2026-11-18",
+      "agent_call": "not relevant",
+      "agent_summary": "The IRS announced $58 million in 2027 grants for the free TCE and VITA tax preparation programs, which changes nothing a preparer applies.",
+      "link": "https://www.irs.gov/newsroom/irs-announces-2027-tax-counseling-for-the-elderly-and-volunteer-income-tax-assistance-program-grants"
+     },
+     {
+      "document": "FR 2026-23747",
+      "title": "Quarterly Publication of Individuals Who Have Chosen To Expatriate; Correction",
+      "date": "2026-11-23",
+      "agent_call": "not relevant",
+      "agent_summary": "This notice corrects a name in the IRS quarterly list of people who gave up U.S. citizenship, and nothing a preparer uses changes.",
+      "link": "https://www.federalregister.gov/documents/2026/11/23/2026-23747/quarterly-publication-of-individuals-who-have-chosen-to-expatriate-correction"
+     },
+     {
+      "document": "Announcement 2026-18",
+      "title": "Generally, the IRS will not disallow deductions for contributions made to a listed organization on or before the date of announcement in the Internal Revenue Bulletin that an organization no longer qu",
+      "date": "2026-11-23",
+      "agent_call": "relevant, no change",
+      "agent_summary": "The IRS revoked the 501(c)(3) status of Earth Lodge Inc (Buzzards Bay, MA) effective January 1, 2022, so check gifts to it before deducting them.",
+      "link": "https://www.irs.gov/irb/2026-48_irb"
+     },
+     {
+      "document": "Announcement 2026-19",
+      "title": "Generally, the IRS will not disallow deductions for contributions made to a listed organization on or before the date of announcement in the Internal Revenue Bulletin that an organization no longer qu",
+      "date": "2026-11-23",
+      "agent_call": "relevant, no change",
+      "agent_summary": "The IRS revoked the 501(c)(3) status of ten listed organizations, so check donee status before deducting gifts made to them after their revocation dates.",
+      "link": "https://www.irs.gov/irb/2026-48_irb"
+     }
+    ]
+   },
+   "text": "Read 5 documents (Nov 18 to Nov 23); none changes the knowledge files.",
+   "label": "No change"
+  },
+  {
+   "tool": "update_knowledge",
+   "summary": "CHG-0026 · Notice 2026-66 · Defined benefit annual benefit limit (415(b)), 2027: $300,000",
+   "args": {
+    "document": "Notice 2026-66",
+    "date": "2026-11-23",
+    "workflow": "retirement-plans",
+    "fact": "db_limit_415b",
+    "label": "Defined benefit annual benefit limit (415(b))",
+    "tax_year": 2027,
+    "value": "$300,000"
+   },
+   "result": {
+    "change_id": "CHG-0026",
+    "source_quote": "Effective January 1, 2027, the limitation on the annual benefit under a defined benefit plan under section 415(b)(1)(A) of the Code is increased from $290,000 to $300,000.",
+    "source_cite": "Notice 2026-66",
+    "link": "https://www.irs.gov/irb/2026-48_irb",
+    "checks_passed": [
+     "quote is in the document word for word",
+     "quote is long enough to tie the figure to its sentence or row",
+     "figure is in the quote",
+     "year is in the document",
+     "fact is already in the knowledge file",
+     "figure moved no more than 25% from the latest year",
+     "figure is not last year's"
+    ]
+   },
+   "text": "Entered Defined benefit annual benefit limit (415(b)) for 2027: $300,000 (CHG-0026, from Notice 2026-66).",
+   "allowed_by": "rule T1: a new year's figure with every check passed",
+   "label": "Entered as CHG-0026"
+  },
+  {
+   "tool": "update_knowledge",
+   "summary": "CHG-0027 · Notice 2026-66 · Defined contribution annual additions limit (415(c)), 2027: $75,000",
+   "args": {
+    "document": "Notice 2026-66",
+    "date": "2026-11-23",
+    "workflow": "retirement-plans",
+    "fact": "dc_limit_415c",
+    "label": "Defined contribution annual additions limit (415(c))",
+    "tax_year": 2027,
+    "value": "$75,000"
+   },
+   "result": {
+    "change_id": "CHG-0027",
+    "source_quote": "The limitation for defined contribution plans under section 415(c)(1)(A) is increased in 2027 from $72,000 to $75,000.",
+    "source_cite": "Notice 2026-66",
+    "link": "https://www.irs.gov/irb/2026-48_irb",
+    "checks_passed": [
+     "quote is in the document word for word",
+     "quote is long enough to tie the figure to its sentence or row",
+     "figure is in the quote",
+     "year is in the document",
+     "fact is already in the knowledge file",
+     "figure moved no more than 25% from the latest year",
+     "figure is not last year's"
+    ]
+   },
+   "text": "Entered Defined contribution annual additions limit (415(c)) for 2027: $75,000 (CHG-0027, from Notice 2026-66).",
+   "allowed_by": "rule T1: a new year's figure with every check passed",
+   "label": "Entered as CHG-0027"
+  },
+  {
+   "tool": "update_knowledge",
+   "summary": "CHG-0028 · Notice 2026-66 · Roth catch-up wage threshold, 2027: $155,000",
+   "args": {
+    "document": "Notice 2026-66",
+    "date": "2026-11-23",
+    "workflow": "retirement-plans",
+    "fact": "roth_catchup_wage_threshold",
+    "label": "Roth catch-up wage threshold",
+    "tax_year": 2027,
+    "value": "$155,000"
+   },
+   "result": {
+    "change_id": "CHG-0028",
+    "source_quote": "The Roth catch-up wage threshold for 2026, which under section 414(v)(7)(A) is used to determine whether an individual’s catch-up contributions to an applicable employer plan (other than a plan described in section 408(k) or (p)) for 2027 must be designated as Roth contributions, is increased from $150,000 to $155,000.",
+    "source_cite": "Notice 2026-66",
+    "link": "https://www.irs.gov/irb/2026-48_irb",
+    "checks_passed": [
+     "quote is in the document word for word",
+     "quote is long enough to tie the figure to its sentence or row",
+     "figure is in the quote",
+     "year is in the document",
+     "fact is already in the knowledge file",
+     "figure moved no more than 25% from the latest year",
+     "figure is not last year's"
+    ]
+   },
+   "text": "Entered Roth catch-up wage threshold for 2027: $155,000 (CHG-0028, from Notice 2026-66).",
+   "allowed_by": "rule T1: a new year's figure with every check passed",
+   "label": "Entered as CHG-0028"
+  },
+  {
+   "tool": "update_knowledge",
+   "summary": "CHG-0029 · Notice 2026-66 · HCE threshold, 2027: $170,000",
+   "args": {
+    "document": "Notice 2026-66",
+    "date": "2026-11-23",
+    "workflow": "retirement-plans",
+    "fact": "hce_414q",
+    "label": "HCE threshold",
+    "tax_year": 2027,
+    "value": "$170,000"
+   },
+   "result": {
+    "change_id": "CHG-0029",
+    "source_quote": "The threshold used in the definition of “highly compensated employee” under section 414(q)(1)(B) is increased from $160,000 to $170,000.",
+    "source_cite": "Notice 2026-66",
+    "link": "https://www.irs.gov/irb/2026-48_irb",
+    "checks_passed": [
+     "quote is in the document word for word",
+     "quote is long enough to tie the figure to its sentence or row",
+     "figure is in the quote",
+     "year is in the document",
+     "fact is already in the knowledge file",
+     "figure moved no more than 25% from the latest year",
+     "figure is not last year's"
+    ]
+   },
+   "text": "Entered HCE threshold for 2027: $170,000 (CHG-0029, from Notice 2026-66).",
+   "allowed_by": "rule T1: a new year's figure with every check passed",
+   "label": "Entered as CHG-0029"
+  },
+  {
+   "tool": "update_knowledge",
+   "summary": "CHG-0030 · Notice 2026-66 · Key employee threshold, 2027: $245,000",
+   "args": {
+    "document": "Notice 2026-66",
+    "date": "2026-11-23",
+    "workflow": "retirement-plans",
+    "fact": "key_employee_416i",
+    "label": "Key employee threshold",
+    "tax_year": 2027,
+    "value": "$245,000"
+   },
+   "result": {
+    "change_id": "CHG-0030",
+    "source_quote": "The threshold under section 416(i)(1)(A)(i) concerning the definition of “key employee” for top-heavy plan purposes is increased from $235,000 to $245,000.",
+    "source_cite": "Notice 2026-66",
+    "link": "https://www.irs.gov/irb/2026-48_irb",
+    "checks_passed": [
+     "quote is in the document word for word",
+     "quote is long enough to tie the figure to its sentence or row",
+     "figure is in the quote",
+     "year is in the document",
+     "fact is already in the knowledge file",
+     "figure moved no more than 25% from the latest year",
+     "figure is not last year's"
+    ]
+   },
+   "text": "Entered Key employee threshold for 2027: $245,000 (CHG-0030, from Notice 2026-66).",
+   "allowed_by": "rule T1: a new year's figure with every check passed",
+   "label": "Entered as CHG-0030"
+  },
+  {
+   "tool": "update_knowledge",
+   "summary": "CHG-0031 · Notice 2026-66 · Annual compensation limit, 2027: $375,000",
+   "args": {
+    "document": "Notice 2026-66",
+    "date": "2026-11-23",
+    "workflow": "retirement-plans",
+    "fact": "comp_limit_401a17",
+    "label": "Annual compensation limit",
+    "tax_year": 2027,
+    "value": "$375,000"
+   },
+   "result": {
+    "change_id": "CHG-0031",
+    "source_quote": "The annual compensation limitation under sections 401(a)(17), 404(l), 408(k)(3)(C), and 408(k)(6)(D)(ii) is increased from $360,000 to $375,000.",
+    "source_cite": "Notice 2026-66",
+    "link": "https://www.irs.gov/irb/2026-48_irb",
+    "checks_passed": [
+     "quote is in the document word for word",
+     "quote is long enough to tie the figure to its sentence or row",
+     "figure is in the quote",
+     "year is in the document",
+     "fact is already in the knowledge file",
+     "figure moved no more than 25% from the latest year",
+     "figure is not last year's"
+    ]
+   },
+   "text": "Entered Annual compensation limit for 2027: $375,000 (CHG-0031, from Notice 2026-66).",
+   "allowed_by": "rule T1: a new year's figure with every check passed",
+   "label": "Entered as CHG-0031"
+  },
+  {
+   "tool": "skip_duplicates",
+   "summary": "Notice 2026-66: 7 figures already on file, skipped",
+   "args": {
+    "document": "Notice 2026-66",
+    "date": "2026-11-23",
+    "figures": 7
+   },
+   "result": {
+    "skipped": [
+     {
+      "fact": "retirement-plans/deferral_402g",
+      "year": 2027,
+      "value": "$25,500",
+      "on_file_as": "CHG-0019"
+     },
+     {
+      "fact": "retirement-plans/catchup_50",
+      "year": 2027,
+      "value": "$8,500",
+      "on_file_as": "CHG-0020"
+     },
+     {
+      "fact": "retirement-plans/catchup_60_63",
+      "year": 2027,
+      "value": "$11,750",
+      "on_file_as": "CHG-0021"
+     },
+     {
+      "fact": "retirement-plans/simple_deferral",
+      "year": 2027,
+      "value": "$17,500",
+      "on_file_as": "CHG-0024"
+     },
+     {
+      "fact": "retirement-plans/simple_catchup",
+      "year": 2027,
+      "value": "$4,000",
+      "on_file_as": "CHG-0025"
+     },
+     {
+      "fact": "retirement-plans/ira_limit",
+      "year": 2027,
+      "value": "$7,500",
+      "on_file_as": "CHG-0022"
+     },
+     {
+      "fact": "retirement-plans/ira_catchup",
+      "year": 2027,
+      "value": "$1,100",
+      "on_file_as": "CHG-0023"
+     }
+    ],
+    "link": "https://www.irs.gov/irb/2026-48_irb"
+   },
+   "text": "Notice 2026-66 repeats 7 figures already on file; skipped them.",
+   "allowed_by": "rule T3: a figure already on file is skipped",
+   "label": "Skipped"
+  },
+  {
+   "tool": "propose_change",
+   "summary": "Notice 2026-69 · PCORI fee per covered life (new fact, 2027: $4.05): a new fact always goes to the tax lead",
+   "args": {
+    "document": "Notice 2026-69",
+    "date": "2026-11-23",
+    "workflow": "payroll-benefits",
+    "fact": "pcori_fee_per_life",
+    "label": "PCORI fee per covered life (year = plan/policy years ending Oct 1 of prior year through Sep 30 of this year; 2027 means ending 10/1/2026-9/30/2027)",
+    "change": "add fact",
+    "tax_year": 2027,
+    "value": "$4.05"
+   },
+   "result": {
+    "why_it_matters": "Form 720 PCORI fee calculations for plan years ending in this window must use $4.05 per covered life.",
+    "source_quote": "The applicable dollar amount that must be used to calculate the fee imposed by sections 4375 and 4376 for policy years and plan years that end on or after October 1, 2026, and before October 1, 2027, is $4.05.",
+    "source_cite": "Notice 2026-69 sec. III",
+    "link": "https://www.irs.gov/irb/2026-48_irb"
+   },
+   "text": "Notice 2026-69: proposed a new fact for PCORI fee per covered life (year = plan/policy years ending Oct 1 of prior year through Sep 30 of this year; 2027 means ending 10/1/2026-9/30/2027). It waits for the tax lead (a new fact always goes to the tax lead).",
+   "approval": true,
+   "label": "fact added"
+  },
+  {
+   "tool": "propose_change",
+   "summary": "Notice 2026-69 · PCORI fee per covered life (new fact, 2026: $3.84): a new fact always goes to the tax lead",
+   "args": {
+    "document": "Notice 2026-69",
+    "date": "2026-11-23",
+    "workflow": "payroll-benefits",
+    "fact": "pcori_fee_per_life",
+    "label": "PCORI fee per covered life (year = plan/policy years ending Oct 1 of prior year through Sep 30 of this year; 2026 means ending 10/1/2025-9/30/2026)",
+    "change": "add fact",
+    "tax_year": 2026,
+    "value": "$3.84"
+   },
+   "result": {
+    "why_it_matters": "Plan years ending in the prior window (e.g., calendar 2025 plans filed July 2026) still use $3.84 per covered life.",
+    "source_quote": "Notice 2025-61, 2025-45 IRB 693, provides that the adjusted applicable dollar amount for policy years and plan years that end on or after October 1, 2025, and before October 1, 2026, is $3.84.",
+    "source_cite": "Notice 2026-69 sec. II (citing Notice 2025-61)",
+    "link": "https://www.irs.gov/irb/2026-48_irb"
+   },
+   "text": "Notice 2026-69: proposed a new fact for PCORI fee per covered life (year = plan/policy years ending Oct 1 of prior year through Sep 30 of this year; 2026 means ending 10/1/2025-9/30/2026). It waits for the tax lead (a new fact always goes to the tax lead).",
+   "approval": true,
+   "label": "fact added"
+  },
+  {
+   "tool": "update_knowledge",
+   "summary": "CHG-0032 · Rev. Proc. 2026-35 · Section 179 phase-out threshold, 2027: $4,230,000",
+   "args": {
+    "document": "Rev. Proc. 2026-35",
+    "date": "2026-11-23",
+    "workflow": "business-depreciation",
+    "fact": "sec179_phaseout",
+    "label": "Section 179 phase-out threshold",
+    "tax_year": 2027,
+    "value": "$4,230,000"
+   },
+   "result": {
+    "change_id": "CHG-0032",
+    "source_quote": "Under § 179(b)(2), the $2,640,000 limitation under § 179(b)(1) is reduced (but not below zero) by the amount by which the cost of § 179 property placed in service during the 2027 taxable year exceeds $4,230,000.",
+    "source_cite": "Rev. Proc. 2026-35 sec. 3.26",
+    "link": "https://www.irs.gov/irb/2026-48_irb",
+    "checks_passed": [
+     "quote is in the document word for word",
+     "quote is long enough to tie the figure to its sentence or row",
+     "figure is in the quote",
+     "year is in the document",
+     "fact is already in the knowledge file",
+     "figure moved no more than 25% from the latest year",
+     "figure is not last year's"
+    ]
+   },
+   "text": "Entered Section 179 phase-out threshold for 2027: $4,230,000 (CHG-0032, from Rev. Proc. 2026-35).",
+   "allowed_by": "rule T1: a new year's figure with every check passed",
+   "label": "Entered as CHG-0032"
+  },
+  {
+   "tool": "update_knowledge",
+   "summary": "CHG-0033 · Rev. Proc. 2026-35 · Kiddie tax threshold, 2027: $1,400",
+   "args": {
+    "document": "Rev. Proc. 2026-35",
+    "date": "2026-11-23",
+    "workflow": "individual-1040",
+    "fact": "kiddie_tax_unearned_threshold",
+    "label": "Kiddie tax threshold",
+    "tax_year": 2027,
+    "value": "$1,400"
+   },
+   "result": {
+    "change_id": "CHG-0033",
+    "source_quote": "This $1,400 amount is the same as the amount provided in § 63(c)(5)(A), as adjusted for inflation.",
+    "source_cite": "Rev. Proc. 2026-35 sec. 3.02",
+    "link": "https://www.irs.gov/irb/2026-48_irb",
+    "checks_passed": [
+     "quote is in the document word for word",
+     "quote is long enough to tie the figure to its sentence or row",
+     "figure is in the quote",
+     "year is in the document",
+     "fact is already in the knowledge file",
+     "figure moved no more than 25% from the latest year",
+     "figure is not last year's"
+    ]
+   },
+   "text": "Entered Kiddie tax threshold for 2027: $1,400 (CHG-0033, from Rev. Proc. 2026-35).",
+   "allowed_by": "rule T1: a new year's figure with every check passed",
+   "label": "Entered as CHG-0033"
+  },
+  {
+   "tool": "update_knowledge",
+   "summary": "CHG-0034 · Rev. Proc. 2026-35 · 1099-NEC/MISC threshold, 2027: $2,100",
+   "args": {
+    "document": "Rev. Proc. 2026-35",
+    "date": "2026-11-23",
+    "workflow": "information-returns",
+    "fact": "nec_misc_threshold",
+    "label": "1099-NEC/MISC threshold",
+    "tax_year": 2027,
+    "value": "$2,100"
+   },
+   "result": {
+    "change_id": "CHG-0034",
+    "source_quote": "For payments made in calendar year 2027, the reporting threshold for payments described in § 6041(a) is $2,100.",
+    "source_cite": "Rev. Proc. 2026-35 sec. 3.52",
+    "link": "https://www.irs.gov/irb/2026-48_irb",
+    "checks_passed": [
+     "quote is in the document word for word",
+     "quote is long enough to tie the figure to its sentence or row",
+     "figure is in the quote",
+     "year is in the document",
+     "fact is already in the knowledge file",
+     "figure moved no more than 25% from the latest year",
+     "figure is not last year's"
+    ]
+   },
+   "text": "Entered 1099-NEC/MISC threshold for 2027: $2,100 (CHG-0034, from Rev. Proc. 2026-35).",
+   "allowed_by": "rule T1: a new year's figure with every check passed",
+   "label": "Entered as CHG-0034"
+  },
+  {
+   "tool": "propose_change",
+   "summary": "Rev. Proc. 2026-35 · 6721 penalty per return (2028: $360): check failed: the figure isn't in its quote",
+   "args": {
+    "document": "Rev. Proc. 2026-35",
+    "date": "2026-11-23",
+    "workflow": "information-returns",
+    "fact": "penalty_6721_per_return",
+    "label": "6721 penalty per return",
+    "change": "add year value",
+    "tax_year": 2028,
+    "value": "$360"
+   },
+   "result": {
+    "why_it_matters": "Adds the penalty for returns due in 2028.",
+    "source_quote": "General Rule (§ 6721(a)(1))",
+    "source_cite": "Rev. Proc. 2026-35 sec. 3.62",
+    "link": "https://www.irs.gov/irb/2026-48_irb",
+    "checks_failed": [
+     "figure is in the quote"
+    ]
+   },
+   "text": "Rev. Proc. 2026-35: proposed a figure for 6721 penalty per return. It waits for the tax lead (check failed: the figure isn't in its quote).",
+   "approval": true,
+   "label": "figure entered"
+  },
+  {
+   "tool": "propose_change",
+   "summary": "Rev. Proc. 2026-35 · 6721 max, large filers (2028: $4,327,500): check failed: the quote is too short to tie the figure to its row",
+   "args": {
+    "document": "Rev. Proc. 2026-35",
+    "date": "2026-11-23",
+    "workflow": "information-returns",
+    "fact": "penalty_6721_max_large",
+    "label": "6721 max, large filers",
+    "change": "add year value",
+    "tax_year": 2028,
+    "value": "$4,327,500"
+   },
+   "result": {
+    "why_it_matters": "Adds the large-filer maximum for 2028.",
+    "source_quote": "$4,327,500",
+    "source_cite": "Rev. Proc. 2026-35 sec. 3.62(1)",
+    "link": "https://www.irs.gov/irb/2026-48_irb",
+    "checks_failed": [
+     "quote is long enough to tie the figure to its sentence or row"
+    ]
+   },
+   "text": "Rev. Proc. 2026-35: proposed a figure for 6721 max, large filers. It waits for the tax lead (check failed: the quote is too short to tie the figure to its row).",
+   "approval": true,
+   "label": "figure entered"
+  },
+  {
+   "tool": "propose_change",
+   "summary": "Rev. Proc. 2026-35 · 6721 max, small filers (2028: $1,442,500): check failed: the quote is too short to tie the figure to its row",
+   "args": {
+    "document": "Rev. Proc. 2026-35",
+    "date": "2026-11-23",
+    "workflow": "information-returns",
+    "fact": "penalty_6721_max_small",
+    "label": "6721 max, small filers",
+    "change": "add year value",
+    "tax_year": 2028,
+    "value": "$1,442,500"
+   },
+   "result": {
+    "why_it_matters": "Adds the small-filer maximum for 2028.",
+    "source_quote": "$1,442,500",
+    "source_cite": "Rev. Proc. 2026-35 sec. 3.62(2)",
+    "link": "https://www.irs.gov/irb/2026-48_irb",
+    "checks_failed": [
+     "quote is long enough to tie the figure to its sentence or row"
+    ]
+   },
+   "text": "Rev. Proc. 2026-35: proposed a figure for 6721 max, small filers. It waits for the tax lead (check failed: the quote is too short to tie the figure to its row).",
+   "approval": true,
+   "label": "figure entered"
+  },
+  {
+   "tool": "skip_duplicates",
+   "summary": "Rev. Proc. 2026-35: 18 figures already on file, skipped",
+   "args": {
+    "document": "Rev. Proc. 2026-35",
+    "date": "2026-11-23",
+    "figures": 18
+   },
+   "result": {
+    "skipped": [
+     {
+      "fact": "business-depreciation/sec179_limit",
+      "year": 2027,
+      "value": "$2,640,000",
+      "on_file_as": "CHG-0014"
+     },
+     {
+      "fact": "business-depreciation/sec179_suv_cap",
+      "year": 2027,
+      "value": "$33,100",
+      "on_file_as": "CHG-0015"
+     },
+     {
+      "fact": "estates-gifts/annual_gift_exclusion",
+      "year": 2027,
+      "value": "$20,000",
+      "on_file_as": "CHG-0012"
+     },
+     {
+      "fact": "estates-gifts/noncitizen_spouse_gift_exclusion",
+      "year": 2027,
+      "value": "$201,000",
+      "on_file_as": "CHG-0013"
+     },
+     {
+      "fact": "estates-gifts/basic_exclusion_amount",
+      "year": 2027,
+      "value": "$15,480,000",
+      "on_file_as": "CHG-0011"
+     },
+     {
+      "fact": "individual-1040/std_deduction_single",
+      "year": 2027,
+      "value": "$16,600",
+      "on_file_as": "CHG-0002"
+     },
+     {
+      "fact": "individual-1040/std_deduction_mfj",
+      "year": 2027,
+      "value": "$33,200",
+      "on_file_as": "CHG-0001"
+     },
+     {
+      "fact": "individual-1040/std_deduction_hoh",
+      "year": 2027,
+      "value": "$24,925",
+      "on_file_as": "CHG-0003"
+     },
+     {
+      "fact": "individual-1040/bracket_37_single",
+      "year": 2027,
+      "value": "$661,375",
+      "on_file_as": "CHG-0004"
+     },
+     {
+      "fact": "individual-1040/bracket_37_mfj",
+      "year": 2027,
+      "value": "$793,650",
+      "on_file_as": "CHG-0005"
+     },
+     {
+      "fact": "individual-1040/amt_exemption_single",
+      "year": 2027,
+      "value": "$93,000",
+      "on_file_as": "CHG-0006"
+     },
+     {
+      "fact": "individual-1040/amt_exemption_mfj",
+      "year": 2027,
+      "value": "$144,700",
+      "on_file_as": "CHG-0007"
+     },
+     {
+      "fact": "individual-1040/eitc_max_3plus",
+      "year": 2027,
+      "value": "$8,496",
+      "on_file_as": "CHG-0008"
+     },
+     {
+      "fact": "individual-1040/foreign_earned_income_exclusion",
+      "year": 2027,
+      "value": "$137,300",
+      "on_file_as": "CHG-0009"
+     },
+     {
+      "fact": "individual-1040/adoption_credit_max",
+      "year": 2027,
+      "value": "$18,250",
+      "on_file_as": "CHG-0010"
+     },
+     {
+      "fact": "payroll-benefits/health_fsa_limit",
+      "year": 2027,
+      "value": "$3,500",
+      "on_file_as": "CHG-0017"
+     },
+     {
+      "fact": "payroll-benefits/health_fsa_carryover",
+      "year": 2027,
+      "value": "$700",
+      "on_file_as": "CHG-0018"
+     },
+     {
+      "fact": "payroll-benefits/transit_parking_monthly",
+      "year": 2027,
+      "value": "$350",
+      "on_file_as": "CHG-0016"
+     }
+    ],
+    "link": "https://www.irs.gov/irb/2026-48_irb"
+   },
+   "text": "Rev. Proc. 2026-35 repeats 18 figures already on file; skipped them.",
+   "allowed_by": "rule T3: a figure already on file is skipped",
+   "label": "Skipped"
+  },
+  {
+   "tool": "read_documents",
+   "summary": "6 documents, Nov 24 to Dec 2: no change to the knowledge files",
+   "args": {
+    "from": "2026-11-24",
+    "to": "2026-12-02",
+    "documents": 6
+   },
+   "result": {
+    "documents": [
+     {
+      "document": "IR-2026-144",
+      "title": "Interest rates increase for the first quarter of 2027",
+      "date": "2026-11-24",
+      "agent_call": "relevant, no change",
+      "agent_summary": "IRS interest rates on overpayments and underpayments rise to 8% for individuals (7% corporate overpayments, 5.5% over $10,000, 10% large corporate underpayments) for the first quarter of 2027; the knowledge base holds no interest-rate facts.",
+      "link": "https://www.irs.gov/newsroom/interest-rates-increase-for-the-first-quarter-of-2027"
+     },
+     {
+      "document": "Notice 2026-67",
+      "title": "This notice lists the population census tracts that have been designated as qualified opportunity zones (QOZs) under § 1400Z-1 of the Internal Revenue Code (Code)1 for the QOZ designation period begin",
+      "date": "2026-11-30",
+      "agent_call": "not relevant",
+      "agent_summary": "Treasury lists the census tracts designated as qualified opportunity zones for 2027 through 2036; none of the stored figures or rules in these workflows depend on the list.",
+      "link": "https://www.irs.gov/irb/2026-49_irb"
+     },
+     {
+      "document": "Notice 2026-70",
+      "title": "This notice provides guidance on the corporate bond monthly yield curve, the corresponding spot segment rates used under § 417(e)(3), and the 24-month average segment rates under § 430(h)(2) of the In",
+      "date": "2026-11-30",
+      "agent_call": "relevant, no change",
+      "agent_summary": "Monthly pension segment rates, yield curve and 30-year Treasury rates for November 2026 defined benefit plan funding and lump-sum calculations; no stored limits change.",
+      "link": "https://www.irs.gov/irb/2026-49_irb"
+     },
+     {
+      "document": "Rev. Rul. 2026-23",
+      "title": "Section 995(f)(1) of the Internal Revenue Code provides that a shareholder of a domestic international sales corporation (“DISC”) shall pay interest for each taxable year in an amount equal to the pro",
+      "date": "2026-11-30",
+      "agent_call": "not relevant",
+      "agent_summary": "The IRS set the 2026 base period T-bill rate at 3.78 percent for the interest charge DISC shareholders pay on deferred tax, which none of these workflows track.",
+      "link": "https://www.irs.gov/irb/2026-49_irb"
+     },
+     {
+      "document": "IR-2026-145",
+      "title": "IRS, Security Summit urge taxpayers, tax pros to “Pause. Verify. Report.”",
+      "date": "2026-11-30",
+      "agent_call": "not relevant",
+      "agent_summary": "IRS security awareness week announcement about scams and identity theft; no tax figures or rules change.",
+      "link": "https://www.irs.gov/newsroom/irs-security-summit-urge-taxpayers-tax-pros-to-pause-verify-report"
+     },
+     {
+      "document": "IR-2026-146",
+      "title": "IRS marks 10 years of Individual Online Account",
+      "date": "2026-12-02",
+      "agent_call": "not relevant",
+      "agent_summary": "The IRS marked 10 years of the Individual Online Account, an agency operations announcement that changes no figures or rules.",
+      "link": "https://www.irs.gov/newsroom/irs-marks-10-years-of-individual-online-account"
+     }
+    ]
+   },
+   "text": "Read 6 documents (Nov 24 to Dec 2); none changes the knowledge files.",
+   "label": "No change"
+  },
+  {
+   "tool": "propose_change",
+   "summary": "IR-2026-147 · Federal Scholarship Tax Credit (rule change): a rule change always goes to the tax lead",
+   "args": {
+    "document": "IR-2026-147",
+    "date": "2026-12-02",
+    "workflow": "individual-1040",
+    "fact": "federal_scholarship_tax_credit",
+    "label": "Federal Scholarship Tax Credit",
+    "change": "rule change"
+   },
+   "result": {
+    "proposed_rule": "For qualified cash contributions made on or after January 1, 2027 to an eligible scholarship granting organization (SGO) in a participating state, an individual may claim a nonrefundable credit of up to $1,700 a year. On a joint return the combined credit can be up to $3,400, but only if each spouse contributes and gets a unique Donor Number. Unused credit carries forward up to five years. The taxpayer does not need to live in a participating state or have children. Contributions made in 2026 do not qualify. Before allowing the credit, confirm the organization is on the IRS SGO list for that state and get the donor's Donor Number.",
+    "why_it_matters": "Preparers need a rule for this new credit, which first shows up on 2027 returns.",
+    "source_quote": "Married couples filing jointly may qualify for a combined credit of up to $3,400 if each spouse makes qualified contributions of up to $1,700 and receives a unique Donor Number.",
+    "source_cite": "IR-2026-147, Key features of the FSTC",
+    "link": "https://www.irs.gov/newsroom/irs-announces-new-resources-for-the-federal-scholarship-tax-credit"
+   },
+   "text": "IR-2026-147: proposed a rule change for Federal Scholarship Tax Credit. It waits for the tax lead (a rule change always goes to the tax lead).",
+   "approval": true,
+   "label": "rule change added"
+  },
+  {
+   "tool": "propose_change",
+   "summary": "IR-2026-147 · Federal Scholarship Tax Credit, maximum per individual (new fact, 2027: $1,700): a new fact always goes to the tax lead",
+   "args": {
+    "document": "IR-2026-147",
+    "date": "2026-12-02",
+    "workflow": "individual-1040",
+    "fact": "fstc_credit_max_individual",
+    "label": "Federal Scholarship Tax Credit, maximum per individual",
+    "change": "add fact",
+    "tax_year": 2027,
+    "value": "$1,700"
+   },
+   "result": {
+    "why_it_matters": "This stores the per-person credit cap that applies to 2027 returns.",
+    "source_quote": "Individual taxpayers may claim a Federal income tax credit of up to $1,700 annually for qualified cash contributions to eligible SGOs.",
+    "source_cite": "IR-2026-147, Key features of the FSTC",
+    "link": "https://www.irs.gov/newsroom/irs-announces-new-resources-for-the-federal-scholarship-tax-credit"
+   },
+   "text": "IR-2026-147: proposed a new fact for Federal Scholarship Tax Credit, maximum per individual. It waits for the tax lead (a new fact always goes to the tax lead).",
+   "approval": true,
+   "label": "fact added"
+  },
+  {
+   "tool": "read_documents",
+   "summary": "6 documents, Dec 3 to Dec 7: no change to the knowledge files",
+   "args": {
+    "from": "2026-12-03",
+    "to": "2026-12-07",
+    "documents": 6
+   },
+   "result": {
+    "documents": [
+     {
+      "document": "IR-2026-148",
+      "title": "IRS reminder: Saver’s Match begins in 2027",
+      "date": "2026-12-03",
+      "agent_call": "relevant, no change",
+      "agent_summary": "IRS reminds taxpayers that the Saver's Match (up to 50% of the first $2,000 of contributions, max $1,000 per person) replaces the Saver's Credit starting with 2027 contributions, claimed on new Form 8880-A on 2027 returns filed in 2028; the Saver's Credit remains for ABLE contributions.",
+      "link": "https://www.irs.gov/newsroom/irs-reminder-savers-match-begins-in-2027"
+     },
+     {
+      "document": "Announcement 2026-22",
+      "title": "Finding List of Current Actions on Previously Published Items1",
+      "date": "2026-12-07",
+      "agent_call": "relevant, no change",
+      "agent_summary": "IRB 2026-50 carries a list of revoked 501(c)(3) charities (Announcement 2026-22), new interest rates for Q1 2027, and December 2026 federal rates; none of these changes a stored figure or rule, but preparers should check the revocation list before allowing charitable deductions.",
+      "link": "https://www.irs.gov/irb/2026-50_irb"
+     },
+     {
+      "document": "Rev. Proc. 2026-37",
+      "title": "This revenue procedure provides a list of the jurisdictions with which the United States has in effect a relevant information exchange agreement such that the reporting requirement of §§ 1.6049-4(b)(5",
+      "date": "2026-12-07",
+      "agent_call": "relevant, no change",
+      "agent_summary": "The IRS updated the list of countries whose residents' U.S. bank deposit interest must be reported on Form 1042-S, adding Saudi Arabia for interest paid on or after January 1, 2027; nothing stored in the knowledge base changes.",
+      "link": "https://www.irs.gov/irb/2026-50_irb"
+     },
+     {
+      "document": "Rev. Rul. 2026-24",
+      "title": "This revenue ruling provides various prescribed rates for federal income tax purposes for December 2026 (the current month). Table 1 contains the short-term, mid-term, and long-term applicable federal",
+      "date": "2026-12-07",
+      "agent_call": "relevant, no change",
+      "agent_summary": "The IRS published the December 2026 applicable federal rates, including a 6.00% section 7520 rate for valuing annuities and remainder interests and the AFRs for intrafamily and below-market loans; the knowledge base stores no monthly rates.",
+      "link": "https://www.irs.gov/irb/2026-50_irb"
+     },
+     {
+      "document": "Rev. Rul. 2026-25",
+      "title": "Section 6621 of the Internal Revenue Code establishes the interest rates on overpayments and underpayments of tax. Under section 6621(a)(1), the overpayment rate is the sum of the federal short-term r",
+      "date": "2026-12-07",
+      "agent_call": "relevant, no change",
+      "agent_summary": "IRS sets interest rates for the quarter beginning January 1, 2027: 8% for overpayments and underpayments (7% for corporate overpayments, 5.5% on the corporate overpayment portion over $10,000, 10% for large corporate underpayments), and 8% for estimated tax underpayment penalties.",
+      "link": "https://www.irs.gov/irb/2026-50_irb"
+     },
+     {
+      "document": "IR-2026-149",
+      "title": "IRS reminder: Get Ready now for 2027 filing season",
+      "date": "2026-12-07",
+      "agent_call": "relevant, no change",
+      "agent_summary": "IRS Get Ready reminder for the 2027 filing season; it repeats the 1099-K $20,000/200-transaction threshold and notes new SSN requirements for education credits starting in 2026 and Trump Account enrollment, with no new figures for stored facts.",
+      "link": "https://www.irs.gov/newsroom/irs-reminder-get-ready-now-for-2027-filing-season"
+     }
+    ]
+   },
+   "text": "Read 6 documents (Dec 3 to Dec 7); none changes the knowledge files.",
+   "label": "No change"
+  },
+  {
+   "tool": "propose_change",
+   "amends": 50,
+   "summary": "FR 2026-23530 · Mandatory automatic enrollment: its source was corrected on Dec 8 (FR C1-2026-23530), so it goes back to the tax lead",
+   "args": {
+    "document": "FR C1-2026-23530",
+    "date": "2026-12-08",
+    "corrects": "FR 2026-23530",
+    "workflow": "retirement-plans",
+    "fact": "auto_enrollment_414a",
+    "label": "Mandatory automatic enrollment (section 414A)",
+    "change": "rule change"
+   },
+   "result": {
+    "correction_text": "On page 74097, in the second column, under the heading titled \"H. Merger of a plan established on or after the enactment of section 414A with a plan established before the enactment of section 414A\", on the 29th line from the bottom, the text \"Sec. 1.410(2)-2(f)\" should read \"Sec. 1.410(b)-2(f)\".",
+    "agent_read_of_correction": "The IRS corrected a typo in the preamble of the final section 414A automatic enrollment regulations, changing a cross-reference to read \"Sec. 1.410(b)-2(f)\"; no limits or rules change.",
+    "agent_call": "relevant, no change",
+    "proposed_rule": "401(k) and 403(b) plans first adopted on or after December 29, 2022 must be eligible automatic contribution arrangements covering every employee eligible to defer (including employees eligible before the plan became subject, unless they have an affirmative election in effect). The default rate for the initial period (from first eligibility through the end of the following plan year) is a uniform 3% to 10%, then rises by at least 1 point no later than the first day of each later plan year until at least 10%, never above 15%. Plans must allow 90-day permissible withdrawals and, if ERISA plans with participant direction, invest defaults in a QDIA. Exceptions: SIMPLE 401(k), governmental and church plans, employers in existence under 3 years, and employers until the first plan year beginning at least 12 months after the first taxable year with more than 10 employees (counted under COBRA rules, controlled groups aggregated). Final regulations (TD 10061) apply to plan years beginning after December 31, 2027; earlier years use a reasonable good-faith interpretation, and pre-414A employees must be covered by the first day of the 2028 plan year.",
+    "source_quote": "Section 1.414A-1(f)(2) provides that Sec.  1.414A-1 applies to plan years beginning after December 31, 2027.",
+    "source_cite": "TD 10061, 26 CFR 1.414A-1(c)(3)(ii)(B) and (f)(2)",
+    "link": "https://www.federalregister.gov/documents/2026/12/08/C1-2026-23530/automatic-enrollment-requirements-under-section-414a",
+    "original": "https://www.federalregister.gov/documents/2026/11/18/2026-23530/automatic-enrollment-requirements-under-section-414a"
+   },
+   "text": "its source, FR 2026-23530, was corrected on Dec 8 (FR C1-2026-23530), after sign-off.",
+   "label": "rule change added"
+  },
+  {
+   "note": true,
+   "text": "Recorded run: 150 documents, 39 screened out by code, 111 read. 34 figures went in on their own (rule T1), 21 changes went to the tax lead (9 rule changes, 9 new facts, 3 figures with a failed check), and 25 later copies were skipped. In each of 3 runs, 34 of the 37 new figures went in on their own (the other 3 waited for a person), with 0 wrong and 0 of 4 change documents missed."
+  }
+ ]
+}

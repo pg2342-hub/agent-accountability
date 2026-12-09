@@ -197,8 +197,14 @@ table.edit input.pct { width: 64px; text-align: right; }
 }
 .ui-tclc { --ui-tclc-card: var(--bg); --ui-tclc-code: var(--sub); --ui-tclc-accent: var(--fg2); font-family: var(--sans); }
 .ui-tclc__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--fg3); flex: none; }
-.st-held .ui-tclc__dot, .st-skipped .ui-tclc__dot { background: var(--warn); }
+.st-held .ui-tclc__dot, .st-skipped .ui-tclc__dot, .st-undone .ui-tclc__dot { background: var(--warn); }
+.st-undone .ui-tclc__summary { text-decoration: line-through; }
 .st-changed .ui-tclc { opacity: 0.62; }
+/* Long states ("Approved by Renee, rule change added") shorten instead of running over the summary. */
+.ui-tclc__main { overflow: hidden; }
+.ui-tclc__status { flex: 0 1 auto; min-width: 0; max-width: 48%; }
+.ui-tclc__time { overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 640px) { .ui-tclc__main .bymark { display: none; } .ui-tclc__status { max-width: 55%; } }
 .st-changed .ui-tclc__summary { text-decoration: line-through; }
 
 /* run view */

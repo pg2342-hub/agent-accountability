@@ -48,8 +48,8 @@ export function guideSteps(spec: StepSpec[]): Step[] {
 
 /** The run a scenario starts: a recorded week, or a saved agent log. */
 export function scenarioSpec(s: Scenario, guided: boolean): RunSpec {
-  const scenario = { teammates: s.teammates, script: s.script, hold: guided && Array.isArray(s.guide) };
-  const stepMs = guided ? 1800 : 1500;
+  const scenario = { teammates: s.teammates, script: s.script, hold: guided && Array.isArray(s.guide), ...(s.youRole ? { youRole: s.youRole } : {}) };
+  const stepMs = s.stepMs ?? (guided ? 1800 : 1500);
   if (s.log) {
     const log = LOGS[s.log];
     if (!log) throw new Error(`The log ${s.log} for this scenario is missing.`);

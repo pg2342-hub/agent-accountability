@@ -1,5 +1,5 @@
 import { readdirSync, readFileSync } from "node:fs";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { buildRun } from "./runs";
 import { anyMatch, checkBook, matches, type ScenarioBook } from "./scenarios";
 import type { Ev } from "./types";
@@ -89,5 +89,123 @@ describe("replaying logs with policy and pulled approvals", () => {
     const pulled = items.find((i) => i.type === "approval" && i.state === "withdrawn");
     expect(pulled).toMatchObject({ by: "Priya", pulled: "Hotel now $95" });
     expect(items.find((i) => i.type === "tool" && i.summary === "Buy credits")).toMatchObject({ name: "purchase", stateText: "Allowed by policy P1" });
+  });
+});
+
+describe("a review queue, scripted teammates and undo", () => {
+  it("queues approvals while the agent keeps going, and ends when the queue is empty", async () => {
+    const { Session } = await import("./session");
+    const { runLog, parseLog } = await import("./agents/steps");
+    const log = parseLog(
+      JSON.stringify({
+        title: "t",
+        goal: "g",
+        queue: true,
+        steps: [
+          { text: "Rule change A", approval: true, tool: "propose_change" },
+          { text: "Figure B", allowed_by: "rule T1", tool: "update_knowledge" },
+          { text: "Fact C", approval: true, tool: "propose_change" },
+          { text: "A's source was corrected", amends: 1, tool: "propose_change" },
+        ],
+      }),
+    );
+    expect(log.queue).toBe(true);
+    const s = new Session("r", "t", "g", "Priya");
+    s.start();
+    const done = runLog(s, log, { stepMs: 15 });
+    const wait = async (f: () => boolean) => {
+      for (let i = 0; i < 200 && !f(); i++) await new Promise((r) => setTimeout(r, 2));
+    };
+    await wait(() => s.meta().pendingGates.length === 1);
+    const a = s.meta().pendingGates[0];
+    // The agent gets past step 1 without a decision: C is asked while A is still open.
+    await wait(() => s.meta().pendingGates.length === 2);
+    expect(s.events.some((e) => e.kind === "agent.action" && e.data?.allowed_by === "rule T1")).toBe(true);
+    const c = s.meta().pendingGates[1];
+    s.decide("Priya", a, true, "read it");
+    // Step 4 pulls A's approval and asks again; C is still open.
+    await wait(() => s.events.some((e) => e.data?.pulled));
+    await wait(() => s.meta().pendingGates.length === 2);
+    s.decide("Priya", c, false, "not ours");
+    s.decide("Priya", s.meta().pendingGates[0], true, "the correction changes nothing");
+    await done;
+    expect(s.events.at(-1)!.text).toBe("Replay finished: 3 of 4 steps run, 1 skipped by people, 2 approved, 1 let through by policy, 1 pulled after a change and asked again.");
+  });
+
+  it("scripted teammates approve and undo; the visitor's seat is fixed", async () => {
+    const lib = { week: () => undefined, plan: () => undefined };
+    const log = {
+      title: "t",
+      goal: "g",
+      queue: true,
+      steps: [
+        { text: "Figure B", allowed_by: "rule T1", tool: "update_knowledge", summary: "CHG-1 · B" },
+        { text: "Rule A", approval: true, tool: "propose_change", summary: "Doc 1 · A" },
+      ],
+    };
+    const built = buildRun(
+      "r",
+      {
+        kind: "log",
+        log,
+        you: "Priya",
+        stepMs: 0,
+        scenario: {
+          youRole: "steerer",
+          teammates: [{ name: "Renee", role: "approver" }],
+          script: [
+            { when: { kind: "gate.requested" }, each: true, by: "Renee", do: "approve", delayMs: 0, say: "read it" },
+            { when: { kind: "gate.approved", by: "Renee" }, by: "Renee", do: "undo", step: 1, delayMs: 0, say: "wrong year label" },
+          ],
+        },
+      },
+      lib,
+    );
+    const s = built.session;
+    s.join("Priya", "approver");
+    expect(s.roleOf("Priya")).toBe("steerer");
+    expect(s.decide("Priya", 99, true, "").ok).toBe(false);
+    built.session.start();
+    await built.run();
+    await new Promise((r) => setTimeout(r, 5));
+    const undo = s.events.find((e) => e.kind === "human.undo");
+    expect(undo).toMatchObject({ author: "Renee", data: { step: 1, reason: "wrong year label" } });
+    expect(s.undo("Renee", 1, "again").ok).toBe(false);
+    const { buildThread } = await import("./thread");
+    const card = buildThread(s.events).find((i) => i.type === "tool" && i.summary === "CHG-1 · B");
+    expect(card).toMatchObject({ state: "undone", stateText: "Undone by Renee", result: { undone_by: "Renee", reason: "wrong year label" } });
+  });
+
+  it("the tax desk runs start to finish: 34 in on their own, 21 to the tax lead, one approval pulled, one undo", async () => {
+    vi.useFakeTimers();
+    try {
+      const sc = book.scenarios.find((s) => s.id === "tax-desk")!;
+      const log = JSON.parse(readFileSync(new URL("../scenarios/logs/tax-desk.json", import.meta.url), "utf8"));
+      const built = buildRun("r", { kind: "log", log, you: "Priya", stepMs: 1500, scenario: { teammates: sc.teammates, script: sc.script, youRole: sc.youRole, hold: true } }, { week: () => undefined, plan: () => undefined });
+      const s = built.session;
+      s.start();
+      const done = built.run();
+      let steered = false;
+      let handed = false;
+      for (let i = 0; i < 400 && s.status !== "done"; i++) {
+        await vi.advanceTimersByTimeAsync(1000);
+        if (!steered && s.events.some((e) => e.data?.step === 20)) steered = s.steer("Priya", "Checked a few; keep going.").ok;
+        if (!handed && s.events.some((e) => e.kind === "gate.requested" && /PCORI/.test(e.text))) handed = s.handoff("Priya", "Omar", "Payroll items for you.").ok;
+      }
+      await done;
+      const ev = s.events;
+      expect(ev.filter((e) => e.kind === "agent.action" && /^rule T1/.test(String(e.data?.allowed_by ?? "")))).toHaveLength(34);
+      expect(ev.filter((e) => e.kind === "gate.requested")).toHaveLength(22); // 21 + the 414A rule asked again
+      expect(ev.filter((e) => e.kind === "gate.approved").every((e) => e.author === "Renee")).toBe(true);
+      expect(ev.filter((e) => e.kind === "gate.withdrawn" && e.data?.pulled)).toHaveLength(1);
+      expect(ev.find((e) => e.kind === "human.undo")).toMatchObject({ author: "Renee", data: { step: 54 } });
+      expect(ev.find((e) => e.kind === "human.comment" && e.author === "Omar")?.text).toMatch(/^Picked up/);
+      // The payroll items were approved after Omar picked them up, citing him.
+      const payroll = ev.filter((e) => e.kind === "gate.approved" && /Omar/.test(e.text));
+      expect(payroll).toHaveLength(7);
+      expect(ev.at(-1)!.text).toBe("Replay finished: 73 of 73 steps run, 0 skipped by people, 22 approved, 36 let through by policy, 1 pulled after a change and asked again.");
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });

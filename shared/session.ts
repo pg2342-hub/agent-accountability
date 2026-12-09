@@ -32,6 +32,7 @@ export class Session {
   private paused = false;
   private done = false;
   private people = new Map<string, { role: Role; conns: number; simulated: boolean }>();
+  private fixed = new Map<string, Role>(); // people whose role the run sets, whatever they ask for
   private inbox: Ev[] = [];
   private gates = new Map<number, (d: Decision) => void>();
   private resumeWaiters: (() => void)[] = [];
@@ -126,11 +127,21 @@ export class Session {
   // ---- presence -------------------------------------------------------------------------------
 
   join(name: string, role: Role): void {
+    role = this.fixed.get(name) ?? role;
     const p = this.people.get(name);
     if (p) {
       p.conns++;
       p.role = role;
     } else this.people.set(name, { role, conns: 1, simulated: false });
+    this.signalMeta();
+  }
+
+  /** Sets a person's role for this run; joining later can't change it (a scenario's seat, e.g. "you are the preparer"). */
+  fixRole(name: string, role: Role): void {
+    this.fixed.set(name, role);
+    const p = this.people.get(name);
+    if (p) p.role = role;
+    else this.people.set(name, { role, conns: 0, simulated: false });
     this.signalMeta();
   }
 
@@ -229,6 +240,17 @@ export class Session {
     return ok;
   }
 
+  /** An approver takes back a step that already happened (e.g. a figure entered on its own), with a reason. */
+  undo(name: string, step: number, reason: string): Result {
+    if (!this.can(name, "approver")) return no("Only approvers can undo a step.");
+    if (!reason.trim()) return no("Say why you're undoing it.");
+    const done = [...this.events].reverse().find((e) => e.author === "agent" && (e.kind === "agent.action" || e.kind === "agent.revised") && e.data?.step === step);
+    if (!done || done.data?.awaiting || done.data?.declined || (done.kind === "agent.revised" && !done.data?.decided_of)) return no(`Step ${step} hasn't happened, so there's nothing to undo.`);
+    if (this.events.some((e) => e.kind === "human.undo" && e.data?.step === step)) return no(`Step ${step} was already undone.`);
+    this.push(name, "human.undo", `${name} undid step ${step}: ${reason.trim()}`, { step, reason: reason.trim(), of: done.seq });
+    return ok;
+  }
+
   // ---- agent side -----------------------------------------------------------------------------
 
   /** Lets the agent begin. Until then the run shows as ready, so people can join first. */
@@ -312,5 +334,6 @@ export function apply(s: Session, name: string, m: ClientMsg): Result {
     case "take": return s.take(name);
     case "handoff": return s.handoff(name, m.to, m.note);
     case "decide": return s.decide(name, m.gate, m.approve, m.reason);
+    case "undo": return s.undo(name, m.step, m.reason);
   }
 }

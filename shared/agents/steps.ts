@@ -21,6 +21,7 @@ export interface AgentLog {
   goal: string;
   steps: LogStep[];
   source?: string; // where the log came from, shown on the run, e.g. "Recorded Claude run (claude-opus-5-5)"
+  queue?: boolean; // steps that need a person go to a review queue and the agent keeps going
 }
 
 export const LOG_TEMPLATE = `{
@@ -100,18 +101,26 @@ export function parseLog(raw: string, fallbackTitle = "Your agent's log"): Agent
     goal: (typeof o.goal === "string" && o.goal.trim()) || "Replay this agent's work with the team watching, and approve the steps it marks.",
     steps,
     ...(typeof o.source === "string" && o.source.trim() ? { source: o.source.trim().slice(0, 120) } : {}),
+    ...(o.queue === true ? { queue: true } : {}),
   };
 }
 
 const sleep = (ms: number) => (ms > 0 ? new Promise((r) => setTimeout(r, ms)) : Promise.resolve());
 
+type Skip = { by: string; cause: number; why: string };
+
 export async function runLog(s: Session, log: AgentLog, opts: { stepMs?: number } = {}) {
   const step = opts.stepMs ?? 0;
   const total = log.steps.length;
-  const skipped = new Map<number, { by: string; cause: number; why: string }>();
+  const skipped = new Map<number, Skip>();
   let done = 0;
   let approvals = 0;
   let skips = 0;
+
+  // With `queue`, a step that needs a person goes to a review queue and the agent keeps going;
+  // its card settles whenever the approver decides, and the run ends once the queue is empty.
+  type Waiting = { gate: number; cancel: (x: { skip: Skip } | { replaced: true }) => void; done: Promise<void> };
+  const queue = new Map<number, Waiting>();
 
   const applySteers = async () => {
     const touched = new Set<number>();
@@ -123,6 +132,14 @@ export async function runLog(s: Session, log: AgentLog, opts: { stepMs?: number 
         continue;
       }
       const n = Number(m[1]);
+      const q = queue.get(n);
+      if (q) {
+        const k = { by: st.author, cause: st.seq, why: m[2].trim() };
+        s.withdraw(q.gate, `Withdrew #${q.gate}: step ${n} is being skipped.`, st.seq);
+        s.emit("steer.applied", `Will skip step ${n} (${st.author}).`, { step: n }, st.seq);
+        q.cancel({ skip: k });
+        continue;
+      }
       if (n < 1 || n > total || n <= done) {
         s.emit("steer.noted", n > total || n < 1 ? `There's no step ${n}.` : `Step ${n} already happened.`, undefined, st.seq);
         continue;
@@ -136,10 +153,16 @@ export async function runLog(s: Session, log: AgentLog, opts: { stepMs?: number 
   };
 
   await s.boundary();
-  s.emit("agent.note", `Replaying ${total} steps from the log. Steps the log marks for approval wait for an approver.`, { progress: { done: 0, total, unit: "steps" } });
+  s.emit(
+    "agent.note",
+    log.queue
+      ? `Replaying ${total} steps from the log. Steps the log marks for approval go to a review queue; the agent keeps going and the run ends when the queue is empty.`
+      : `Replaying ${total} steps from the log. Steps the log marks for approval wait for an approver.`,
+    { progress: { done: 0, total, unit: "steps" } },
+  );
 
   // What happened to each step, so a later step can pull its approval or its release.
-  const outcome = new Map<number, { approvedBy?: string; gate?: number; allowed?: boolean; skipped?: boolean }>();
+  const outcome = new Map<number, { approvedBy?: string; gate?: number; allowed?: boolean; skipped?: boolean; queued?: boolean }>();
   let allowed = 0;
   let pulled = 0;
 
@@ -163,6 +186,13 @@ export async function runLog(s: Session, log: AgentLog, opts: { stepMs?: number 
         s.emit("agent.revised", `Step ${st.amends} changed after it was approved; asking again.`, { pulled_of: st.amends, label: "Approval pulled" });
         pulled++;
         mustAsk = true;
+      } else if (prior?.queued && queue.has(st.amends)) {
+        const q = queue.get(st.amends)!;
+        s.withdraw(q.gate, `Withdrew #${q.gate}: ${st.text}`);
+        q.cancel({ replaced: true });
+        s.emit("agent.revised", `Step ${st.amends} changed while it waited; asking again.`, { pulled_of: st.amends, label: "Changed before a decision" });
+        pulled++;
+        mustAsk = true;
       } else if (prior?.allowed) {
         s.emit("agent.revised", `Step ${st.amends} changed after policy let it through; it now needs a person.`, { pulled_of: st.amends, label: "Release pulled" });
         pulled++;
@@ -180,7 +210,35 @@ export async function runLog(s: Session, log: AgentLog, opts: { stepMs?: number 
     // A step with its own card shows it while it waits, so the approver can read it before deciding.
     const rich = !!(st.tool || st.args || st.result);
     let shown: number | undefined;
-    if (!skip && mustAsk && rich) shown = s.emit("agent.action", `Step ${n}: ${st.text}`, { ...card, awaiting: true }).seq;
+    if (!skip && mustAsk && (rich || log.queue)) shown = s.emit("agent.action", `Step ${n}: ${st.text}`, { ...card, awaiting: true }).seq;
+
+    if (!skip && mustAsk && log.queue) {
+      // Queue it and move on.
+      const req = s.requestGate(`Step ${n}: ${st.summary ?? st.text}`, { kind: "step", step: n, ...(st.amends ? { amends: st.amends } : {}) });
+      const shownSeq = shown!;
+      let cancel!: Waiting["cancel"];
+      const cancelled = new Promise<{ skip: Skip } | { replaced: true }>((r) => (cancel = r));
+      const settled = Promise.race([req.decision.then((d) => ({ d })), cancelled]).then((r) => {
+        queue.delete(n);
+        if ("replaced" in r) return void outcome.set(n, { skipped: true });
+        const k: Skip | null = "skip" in r ? r.skip : r.d.approved ? null : { by: r.d.by, cause: r.d.seq, why: r.d.reason };
+        if (k) {
+          skips++;
+          outcome.set(n, { skipped: true });
+          s.emit("agent.revised", `Did not go ahead with step ${n} (${k.by}${k.why ? `: ${k.why}` : ""}).`, { decided_of: shownSeq, declined: true, by: k.by, reason: k.why, step: n }, k.cause);
+          return;
+        }
+        const d = (r as { d: { by: string; seq: number } }).d;
+        approvals++;
+        outcome.set(n, { approvedBy: d.by, gate: req.seq });
+        s.emit("agent.revised", `Step ${n}: ${st.text}`, { decided_of: shownSeq, approved: true, by: d.by, step: n, ...(st.label ? { label: st.label } : {}) }, d.seq);
+      });
+      queue.set(n, { gate: req.seq, cancel, done: settled });
+      outcome.set(n, { queued: true, gate: req.seq });
+      done = n;
+      continue;
+    }
+
     if (!skip && mustAsk) {
       const req = s.requestGate(`Step ${n}: ${st.summary ?? st.text}`, { kind: "step", step: n, ...(st.amends ? { amends: st.amends } : {}) });
       gateSeq = req.seq;
@@ -232,6 +290,11 @@ export async function runLog(s: Session, log: AgentLog, opts: { stepMs?: number 
       outcome.set(n, {});
       s.emit("agent.action", `Step ${n}: ${st.text}`, card);
     }
+  }
+  // Whatever is still in the review queue waits for its decision (or a skip).
+  while (queue.size) {
+    await Promise.race([...[...queue.values()].map((q) => q.done), s.nextSteer()]);
+    await applySteers();
   }
   const extra = [...(allowed ? [`${allowed} let through by policy`] : []), ...(pulled ? [`${pulled} pulled after a change and asked again`] : [])];
   s.finish(`Replay finished: ${total - skips} of ${total} steps run, ${skips} skipped by people, ${approvals} approved${extra.length ? `, ${extra.join(", ")}` : ""}.`);

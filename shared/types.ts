@@ -27,7 +27,8 @@ export type Kind =
   | "gate.denied"
   | "gate.withdrawn"
   | "baton.taken"
-  | "baton.handed";
+  | "baton.handed"
+  | "human.undo";
 
 /** One entry in the append-only session log. `cause` links an effect to the event that caused it
  *  (a steer, an approval); `ref` is the event a person was looking at when they wrote. */
@@ -110,7 +111,8 @@ export type ClientMsg =
   | { type: "resume" }
   | { type: "take" }
   | { type: "handoff"; to: string; note: string }
-  | { type: "decide"; gate: number; approve: boolean; reason: string };
+  | { type: "decide"; gate: number; approve: boolean; reason: string }
+  | { type: "undo"; step: number; reason: string };
 
 export type ServerMsg =
   | { type: "snapshot"; meta: Meta; events: Ev[]; you: { name: string; role: Role } }

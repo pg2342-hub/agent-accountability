@@ -12,12 +12,16 @@ export interface Match {
   status?: Status; // instead of an event: the run's status, e.g. "done"
 }
 
-/** A line a simulated teammate says when something happens (once). */
+/** What a simulated teammate says or does when something happens (once, or every time with `each`). */
 export interface ScriptLine {
   when: Match;
   by: string; // the teammate's name
-  say: string;
+  say?: string; // a note to the team; with `do`, the reason that goes with the action
   delayMs?: number;
+  each?: boolean; // every time `when` happens, not just the first
+  do?: "approve" | "undo"; // approve: decide open requests (an approver); undo: take back a step that happened
+  gate?: string; // approve: the open requests whose text matches this pattern (default: the request that triggered the line)
+  step?: number; // undo: the step to take back
 }
 
 /** One step of a guided intro. */
@@ -42,6 +46,8 @@ export interface Scenario {
   caseId?: string; // the recorded week to run, W-01 to W-30
   log?: string; // or a saved agent log to replay, by file name in scenarios/logs (without .json)
   teammates?: { name: string; role: "viewer" | "commenter" | "steerer" | "approver" }[]; // simulated; default Marco (steerer) and Dana (approver)
+  youRole?: "viewer" | "commenter" | "steerer" | "approver"; // the visitor's seat in this run (default approver)
+  stepMs?: number; // time between the agent's steps (default 1800 guided, 1500 on your own)
   script?: ScriptLine[];
   tryThis?: string[];
   guide?: "handoff" | StepSpec[]; // "handoff" is the built-in tour; leave out for no guide
@@ -104,8 +110,20 @@ export function checkBook(book: ScenarioBook, weekIds: string[], logIds: string[
       if (!s.guide.length) out.push(`${s.id}: the guide has no steps.`);
       for (const g of s.guide) for (const t of [g.target ?? []].flat()) if (!TARGETS.has(t) && !/^step:\d+$/.test(t)) out.push(`${s.id}: "${t}" isn't a place a step can point at.`);
     }
-    const names = new Set((s.teammates ?? [{ name: "Marco" }, { name: "Dana" }]).map((t) => t.name));
-    for (const l of s.script ?? []) if (!names.has(l.by)) out.push(`${s.id}: ${l.by} says a line but isn't one of the teammates.`);
+    const team = s.teammates ?? [{ name: "Marco", role: "steerer" }, { name: "Dana", role: "approver" }];
+    const names = new Set(team.map((t) => t.name));
+    for (const l of s.script ?? []) {
+      if (!names.has(l.by)) out.push(`${s.id}: ${l.by} says a line but isn't one of the teammates.`);
+      if (!l.say && !l.do) out.push(`${s.id}: a line for ${l.by} needs "say" or "do".`);
+      if (l.do && team.find((t) => t.name === l.by)?.role !== "approver") out.push(`${s.id}: ${l.by} needs the approver role to ${l.do}.`);
+      if (l.do === "undo" && !(Number.isInteger(l.step) && l.step! > 0)) out.push(`${s.id}: ${l.by}'s undo needs the step number.`);
+      if (l.gate)
+        try {
+          new RegExp(l.gate, "i");
+        } catch {
+          out.push(`${s.id}: "${l.gate}" isn't a valid pattern.`);
+        }
+    }
   }
   for (const c of book.collections) for (const id of c.scenarios) if (!ids.has(id)) out.push(`Collection ${c.id} lists "${id}", which isn't a scenario.`);
   return out;

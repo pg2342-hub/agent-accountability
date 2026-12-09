@@ -78,10 +78,12 @@ function useSession(id: string, me: Identity) {
   const [events, setEvents] = useState<Ev[]>([]);
   const [error, setError] = useState("");
   const [gone, setGone] = useState(false);
+  const [you, setYou] = useState<{ name: string; role: Role } | null>(null);
   const conn = useRef<ReturnType<typeof runtime.connect> | null>(null);
   useEffect(() => {
     const c = runtime.connect(id, me, (m: ServerMsg) => {
       if (m.type === "snapshot") {
+        setYou(m.you);
         setMeta(m.meta);
         setEvents(m.events);
       } else if (m.type === "event") setEvents((es) => (es.length && es[es.length - 1].seq >= m.ev.seq ? es : [...es, m.ev]));
@@ -96,7 +98,7 @@ function useSession(id: string, me: Identity) {
     setError("");
     conn.current?.send(m);
   };
-  return { meta, events, error, gone, send, clearError: () => setError("") };
+  return { meta, events, error, gone, send, you, clearError: () => setError("") };
 }
 
 const STATUS: Record<Meta["status"], { label: string; tone: "neutral" | "info" | "warning" }> = {
@@ -108,7 +110,7 @@ const STATUS: Record<Meta["status"], { label: string; tone: "neutral" | "info" |
 };
 
 export function SessionView({ id, me, onSwitch, tour }: { id: string; me: Identity; onSwitch: (me: Identity) => void; tour?: TourCtl }) {
-  const { meta, events, error, gone, send, clearError } = useSession(id, me);
+  const { meta, events, error, gone, send, you, clearError } = useSession(id, me);
   const [tab, setTab] = useState<SideTab>("plan");
   const [sideOpen, setSideOpen] = useState(() => innerWidth >= 1000);
   const [handOpen, setHandOpen] = useState(false);
@@ -137,7 +139,8 @@ export function SessionView({ id, me, onSwitch, tour }: { id: string; me: Identi
     );
   if (!meta) return <p className="muted">Connecting…</p>;
 
-  const rank = ROLE_RANK[me.role];
+  // The run may fix someone's seat (a scenario's "you are the preparer"), so trust the role it reports.
+  const rank = ROLE_RANK[you?.name === me.name ? you.role : me.role];
   const isOwner = meta.owner === me.name;
   const canSteer = isOwner && rank >= ROLE_RANK.steerer && meta.status !== "done";
   const owner = meta.participants.find((p) => p.name === meta.owner);

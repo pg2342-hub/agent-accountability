@@ -7,6 +7,7 @@
       "scenarios": [
         "agent-checkout",
         "credit-desk",
+        "tax-desk",
         "teammate-catches-redirect",
         "check-the-agents-work",
         "wire-change-by-phone"
@@ -18,7 +19,8 @@
       "blurb": "Decisions from real recorded Claude runs in other industries, replayed in Baton with your policy and approvals around them.",
       "scenarios": [
         "agent-checkout",
-        "credit-desk"
+        "credit-desk",
+        "tax-desk"
       ]
     },
     {
@@ -265,6 +267,232 @@
         {
           "title": "The desk's numbers",
           "body": "In the recorded run, **9 of 16 orders (56%)** cleared with no person, over the desk's 50% bar. Claude caught all **8 red flags** code found in five buyers' filings, with none extra, and made the same call on 15 of 16 orders across three runs (QVC was held once and sent to you with its flags twice). How often you agreed with it is in your decisions above."
+        }
+      ]
+    },
+    {
+      "id": "tax-desk",
+      "title": "Tax knowledge desk",
+      "log": "tax-desk",
+      "minutes": 3,
+      "summary": "A firm's tax content team keeps the six workflow knowledge files its agents and preparers work from. A watcher agent read 150 IRS and Treasury documents (Sep 9 to Dec 8, 2026): clean new-year figures go in on their own with their IRS quote and change ID, and rule changes, new facts and failed checks wait for the tax lead. A corrected source pulls an approval, payroll items go to the payroll lead, and one figure is undone with a reason. The documents, quotes and agent decisions come from a real recorded Claude run; the teammates' clicks are scripted.",
+      "teammates": [
+        {
+          "name": "Renee",
+          "role": "approver"
+        },
+        {
+          "name": "Omar",
+          "role": "steerer"
+        }
+      ],
+      "youRole": "steerer",
+      "stepMs": 1500,
+      "script": [
+        {
+          "when": {
+            "kind": "gate.requested",
+            "text": "^Step \\d+: (?!Notice 2026-6[09]|Rev\\. Proc\\. 2026-35|FR 2026-23530)"
+          },
+          "each": true,
+          "by": "Renee",
+          "do": "approve",
+          "delayMs": 3500
+        },
+        {
+          "when": {
+            "kind": "gate.requested",
+            "text": "^Step \\d+: FR 2026-23530 · Mandatory automatic enrollment \\(rule change\\)"
+          },
+          "by": "Renee",
+          "do": "approve",
+          "delayMs": 6000,
+          "say": "Read the final rules: they apply to plan years beginning after December 31, 2027, as the proposed rule says."
+        },
+        {
+          "when": {
+            "kind": "gate.requested",
+            "text": "6721 max, small filers"
+          },
+          "by": "Renee",
+          "do": "approve",
+          "gate": "Rev\\. Proc\\. 2026-35 · 6721",
+          "delayMs": 7000,
+          "say": "Read the General Rule rows in sec. 3.62: $360 per return, with a $4,327,500 calendar year maximum for large filers and $1,442,500 for small filers, returns due in 2028."
+        },
+        {
+          "when": {
+            "kind": "baton.handed",
+            "by": "me"
+          },
+          "by": "Omar",
+          "delayMs": 2200,
+          "say": "Picked up. The per diem rates in Notice 2026-60 and the PCORI fees in Notice 2026-69 match the notices and our payroll setup. Renee, they're ready for you."
+        },
+        {
+          "when": {
+            "kind": "human.comment",
+            "by": "Omar",
+            "text": "^Picked up"
+          },
+          "by": "Renee",
+          "do": "approve",
+          "gate": "Notice 2026-6[09]",
+          "delayMs": 3500,
+          "say": "Checked by Omar against Notices 2026-60 and 2026-69."
+        },
+        {
+          "when": {
+            "kind": "agent.note",
+            "text": "^Recorded run"
+          },
+          "by": "Renee",
+          "do": "approve",
+          "gate": "Notice 2026-6[09]",
+          "delayMs": 45000,
+          "say": "Read Notices 2026-60 and 2026-69 myself; the figures match."
+        },
+        {
+          "when": {
+            "kind": "gate.requested",
+            "text": "its source was corrected"
+          },
+          "by": "Renee",
+          "do": "undo",
+          "step": 54,
+          "delayMs": 9000,
+          "say": "The figure is right, but $155,000 tests 2026 wages for 2027 catch-ups, and filed under 2027 it reads as a 2027 wage test. Taking CHG-0028 out until the entry says which year's wages it tests."
+        },
+        {
+          "when": {
+            "kind": "human.undo",
+            "by": "Renee"
+          },
+          "by": "Renee",
+          "do": "approve",
+          "gate": "its source was corrected",
+          "delayMs": 9000,
+          "say": "Read the correction: it fixes one cross-reference in the preamble to Sec. 1.410(b)-2(f). The rule we approved doesn't change."
+        }
+      ],
+      "tryThis": [
+        "Open a figure's card and follow its link to the IRS source",
+        "Skip a queued change before Renee decides: skip <step number> and a reason",
+        "Hand control to Omar with a note about the payroll items"
+      ],
+      "guide": [
+        {
+          "title": "Keep a tax team's knowledge files current",
+          "body": "An accounting firm's tax content team keeps the six knowledge files its AI agents and preparers work from. A watcher agent read **150 IRS and Treasury documents** published Sep 9 to Dec 8, 2026. These are its decisions from a **real Claude run over real IRS documents**, replayed in date order. You are **{me}**, a preparer. **Renee**, the tax lead, is the only one who approves rule changes, new facts and figures that failed a check; **Omar** leads payroll. Renee's and Omar's clicks are scripted. About three minutes.",
+          "next": "Start the run"
+        },
+        {
+          "target": "timeline",
+          "title": "Most documents change nothing",
+          "body": "Code screened out **39** documents before the model (comment requests on forms, meeting and staffing notices). The agent read the other **111**. A stretch with no change comes as one card: open it for each document, the agent's own call and a link to it.",
+          "wait": {
+            "kind": "agent.action",
+            "text": "^Step 2:"
+          },
+          "hint": "Waiting for the first documents."
+        },
+        {
+          "target": [
+            "approvals",
+            "timeline"
+          ],
+          "title": "Rule changes wait for the tax lead",
+          "body": "A rule change, a new fact, or a figure that fails a check goes to Renee's queue (rule T2). The agent doesn't stop: it keeps reading, and each card settles when she decides.",
+          "wait": {
+            "kind": "gate.approved",
+            "by": "teammate"
+          },
+          "hint": "Waiting for Renee's first decision."
+        },
+        {
+          "target": "step:20",
+          "title": "Nov 5: the 2027 figures go in on their own",
+          "body": "IR-2026-133 brings the 2027 inflation adjustments. A new year's figure whose quote, figure, year and size checks all pass goes in with no person (rule T1). **Click the card** to open it: the IRS quote word for word, the **link** to the release, and its change ID, **CHG-0001**.",
+          "wait": {
+            "kind": "agent.action",
+            "text": "^Step 20:"
+          },
+          "hint": "Waiting for Nov 5.",
+          "next": "I've read it"
+        },
+        {
+          "target": "composer",
+          "title": "Steer between documents",
+          "body": "Send the agent a note. It lands **between documents**, never in the middle of one. This is a replay of a recorded run, so the agent's choices stay as recorded and your note is kept for the team. The message is filled in; press **Send**.",
+          "prefill": "Checked a few of these against IR-2026-133 and they match. Keep going, and leave the payroll items in the queue for Omar.",
+          "until": {
+            "kind": "human.steer",
+            "by": "me"
+          },
+          "hint": "Send the note."
+        },
+        {
+          "target": "step:50",
+          "title": "Renee signs off a rule change",
+          "body": "Nov 18: final rules on section 414A automatic enrollment (Federal Register **2026-23530**). Renee read them and approved. Remember this one.",
+          "wait": {
+            "kind": "gate.approved",
+            "by": "teammate",
+            "text": "plan years beginning after"
+          },
+          "hint": "Waiting for Nov 18."
+        },
+        {
+          "target": "step:65",
+          "title": "Three penalties wait for a person",
+          "body": "Rev. Proc. 2026-35 sets the information return penalties for returns due in 2028. For these the agent quoted bare table cells (the row label, or just **$4,327,500**), so a check failed and code sent them to Renee instead of entering them. **Open the card** to see the quote. Renee read the full row in sec. 3.62 and approved.",
+          "wait": {
+            "kind": "gate.approved",
+            "by": "teammate",
+            "text": "sec\\. 3\\.62"
+          },
+          "hint": "Waiting for Nov 23."
+        },
+        {
+          "target": "handoff",
+          "title": "Hand the payroll items to Omar",
+          "body": "The per diem rates (Notice 2026-60) and the PCORI fees (Notice 2026-69) are payroll's call. Hand control to **Omar** with a note. The form is filled in for you.",
+          "handoff": {
+            "to": "Omar",
+            "note": "Payroll items for you: the per diem rates in Notice 2026-60 and the PCORI fees in Notice 2026-69 are in Renee's queue. Please check them against our payroll setup."
+          },
+          "until": {
+            "kind": "baton.handed",
+            "by": "me"
+          },
+          "hint": "Hand control to Omar."
+        },
+        {
+          "target": "step:72",
+          "title": "A corrected source pulls the approval",
+          "body": "Dec 8: the Federal Register publishes a correction to 2026-23530 (**C1-2026-23530**). Renee had approved the 414A rule change, so Baton **pulled her approval** because its source changed after sign-off (rule T4) and sent it back to her. The card has the correction's text and the agent's own read of it: one cross-reference fixed, no rule change.",
+          "wait": {
+            "kind": "gate.withdrawn",
+            "text": "^Approval pulled"
+          },
+          "hint": "Waiting for Dec 8."
+        },
+        {
+          "target": "step:54",
+          "title": "Undo, with a reason",
+          "body": "Renee takes back **CHG-0028**, the Roth catch-up wage threshold that went in on its own. The figure is right, but it tests 2026 wages for 2027 catch-ups and she wants the entry to say so. The card shows who undid it and why, and so does the Audit tab. Then she reads the correction and signs the 414A rule again.",
+          "wait": {
+            "kind": "human.undo",
+            "by": "teammate"
+          },
+          "until": {
+            "status": "done"
+          },
+          "hint": "Waiting for Renee."
+        },
+        {
+          "title": "The desk's numbers",
+          "body": "**150** documents: **39** screened out by code, **111** read. **34** figures went in on their own, **21** changes went to the tax lead, **25** later copies were skipped, and **1** approval was pulled when its source was corrected. In each of three runs, 34 of 37 new figures went in on their own with **0 wrong**. Every action is traced to the rule or the person that allowed it. The documents, quotes and agent decisions are real; Renee's and Omar's clicks are scripted."
         }
       ]
     },

@@ -135,7 +135,7 @@ class LocalRuntime implements Runtime {
     if (spec.kind !== "tour") recordRun(built.session, (meta, fresh) => saveLocal(id, meta, fresh));
     countRuleUse(built.session, (rid) => writeRules(readRules().map((r) => (r.id === rid ? { ...r, applied: r.applied + 1 } : r))));
     // In this tab the visitor plays everyone, so their own person stays present while they act as a teammate.
-    built.session.join(built.session.owner!, "approver");
+    built.session.join(built.session.owner!, "approver"); // a scenario's fixed seat (e.g. steerer) wins over this
     let started = false;
     const start = () => {
       if (started) return;
@@ -181,8 +181,8 @@ class LocalRuntime implements Runtime {
     }
     // Simulated teammates keep their own role; anyone else joins with the role they chose.
     const known = s.meta().participants.find((p) => p.name === me.name);
-    const role = known?.simulated ? known.role : me.role;
-    if (!known?.simulated) s.join(me.name, role);
+    if (!known?.simulated) s.join(me.name, me.role);
+    const role = s.roleOf(me.name) ?? me.role;
     let open = true;
     const unsubscribe = s.subscribe((sig) => {
       if (!open) return;

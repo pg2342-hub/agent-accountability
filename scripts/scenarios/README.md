@@ -1,6 +1,6 @@
 # The agents behind the real-run scenarios
 
-Two scenarios replay decisions from real Claude runs: **Agent checkout from your own wallet** and **B2B credit desk**. The agents run here, outside Baton, and save logs to `../../scenarios/logs/`. Baton replays those logs with the policy and approvals around them ("replay any agent's log", extended with policy, pulled approvals and rich cards).
+Three scenarios replay decisions from real Claude runs: **Agent checkout from your own wallet**, **B2B credit desk** and **Tax knowledge desk**. The agents run here, outside Baton, and save logs to `../../scenarios/logs/`. Baton replays those logs with the policy and approvals around them ("replay any agent's log", extended with policy, pulled approvals and rich cards).
 
 This folder is its own package (`npm install` here), so its dependencies never touch the app or its deploy.
 
@@ -44,6 +44,17 @@ node wallet.mjs                  # testnet balances
 - **Policy.** Code applies it: under $25, from a merchant paid before, in USDC and inside $60 a day goes through on its own. Anything else waits for the person.
 - **Real.** The market data report pays a real x402 challenge (HTTP 402) in testnet USDC on Base Sepolia, against `x402-server.mjs`, settled by the public x402.org facilitator. Everything here is pinned to chain 84532; the client registers no other network.
 - **Illustrative.** The other merchants, offers and prices.
+
+## Tax knowledge desk
+
+```
+git clone --depth 1 https://github.com/pg2342-hub/tax-change-watcher /tmp/tax-change-watcher
+node tax-desk-log.mjs /tmp/tax-change-watcher   # write scenarios/logs/tax-desk.json and scenarios/data/tax/stats.json
+```
+
+- **No model calls.** The agent ran in the public tax-change-watcher repo (Claude, claude-opus-5-5, three recorded runs over 150 real IRS and Treasury documents, Sep 9 to Dec 8, 2026). This script turns run 1's decisions into a Baton log: every document the agent read, each proposed change with its exact IRS quote, citation, link and checks, and the change ID of every figure that went in on its own. Numbers across the three runs come from that repo's `runs/results.json`.
+- **Policy.** As in the watcher: a new year's figure with every check passing goes in on its own (T1); rule changes, new facts and failed checks wait for the tax lead (T2); later copies of a figure on file are skipped (T3). Baton adds T4: an approval is pulled when its source document is corrected after sign-off (FR C1-2026-23530 corrects 2026-23530 on Dec 8).
+- **Scripted.** The tax lead's approvals and undo and the payroll lead's pick-up are scenario lines in `scenarios/scenarios.json`. The firm and the people are illustrative.
 
 ## Cost
 

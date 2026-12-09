@@ -19,6 +19,7 @@ export type RunSpec = (
  *  something happens, and (for a guided intro) waiting until the guide starts the agent. */
 export interface ScenarioRun {
   teammates?: { name: string; role: Role }[];
+  youRole?: Role; // the visitor's seat, if not approver
   script?: ScriptLine[];
   hold?: boolean;
 }
@@ -54,6 +55,7 @@ export function buildRun(id: string, spec: RunSpec, lib: Library, rules: Rule[] 
   if (spec.kind === "log") {
     const s = new Session(id, spec.log.title, spec.log.goal, you);
     s.context = { kind: "log", steps: spec.log.steps.length, ...(spec.log.source ? { source: spec.log.source } : {}) };
+    if (spec.scenario?.youRole) s.fixRole(you, spec.scenario.youRole);
     const want = spec.scenario?.teammates ?? [
       { name: "Marco", role: "steerer" },
       { name: "Dana", role: "approver" },
@@ -133,14 +135,26 @@ function tourScript(s: Session, marco: string) {
   });
 }
 
-/** Simulated teammates say their lines once, when the run reaches the moment each is waiting for. */
+/** Simulated teammates say their lines (and approve or undo, if the line says so) when the run
+ *  reaches the moment each is waiting for: once, or every time for lines marked `each`. */
 export function runScript(s: Session, lines: ScriptLine[], me: string, teammate: string) {
   const said = new Set<number>();
+  const act = (l: ScriptLine, ev: import("./types").Ev | null) => {
+    const why = l.say ?? "";
+    if (l.do === "undo") return void s.undo(l.by, l.step!, why);
+    if (l.do === "approve") {
+      const pending = s.meta().pendingGates.map((g) => s.events[g - 1]).filter((e) => !!e);
+      const pick = l.gate ? pending.filter((e) => new RegExp(l.gate!, "i").test(e.text)) : pending.filter((e) => e.seq === ev?.seq);
+      for (const g of pick) s.decide(l.by, g.seq, true, why);
+      return;
+    }
+    if (l.say) s.comment(l.by, l.say);
+  };
   const check = (ev: import("./types").Ev | null) => {
     lines.forEach((l, i) => {
       if (said.has(i) || !matches(l.when, ev, { me, teammate, meta: s.meta() })) return;
-      said.add(i);
-      setTimeout(() => s.comment(l.by, l.say), l.delayMs ?? 1500);
+      if (!l.each) said.add(i);
+      setTimeout(() => act(l, ev), l.delayMs ?? 1500);
     });
   };
   s.subscribe((sig) => check(sig.type === "event" ? sig.ev : null));

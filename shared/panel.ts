@@ -40,6 +40,8 @@ export function derivePanel(events: Ev[], pendingGates: number[]): Panel {
       const reason = typeof e.data?.reason === "string" && e.data.reason ? ` (${e.data.reason})` : "";
       const verdict = e.kind === "gate.approved" ? "approved" : "denied";
       decisions.push({ seq: e.seq, who: e.author, text: `${verdict}: ${(cause?.text ?? `#${e.cause}`).replace(/\?\s*$/, "")}${reason}` });
+    } else if (e.kind === "human.undo") {
+      decisions.push({ seq: e.seq, who: e.author, text: `undid step ${String(e.data?.step ?? "")} (${String(e.data?.reason ?? "")})` });
     }
   }
   return {

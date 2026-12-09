@@ -2,7 +2,7 @@
 
 Scenarios are ready-made runs to show or try. They live in `scenarios.json` as plain data, so you can add one without touching code. `npm test` checks the file and names any mistake.
 
-Each scenario runs one of the 30 recorded weeks (`W-01` to `W-30`, in `../fixtures/weekly-cash-run/weeks/`). The agent replays the plan Claude wrote for that week. Simulated teammates can say lines when something happens. An optional guide walks a visitor through it, then hands it over.
+Each scenario runs one of the 30 recorded weeks (`W-01` to `W-30`, in `../fixtures/weekly-cash-run/weeks/`), where the agent replays the plan Claude wrote for that week, or replays a saved agent log (`"log"`: a file in `logs/`, e.g. `credit-desk`, `agent-checkout`, `tax-desk`). Simulated teammates can say lines when something happens. An optional guide walks a visitor through it, then hands it over.
 
 ## Links to send
 
@@ -37,7 +37,9 @@ Each scenario runs one of the 30 recorded weeks (`W-01` to `W-30`, in `../fixtur
 ```
 
 - `teammates` (optional): simulated people and their roles (`viewer`, `commenter`, `steerer`, `approver`). The default is Marco (steerer) and Dana (approver). Steerers can message the agent when they have control. Approvers can also release money.
-- `script` (optional): each line is said once, when its `when` first happens, by a teammate named in `teammates`.
+- `script` (optional): each line is said once, when its `when` first happens, by a teammate named in `teammates`. A line can also act, as an approver: `"do": "approve"` decides the request that triggered it, or every open request whose text matches `"gate"`; `"do": "undo"` takes back `"step"` N. With `"do"`, `"say"` is the reason. `"each": true` repeats the line every time `when` happens.
+- `youRole` (optional): the visitor's seat, if not approver, e.g. `"steerer"` for a preparer who can steer and hand off but not approve.
+- `stepMs` (optional): time between the agent's steps.
 - `tryThis` (optional): short suggestions on the card.
 - `guide` (optional): the steps below, or `"handoff"` for the built-in W-07 tour. With no guide, the card just says Start.
 

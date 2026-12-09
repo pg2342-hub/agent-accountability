@@ -5,7 +5,7 @@
 import { usd } from "./agents/forecast";
 import type { Ev } from "./types";
 
-export type ToolState = "planned" | "approved" | "held" | "done" | "skipped" | "changed" | "running" | "blocked";
+export type ToolState = "planned" | "approved" | "held" | "done" | "skipped" | "changed" | "running" | "blocked" | "undone";
 
 export interface ToolItem {
   type: "tool";
@@ -341,6 +341,20 @@ export function buildThread(events: Ev[]): Item[] {
         const note = typeof e.data?.note === "string" && e.data.note ? `: ${e.data.note}` : "";
         const text = e.kind === "baton.handed" ? `${from} handed control to ${to}${note}` : from ? `${to} took control from ${from}, who was offline` : `${to} took control`;
         items.push({ type: "system", seq: e.seq, ts: e.ts, text, tone: "control" });
+        break;
+      }
+      case "human.undo": {
+        // An approver took back a step that had happened: the card says who and why.
+        const t = toolsByKey.get(`step:${e.data?.step}`);
+        const why = String(e.data?.reason ?? "");
+        if (t) {
+          t.state = "undone";
+          t.stateText = `Undone by ${e.author}`;
+          t.result = { ...t.result, undone_by: e.author, ...(why ? { reason: why } : {}) };
+          t.changedBy = e.author;
+          t.cause = e.seq;
+        }
+        items.push({ type: "system", seq: e.seq, ts: e.ts, text: `${e.author} undid step ${String(e.data?.step ?? "")}${t ? ` (${t.summary.split(" · ")[0]})` : ""}: ${why}`, tone: "control" });
         break;
       }
       case "session.paused":

@@ -235,7 +235,7 @@ function rectOf(target?: string | string[]) {
   left = Math.max(left, 0);
   bottom = Math.min(bottom, innerHeight);
   right = Math.min(right, innerWidth);
-  if (bottom <= top || right <= left) return r; // out of view: let the scroll bring it in
+  if (bottom <= top || right <= left) return null; // out of view: centre the card while the scroll brings the target back
   return new DOMRect(left, top, right - left, bottom - top);
 }
 
@@ -291,11 +291,18 @@ export function Tour({
     if (!s) return;
     let raf = 0;
     let scrolled = false;
+    let lastPull = 0;
     const tick = () => {
       const r = rectOf(s.target);
       if (r && !scrolled) {
         scrolled = true;
         if (r.top < 60 || r.bottom > innerHeight - 40) elOf(s.target)?.scrollIntoView({ block: "center", behavior: "smooth" });
+      }
+      // The target exists but something (new events, the conversation following the newest) moved it
+      // out of view: bring it back, at most every couple of seconds so the visitor can still scroll.
+      if (!r && elOf(s.target) && performance.now() - lastPull > 2500) {
+        lastPull = performance.now();
+        elOf(s.target)?.scrollIntoView({ block: "center", behavior: "smooth" });
       }
       setRect((old) => (old && r && old.x === r.x && old.y === r.y && old.width === r.width && old.height === r.height ? old : r));
       raf = requestAnimationFrame(tick);

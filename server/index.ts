@@ -327,7 +327,7 @@ wss.on("connection", async (ws, req) => {
   if (!name || name === "agent" || name === "system") return ws.close(4400, "Pick a different name");
 
   s.join(name, role);
-  send(ws, { type: "snapshot", meta: s.meta(), events: s.events, you: { name, role } });
+  send(ws, { type: "snapshot", meta: s.meta(), events: s.events, you: { name, role: s.roleOf(name) ?? role } });
   const unsubscribe = s.subscribe((sig) => (sig.type === "event" ? send(ws, { type: "event", ev: sig.ev }) : send(ws, { type: "meta", meta: s.meta() })));
 
   ws.on("message", (raw) => {
