@@ -7,7 +7,7 @@ Working thesis: **the accountability layer for long-running agents.** Multiplaye
 Two ways to use it:
 
 - **Demo: [pranavgudise.dev/agent-accountability](https://pranavgudise.dev/agent-accountability/).** No sign-in. Everything runs in your browser tab, with simulated teammates, and starts with a guided tour.
-- **Live: [batonpass.replit.app](https://batonpass.replit.app).** The shared version. Sign in with Google, GitHub or email, create a team and invite people, run together from a link, save rules for the team, and connect your own Claude Code with an agent key. Sign-in runs on Clerk's development mode for now, so it shows a "Development mode" label.
+- **Live: [baton.pranavgudise.dev](https://baton.pranavgudise.dev).** The shared version. Sign in with Google, GitHub or email, create a team and invite people, run together from a link, save rules for the team, and connect your own Claude Code with an agent key. Sign-in runs on Clerk's development mode for now, so it shows a "Development mode" label.
 
 **Use it with Claude Code you already have:** install the plugin, then run `/baton:connect` in a project. Your team watches the session live, messages Claude between steps, and approves risky commands before they run ([details](plugins/baton/README.md)).
 
@@ -93,7 +93,7 @@ npx tsx scripts/smoke.ts     # two people over real sockets (server must be runn
 
 The session server also serves the interface, so the shared version deploys as one service: it builds with `npm run build:hosted` and starts with `npm start` (`npm run start:prod` in production), and `/api/health` reports whether it's up, which commit it runs and whether sign-in is on. Keep it to one instance, since live runs are held in memory and end when the service restarts.
 
-The live version, [batonpass.replit.app](https://batonpass.replit.app), runs on Replit: `.replit` deploys it as a Reserved VM (one always-on machine; Autoscale would split runs across instances or put them to sleep). The Clerk keys are Replit Secrets from Baton's own Clerk app rather than Replit's managed Auth, because teams need Clerk organizations.
+The live version, [baton.pranavgudise.dev](https://baton.pranavgudise.dev), runs on Replit (its Replit address, batonpass.replit.app, redirects there once production sign-in is on): `.replit` deploys it as a Reserved VM (one always-on machine; Autoscale would split runs across instances or put them to sleep). The Clerk keys are Replit Secrets from Baton's own Clerk app rather than Replit's managed Auth, because teams need Clerk organizations.
 
 With Clerk keys set, people sign in first. Teams are Clerk organizations: runs, rules and agent keys belong to the team that is open, admins can approve, and members can watch, comment and steer. The Team page invites people and makes agent keys; an agent that sends a key runs as the person who made it, in their team. Without Clerk keys, everyone shares one local team and roles are self-declared, as in development.
 
@@ -104,7 +104,7 @@ With Clerk keys set, people sign in first. Teams are Clerk organizations: runs, 
 | `DATABASE_URL` | Postgres for runs, rules and agent keys (Replit's database sets it). Without it, they're files in the data folder. |
 | `BATON_DATA_DIR` | That data folder (default `.baton-data/`). |
 | `CLERK_PUBLISHABLE_KEY` | Optional, the same publishable key; Replit's Clerk setup asks for it. |
-| `BATON_ORIGINS` | Optional: the addresses allowed to use sign-in tokens, for example `https://batonpass.replit.app`. |
+| `BATON_ORIGINS` | Optional: the addresses allowed to use sign-in tokens, for example `https://baton.pranavgudise.dev`. |
 | `BATON_TOKEN` | Without sign-in only: the one key agents must send. |
 
 Locally, put the two Clerk keys in `.env.local` (git-ignored); both Vite and the server read it.
@@ -170,7 +170,7 @@ Agents that don't have Claude Code's hooks (Claude, Cursor, other MCP clients) c
 This version is advisory: the agent chooses when to ask, and nothing stops it acting without asking. For enforcement, use the Claude Code plugin. Sign-in is an agent key for now:
 
 ```
-claude mcp add --transport http baton https://batonpass.replit.app/mcp --header "Authorization: Bearer <your key>"
+claude mcp add --transport http baton https://baton.pranavgudise.dev/mcp --header "Authorization: Bearer <your key>"
 ```
 
 In Claude, add a custom connector with that address and an `Authorization: Bearer <your key>` request header. Or skip the key: the server also accepts OAuth sign-in through Clerk (Baton's sign-in). A client that connects without a key gets a 401 pointing at `/.well-known/oauth-protected-resource/mcp`, which names Clerk as the authorization server; the person signs in in the browser and the agent works in their team (their first team, or their own space). Tokens are checked with Clerk for this exact address, revocation and expiry. Tested end to end with Claude Code as the client: it started the run, read the team's rule, asked the team, followed the answer, waited for approval and finished the run.

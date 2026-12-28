@@ -125,6 +125,7 @@ const originOf = (req: http.IncomingMessage) => {
   const host = req.headers["x-forwarded-host"] ?? req.headers.host;
   return host ? `${String(req.headers["x-forwarded-proto"] ?? "http").split(",")[0]}://${String(host).split(",")[0]}` : undefined;
 };
+const CANONICAL = (process.env.BATON_PUBLIC_URL || (process.env.CLERK_SECRET_KEY?.startsWith("sk_live_") ? "https://baton.pranavgudise.dev" : "")).replace(/\/+$/, "");
 // OAuth for /mcp (Clerk as the authorization server). On when sign-in is on and the issuer is known.
 const OAUTH_ISSUER = (process.env.BATON_OAUTH_ISSUER || issuerFromPublishableKey(process.env.VITE_CLERK_PUBLISHABLE_KEY || process.env.CLERK_PUBLISHABLE_KEY) || "").replace(/\/+$/, "");
 const oauthFor = (req: http.IncomingMessage): OAuthConfig | null => {
@@ -215,6 +216,16 @@ const SIGN_IN = { error: "Sign in to Baton first." };
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url ?? "/", "http://x");
   const path = url.pathname;
+  // One public address. Once production sign-in is on (Clerk production keys only work on the domain
+  // they were made for), pages opened at any other address go to it. Agents' calls (/api, /mcp, /ws,
+  // /.well-known) are left alone so connected agents keep working through the move.
+  if (CANONICAL && req.method === "GET" && !/^\/(api|mcp|ws|\.well-known)(\/|$)/.test(path)) {
+    const host = String(req.headers["x-forwarded-host"] ?? req.headers.host ?? "").split(",")[0];
+    if (host && host !== new URL(CANONICAL).host && !host.startsWith("localhost")) {
+      res.writeHead(301, { location: `${CANONICAL}${req.url ?? "/"}` });
+      return res.end();
+    }
+  }
   if (path === "/api/health") return json(res, 200, { ok: true, version: VERSION, runs: sessions.size, auth: authOn, mcpOAuth: authOn && !!oauthVerifier && !!OAUTH_ISSUER ? OAUTH_ISSUER : false, store: store.kind, ...(storeProblem ? { storeProblem } : {}) });
 
   // Agents connect with a key. Never break the agent because of Baton: errors answer with "carry on".

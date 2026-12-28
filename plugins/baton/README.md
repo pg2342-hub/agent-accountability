@@ -12,7 +12,7 @@ claude plugin install baton@baton
 
 Claude Code asks for the plugin's options when you enable it:
 
-- **Baton address**: where your team's Baton runs. The default is the hosted version, https://batonpass.replit.app.
+- **Baton address**: where your team's Baton runs. The default is the hosted version, https://baton.pranavgudise.dev.
 - **Agent key**: make one on the Team page in Baton. Runs open in your team, as you. The key is stored
   in your system's secure storage, not in settings files.
 - **Hide file contents**: on by default. See "What Baton sees" below.

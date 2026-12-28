@@ -3,7 +3,7 @@ import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join, resolve } from "node:path";
 
-const DEFAULT_URL = "https://batonpass.replit.app";
+const DEFAULT_URL = "https://baton.pranavgudise.dev";
 
 /** A plugin option as Claude Code passes it to the plugin's commands (CLAUDE_PLUGIN_OPTION_<field>). */
 const option = (name) => process.env[`CLAUDE_PLUGIN_OPTION_${name}`] ?? process.env[`CLAUDE_PLUGIN_OPTION_${name.toUpperCase()}`];
