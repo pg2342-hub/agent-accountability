@@ -37,6 +37,15 @@ your team. In this project from then on:
   and the like) wait for an approver, and a denial blocks them with the reason;
 - the team's saved rules apply: guidance is given to Claude at the start, and block rules stop matching commands.
 
+While a command waits, Claude Code's spinner reads "Checking with Baton (risky commands wait here until an
+approver decides)", and when someone decides, a line says who approved or denied it. Claude is told too, so it
+can say who signed off.
+
+**Approvers don't need to keep Baton open.** A team admin can add a Slack incoming webhook on the Team page.
+Each approval request is posted to that channel with a link to the run; the approver opens it, signs in and
+decides there, and the decision is posted back. The link only opens the run, so nobody can approve without
+signing in as an approver.
+
 `/baton:status` shows whether Baton is on here and links the latest run. `/baton:disconnect` turns it off.
 
 ## What Baton sees

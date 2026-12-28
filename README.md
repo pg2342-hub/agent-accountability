@@ -154,7 +154,7 @@ claude plugin marketplace add pg2342-hub/agent-accountability
 claude plugin install baton@baton
 ```
 
-Then `/baton:connect` in a Claude Code session in the project. The plugin asks for your team's agent key (from the Team page) when you enable it, is off in every project until you connect it, and hides file contents by default (paths and commands still go to Baton). Tested end to end with a real Claude Code session: the run link appeared at session start and an `rm -rf` waited until a simulated approver said yes. Details in [`plugins/baton/README.md`](plugins/baton/README.md).
+Then `/baton:connect` in a Claude Code session in the project. The plugin asks for your team's agent key (from the Team page) when you enable it, is off in every project until you connect it, and hides file contents by default (paths and commands still go to Baton). Tested end to end with a real Claude Code session: the run link appeared at session start and an `rm -rf` waited until a simulated approver said yes. While a command waits, Claude Code says it's checking with Baton, and a line names who approved or denied it. Admins can add a Slack webhook on the Team page so approval requests reach the team's channel with a link to the run (approvers still sign in to decide). Details in [`plugins/baton/README.md`](plugins/baton/README.md).
 
 ## Run a real agent through Baton
 

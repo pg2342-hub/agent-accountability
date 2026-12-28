@@ -3,7 +3,7 @@
 import { ClerkProvider, OrganizationSwitcher, SignIn, useAuth, useClerk, UserButton } from "@clerk/react";
 import { Fragment, useEffect, useState, type ReactNode } from "react";
 import type { Role } from "../shared/types";
-import { AccountCtx, type Account } from "./account-ctx";
+import { AccountCtx, useAccount, type Account } from "./account-ctx";
 import { authed, setTokenSource } from "./runtime/auth";
 import { Brand } from "./sidebar";
 import { setTargetScope } from "./project-target";
@@ -167,6 +167,85 @@ interface AgentKey {
 }
 const when = (ms?: number) => (ms ? new Date(ms).toLocaleDateString("en-US", { month: "short", day: "numeric" }) : "never");
 
+/** Where approval requests from the team's agents are posted. Admins set it; everyone sees whether it's on. */
+function Notifications() {
+  const admin = useAccount()?.maxRole === "approver";
+  const [saved, setSaved] = useState<string | null | undefined>(undefined);
+  const [url, setUrl] = useState("");
+  const [note, setNote] = useState<{ ok: boolean; text: string } | null>(null);
+  const load = () =>
+    authed("/api/notify")
+      .then((r) => r.json())
+      .then((b: { slack: string | null }) => setSaved(b.slack));
+  useEffect(() => {
+    load();
+  }, []);
+  const call = async (path: string, init: RequestInit, done: string) => {
+    const r = await authed(path, init);
+    const b = (await r.json()) as { error?: string; slack?: string | null };
+    if (!r.ok) return setNote({ ok: false, text: b.error ?? "That didn't work." });
+    setNote({ ok: true, text: done });
+    if ("slack" in b) setSaved(b.slack ?? null);
+  };
+  const save = (slack: string) =>
+    call("/api/notify", { method: "PUT", headers: { "content-type": "application/json" }, body: JSON.stringify({ slack }) }, slack ? "Saved. Send a test to check it." : "Turned off.").then(() => setUrl(""));
+
+  return (
+    <section className="card">
+      <h2>Approval requests in Slack</h2>
+      <p className="muted">
+        When a connected agent asks to run a risky command, Baton posts it to a Slack channel with a link to the run. Approvers open the link, sign in and
+        decide there, so every approval is tied to a person. The decision is posted back to the channel.
+      </p>
+      {saved === undefined ? null : saved ? (
+        <p>
+          Posting to <span className="mono">{saved}</span>
+        </p>
+      ) : (
+        <p className="faint">Not set up yet.</p>
+      )}
+      {admin ? (
+        <>
+          <div className="row">
+            <input
+              value={url}
+              onChange={(e) => setUrl(e.target.value)}
+              placeholder="https://hooks.slack.com/services/..."
+              aria-label="Slack incoming webhook address"
+              className="mono"
+              type="url"
+            />
+            <button className="btn primary" onClick={() => save(url.trim())} disabled={!url.trim()}>
+              Save
+            </button>
+          </div>
+          <p className="faint small">
+            In Slack, add an incoming webhook to the channel you want (Slack apps, Incoming Webhooks) and paste its address. Discord works too: use its webhook
+            address with /slack on the end.
+          </p>
+          {saved && (
+            <div className="row">
+              <button className="btn" onClick={() => call("/api/notify/test", { method: "POST" }, "Sent. Check the channel.")}>
+                Send a test
+              </button>
+              <button className="btn" onClick={() => save("")}>
+                Turn off
+              </button>
+            </div>
+          )}
+        </>
+      ) : (
+        <p className="faint small">Team admins can change this.</p>
+      )}
+      {note && (
+        <p className={note.ok ? "rulesaved" : "error"} role={note.ok ? "status" : "alert"}>
+          {note.text}
+        </p>
+      )}
+    </section>
+  );
+}
+
 function TeamPage() {
   const clerk = useClerk();
   const { orgId } = useAuth();
@@ -220,8 +299,10 @@ function TeamPage() {
       <section className="card">
         <h2>Connect an agent</h2>
         <p className="muted">
-          An agent key lets an agent open runs here as you. Claude Code connects through its hooks (see <span className="mono">dogfood/README.md</span>); start
-          it with the key and this address:
+          An agent key lets an agent open runs here as you. The easiest way to connect Claude Code is the Baton plugin: install it with{" "}
+          <span className="mono">claude plugin marketplace add pg2342-hub/agent-accountability</span> and{" "}
+          <span className="mono">claude plugin install baton@baton</span>, paste the key when it asks, then run <span className="mono">/baton:connect</span> in a
+          project. Or start Claude Code with the key and this address:
         </p>
         <pre className="mono codeblock">{`BATON_URL=${location.origin} BATON_TOKEN=${fresh ?? "<your key>"} claude`}</pre>
         {fresh && <p className="rulesaved">This is the only time the key is shown. Copy it now.</p>}
@@ -255,6 +336,8 @@ function TeamPage() {
           </ul>
         )}
       </section>
+
+      <Notifications />
     </div>
   );
 }

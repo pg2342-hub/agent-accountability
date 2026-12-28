@@ -172,11 +172,11 @@ export class Bridge {
       }
       if (!d.approved) {
         this.close(r, card.seq, { denied: true, by: d.by, reason: d.reason }, `Blocked: ${d.by} denied it.`);
-        return deny(`Denied in Baton by ${d.by}: ${d.reason}`);
+        return { ...deny(`Denied in Baton by ${d.by}: ${d.reason}`), systemMessage: `Baton: ${d.by} denied this command: ${d.reason}` };
       }
       const o = r.open.find((x) => x.seq === card.seq);
       if (o) o.approvedBy = d.by;
-      return {};
+      return { systemMessage: `Baton: ${d.by} approved this command.` };
     }
 
     if (event === "PostToolUse") {

@@ -30,7 +30,8 @@
           {
             "type": "command",
             "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/hook.mjs\"",
-            "timeout": 600
+            "timeout": 600,
+            "statusMessage": "Checking with Baton (risky commands wait here until an approver decides)"
           }
         ]
       }

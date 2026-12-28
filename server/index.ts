@@ -8,6 +8,7 @@ import { extname, join, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
 import { WebSocketServer, type WebSocket } from "ws";
 import { Bridge, type HookPayload } from "../shared/bridge";
+import { maskWebhook, postToWebhook, watchForApprovals, webhookProblem } from "../shared/notify";
 import { cleanName, newProjectId, type Project } from "../shared/projects";
 import { nextRuleId, type Rule } from "../shared/rules";
 import { buildRun, type RunSpec } from "../shared/runs";
@@ -50,6 +51,8 @@ interface Team {
   rules: Rule[];
   projects: Project[];
   bridge: Bridge;
+  notify: { slack?: string }; // where approval requests from real agents are posted
+  origin?: string; // this server's public address, as the agent reached it (for links in messages)
 }
 interface Live {
   s: Session;
@@ -89,6 +92,7 @@ async function loadTeam(id: string): Promise<Team> {
     id,
     rules,
     projects: (await store.getDoc<Project[]>(`projects:${id}`)) ?? [],
+    notify: (await store.getDoc<{ slack?: string }>(`notify:${id}`)) ?? {},
     bridge: new Bridge(
       {
         owner: LOCAL_OWNER,
@@ -102,6 +106,7 @@ async function loadTeam(id: string): Promise<Team> {
       (s) => {
         track(s, id, () => {});
         countRuleUse(s, (rid) => bump(team, rid));
+        watchForApprovals(s, () => team.notify.slack, () => `${process.env.BATON_PUBLIC_URL || team.origin || `http://localhost:${PORT}`}/#/s/${s.id}`);
       },
     ),
   };
@@ -203,6 +208,8 @@ const server = http.createServer(async (req, res) => {
       as = key.name;
     } else if (!authOn && (!AGENT_TOKEN || token === AGENT_TOKEN)) team = await teamOf("local");
     else return json(res, 401, { error: "Wrong or missing agent key. Make one on the Team page." });
+    const host = req.headers["x-forwarded-host"] ?? req.headers.host;
+    if (host) team.origin = `${String(req.headers["x-forwarded-proto"] ?? "http").split(",")[0]}://${String(host).split(",")[0]}`;
     try {
       const payload = await body<HookPayload>(req);
       const answer = await team.bridge.handle(payload, as);
@@ -269,6 +276,27 @@ const server = http.createServer(async (req, res) => {
       if (!x) return json(res, 404, { error: "No such run" });
       x.s.moveTo(to);
       return json(res, 200, x.s.meta());
+    }
+
+    // Where approval requests go (Slack). Everyone sees whether it's set; admins change it.
+    if (path === "/api/notify" && req.method === "GET") return json(res, 200, { slack: team.notify.slack ? maskWebhook(team.notify.slack) : null });
+    if (path.startsWith("/api/notify") && me.maxRole !== "approver") return json(res, 403, { error: "Only team admins can change notifications." });
+    if (path === "/api/notify" && req.method === "PUT") {
+      const slack = String((await body<{ slack?: string }>(req)).slack ?? "").trim();
+      const problem = slack ? webhookProblem(slack) : null;
+      if (problem) return json(res, 400, { error: problem });
+      team.notify = slack ? { slack } : {};
+      await store.setDoc(`notify:${team.id}`, team.notify);
+      return json(res, 200, { slack: slack ? maskWebhook(slack) : null });
+    }
+    if (path === "/api/notify/test" && req.method === "POST") {
+      if (!team.notify.slack) return json(res, 400, { error: "Save a webhook first." });
+      try {
+        await postToWebhook(team.notify.slack, { text: `:wave: Baton is connected. Approval requests from this team's agents will show up here, with a link to approve or deny.` });
+        return json(res, 200, {});
+      } catch (e) {
+        return json(res, 502, { error: `Slack didn't take it (${(e as Error).message}).` });
+      }
     }
 
     if (path === "/api/keys" && req.method === "GET") return json(res, 200, keys.list(team.id));

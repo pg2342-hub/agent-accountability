@@ -393,7 +393,7 @@ describe("Claude Code bridge", () => {
     const p1 = b.handle(pre("Bash", { command: "git push origin main" }));
     await tick();
     s.decide("priya", s.meta().pendingGates[0], true, "");
-    expect(await p1).toEqual({});
+    expect(await p1).toEqual({ systemMessage: "Baton: priya approved this command." });
     // Claude hears who approved it, with the result
     const told = await b.handle(post("Bash", { command: "git push origin main" }, { stdout: "ok" }));
     expect(JSON.stringify(told)).toContain("priya approved this command in Baton");
