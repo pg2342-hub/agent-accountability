@@ -92,7 +92,7 @@ interface Run {
   session: Session;
   owner: string;
   briefed: boolean; // standing guidance given
-  open: { seq: number; tool: string; key: string }[]; // calls waiting for their PostToolUse
+  open: { seq: number; tool: string; key: string; approvedBy?: string }[]; // calls waiting for their PostToolUse
 }
 
 export class Bridge {
@@ -174,6 +174,8 @@ export class Bridge {
         this.close(r, card.seq, { denied: true, by: d.by, reason: d.reason }, `Blocked: ${d.by} denied it.`);
         return deny(`Denied in Baton by ${d.by}: ${d.reason}`);
       }
+      const o = r.open.find((x) => x.seq === card.seq);
+      if (o) o.approvedBy = d.by;
       return {};
     }
 
@@ -181,11 +183,13 @@ export class Bridge {
       const i = r.open.findIndex((o) => o.key === key);
       const open = i >= 0 ? r.open.splice(i, 1)[0] : undefined;
       if (open) this.close(r, open.seq, { result: resultLine(p.tool_response) }, "");
-      // A message that arrived while the tool ran goes along with its result.
+      // Tell Claude who approved the command, and pass along any message that arrived while it ran.
+      const notes = open?.approvedBy ? [`${open.approvedBy} approved this command in Baton before it ran.`] : [];
       const steers = await s.boundary();
-      if (!steers.length) return {};
       for (const st of steers) s.emit("steer.applied", "Delivered to Claude with its last result.", { delivered: true }, st.seq);
-      return { hookSpecificOutput: { hookEventName: "PostToolUse", additionalContext: `Message from your team in Baton:\n${steers.map((st) => `- ${st.author}: ${st.text}`).join("\n")}` } };
+      if (steers.length) notes.push(`Message from your team in Baton:\n${steers.map((st) => `- ${st.author}: ${st.text}`).join("\n")}`);
+      if (!notes.length) return {};
+      return { hookSpecificOutput: { hookEventName: "PostToolUse", additionalContext: notes.join("\n") } };
     }
 
     if (event === "PostToolUseFailure" || event === "PermissionDenied") {

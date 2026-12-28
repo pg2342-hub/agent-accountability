@@ -394,6 +394,10 @@ describe("Claude Code bridge", () => {
     await tick();
     s.decide("priya", s.meta().pendingGates[0], true, "");
     expect(await p1).toEqual({});
+    // Claude hears who approved it, with the result
+    const told = await b.handle(post("Bash", { command: "git push origin main" }, { stdout: "ok" }));
+    expect(JSON.stringify(told)).toContain("priya approved this command in Baton");
+    expect(await b.handle(post("Read", { file_path: "a" }, "x"))).toEqual({}); // not for calls nobody approved
     // denied, with the reason passed to the agent
     const p2 = b.handle(pre("Bash", { command: "rm -rf dist" }));
     await tick();
