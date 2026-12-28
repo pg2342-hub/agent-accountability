@@ -204,7 +204,12 @@ const server = http.createServer(async (req, res) => {
     } else if (!authOn && (!AGENT_TOKEN || token === AGENT_TOKEN)) team = await teamOf("local");
     else return json(res, 401, { error: "Wrong or missing agent key. Make one on the Team page." });
     try {
-      return json(res, 200, await team.bridge.handle(await body<HookPayload>(req), as));
+      const payload = await body<HookPayload>(req);
+      const answer = await team.bridge.handle(payload, as);
+      // The run's id, so the plugin can show its link: #/s/<id>.
+      const run = team.bridge.sessionFor(payload.session_id || "unknown")?.id;
+      if (run) res.setHeader("x-baton-run", run);
+      return json(res, 200, answer);
     } catch (e) {
       console.error("[bridge]", e);
       return json(res, 200, {});

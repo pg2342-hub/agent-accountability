@@ -1,0 +1,29 @@
+{
+  "name": "baton",
+  "version": "0.1.0",
+  "description": "Your team watches Claude Code live in Baton, messages it between steps, and approves risky commands before they run.",
+  "author": { "name": "pg2342-hub" },
+  "homepage": "https://github.com/pg2342-hub/agent-accountability/tree/main/plugins/baton",
+  "repository": "https://github.com/pg2342-hub/agent-accountability",
+  "keywords": ["oversight", "approvals", "team", "hooks"],
+  "userConfig": {
+    "url": {
+      "type": "string",
+      "title": "Baton address",
+      "description": "Where your team's Baton runs.",
+      "default": "https://batonpass.replit.app"
+    },
+    "key": {
+      "type": "string",
+      "title": "Agent key",
+      "description": "Make one on the Team page in Baton. Runs open in your team, as you.",
+      "sensitive": true
+    },
+    "hide_contents": {
+      "type": "boolean",
+      "title": "Hide file contents",
+      "description": "Send file paths and commands, but not what's written to or read from files.",
+      "default": true
+    }
+  }
+}

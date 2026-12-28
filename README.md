@@ -123,6 +123,8 @@ src/projects.tsx           the projects sidebar, project page, All runs and the 
 shared/persist.ts          saving runs and bringing them back (closing out ones that never finished)
 server/store.ts            where the server saves: Postgres, or files
 scripts/baton-hook.mjs     the hook Claude Code runs (fails open if Baton isn't running)
+plugins/baton/             the Claude Code plugin: the same hooks, opt-in per project, /baton commands
+.claude-plugin/            the marketplace that lists the plugin
 shared/panel.ts            state panel derived from the log
 src/runtime/               in-browser runtime (default) or the session server
 shared/thread.ts           turns the event log into the conversation (tool cards, messages, approvals)
@@ -142,6 +144,17 @@ The 30 brand-weeks are synthetic (fictional brands, vendors, bills and notes) fr
 ## Corrections become rules
 
 When someone corrects the agent (holds a bill, denies a payment or a command, or tells Claude something), they can choose **Make it a rule**. Baton suggests conditions from what was corrected (a phrase in the bill's notes, the vendor, an amount, the start of a command), the person picks one and says why, and future runs follow it: the cash agent holds matching bills, Claude Code has matching commands blocked and gets standing guidance at the start. Every time a rule fires, the run credits the rule and the person it came from, and the **Rules** page counts it. People's own messages still override rules. Plain conditions, no model.
+
+## Claude Code plugin
+
+Put Baton on Claude Code you already use. Install the plugin, turn it on in a project, and send your team the run link:
+
+```
+claude plugin marketplace add pg2342-hub/agent-accountability
+claude plugin install baton@baton
+```
+
+Then `/baton:connect` in a Claude Code session in the project. The plugin asks for your team's agent key (from the Team page) when you enable it, is off in every project until you connect it, and hides file contents by default (paths and commands still go to Baton). Tested end to end with a real Claude Code session: the run link appeared at session start and an `rm -rf` waited until a simulated approver said yes. Details in [`plugins/baton/README.md`](plugins/baton/README.md).
 
 ## Run a real agent through Baton
 

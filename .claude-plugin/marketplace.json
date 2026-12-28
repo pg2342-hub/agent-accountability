@@ -1,0 +1,13 @@
+{
+  "name": "baton",
+  "owner": { "name": "pg2342-hub" },
+  "description": "Baton for Claude Code: a team watches the agent live, messages it between steps, and approves risky commands.",
+  "plugins": [
+    {
+      "name": "baton",
+      "source": "./plugins/baton",
+      "description": "Your team watches Claude Code live in Baton, messages it between steps, and approves risky commands before they run.",
+      "category": "productivity"
+    }
+  ]
+}
