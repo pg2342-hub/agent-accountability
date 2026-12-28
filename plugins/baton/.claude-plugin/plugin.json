@@ -5,6 +5,7 @@
   "author": { "name": "pg2342-hub" },
   "homepage": "https://github.com/pg2342-hub/agent-accountability/tree/main/plugins/baton",
   "repository": "https://github.com/pg2342-hub/agent-accountability",
+  "license": "MIT",
   "keywords": ["oversight", "approvals", "team", "hooks"],
   "userConfig": {
     "url": {
