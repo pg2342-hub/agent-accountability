@@ -9,6 +9,13 @@ Two ways to use it:
 - **Demo: [pranavgudise.dev/agent-accountability](https://pranavgudise.dev/agent-accountability/).** No sign-in. Everything runs in your browser tab, with simulated teammates, and starts with a guided tour.
 - **Live: [batonpass.replit.app](https://batonpass.replit.app).** The shared version. Sign in with Google, GitHub or email, create a team and invite people, run together from a link, save rules for the team, and connect your own Claude Code with an agent key. Sign-in runs on Clerk's development mode for now, so it shows a "Development mode" label.
 
+**Use it with Claude Code you already have:** install the plugin, then run `/baton:connect` in a project. Your team watches the session live, messages Claude between steps, and approves risky commands before they run ([details](plugins/baton/README.md)).
+
+```
+claude plugin marketplace add pg2342-hub/agent-accountability
+claude plugin install baton@baton
+```
+
 ## Three ways in (both versions)
 
 - **Take the tour** (about three minutes). One week of bill payments for a furniture brand, replaying a plan Claude wrote. A simulated teammate, Marco, learns by phone that a note on one bill is an attempt to redirect a payment. You pause the run, tell the agent to hold the bill, and hand control to Marco. Then you take Marco's seat from the room card and trim the reserve sweep as him, find that he can't release money because he's a steerer, switch back to yourself, and approve the payments.
@@ -155,6 +162,18 @@ claude plugin install baton@baton
 ```
 
 Then `/baton:connect` in a Claude Code session in the project. The plugin asks for your team's agent key (from the Team page) when you enable it, is off in every project until you connect it, and hides file contents by default (paths and commands still go to Baton). Tested end to end with a real Claude Code session: the run link appeared at session start and an `rm -rf` waited until a simulated approver said yes. While a command waits, Claude Code says it's checking with Baton, and a line names who approved or denied it. Admins can add a Slack webhook on the Team page so approval requests reach the team's channel with a link to the run (approvers still sign in to decide). Details in [`plugins/baton/README.md`](plugins/baton/README.md).
+
+## MCP server
+
+Agents that don't have Claude Code's hooks (Claude, Cursor, other MCP clients) can work with the team through Baton's MCP server at `/mcp` on the live version (Streamable HTTP). Each MCP session becomes a run. Tools: `start_task` (opens the run and returns its link), `get_team_rules`, `report_progress` (returns any messages the team sent), `ask_team` and `request_approval` (each waits up to a minute, then returns a request id), `check_request` and `finish_task`. Approval requests go to the team's Slack channel like the plugin's do.
+
+This version is advisory: the agent chooses when to ask, and nothing stops it acting without asking. For enforcement, use the Claude Code plugin. Sign-in is an agent key for now:
+
+```
+claude mcp add --transport http baton https://batonpass.replit.app/mcp --header "Authorization: Bearer <your key>"
+```
+
+In Claude, add a custom connector with that address and an `Authorization: Bearer <your key>` request header. OAuth sign-in (needed for a listing in Anthropic's directory) is next. Tested end to end with Claude Code as the client: it started the run, read the team's rule, asked the team, followed the answer, waited for approval and finished the run.
 
 ## Run a real agent through Baton
 

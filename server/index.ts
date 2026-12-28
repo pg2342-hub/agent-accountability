@@ -3,11 +3,13 @@
 // and agent keys belong to a team, and roles are capped by the person's place in it (server/auth.ts).
 import "./env";
 import { existsSync, readFileSync, statSync } from "node:fs";
+import { randomUUID } from "node:crypto";
 import http from "node:http";
 import { extname, join, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
 import { WebSocketServer, type WebSocket } from "ws";
 import { Bridge, type HookPayload } from "../shared/bridge";
+import { answerRpc, initializeResult, McpHub, type Rpc } from "../shared/mcp";
 import { maskWebhook, postToWebhook, watchForApprovals, webhookProblem } from "../shared/notify";
 import { cleanName, newProjectId, type Project } from "../shared/projects";
 import { nextRuleId, type Rule } from "../shared/rules";
@@ -51,6 +53,7 @@ interface Team {
   rules: Rule[];
   projects: Project[];
   bridge: Bridge;
+  mcp: McpHub; // agents connected through MCP (Claude, Cursor...), one run per MCP session
   notify: { slack?: string }; // where approval requests from real agents are posted
   origin?: string; // this server's public address, as the agent reached it (for links in messages)
 }
@@ -106,12 +109,21 @@ async function loadTeam(id: string): Promise<Team> {
       (s) => {
         track(s, id, () => {});
         countRuleUse(s, (rid) => bump(team, rid));
-        watchForApprovals(s, () => team.notify.slack, () => `${process.env.BATON_PUBLIC_URL || team.origin || `http://localhost:${PORT}`}/#/s/${s.id}`);
+        watchForApprovals(s, () => team.notify.slack, () => runLink(team, s.id));
       },
     ),
+    mcp: new McpHub({ rules: () => team.rules, taken: (runId) => usedIds.has(runId) }, (s) => {
+      track(s, id, () => {});
+      watchForApprovals(s, () => team.notify.slack, () => runLink(team, s.id));
+    }),
   };
   return team;
 }
+const runLink = (t: Team, runId: string) => `${process.env.BATON_PUBLIC_URL || t.origin || `http://localhost:${PORT}`}/#/s/${runId}`;
+const originOf = (req: http.IncomingMessage) => {
+  const host = req.headers["x-forwarded-host"] ?? req.headers.host;
+  return host ? `${String(req.headers["x-forwarded-proto"] ?? "http").split(",")[0]}://${String(host).split(",")[0]}` : undefined;
+};
 const saveProjects = (t: Team) => void store.setDoc(`projects:${t.id}`, t.projects).catch(logSaveError(`projects ${t.id}`));
 const saveRules = (t: Team) => void store.setDoc(`rules:${t.id}`, t.rules).catch(logSaveError(`rules ${t.id}`));
 const bump = (t: Team, id: string) => {
@@ -208,8 +220,7 @@ const server = http.createServer(async (req, res) => {
       as = key.name;
     } else if (!authOn && (!AGENT_TOKEN || token === AGENT_TOKEN)) team = await teamOf("local");
     else return json(res, 401, { error: "Wrong or missing agent key. Make one on the Team page." });
-    const host = req.headers["x-forwarded-host"] ?? req.headers.host;
-    if (host) team.origin = `${String(req.headers["x-forwarded-proto"] ?? "http").split(",")[0]}://${String(host).split(",")[0]}`;
+    team.origin = originOf(req) ?? team.origin;
     try {
       const payload = await body<HookPayload>(req);
       const answer = await team.bridge.handle(payload, as);
@@ -220,6 +231,59 @@ const server = http.createServer(async (req, res) => {
     } catch (e) {
       console.error("[bridge]", e);
       return json(res, 200, {});
+    }
+  }
+
+  // MCP (Streamable HTTP): agents in any MCP client work with the team through Baton's tools.
+  // Same agent keys as the Claude Code bridge. JSON replies only; no server-sent stream.
+  if (path === "/mcp") {
+    if (req.method === "GET") {
+      res.writeHead(405, { allow: "POST, DELETE" });
+      return res.end();
+    }
+    const token = bearer(req.headers.authorization);
+    const key = token && token.startsWith("bk_") ? keys.find(token) : undefined;
+    let team: Team;
+    let as: string;
+    if (key) {
+      team = await teamOf(key.team);
+      as = key.name;
+    } else if (!authOn && (!AGENT_TOKEN || token === AGENT_TOKEN)) {
+      team = await teamOf("local");
+      as = LOCAL_OWNER;
+    } else {
+      res.setHeader("www-authenticate", 'Bearer realm="Baton", error="invalid_token", error_description="Use an agent key from the Team page"');
+      return json(res, 401, { error: "Wrong or missing agent key. Make one on the Team page." });
+    }
+    team.origin = originOf(req) ?? team.origin;
+    const sid = String(req.headers["mcp-session-id"] ?? "");
+    if (req.method === "DELETE") return json(res, 200, {});
+    if (req.method !== "POST") return json(res, 405, { error: "POST only" });
+    let m: Rpc;
+    try {
+      m = await body<Rpc>(req);
+    } catch {
+      return json(res, 400, { jsonrpc: "2.0", id: null, error: { code: -32700, message: "Couldn't read that as JSON." } });
+    }
+    if (Array.isArray(m)) return json(res, 400, { jsonrpc: "2.0", id: null, error: { code: -32600, message: "Send one message per request." } });
+    if (m.method === "initialize") {
+      const conn = randomUUID();
+      const client = String(((m.params?.clientInfo as { name?: string }) ?? {}).name ?? "An agent").slice(0, 40);
+      team.mcp.open(conn, as, client);
+      res.setHeader("mcp-session-id", conn);
+      return json(res, 200, { jsonrpc: "2.0", id: m.id ?? null, result: initializeResult(m.params?.protocolVersion, VERSION) });
+    }
+    if (!sid || !team.mcp.has(sid)) return json(res, sid ? 404 : 400, { jsonrpc: "2.0", id: m.id ?? null, error: { code: -32001, message: "Unknown or expired session. Initialize again." } });
+    try {
+      const reply = await answerRpc(team.mcp, sid, m, (runId) => runLink(team, runId));
+      if (!reply) {
+        res.writeHead(202);
+        return res.end();
+      }
+      return json(res, 200, reply);
+    } catch (e) {
+      console.error("[mcp]", e);
+      return json(res, 200, { jsonrpc: "2.0", id: m.id ?? null, error: { code: -32603, message: "Baton hit an error with that call." } });
     }
   }
 

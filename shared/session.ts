@@ -285,6 +285,11 @@ export class Session {
     return this.inbox.splice(0);
   }
 
+  /** Messages waiting for the agent, taken now without waiting (for agents that can't be held, like MCP clients). */
+  takeMessages(): Ev[] {
+    return this.inbox.splice(0);
+  }
+
   /** Resolves as soon as a steer is waiting in the inbox. */
   nextSteer(): Promise<void> {
     if (this.inbox.length) return Promise.resolve();

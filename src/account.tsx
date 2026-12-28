@@ -305,6 +305,15 @@ function TeamPage() {
           project. Or start Claude Code with the key and this address:
         </p>
         <pre className="mono codeblock">{`BATON_URL=${location.origin} BATON_TOKEN=${fresh ?? "<your key>"} claude`}</pre>
+        <p className="muted">
+          Other agents (Claude, Cursor, or Claude Code without the plugin) can connect to Baton as an MCP server. They get tools to start a task, read the
+          team's rules, ask the team, and ask an approver before acting. Nothing is enforced this way: the agent decides when to ask. In Claude Code:
+        </p>
+        <pre className="mono codeblock">{`claude mcp add --transport http baton ${location.origin}/mcp --header "Authorization: Bearer ${fresh ?? "<your key>"}"`}</pre>
+        <p className="faint small">
+          In Claude, add a custom connector with the address <span className="mono">{location.origin}/mcp</span> and a request header{" "}
+          <span className="mono">Authorization</span> set to <span className="mono">Bearer</span> followed by your key.
+        </p>
         {fresh && <p className="rulesaved">This is the only time the key is shown. Copy it now.</p>}
         <div className="row">
           <input value={label} onChange={(e) => setLabel(e.target.value)} placeholder="Name it, e.g. My laptop" aria-label="Key name" maxLength={60} />
