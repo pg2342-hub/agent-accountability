@@ -18,7 +18,8 @@ import { countRuleUse } from "../src/runtime/count";
 import { recordRun, restoreRun, type RunSummary } from "../shared/persist";
 import { apply, type Session } from "../shared/session";
 import { ROLE_RANK, ROLES, type ClientMsg, type Role, type ServerMsg } from "../shared/types";
-import { authOn, bearer, KeyStore, LOCAL, lastRejection, whoFromToken, type AgentKey, type Who } from "./auth";
+import { authOn, bearer, KeyStore, LOCAL, lastRejection, oauthVerifier, whoFromToken, whoFromUserId, type AgentKey, type Who } from "./auth";
+import { challenge, checkAccessToken, issuerFromPublishableKey, protectedResourceMetadata, type OAuthConfig } from "./mcp-auth";
 import { loadLibrary } from "./fixtures";
 import { openStore, storeProblem } from "./store";
 
@@ -124,6 +125,13 @@ const originOf = (req: http.IncomingMessage) => {
   const host = req.headers["x-forwarded-host"] ?? req.headers.host;
   return host ? `${String(req.headers["x-forwarded-proto"] ?? "http").split(",")[0]}://${String(host).split(",")[0]}` : undefined;
 };
+// OAuth for /mcp (Clerk as the authorization server). On when sign-in is on and the issuer is known.
+const OAUTH_ISSUER = (process.env.BATON_OAUTH_ISSUER || issuerFromPublishableKey(process.env.VITE_CLERK_PUBLISHABLE_KEY || process.env.CLERK_PUBLISHABLE_KEY) || "").replace(/\/+$/, "");
+const oauthFor = (req: http.IncomingMessage): OAuthConfig | null => {
+  if (!authOn || !oauthVerifier || !OAUTH_ISSUER) return null;
+  const origin = process.env.BATON_PUBLIC_URL || originOf(req);
+  return origin ? { issuer: OAUTH_ISSUER, resource: process.env.BATON_MCP_RESOURCE || `${origin.replace(/\/+$/, "")}/mcp`, scopes: ["profile", "email"] } : null;
+};
 const saveProjects = (t: Team) => void store.setDoc(`projects:${t.id}`, t.projects).catch(logSaveError(`projects ${t.id}`));
 const saveRules = (t: Team) => void store.setDoc(`rules:${t.id}`, t.rules).catch(logSaveError(`rules ${t.id}`));
 const bump = (t: Team, id: string) => {
@@ -207,7 +215,7 @@ const SIGN_IN = { error: "Sign in to Baton first." };
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url ?? "/", "http://x");
   const path = url.pathname;
-  if (path === "/api/health") return json(res, 200, { ok: true, version: VERSION, runs: sessions.size, auth: authOn, store: store.kind, ...(storeProblem ? { storeProblem } : {}) });
+  if (path === "/api/health") return json(res, 200, { ok: true, version: VERSION, runs: sessions.size, auth: authOn, mcpOAuth: authOn && !!oauthVerifier && !!OAUTH_ISSUER ? OAUTH_ISSUER : false, store: store.kind, ...(storeProblem ? { storeProblem } : {}) });
 
   // Agents connect with a key. Never break the agent because of Baton: errors answer with "carry on".
   if (req.method === "POST" && path === "/api/bridge/claude") {
@@ -234,26 +242,63 @@ const server = http.createServer(async (req, res) => {
     }
   }
 
+  // Public OAuth metadata for the MCP server (RFC 9728), at the path derived from the resource URL
+  // and at the bare path for clients that look there. Older clients ask the resource's origin for
+  // the authorization server's metadata; that's passed through from Clerk.
+  if (req.method === "GET" && (path === "/.well-known/oauth-protected-resource/mcp" || path === "/.well-known/oauth-protected-resource")) {
+    const c = oauthFor(req);
+    if (!c) return json(res, 404, { error: "OAuth isn't set up on this server." });
+    res.setHeader("access-control-allow-origin", "*");
+    res.setHeader("cache-control", "public, max-age=300");
+    return json(res, 200, protectedResourceMetadata(c));
+  }
+  if (req.method === "GET" && (path === "/.well-known/oauth-authorization-server" || path === "/.well-known/oauth-authorization-server/mcp")) {
+    const c = oauthFor(req);
+    if (!c) return json(res, 404, { error: "OAuth isn't set up on this server." });
+    try {
+      const r = await fetch(`${c.issuer}/.well-known/oauth-authorization-server`, { signal: AbortSignal.timeout(8000) });
+      res.setHeader("access-control-allow-origin", "*");
+      res.setHeader("cache-control", "public, max-age=300");
+      return json(res, r.status, await r.json());
+    } catch {
+      return json(res, 502, { error: "Couldn't reach the authorization server." });
+    }
+  }
+
   // MCP (Streamable HTTP): agents in any MCP client work with the team through Baton's tools.
   // Same agent keys as the Claude Code bridge. JSON replies only; no server-sent stream.
   if (path === "/mcp") {
+    // Signed in with an agent key (bk_...), a Clerk OAuth access token, or nothing when sign-in is off.
+    const token = bearer(req.headers.authorization);
+    const oauth = oauthFor(req);
+    const refuse = (why?: string) => {
+      res.setHeader("www-authenticate", challenge(oauth, why ? { code: "invalid_token", description: why } : undefined));
+      return json(res, 401, { error: why ? `Sign-in refused: ${why}.` : "Sign in to use Baton's MCP server." });
+    };
+    let team: Team;
+    let as: string;
+    if (token?.startsWith("bk_")) {
+      const key = keys.find(token);
+      if (!key) return refuse("that agent key isn't valid");
+      team = await teamOf(key.team);
+      as = key.name;
+    } else if (!authOn) {
+      if (AGENT_TOKEN && token !== AGENT_TOKEN) return refuse("wrong token");
+      team = await teamOf("local");
+      as = LOCAL_OWNER;
+    } else if (token && oauth && oauthVerifier) {
+      const r = await checkAccessToken(token, oauth, oauthVerifier);
+      if (!r.ok) {
+        console.error(`[mcp] OAuth token refused: ${r.why}`);
+        return refuse(r.why);
+      }
+      const who = await whoFromUserId(r.userId);
+      team = await teamOf(who.team);
+      as = who.name;
+    } else return refuse(token ? "use an agent key or sign in" : undefined);
     if (req.method === "GET") {
       res.writeHead(405, { allow: "POST, DELETE" });
       return res.end();
-    }
-    const token = bearer(req.headers.authorization);
-    const key = token && token.startsWith("bk_") ? keys.find(token) : undefined;
-    let team: Team;
-    let as: string;
-    if (key) {
-      team = await teamOf(key.team);
-      as = key.name;
-    } else if (!authOn && (!AGENT_TOKEN || token === AGENT_TOKEN)) {
-      team = await teamOf("local");
-      as = LOCAL_OWNER;
-    } else {
-      res.setHeader("www-authenticate", 'Bearer realm="Baton", error="invalid_token", error_description="Use an agent key from the Team page"');
-      return json(res, 401, { error: "Wrong or missing agent key. Make one on the Team page." });
     }
     team.origin = originOf(req) ?? team.origin;
     const sid = String(req.headers["mcp-session-id"] ?? "");

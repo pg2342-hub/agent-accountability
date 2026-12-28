@@ -68,6 +68,25 @@ export async function whoFromToken(token: string | null | undefined): Promise<Wh
   return { userId: data.sub, name: await nameOf(data.sub), team: org ?? data.sub, maxRole: admin ? "approver" : "steerer" };
 }
 
+/** Clerk's OAuth access-token check (Backend API, exact audience). Null without sign-in. See server/mcp-auth.ts. */
+export const oauthVerifier = clerk ? (token: string, audience: string) => clerk.idPOAuthAccessToken.verify(token, { audience }) : null;
+
+/**
+ * The team an OAuth-signed-in agent works in. An OAuth token names only the person, so: their first
+ * team (organization) if they have one, as admin or member like in the app; otherwise their own space.
+ */
+export async function whoFromUserId(userId: string): Promise<Who> {
+  const name = await nameOf(userId);
+  try {
+    const list = await clerk!.users.getOrganizationMembershipList({ userId, limit: 10 });
+    const m = list.data[0];
+    if (m) return { userId, name, team: m.organization.id, maxRole: m.role === "org:admin" || m.role === "admin" ? "approver" : "steerer" };
+  } catch (e) {
+    console.error("[auth] couldn't read the user's teams:", (e as Error).message);
+  }
+  return { userId, name, team: userId, maxRole: "approver" };
+}
+
 export const bearer = (h: string | undefined) => (h?.startsWith("Bearer ") ? h.slice(7).trim() : null);
 
 // Agent keys: a person creates one for their team, and an agent that sends it runs as that person in

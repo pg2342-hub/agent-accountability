@@ -173,7 +173,7 @@ This version is advisory: the agent chooses when to ask, and nothing stops it ac
 claude mcp add --transport http baton https://batonpass.replit.app/mcp --header "Authorization: Bearer <your key>"
 ```
 
-In Claude, add a custom connector with that address and an `Authorization: Bearer <your key>` request header. OAuth sign-in (needed for a listing in Anthropic's directory) is next. Tested end to end with Claude Code as the client: it started the run, read the team's rule, asked the team, followed the answer, waited for approval and finished the run.
+In Claude, add a custom connector with that address and an `Authorization: Bearer <your key>` request header. Or skip the key: the server also accepts OAuth sign-in through Clerk (Baton's sign-in). A client that connects without a key gets a 401 pointing at `/.well-known/oauth-protected-resource/mcp`, which names Clerk as the authorization server; the person signs in in the browser and the agent works in their team (their first team, or their own space). Tokens are checked with Clerk for this exact address, revocation and expiry. Tested end to end with Claude Code as the client: it started the run, read the team's rule, asked the team, followed the answer, waited for approval and finished the run.
 
 ## Run a real agent through Baton
 
