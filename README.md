@@ -7,7 +7,7 @@ Working thesis: **the accountability layer for long-running agents.** Multiplaye
 Two ways to use it:
 
 - **Demo: [pranavgudise.dev/agent-accountability](https://pranavgudise.dev/agent-accountability/).** No sign-in. Everything runs in your browser tab, with simulated teammates, and starts with a guided tour.
-- **Live: [baton.pranavgudise.dev](https://baton.pranavgudise.dev).** The shared version. Sign in with Google, GitHub or email, create a team and invite people, run together from a link, save rules for the team, and connect your own Claude Code with an agent key. Sign-in runs on Clerk's development mode for now, so it shows a "Development mode" label.
+- **Live: [baton.pranavgudise.dev](https://baton.pranavgudise.dev).** The shared version. Sign in with email, create a team and invite people, run together from a link, save rules for the team, and connect your own agent: Claude Code through the [plugin](#claude-code-plugin), or other agents through the [MCP server](#mcp-server).
 
 **Use it with Claude Code you already have:** install the plugin, then run `/baton:connect` in a project. Your team watches the session live, messages Claude between steps, and approves risky commands before they run ([details](plugins/baton/README.md)).
 
@@ -38,11 +38,11 @@ The agents run outside Baton (`scripts/scenarios/`, with their own README) and s
 
 ## Teams and sign-in (live version)
 
-- **Sign-in** with Google, GitHub or email (Clerk). Names in runs come from the account.
+- **Sign-in** with email (Clerk). Names in runs come from the account.
 - **Teams** are Clerk organizations. Runs, rules and agent keys belong to the team you have open; switch teams from the account menu. A personal space works for one person.
 - **Invites and roles.** Team admins invite people by email from the **Team** page. Admins can approve; members can watch, comment and steer. The server caps the role a person can join with, so nobody can pick their way into approving.
 - **Agent keys.** The Team page makes a key for an agent. An agent that sends it opens runs in your team, as you. Keys are shown once, stored only as a hash, and can be revoked.
-- **No model calls** here either: runs replay recorded plans, run the rules agent, replay pasted logs, or follow a real Claude Code session on your own machine.
+- **No model calls** here either: runs replay recorded plans, run the rules agent, replay pasted logs, or follow your own agent, connected through the Claude Code plugin or the MCP server.
 
 ## Projects
 
@@ -93,7 +93,7 @@ npx tsx scripts/smoke.ts     # two people over real sockets (server must be runn
 
 The session server also serves the interface, so the shared version deploys as one service: it builds with `npm run build:hosted` and starts with `npm start` (`npm run start:prod` in production), and `/api/health` reports whether it's up, which commit it runs and whether sign-in is on. Keep it to one instance, since live runs are held in memory and end when the service restarts.
 
-The live version, [baton.pranavgudise.dev](https://baton.pranavgudise.dev), runs on Replit (its Replit address, batonpass.replit.app, redirects there once production sign-in is on): `.replit` deploys it as a Reserved VM (one always-on machine; Autoscale would split runs across instances or put them to sleep). The Clerk keys are Replit Secrets from Baton's own Clerk app rather than Replit's managed Auth, because teams need Clerk organizations.
+The live version, [baton.pranavgudise.dev](https://baton.pranavgudise.dev), runs on Replit (its Replit address, batonpass.replit.app, redirects there): `.replit` deploys it as a Reserved VM (one always-on machine; Autoscale would split runs across instances or put them to sleep). The Clerk keys are Replit Secrets from Baton's own Clerk app rather than Replit's managed Auth, because teams need Clerk organizations.
 
 With Clerk keys set, people sign in first. Teams are Clerk organizations: runs, rules and agent keys belong to the team that is open, admins can approve, and members can watch, comment and steer. The Team page invites people and makes agent keys; an agent that sends a key runs as the person who made it, in their team. Without Clerk keys, everyone shares one local team and roles are self-declared, as in development.
 
@@ -187,8 +187,9 @@ Privacy policy: https://baton.pranavgudise.dev/privacy
 
 - In the browser demo, runs are saved in the visitor's browser (the 30 most recent), so another browser or device has nothing to show. Cross-computer multiplayer is the live version.
 - A run that's going when the page reloads (demo) or the server restarts (live) can't continue, because its agent lived in memory. It comes back stopped: open approvals withdrawn, running tool calls marked stopped, and a last line saying so.
-- The agents act on fixed commands, not free text. A live Claude agent is next.
-- No fork or rewind, no notifications.
+- The built-in agents act on fixed commands, not free text. To steer a live agent today, connect your own Claude Code. A built-in live Claude agent is next.
+- The MCP server is advisory. Only the Claude Code plugin can hold a step.
+- No fork or rewind. The only notifications are approval requests and decisions, sent to Slack or Discord once a team admin adds a webhook.
 
 ## Next: real multiplayer (after the live agent)
 
@@ -199,7 +200,7 @@ Planned together with a live Claude agent, because steering pays off on an agent
 3. Done: sign-in and teams, with roles set by the team (admins approve, members steer).
 4. Done: saved runs, rules and agent keys that survive a restart (Postgres on the live version, the browser in the demo).
 5. A live Claude agent in the same session, so messages and approvals change what it does.
-6. A remote MCP connector, so Claude, ChatGPT and Gemini can join a run without a terminal.
+6. Built, tested with Claude Code only so far: a remote MCP server, so agents in Claude, ChatGPT and Gemini can join a run without a terminal.
 
 ## License
 
