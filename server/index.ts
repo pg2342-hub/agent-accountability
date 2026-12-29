@@ -186,6 +186,8 @@ function serveWeb(pathname: string, res: http.ServerResponse): boolean {
     .replace(/^(\.\.[/\\])+/, "")
     .replace(/^[/\\]+/, "");
   let file = join(WEB_DIR, rel);
+  // Plain pages such as /privacy are served from privacy.html.
+  if (rel && !extname(rel) && existsSync(`${file}.html`)) file = `${file}.html`;
   if (!file.startsWith(WEB_DIR) || !existsSync(file) || statSync(file).isDirectory()) file = join(WEB_DIR, "index.html");
   const cache = file.includes("/assets/") ? "public, max-age=31536000, immutable" : "no-cache";
   res.writeHead(200, { "content-type": TYPES[extname(file)] ?? "application/octet-stream", "cache-control": cache });

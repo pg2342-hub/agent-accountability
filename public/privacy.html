@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Baton Privacy Policy</title>
+<meta name="description" content="What Baton collects, why, who it is shared with, and how to have it deleted.">
+<style>
+  :root { --bg:#fff; --fg:#161616; --fg2:#57575a; --rule:rgb(22 22 22 / .14); --accent:#0e7490; color-scheme:light; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#111; --fg:#ededed; --fg2:#a1a1a4; --rule:rgb(237 237 237 / .14); --accent:#22d3ee; color-scheme:dark; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif; }
+  main { max-width: 680px; margin: 0 auto; padding: 48px 16px 80px; }
+  h1 { font-size: 28px; margin: 0 0 4px; letter-spacing: -.01em; }
+  h2 { font-size: 18px; margin: 36px 0 8px; padding-top: 20px; border-top: 1px solid var(--rule); }
+  p, li { color: var(--fg); }
+  .meta { color: var(--fg2); font: 13px ui-monospace,"SF Mono",Menlo,monospace; margin: 0 0 28px; }
+  a { color: var(--accent); }
+  ul { padding-left: 20px; }
+  li { margin: 4px 0; }
+  code { font: 14px ui-monospace,"SF Mono",Menlo,monospace; }
+</style>
+</head>
+<body>
+<main>
+<h1>Baton Privacy Policy</h1>
+<p class="meta">Effective December 28, 2026</p>
+
+<p>Baton lets a team watch an AI agent's run, message it between steps, and approve risky actions before they happen. This policy covers the hosted Baton at <a href="https://baton.pranavgudise.dev">baton.pranavgudise.dev</a>, its MCP server at <code>baton.pranavgudise.dev/mcp</code>, and the Baton plugin for Claude Code when it sends to the hosted Baton. Baton is built and run by Pranav Gudise.</p>
+
+<h2>What Baton collects</h2>
+<ul>
+  <li><strong>Your account.</strong> Your email address, name, and team (organization) membership and role. Sign-in is handled by Clerk; Baton never sees your password.</li>
+  <li><strong>Runs.</strong> What a connected agent sends while it works: the task, each tool's name and input, a short line of each result, questions it asks, progress updates and its final summary. With the Claude Code plugin, file contents read or written are removed before sending unless you turn that setting off; shell commands are always sent so approvers can see them. Over MCP, Baton receives only what the agent passes to Baton's tools.</li>
+  <li><strong>What your team does in a run.</strong> Messages, pauses, approvals and denials, with who did it and when.</li>
+  <li><strong>Team settings.</strong> Saved rules, projects, a Slack or Discord webhook address if an admin adds one, and agent keys. Agent keys are stored only as a hash; the key itself is shown once.</li>
+  <li><strong>In your browser.</strong> Preferences such as the theme are kept in your browser's local storage. Clerk sets the cookies it needs to keep you signed in.</li>
+  <li><strong>Usage and logs.</strong> Our host, Replit, adds a page-view analytics script to the site and keeps standard server logs (such as IP address and request times).</li>
+</ul>
+
+<h2>How it is used</h2>
+<p>Only to run Baton: to show runs to your team, deliver your team's messages and decisions to the agent, apply your team's rules, send approval notifications you set up, and keep the service secure and working. Baton makes no AI model calls with your data, shows no ads, does not sell or rent your information, and does not use it to train models.</p>
+
+<h2>Who can see it</h2>
+<ul>
+  <li><strong>Your team.</strong> Runs opened in a team are visible to its members. Runs in your personal space are visible to you. Anyone you send a run link to still has to sign in with access to see it.</li>
+  <li><strong>Service providers</strong>, only as needed to run Baton: Clerk (accounts and sign-in) and Replit (hosting and the database).</li>
+  <li><strong>Slack or Discord</strong>, if a team admin adds a webhook: approval requests are posted there with the command or action, a link to the run, and the decision.</li>
+  <li><strong>The AI client you connect.</strong> When you use Baton through Claude or another MCP client, Baton's answers (your team's rules, messages and decisions) go back to that client, which handles them under its own terms.</li>
+  <li><strong>The law.</strong> If required by law or to protect the service or its users.</li>
+</ul>
+
+<h2>How long it is kept, and deleting it</h2>
+<p>Runs and team settings are kept until they are deleted. Team members can delete saved rules and revoke agent keys, and admins can delete projects and remove the webhook, at any time in Baton. To delete your account, a run, or all of your data, open a request at <a href="https://github.com/pg2342-hub/agent-accountability/issues">github.com/pg2342-hub/agent-accountability/issues</a> (do not include private details there; you will be contacted to confirm). Requests are handled within 30 days. You can also ask for a copy of your data the same way.</p>
+
+<h2>Security</h2>
+<p>All traffic uses HTTPS. MCP access requires signing in through OAuth or an agent key, and every request is checked. No system is perfectly secure, so don't send Baton secrets such as passwords or API keys in a task or command.</p>
+
+<h2>Children</h2>
+<p>Baton is not meant for anyone under 16 and does not knowingly collect their information.</p>
+
+<h2>Changes</h2>
+<p>If this policy changes, the new version will be posted here with a new effective date. Significant changes will also be noted on the site.</p>
+
+<h2>Contact</h2>
+<p>Questions about this policy: <a href="https://github.com/pg2342-hub/agent-accountability/issues">github.com/pg2342-hub/agent-accountability/issues</a>.</p>
+</main>
+</body>
+</html>

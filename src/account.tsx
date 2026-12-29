@@ -142,7 +142,7 @@ function SignInPage() {
           <Brand swing size={22} />
           Baton
         </span>
-        <p className="muted">Watch, steer and approve your team&rsquo;s agent runs. Sign in or create an account to start.</p>
+        <p className="muted">Watch, steer and approve your team&rsquo;s agent runs. Sign in or create an account to start. <a href="/privacy">Privacy</a></p>
       </div>
       <SignIn routing="hash" withSignUp fallbackRedirectUrl="/" signUpFallbackRedirectUrl="/" />
     </div>

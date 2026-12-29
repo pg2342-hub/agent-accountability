@@ -167,13 +167,15 @@ Then `/baton:connect` in a Claude Code session in the project. The plugin asks f
 
 Agents that don't have Claude Code's hooks (Claude, Cursor, other MCP clients) can work with the team through Baton's MCP server at `/mcp` on the live version (Streamable HTTP). Each MCP session becomes a run. Tools: `start_task` (opens the run and returns its link), `get_team_rules`, `report_progress` (returns any messages the team sent), `ask_team` and `request_approval` (each waits up to a minute, then returns a request id), `check_request` and `finish_task`. Approval requests go to the team's Slack channel like the plugin's do.
 
-This version is advisory: the agent chooses when to ask, and nothing stops it acting without asking. For enforcement, use the Claude Code plugin. Sign-in is an agent key for now:
+This version is advisory: the agent chooses when to ask, and nothing stops it acting without asking. For enforcement, use the Claude Code plugin. Sign in with OAuth:
 
 ```
-claude mcp add --transport http baton https://baton.pranavgudise.dev/mcp --header "Authorization: Bearer <your key>"
+claude mcp add --transport http baton https://baton.pranavgudise.dev/mcp
 ```
 
-In Claude, add a custom connector with that address and an `Authorization: Bearer <your key>` request header. Or skip the key: the server also accepts OAuth sign-in through Clerk (Baton's sign-in). A client that connects without a key gets a 401 pointing at `/.well-known/oauth-protected-resource/mcp`, which names Clerk as the authorization server; the person signs in in the browser and the agent works in their team (their first team, or their own space). Tokens are checked with Clerk for this exact address, revocation and expiry. Tested end to end with Claude Code as the client: it started the run, read the team's rule, asked the team, followed the answer, waited for approval and finished the run.
+then `/mcp`, baton, Authenticate. In Claude, add a custom connector with that address. An agent key also works (`--header "Authorization: Bearer <your key>"`). OAuth goes through Clerk (Baton's sign-in). A client that connects without a key gets a 401 pointing at `/.well-known/oauth-protected-resource/mcp`, which names Clerk as the authorization server; the person signs in in the browser and the agent works in their team (their first team, or their own space). Tokens are checked with Clerk for this exact address, revocation and expiry. Tested end to end with Claude Code as the client: it started the run, read the team's rule, asked the team, followed the answer, waited for approval and finished the run. OAuth sign-in from Claude Code works against production Clerk.
+
+Privacy policy: https://baton.pranavgudise.dev/privacy
 
 ## Run a real agent through Baton
 
